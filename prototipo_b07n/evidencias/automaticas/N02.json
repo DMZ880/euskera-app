@@ -1,0 +1,1 @@
+{"test_id":"N02","at_utc":"2026-12-02T16:47:50.153964900Z","fixture_version":"N-0.1","result":{"status":"PASS","sqlite_version":"3.50.1","unique_events":100,"duplicate_noops":10,"invalid_rejected":5,"forced_process_interruptions":5,"foreign_key_negative_controls":2}}

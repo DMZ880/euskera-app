@@ -1,0 +1,36 @@
+package eu.euskera.prototype
+
+import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import kotlin.math.sin
+
+object Wav {
+    const val RATE=16000
+    fun wrap(pcm: ByteArray): ByteArray {
+        val b=ByteBuffer.allocate(44+pcm.size).order(ByteOrder.LITTLE_ENDIAN)
+        b.put("RIFF".toByteArray()).putInt(36+pcm.size).put("WAVEfmt ".toByteArray()).putInt(16).putShort(1).putShort(1)
+        b.putInt(RATE).putInt(RATE*2).putShort(2).putShort(16).put("data".toByteArray()).putInt(pcm.size).put(pcm)
+        return b.array()
+    }
+    fun tone(seconds: Int): ByteArray {
+        require(seconds in 1..30)
+        val b=ByteBuffer.allocate(RATE*seconds*2).order(ByteOrder.LITTLE_ENDIAN)
+        repeat(RATE*seconds) { b.putShort((sin(it*2*Math.PI*440/RATE)*4000).toInt().toShort()) }
+        return wrap(b.array())
+    }
+    fun durationMs(bytes: ByteArray): Int {
+        require(bytes.size>=44)
+        val b=ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
+        require(String(bytes,0,4)=="RIFF" && String(bytes,8,8)=="WAVEfmt " && String(bytes,36,4)=="data")
+        require(b.getInt(4)==bytes.size-8 && b.getInt(16)==16 && b.getShort(20).toInt()==1 && b.getShort(22).toInt()==1 && b.getInt(24)==RATE && b.getInt(28)==RATE*2 && b.getShort(32).toInt()==2 && b.getShort(34).toInt()==16)
+        require(b.getInt(40)==bytes.size-44 && (bytes.size-44)%2==0)
+        return (bytes.size-44)*1000/(RATE*2)
+    }
+}
+interface AudioPort : AutoCloseable {
+    fun play(file: File, speed: Float)
+    fun record(file: File, finished: (String) -> Unit)
+    fun stop()
+    override fun close() = stop()
+}

@@ -1,0 +1,1 @@
+{"test_id":"N03","at_utc":"2026-12-02T16:47:44.670196800Z","fixture_version":"N-0.1","result":{"status":"PASS","originals_exact":24,"distinct_pairs":8,"equivalence_pairs":2,"fixture_sha256":"7ec67320b087b62803de797e3fa5c0b3c64d2c1358544ef76a5bb2d27140cd4a"}}

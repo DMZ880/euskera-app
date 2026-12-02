@@ -1,0 +1,50 @@
+package eu.euskera.prototype
+
+import androidx.compose.ui.window.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.unit.dp
+import java.io.File
+import java.awt.FileDialog
+import java.awt.Frame
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
+import java.util.concurrent.Executors
+import javax.swing.SwingUtilities
+
+fun main(args: Array<String>) {
+    if(args.firstOrNull()=="--probe") { Probe.run(args.drop(1)); return }
+    val home=(System.getProperty("euskera.data") ?: System.getenv("EUSKERA_DATA_HOME"))?.let(::File) ?: File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"),"EuskeraB07N")
+    val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
+    val files=object: FilePort {
+        fun pick(mode: Int,done: (File?) -> Unit) {
+            val d=FileDialog(null as Frame?,if(mode==FileDialog.SAVE) "Exportar copia propia" else "Importar copia propia",mode)
+            d.file="euskera-backup.zip"; d.isVisible=true
+            done(d.file?.let { File(d.directory,it) }); d.dispose()
+        }
+        override fun export(includeMedia: Boolean,done: (String) -> Unit) = pick(FileDialog.SAVE) { file ->
+            if(file==null) done("Exportación cancelada") else io.submit {
+                try { Backup.export(store,file,includeMedia); done("Copia exportada: ${file.absolutePath}") }
+                catch(t: Throwable) { done("Exportación rechazada: ${t.message}") }
+            }.let { Unit }
+        }
+        override fun importPreview(done: (BackupPreview?,String) -> Unit) = pick(FileDialog.LOAD) { file ->
+            if(file==null) done(null,"Importación cancelada") else io.submit {
+                try { val p=Backup.preview(file); done(p,p.description) }
+                catch(t: Throwable) { done(null,"Copia rechazada antes del commit: ${t.message}") }
+            }.let { Unit }
+        }
+    }
+    application {
+        Window(onCloseRequest={ audio.close(); io.shutdown(); store.close(); File(home,"ephemeral").listFiles()?.forEach { it.delete() }; exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
+            DisposableEffect(Unit) {
+                val listener=object: WindowAdapter() {
+                    override fun windowIconified(e: WindowEvent?) { audio.stop(); File(home,"ephemeral").listFiles()?.forEach { it.delete() } }
+                    override fun windowDeactivated(e: WindowEvent?) { audio.stop() }
+                }
+                window.addWindowListener(listener)
+                onDispose { window.removeWindowListener(listener) }
+            }
+            PrototypeApp(store,audio,files,"Windows x64")
+        }
+    }
+}

@@ -1,0 +1,23 @@
+plugins { id("com.android.application"); id("org.jetbrains.compose"); id("org.jetbrains.kotlin.plugin.compose") }
+android {
+    namespace = "eu.euskera.prototype"
+    compileSdk = 36
+    buildToolsVersion = "36.1.0"
+    defaultConfig {
+        applicationId = "eu.euskera.prototype"
+        minSdk = 23
+        targetSdk = 36
+        versionCode = 1
+        versionName = "0.1.0"
+    }
+    buildFeatures { compose = true }
+    sourceSets.named("main") { kotlin.directories.add("../shared/src/main/kotlin") }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21; isCoreLibraryDesugaringEnabled = true }
+}
+dependencies {
+    implementation(compose.material3)
+    implementation("androidx.activity:activity-compose:1.12.0")
+    implementation("androidx.sqlite:sqlite-bundled:2.7.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+}
