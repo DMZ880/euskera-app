@@ -1,0 +1,96 @@
+{
+  "test_id": "N04-audio-0.1.1",
+  "at_utc": "2026-12-02T22:57:15.6578617Z",
+  "status": "PASS_AUTOMATED_AUDIO_SCOPE",
+  "app_version": "0.1.1",
+  "version_code": 2,
+  "apk_sha256": "F6447E0A3C6EC5588C8F97F21F1A00AA9BAB17522E98A7A9DC07C86A0AC93277",
+  "original_apk_sha256": "35DDAC62DBF3CFCBF9F05EEC6B3BF336370DAB6E3ECEBE8474F11E5FCC5C8F97",
+  "signing_certificate_sha256": "7f364170f304bd5d5f3146bdc67a58cba08b5d3d772c9a98f5c65b1770660307",
+  "emulator": {
+    "serial": "emulator-5580",
+    "api": 36,
+    "android": "16",
+    "host_audio": "disabled (-no-audio)",
+    "persistence": "-read-only -no-snapshot",
+    "personal_voice_used": false
+  },
+  "jvm_suites": [
+    {
+      "suite": "eu.euskera.prototype.AudioSignalTests",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "suite": "eu.euskera.prototype.CoreTests",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "android_granted_checks": [
+    "PASS PCM16 signal, WAV and MediaPlayer: Grabación de 10 s lista. Entrada: entrada sintética de prueba. Pulsa Escuchar grabación.",
+    "PASS digital silence: No se ha detectado señal suficiente: la captura contiene silencio o un nivel casi nulo. Revisa el acceso al micrófono de Android, cierra otras apps de audio y habla cerca del teléfono.",
+    "PASS near silence: No se ha detectado señal suficiente: la captura contiene silencio o un nivel casi nulo. Revisa el acceso al micrófono de Android, cierra otras apps de audio y habla cerca del teléfono.",
+    "PASS Android silenced input: Android está silenciando la captura. Revisa el acceso al micrófono y cierra llamadas u otras aplicaciones que lo estén usando.",
+    "PASS native read error: Error de lectura del micrófono (-6). Vuelve a preparar la grabación.",
+    "PASS no data timeout: El micrófono no entrega audio a tiempo. Prueba otra vez.",
+    "PASS real AudioRecord with emulator host input disabled: No se ha detectado señal suficiente: la captura contiene silencio o un nivel casi nulo. Revisa el acceso al micrófono de Android, cierra otras apps de audio y habla cerca del teléfono.",
+    "PASS cancel in-flight read: no stale completion, file or unreleased input",
+    "PASS record again after cancellation: new capture survives old worker cleanup",
+    "PASS permission result without pending consent ignored"
+  ],
+  "android_denied_checks": [
+    "PASS denied permission: input closed, no WAV, readable status",
+    "PASS cancelled permission request: late grant does not reopen input"
+  ],
+  "build": "PASS :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :desktop:test --offline",
+  "lint": {
+    "status": "FAIL_PREEXISTING",
+    "errors": 5,
+    "warnings": 5,
+    "location": "shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:83",
+    "issue": "NewApi: NIO file operations API26, minSdk23",
+    "audio_permission_issue": "fixed; absent from final report"
+  },
+  "physical_device": {
+    "status": "PENDING_USER_RETEST",
+    "prior_user_report": "0.1.0 tones audible, voice capture inaudible, other buttons working without crashes",
+    "acoustic_audibility": "NOT_MEASURED"
+  },
+  "sources": [
+    {
+      "path": "androidApp/build.gradle.kts",
+      "sha256": "71B037626320B266A469B2C04A07ED22C7036A288EDFF5C4B211EC2A519391A3"
+    },
+    {
+      "path": "androidApp/src/main/java/eu/euskera/prototype/MainActivity.kt",
+      "sha256": "9FF319459F573F36E107ABBBDD7EB4911D9B045D32C46B5AB66B4B28214B62AD"
+    },
+    {
+      "path": "androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt",
+      "sha256": "373B66837139F1F453FFB70AC74F360330C12D8850FE856D6F820F26224440A6"
+    },
+    {
+      "path": "shared/src/main/kotlin/eu/euskera/prototype/Audio.kt",
+      "sha256": "25BE5FC0B77CF72101A86D12D8B4A4A07113A8B8D2DA852DD2D1AD48E7C476B7"
+    },
+    {
+      "path": "shared/src/main/kotlin/eu/euskera/prototype/App.kt",
+      "sha256": "3543A35F01CAA794329A7065BA6AAE2FCCCC87E776C53847AF31454136D4639E"
+    },
+    {
+      "path": "desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt",
+      "sha256": "B6779BC1B3F3C72EEBA7A09C0D495B25ECCA710A3DA870ED4E23735CCAEF70FE"
+    },
+    {
+      "path": "desktop/src/test/kotlin/eu/euskera/prototype/AudioSignalTests.kt",
+      "sha256": "9802E8B2F7ECEBC393E35914314E86365A008321951A9C1A0D92B500DCD326F5"
+    },
+    {
+      "path": "androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt",
+      "sha256": "D1D657CEF01E8700B46E5F40653E7F8E581B1D62B80DB5E10E31579B95DBA4FC"
+    }
+  ]
+}

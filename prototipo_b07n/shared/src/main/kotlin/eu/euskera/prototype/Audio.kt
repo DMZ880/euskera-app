@@ -30,7 +30,27 @@ object Wav {
 }
 interface AudioPort : AutoCloseable {
     fun play(file: File, speed: Float)
-    fun record(file: File, finished: (String) -> Unit)
+    fun record(file: File, finished: (String) -> Unit, progress: (CaptureProgress) -> Unit = {})
     fun stop()
     override fun close() = stop()
+}
+
+data class CaptureProgress(val secondsRemaining: Int, val level: Float, val input: String)
+
+/** Signal strength only: this does not detect speech or assess pronunciation. */
+object PcmSignal {
+    fun peak(samples: ShortArray, count: Int = samples.size): Int {
+        require(count in 0..samples.size)
+        var peak = 0
+        repeat(count) { peak = maxOf(peak, kotlin.math.abs(samples[it].toInt())) }
+        return peak
+    }
+    fun littleEndian(samples: ShortArray, count: Int = samples.size): ByteArray {
+        require(count in 0..samples.size)
+        val buffer = ByteBuffer.allocate(count * 2).order(ByteOrder.LITTLE_ENDIAN)
+        repeat(count) { buffer.putShort(samples[it]) }
+        return buffer.array()
+    }
+    // About -60 dBFS peak. Reject empty/nearly empty captures, not quiet speech generally.
+    const val MIN_PEAK = 32
 }

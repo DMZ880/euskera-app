@@ -1,5 +1,13 @@
 # Prototipo mínimo B07.N
 
+## Actualización de audio Android · 0.1.1
+
+La APK corregida está en `entrega/Android/EuskeraB07N-0.1.1-audio-debug.apk`. Instálala como actualización de la anterior, sin desinstalar ni borrar datos. La pantalla debe indicar Android v0.1.1. Los resultados y límites de las pruebas están en `AUDIO_0.1.1.md`.
+
+Para repetir la prueba: pulsa **Preparar grabación…**, autoriza y concede el permiso de Android si aparece. Habla cerca del teléfono durante los 10 segundos indicados. La barra de nivel debe moverse. **Escuchar grabación** se activa al terminar y solo si hay una captura válida. El aviso aparece junto a los botones de audio. Si no entra señal, la app informa del silencio o del bloqueo en lugar de presentar la captura como correcta. Anota el mensaje exacto si sigue fallando. El adaptador intenta usar el micrófono integrado y muestra la entrada realmente asignada por Android.
+
+La grabación continúa siendo temporal y local; no se incluye en el respaldo. La nueva versión no cambia el esquema de datos ni los formatos de exportación. La confirmación de audibilidad en el teléfono sigue correspondiendo a la siguiente prueba del usuario.
+
 Este trabajo implementa únicamente el núcleo autorizado el 02/12/2026. La base técnica está resumida en [`../documentacion_tecnica`](../documentacion_tecnica) y las correcciones C01–C12 en [`DECISIONES.md`](DECISIONES.md). Los materiales y la documentación de origen se conservan fuera de este prototipo. No contiene curso completo, tutor, ASR, TTS, FSRS, sincronización ni servidor.
 
 ## Crear y abrir en Windows

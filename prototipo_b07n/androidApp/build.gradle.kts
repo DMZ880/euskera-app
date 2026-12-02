@@ -7,10 +7,11 @@ android {
         applicationId = "eu.euskera.prototype"
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
+        testInstrumentationRunner = "eu.euskera.prototype.AudioRegressionInstrumentation"
     }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     sourceSets.named("main") { kotlin.directories.add("../shared/src/main/kotlin") }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21; isCoreLibraryDesugaringEnabled = true }
 }

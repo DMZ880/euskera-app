@@ -1,5 +1,13 @@
 # Decisiones del prototipo B07.N
 
+## Corrección Android 0.1.1 · 02/12/2026
+
+El usuario autoriza investigar y corregir la APK después de observar tonos audibles y grabación muda. Se conserva AudioRecord/WAV PCM16 mono16k y se sustituye la lectura byte[] de PCM16, obsoleta en Android, por short[] con serialización explícita little-endian. Se valida permiso en el punto de apertura, inicialización, estado de captura, códigos de lectura, entrega de datos, silencio del sistema y pico de señal. El pico mínimo de 32/32768 (aproximadamente -60 dBFS) detecta entrada prácticamente nula; no distingue voz, ruido ni pronunciación. No se aplica ganancia automática ni se modifica el volumen global.
+
+La prueba local prefiere el micrófono integrado cuando existe; se informa de la ruta efectiva. La reproducción usa atributos multimedia. Capturas serializadas evitan abrir un micrófono nuevo antes de liberar el anterior. Cancelar invalida callbacks pendientes, borra capturas parciales y notifica a la UI; publicar una captura ocurre después de liberar la entrada. La UI muestra nivel/tiempo, estado al lado de los controles y bloquea escuchar/tonos/diálogos de archivos durante captura. También se adapta el contrato de progreso en Windows; no se entrega un nuevo EXE en este arreglo Android.
+
+Se añade un runner de instrumentación Android sin dependencias externas para probar el adaptador con señal sintética, silencio y cancelación, además del AudioRecord/MediaPlayer del emulador sin audio del anfitrión. La prueba física del Moto y su ruta de audio no se sustituyen por el emulador. El síntoma comunicado no permite establecer todavía una causa exclusiva en el teléfono.
+
 Fecha: 02/12/2026. Alcance autorizado: prototipo mínimo Windows y compilación Android; N01–N05 con resultados parciales donde falte intervención. No se repite el estudio de viabilidad. Solo se escribe bajo esta carpeta nueva.
 
 ## Tecnología y adaptaciones verificadas

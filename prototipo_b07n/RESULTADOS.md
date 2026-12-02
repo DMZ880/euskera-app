@@ -1,5 +1,9 @@
 # Resultados B07.N · 02/12/2026
 
+## Seguimiento de audio Android · versión 0.1.1
+
+El usuario ha instalado la APK original y comunica que tonos de 5/30 s y demás botones funcionan, sin cuelgues ni cierres; la reproducción de su grabación es inaudible aunque aparece el indicador de micrófono. Es un resultado comunicado por el usuario, sin acceso a los PCM, ajustes ni logs de su teléfono. La captura original aceptaba un WAV de silencio como correcto y no mostraba progreso local ni impedía escuchar durante la captura. La corrección y sus resultados están detallados en `AUDIO_0.1.1.md`; las conclusiones de la entrega 0.1.0 que siguen son históricas, no la evidencia de esta nueva versión.
+
 Prototipo ejecutable Windows y APK debug generados localmente en `entrega`; los binarios no se versionan. Se ha seguido la documentación técnica del repositorio y las correcciones C01–C12, sin repetir viabilidad ni modificar los documentos de origen. **N01–N05 no están aprobadas globalmente para ambas plataformas.** La ejecución en Moto y la matriz completa de audio siguen pendientes. El usuario probará el micrófono después; no se ha capturado su voz.
 
 ## N01 · Apertura, cierre y persistencia

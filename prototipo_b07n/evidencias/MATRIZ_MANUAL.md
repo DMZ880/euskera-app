@@ -1,5 +1,7 @@
 # Casos manuales del prototipo
 
+Seguimiento 0.1.1: el usuario comunica que en 0.1.0 los tonos de 5/30 s se oyen y la grabación no. No se marca la matriz física como PASS. La nueva evidencia automatizada (emulador sin audio del PC y señal sintética) está en `automaticas/N04-audio-0.1.1.json`; audibilidad y rutas/permisos reales de 0.1.1 en el Moto quedan pendientes de la nueva prueba del usuario.
+
 Casos de audio fijados antes de su ejecución manual. No marcar PASS sin observación; anotar plataforma, fecha UTC, versión/hash, salida, dispositivo de entrada/salida y permiso. Usar voz propia voluntaria; no enviar grabaciones.
 
 | Caso | Acción y resultado esperado | Windows | Moto |
