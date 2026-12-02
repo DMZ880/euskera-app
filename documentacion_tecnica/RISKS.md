@@ -24,5 +24,13 @@ P = probabilidad cualitativa; I = impacto. Responsable significa rol futuro, no 
 | K19 | Acento/variedad penalizados / media-alta / alto | Falsos errores por grupo | Norma/variedad explícita, referencias diversas y métricas por grupo. | Fonética/pedagogía |
 | K20 | Evaluación contaminada / media / alto | Test está en RAG/entrenamiento | Banco reservado por hablante y texto; declarar contaminación de benchmarks públicos. | Validación |
 
-No se considera resuelto un riesgo por escribir su mitigación. Estado inicial: abiertos. Actualizar con evidencia y residual después de cada gate.
+No se considera resuelto un riesgo por escribir su mitigación. Estado inicial del estudio: abiertos. Actualización B08.N (03/12/2026), con [evidencia y restricciones](DECISION_B08_N.md):
+
+- K10/NF02: N02/N05 Windows mitigan pérdida/duplicación en la batería del spike; sincronización no probada ni implementada. Respaldo Android conserva aceptación pendiente y FAIL de compatibilidad API23–25, seguimiento B16/B25.
+- K11: regresión automatizada 0.1.1 valida denegación/cancelación y evita WAV silencioso aceptado. Riesgo residual de rutas/permisos físicos; captura aún restringida para aceptación, seguimiento B13/B25.
+- K13: versiones/lockfiles y compilación de B07.N son evidencia vigente; no se pide otro spike de stack. Cambios futuros exigen validar solo su impacto. Las velocidades faltantes son limitación de audio, no prueba de inviabilidad del framework.
+- K03/K07: el diseño B09 puede avanzar; publicación de contenido sigue condicionada a derechos/revisión por recurso. No se declaran resueltos por B08.N.
+- K01/K02/K04–K09/K12/K14/K18–K20 conservan sus gates propios; no se evalúan ni bloquean la base offline en esta decisión. K16 se contiene manteniendo B07.N cerrado y B09 como único siguiente encargo.
+
+B08.N permite continuar con alcance reducido; ningún riesgo residual implica repetir el hito B07.N entero.
 

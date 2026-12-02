@@ -1,12 +1,12 @@
 # Registro de decisiones
-Fecha 02/12/2026. Aceptada = decisión de diseño del estudio; no significa implementación aprobada por el usuario.
+Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. La autorización de cada encargo conserva su alcance.
 
 | ID | Decisión / estado | Alternativas consideradas | Motivo y consecuencia | Reabrir cuando |
 |---|---|---|---|---|
 | D01 | Núcleo offline, aceptada | Nube obligatoria | Gratuidad y continuidad; IA opcional. | Cambie restricción económica. |
 | D02 | Arquitectura C, aceptada | Todo móvil, PC solo, servicio central | PC tiene GPU; móvil puede estudiar sin ella. | P0 demuestre IA móvil equivalente. |
-| D03 | Compose/Kotlin, provisional | Flutter, MAUI, Tauri, dos UI nativas | Afinidad de usuario y plataformas documentadas; faltan spike y empaquetado. | Fallo de audio, soporte o mantenibilidad. |
-| D04 | SQLite y adaptadores, aceptada; wrapper pendiente | Room alpha, SQLDelight no verificado, servidor SQL | Persistencia local simple; no introducir alpha ni elección sin compilación. | Spike de persistencia. |
+| D03 | Kotlin/Compose, continuar en el ámbito B07.N | Flutter, MAUI, Tauri, dos UI nativas | Spike/empaquetado Windows y compilación Android PASS; versiones verificadas en [B07.N](../prototipo_b07n/DECISIONES.md). Audio físico/paridad conservan límites [B08.N](DECISION_B08_N.md). | Fallo reproducible del stack que no pueda aislarse en adaptador; sin reabrir el hito cerrado. |
+| D04 | SQLite mediante AndroidX sqlite-bundled 2.7.1, continuar | Room alpha, SQLDelight no verificado, servidor SQL | N02/N03/N05 Windows PASS, motor 3.50.1; fuentes compartidas compiladas para Android, baterías físicas sin extrapolar. [B08.N](DECISION_B08_N.md). | Ampliación de esquema/adaptador en B10/B16 o fallo concreto de plataforma. |
 | D05 | Latxa8 candidato, no aprobado | Salamandra7/2, LLM general, 70B | Evidencia eu; comparar castellano y coste de licencia. | Banco G2 o distribución. |
 | D06 | No integrar SFE C1 | Usarlo de corrector A1–B2 | Nivel y condiciones de investigación incompatibles con promesa. | Permisos nuevos y validación nivel objetivo. |
 | D07 | ASR small como primer ensayo | large, Conformer, wav2vec2 | Menor carga; cifras de WER no comparables entre corpus. | G1/G5 elijan mejor combinación. |
@@ -21,6 +21,7 @@ Fecha 02/12/2026. Aceptada = decisión de diseño del estudio; no significa impl
 | D16 | No cuenta cloud ni telemetría | Analítica SaaS/freemium | Minimización y coste sostenible. | Usuario cambie requisitos y se analicen consecuencias. |
 | D17 | Publicación sin backend central | GPU del autor sirve a todos | Evitar costes proporcionales al número de usuarios. | Exista financiación explícita. |
 | D18 | Documentar versiones sin lockfile falso | Copiar latest y matrices no probadas | Compatibilidad documental no es compilación verificada. | Fase 0 fija artefactos y pruebas. |
+| D19 | B08.N completado: continuar con alcance reducido | Bloquear todo el núcleo; declarar PASS global | [Decisión y evidencia por área](DECISION_B08_N.md): base offline Windows viable; captura física y paridad/respaldo Android restringidos. IA no bloquea. Siguiente B09, no iniciado. | Nueva evidencia específica del módulo o cambio de alcance; conservar B07.N cerrado. |
 
 Fuentes y fundamentos completos: [informe](../INFORME_VIABILIDAD.md) y [SOURCES](../SOURCES.md).
 

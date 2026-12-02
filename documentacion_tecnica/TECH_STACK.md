@@ -1,5 +1,7 @@
 # Tecnologías y alternativas
-Fecha 02/12/2026. Selección de familia tecnológica, **no lockfile ni stack compilado**. [Fuentes S08–S46](../SOURCES.md).
+Selección inicial del 02/12/2026, actualizada tras B07.N/B08.N el 03/12/2026. **Existe stack compilado con lockfiles y evidencia mergeada.** B08.N decide continuar con alcance reducido; no actualizar versiones ni repetir el spike. [Versiones verificadas B07.N](../prototipo_b07n/DECISIONES.md#tecnología-y-adaptaciones-verificadas), [decisión y límites B08.N](DECISION_B08_N.md). [Fuentes iniciales S08–S46](../SOURCES.md).
+
+Núcleo medido: Kotlin/Compose Compiler 2.5.0, Compose Multiplatform 1.13.0, Material3 1.9.0, Gradle 9.6.0, AGP 9.4.1 y AndroidX sqlite-bundled 2.7.1 (motor Windows 3.50.1). Java 21.0.8 para build y JDK/runtime 25.0.1 para paquete Windows, sin exigir instalación global nueva. Fuentes compartidas JVM/Android, sin afirmar commonMain/Native. Android minSdk23/target36 compila, pero el FAIL NewApi de respaldo restringe aceptación de exportación API23–25; paridad/audio físico no extrapolados desde compilación o emulador. Las demás familias/candidatos de la tabla conservan su condición experimental.
 
 | Componente | Candidato recomendado | Licencia declarada | Alternativa / justificación |
 |---|---|---|---|
@@ -21,7 +23,7 @@ Fecha 02/12/2026. Selección de familia tecnológica, **no lockfile ni stack com
 Ktor se propone por afinidad Kotlin; no se ha congelado su versión ni probado como servicio empaquetado. No se depende de una característica exclusiva de su versión actual.
 
 ## Versiones documentadas y congelación
-S37 describe Compose 1.13.0; S38 enumera Kotlin 2.5.0 y rangos de Gradle/AGP. Son información de páginas consultadas, no prueba de una combinación instalada. El empaquetado desktop necesita JDK17+ según documentación. Para fase 0 elegir una combinación estable de la intersección oficial y registrar números exactos, fecha y hashes. Verificar además soporte de herramientas Android y compatibilidad de plugins; no escoger extremos de rangos automáticamente.
+S37 describe Compose 1.13.0; S38 enumera Kotlin 2.5.0 y rangos de Gradle/AGP. Eran información documental en el estudio inicial; la combinación realmente compilada posteriormente es la de B07.N citada arriba. Lo siguiente conserva el criterio de congelación para cambios futuros. El empaquetado desktop necesita JDK17+ según documentación. Para fase 0 elegir una combinación estable de la intersección oficial y registrar números exactos, fecha y hashes. Verificar además soporte de herramientas Android y compatibilidad de plugins; no escoger extremos de rangos automáticamente.
 
 S42 muestra Room3 alpha: **no adoptarla como base estable**. Es preferible una rama estable validada o un adaptador SQLite sencillo. FSRS se fija por versión del algoritmo, no por una etiqueta latest.
 

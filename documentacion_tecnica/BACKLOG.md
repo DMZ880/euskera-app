@@ -1,6 +1,8 @@
 # Backlog concreto para desarrollo posterior
 
-No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
+**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**. Siguiente encargo: **B09, «Diseñar manifiesto de contenido»**, listo y no iniciado. [Decisión y evidencia](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). Los estados de tareas IA no se resuelven ni bloquean esta ruta.
+
+Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
 
 ## B00. Registrar hardware y entorno
 
@@ -79,44 +81,51 @@ No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relati
 - **Complejidad estimada:** L / 6–12 h.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
 
-## B07. Spike de stack y persistencia
+## B07.N. Spike de stack y persistencia (B07)
 
+- **Estado:** CERRADO, mergeado en `2a627fa` (PR #1). No reabrir ni repetir el hito.
 - **Fase / prioridad:** P0 / P1.
-- **Descripción y objetivo:** Congelar versiones realmente compatibles.
-- **Dependencias:** B00,B02.
-- **Requisitos:** R01,R07,NF08; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Windows y Android compilan/abren; audio y SQLite mínimos.
-- **Pruebas necesarias:** Instalación, permiso micro y migración mínima.
-- **Complejidad estimada:** M / 4–8 h.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Objetivo y dependencias:** Stack estable y fixtures propios de la ruta B00/B01.N/B02.N, independiente de corpus/modelos IA.
+- **Requisitos:** R01,R07,NF08.
+- **Resultado:** PASS Windows N01/N02/N03/N05; compilación Android PASS; regresión automatizada Android 0.1.1 PASS. Los resultados parciales no equivalen a aprobación global N01–N05 en ambas plataformas.
+- **Evidencia:** [RESULTADOS](../prototipo_b07n/RESULTADOS.md), [audio 0.1.1 y lint](../prototipo_b07n/AUDIO_0.1.1.md), [evaluación B08.N por ámbito](DECISION_B08_N.md).
+- **Residual:** Audio/permisos físicos y velocidades → B13/B25; compatibilidad/exportación Android → B16/B25. Seguimientos específicos de producto, sin reabrir B07.N.
+- **Complejidad estimada:** M / 8–16 h según plan revisado; estimación, no horas medidas.
 
-## B08. Decidir continuidad por módulo
+## B08.N. Decidir continuidad del núcleo (B08)
 
+- **Estado:** COMPLETADO el 03/12/2026. **Continuar con alcance reducido.**
 - **Fase / prioridad:** P0 / P1.
-- **Descripción y objetivo:** Evitar construir sobre una promesa fallida.
-- **Dependencias:** B03–B07.
-- **Requisitos:** R09; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Informe experimental PASS/FAIL/BLOCKED y scope acordado.
-- **Pruebas necesarias:** Revisión de evidencia y comparación de gates.
-- **Complejidad estimada:** S / 1–3 h.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Dependencia:** B07.N mergeado, satisfecha. B03–B06/B08.IA no son dependencias del núcleo.
+- **Requisitos:** R01,R04,R07,R09,NF02,NF08,NF10.
+- **Criterios cumplidos:** Stack, SQLite, Unicode, audio, permisos y respaldo evaluados por ámbito con PASS/FAIL/NOT_RUN; restricciones de aceptación BLOCKED, contradicciones e impacto documentados; siguiente tarea identificada.
+- **Prueba realizada:** Revisión de evidencia mergeada; sin repetir pruebas B07.N ni cambiar código/dispositivos.
+- **Resultado y límites:** [DECISION_B08_N](DECISION_B08_N.md). Base offline Windows habilitada para continuar; aceptación física de audio y paridad/respaldo Android restringidas. P0 completo y gates IA no se declaran cerrados.
+
+## B08.IA. Decidir continuidad de componentes IA (B08)
+
+- **Estado:** Fuera de este encargo; sin decisión nueva ni aceptación implícita.
+- **Dependencias propias:** Resultados B03/B04/B05/B06 según componente; registrar bloqueos directamente cuando no puedan ejecutarse. Independiente de B08.N.
+- **Criterio futuro:** Evidencia y decisión separadas para ASR, tutor, recuperación, TTS e integración; conservar fallback offline. No bloquear B09 por estos ensayos.
 
 ## B09. Diseñar manifiesto de contenido
 
+- **Estado:** SIGUIENTE ENCARGO, listo; NO INICIADO en B08.N.
 - **Fase / prioridad:** P1 / P1.
-- **Descripción y objetivo:** Garantizar revisión y derechos.
-- **Dependencias:** B08.
-- **Requisitos:** R02,R08; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Esquema de fuente/permiso/revisor/versión y unidad piloto.
-- **Pruebas necesarias:** Rechazar paquete sin permisos/metadatos.
+- **Descripción y objetivo:** Garantizar trazabilidad editorial, revisión y derechos mediante el diseño del manifiesto.
+- **Dependencia crítica:** B08.N favorable con alcance reducido, satisfecha. Sin dependencia de B08.IA ni de cerrar paridad/audio físicos.
+- **Entradas:** REQUIREMENTS R02/R08, DATA_MODEL, PEDAGOGY y EDUCATIONAL_RESOURCES. Permisos por artefacto y revisión competente exigidos para publicación; no se presuponen obtenidos.
+- **Criterios de aceptación:** Especificación versionada con IDs/referencias/hashes; procedencia/autor/licencia o permiso/acciones permitidas/uso privado o distribuible; revisor/fecha/versión/estado de validación por recurso; objetivos/soluciones/variantes/rúbricas; audio humano/sintético y práctica/evaluación diferenciados; unidad piloto mínima con ejemplos propios.
+- **Validación prevista:** Ejemplos válidos y negativos; rechazar publicación sin permisos, metadatos o revisión y ante referencias inconsistentes; unknown no autoriza distribución. [Detalle del encargo futuro](DECISION_B08_N.md#siguiente-encargo-b09-diseñar-manifiesto-de-contenido).
+- **Límite:** No construir aquí el curso, el importador, B10 ni la unidad de producción B12.
 - **Complejidad estimada:** M.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Resultado esperado:** Diseño y aceptación verificables en su propio encargo. Esta rama solo deja definidos sus criterios.
 
 ## B10. Persistir eventos y migraciones
 
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Conservar intentos y memoria.
-- **Dependencias:** B07,B09.
+- **Dependencias:** B07.N cerrado, B08.N favorable (alcance reducido) y B09. No repetir el spike; ampliar las garantías a los cambios del modelo de producto.
 - **Requisitos:** R07,NF02; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Modelo DATA_MODEL aplicado con backup y replay.
 - **Pruebas necesarias:** Migración vieja, rollback, intento incompleto.
@@ -152,7 +161,7 @@ No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relati
 - **Dependencias:** B07,B10.
 - **Requisitos:** R04,NF03; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Permiso en contexto, comparar y borrar sin capturas ocultas.
-- **Pruebas necesarias:** Auriculares, denegación, suspensión y cancelación.
+- **Pruebas necesarias:** Auriculares, denegación/revocación, suspensión, cierre y cancelación reales; validar velocidades 0,75/1/1,25× conservando altura. Seguimiento acotado de los NOT_RUN/FAIL de [B08.N](DECISION_B08_N.md), conservando el PASS automatizado 0.1.1. Captura física BLOCKED para aceptación hasta evidencia; no reabrir B07.N.
 - **Complejidad estimada:** M.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
 
@@ -185,7 +194,7 @@ No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relati
 - **Dependencias:** B10,B15.
 - **Requisitos:** R07,NF02; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Paquete validado y restauración sin pérdida.
-- **Pruebas necesarias:** Doble importación, archivo corrupto, versión antigua.
+- **Pruebas necesarias:** Doble importación, archivo corrupto, versión antigua sobre las ampliaciones de producto; conservar baseline N05 Windows PASS. Resolver el FAIL NewApi de exportación Android API23–25 (o decidir soporte mínimo) y probar el flujo Android afectado; no repetir B07.N entero. [Restricción B08.N](DECISION_B08_N.md).
 - **Complejidad estimada:** M.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
 
@@ -284,7 +293,7 @@ No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relati
 - **Dependencias:** B12–B19.
 - **Requisitos:** R01,R09; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Todas las tareas de núcleo funcionan sin PC.
-- **Pruebas necesarias:** G8, rotación, permisos y recuperación.
+- **Pruebas necesarias:** G8, rotación, permisos y recuperación; completar solo aceptación Android faltante N01/N02/N03/N05 y matriz física de audio/permisos. Compilación y regresión 0.1.1 ya PASS; exportación API23–25 BLOCKED según [B08.N](DECISION_B08_N.md). No reabrir B07.N.
 - **Complejidad estimada:** L.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
 
@@ -367,5 +376,5 @@ No iniciado. Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relati
 
 ## Reglas de ejecución
 
-Empezar por B00–B08 tras aprobación del usuario. Mantener relación tarea→requisito→prueba→resultado. No continuar una dependencia crítica con FAIL sin registrar reducción de alcance o alternativa validada. BLOCKED por revisión/derechos no significa PASS. [TESTING](TESTING.md), [ROADMAP](ROADMAP.md) y [AGENTS](AGENTS.md) gobiernan el orden.
+Continuar por B09 conforme a B08.N; B07.N permanece cerrado. La ruta IA conserva sus propias dependencias. La autorización y el alcance de cada encargo gobiernan su ejecución; B09 no se inicia en esta rama. Mantener relación tarea→requisito→prueba→resultado. No continuar una dependencia crítica con FAIL sin registrar reducción de alcance o alternativa validada. BLOCKED por revisión/derechos no significa PASS. [TESTING](TESTING.md), [ROADMAP](ROADMAP.md) y [AGENTS](../AGENTS.md) gobiernan el orden.
 
