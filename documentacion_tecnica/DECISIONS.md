@@ -1,5 +1,5 @@
 # Registro de decisiones
-Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. La autorización de cada encargo conserva su alcance.
+Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. D20 registra exclusivamente el contrato B09. La autorización de cada encargo conserva su alcance.
 
 | ID | Decisión / estado | Alternativas consideradas | Motivo y consecuencia | Reabrir cuando |
 |---|---|---|---|---|
@@ -21,7 +21,8 @@ Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del es
 | D16 | No cuenta cloud ni telemetría | Analítica SaaS/freemium | Minimización y coste sostenible. | Usuario cambie requisitos y se analicen consecuencias. |
 | D17 | Publicación sin backend central | GPU del autor sirve a todos | Evitar costes proporcionales al número de usuarios. | Exista financiación explícita. |
 | D18 | Documentar versiones sin lockfile falso | Copiar latest y matrices no probadas | Compatibilidad documental no es compilación verificada. | Fase 0 fija artefactos y pruebas. |
-| D19 | B08.N completado: continuar con alcance reducido | Bloquear todo el núcleo; declarar PASS global | [Decisión y evidencia por área](DECISION_B08_N.md): base offline Windows viable; captura física y paridad/respaldo Android restringidos. IA no bloquea. Siguiente B09, no iniciado. | Nueva evidencia específica del módulo o cambio de alcance; conservar B07.N cerrado. |
+| D19 | B08.N completado: continuar con alcance reducido | Bloquear todo el núcleo; declarar PASS global | [Decisión y evidencia por área](DECISION_B08_N.md): base offline Windows viable; captura física y paridad/respaldo Android restringidos. IA no bloquea. Habilitó B09; su estado actual figura en D20. | Nueva evidencia específica del módulo o cambio de alcance; conservar B07.N cerrado. |
+| D20 | B09: contrato editorial 1.0.0 y gates de evidencia, completado | Confundir backup/manifiesto; confiar en aprobación declarada por el paquete; inventar revisión del piloto | [Esquema y referencia offline](CONTENT_MANIFEST.md), sin dependencias externas. IDs/versiones/hashes y evidencia por artefacto en registro local separado. Rechazo/cuarentena antes de estudio/distribución. Piloto propio borrador; aceptación positiva solo hipotética en tests. Igualdad estricta de versión prioriza control de permisos frente a extensibilidad. Siguiente B10 sin iniciar. | Evolución explícita de esquema/importador, nueva evidencia de permisos/revisión o necesidad de otros idiomas/perfiles; no aprobar contenido por el mero cierre B09. |
 
 Fuentes y fundamentos completos: [informe](../INFORME_VIABILIDAD.md) y [SOURCES](../SOURCES.md).
 

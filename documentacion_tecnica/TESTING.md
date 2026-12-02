@@ -10,7 +10,13 @@ No acreditadas por esa evidencia: N01/N02/N03/N05 completos en Moto, audio/permi
 
 IA, FSRS, sync, aceptación pedagógica y G7/G8 completos conservan sus gates propios. B08.N solo revisa resultados existentes y permite B09 con alcance reducido; no realiza experimentos nuevos.
 
-## Diseño reproducible
+## Comprobación del contrato B09 · 03/12/2026
+
+Desde la raíz: `python -m unittest discover -s contenido_b09 -v` o `python contenido_b09/check_b09.py` (biblioteca estándar, Python 3.12+; probado 3.14.3). [Resultado y ejemplos](../contenido_b09/COMPROBACIONES_B09.json), [formato y límites](CONTENT_MANIFEST.md). Se comprueba aceptación positiva solo con evidencia hipotética en memoria; rechazos por falta de licencia/revisor/versiones, referencias/rutas/hashes/tamaños, y cuarentena ante permisos o revisión no demostrados. Cambiar bytes, hash o contexto de objetivos invalida la evidencia anterior. No se guarda ningún registro simulado de aprobaciones como real.
+
+`python contenido_b09/validate_manifest.py contenido_b09/piloto` debe devolver salida **2**, `quarantined`: el piloto propio sigue siendo borrador sin derechos ni revisión competente resueltos. Eso es PASS del caso negativo esperado, no PASS editorial. No se prueba importación, persistencia, motor, curso, dispositivos ni gates G7/G8 completos en B09.
+
+## Diseño reproducible general
 Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
 
 Separar desarrollo, calibración y test por **hablante y texto** cuando corresponda. Ningún ejemplo final se usa para escoger prompts/umbrales. Repetir con igual corpus sobre todos los candidatos; agregar resultados por subgrupo y fallos críticos, sin ocultarlos en promedio. Cuantizar o cambiar frontend exige volver a comparar con baseline. Publicar solo datos autorizados y resultados suficientemente anonimizados.

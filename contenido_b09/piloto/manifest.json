@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "euskera.demo.saludo",
+  "package_version": "1.0.0",
+  "created_at": "2026-12-03T00:00:00Z",
+  "title": "Piloto técnico B09: saludo (borrador)",
+  "language": "eu",
+  "variety": "batua (propuesto)",
+  "level": "A1",
+  "level_status": "proposed",
+  "release_state": "draft",
+  "audience": "practice",
+  "objectives": [
+    {
+      "id": "euskera.demo.objective.saludo",
+      "description": "Reproducir un saludo breve a partir de un modelo; objetivo propuesto, sin acreditación MCER.",
+      "skills": [
+        "reading",
+        "writing"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "euskera.demo.unit.saludo",
+      "version": "1.0.0"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "euskera.demo.unit.saludo",
+      "version": "1.0.0",
+      "kind": "unit",
+      "path": "assets/unit.json",
+      "sha256": "ee1401c7a5d49c280a107df779dc8a3afcbfc24a5f4dc7b0e0b7218f4a0b4282",
+      "bytes": 132,
+      "objective_ids": [
+        "euskera.demo.objective.saludo"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "../ORIGEN_PILOTO.md",
+        "authors": [
+          "Codex (asistente IA; borrador de demostración B09)"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "GPT-6 (identidad indicada en esta sesión)",
+          "revision": null,
+          "prompt_ref": "../ORIGEN_PILOTO.md#encargo-de-generación",
+          "missing_evidence": [
+            "Revisión exacta del modelo no expuesta en la sesión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Confirmar titularidad y registrar permiso/licencia para cada acción prevista; no se ha concedido licencia de distribución."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisor competente de euskera, criterios, fecha y dictamen sobre estos bytes, variantes, objetivo y nivel."
+        ]
+      },
+      "relations": [
+        {
+          "role": "exercise",
+          "target": {
+            "id": "euskera.demo.exercise.saludo",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "euskera.demo.exercise.saludo",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "assets/exercise.json",
+      "sha256": "8d8f886932b757e2ca4c19045e3864a4b17fc0dba7c7bfeca554c34c06d72a50",
+      "bytes": 156,
+      "objective_ids": [
+        "euskera.demo.objective.saludo"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "../ORIGEN_PILOTO.md",
+        "authors": [
+          "Codex (asistente IA; borrador de demostración B09)"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "GPT-6 (identidad indicada en esta sesión)",
+          "revision": null,
+          "prompt_ref": "../ORIGEN_PILOTO.md#encargo-de-generación",
+          "missing_evidence": [
+            "Revisión exacta del modelo no expuesta en la sesión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Confirmar titularidad y registrar permiso/licencia para cada acción prevista; no se ha concedido licencia de distribución."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisor competente de euskera, criterios, fecha y dictamen sobre estos bytes, variantes, objetivo y nivel."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "euskera.demo.solution.saludo",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "euskera.demo.variant.saludo",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "euskera.demo.rubric.saludo",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "euskera.demo.solution.saludo",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "assets/solution.json",
+      "sha256": "c90b8e1a7ecbf254aab12e2279e62631808a6a7d3942c815f39696a9ff363be2",
+      "bytes": 118,
+      "objective_ids": [
+        "euskera.demo.objective.saludo"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "../ORIGEN_PILOTO.md",
+        "authors": [
+          "Codex (asistente IA; borrador de demostración B09)"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "GPT-6 (identidad indicada en esta sesión)",
+          "revision": null,
+          "prompt_ref": "../ORIGEN_PILOTO.md#encargo-de-generación",
+          "missing_evidence": [
+            "Revisión exacta del modelo no expuesta en la sesión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Confirmar titularidad y registrar permiso/licencia para cada acción prevista; no se ha concedido licencia de distribución."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisor competente de euskera, criterios, fecha y dictamen sobre estos bytes, variantes, objetivo y nivel."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "euskera.demo.variant.saludo",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "assets/variant.json",
+      "sha256": "ffc02090388f0b421bf90bc0529267246a0d1acfe79d8af53af0447fdb8a1958",
+      "bytes": 190,
+      "objective_ids": [
+        "euskera.demo.objective.saludo"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "../ORIGEN_PILOTO.md",
+        "authors": [
+          "Codex (asistente IA; borrador de demostración B09)"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "GPT-6 (identidad indicada en esta sesión)",
+          "revision": null,
+          "prompt_ref": "../ORIGEN_PILOTO.md#encargo-de-generación",
+          "missing_evidence": [
+            "Revisión exacta del modelo no expuesta en la sesión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Confirmar titularidad y registrar permiso/licencia para cada acción prevista; no se ha concedido licencia de distribución."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisor competente de euskera, criterios, fecha y dictamen sobre estos bytes, variantes, objetivo y nivel."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "euskera.demo.rubric.saludo",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "assets/rubric.json",
+      "sha256": "d1f71f0dbe223985e9b05b21a2c0f7c79ea947d85d777e7156789801478bd4e7",
+      "bytes": 230,
+      "objective_ids": [
+        "euskera.demo.objective.saludo"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "../ORIGEN_PILOTO.md",
+        "authors": [
+          "Codex (asistente IA; borrador de demostración B09)"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "GPT-6 (identidad indicada en esta sesión)",
+          "revision": null,
+          "prompt_ref": "../ORIGEN_PILOTO.md#encargo-de-generación",
+          "missing_evidence": [
+            "Revisión exacta del modelo no expuesta en la sesión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Confirmar titularidad y registrar permiso/licencia para cada acción prevista; no se ha concedido licencia de distribución."
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisor competente de euskera, criterios, fecha y dictamen sobre estos bytes, variantes, objetivo y nivel."
+        ]
+      },
+      "relations": [],
+      "media": null
+    }
+  ]
+}

@@ -36,5 +36,7 @@ La excepción doméstica del RGPD no debe trasladarse automáticamente a un serv
 Inventario de licencias por código, pesos, voz, corpus y contenido. LPI: usar para aprender o poseer un PDF no concede derechos de transformación/distribución. No asumir copia privada automática ni acceso lícito. Bloquear redistribución sin permiso explícito. Revisión jurídica concreta si el alcance público lo exige.
 
 ## Definición de terminado
+
+El [contrato editorial B09](CONTENT_MANIFEST.md) especifica rechazo/cuarentena antes de importar o mostrar para estudio: campos/versiones, rutas/tamaños/hashes, referencias y evidencia de permisos/revisión fuera del paquete. Un hash no autentica al remitente ni concede derechos. La referencia Python solo comprueba directorios locales y no extrae ZIP ni ejecuta contenido. Protección de extracción, transacciones, aislamiento real de cuarentena y control de acceso al registro quedan para el flujo de aplicación futuro; no se declaran implementados por B09. Los metadatos usan IDs internos y referencias de evidencia, sin publicar identidad/documentos personales de revisores o voces.
 Mapa de datos actualizado, permisos revisados, pruebas de borrado y revocación, exportación/importación segura, verificación sin telemetría y lista de componentes. No basta añadir una página de privacidad.
 

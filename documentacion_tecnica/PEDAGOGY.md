@@ -56,5 +56,7 @@ Escucha discriminativa → observación de articulación → repetición → uso
 Conversación humana desde intercambios asequibles; intensificar con A2/B1. La IA facilita oportunidades, pero no prueba comprensión de voces, pragmática, negociación y espontaneidad de interlocutores reales. Mantener el estudio con los recursos existentes durante el desarrollo.
 
 ## Evidencia
+
+El [contrato B09](CONTENT_MANIFEST.md) enlaza objetivos de uso, ejercicio, solución, variantes con contexto y rúbrica; distingue práctica y evaluación reservada y exige revisión competente de cada versión. Su piloto de saludo solo demuestra esos vínculos: objetivo/nivel propuestos y revisión pendiente. No constituye la lección completa definida arriba ni cierra R02, B12 o un nivel A1. La aceptación técnica de un fixture no valida lingüística ni eficacia pedagógica.
 S47 y S48 apoyan espaciamiento y recuperación en aprendizaje, sin probar esta secuencia para euskera. Las elecciones de tareas, umbrales y distribución son hipótesis pedagógicas que deben evaluarse mediante retención diferida y transferencia, además de satisfacción.
 

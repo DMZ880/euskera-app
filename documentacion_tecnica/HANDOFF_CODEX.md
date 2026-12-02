@@ -1,7 +1,7 @@
 # Transferencia principal a Codex
 Actualizado: 03/12/2026. Investigación inicial del 02/12/2026, incluido el apartado 26. **B07.N cerrado/mergeado; B08.N completado: continuar con alcance reducido.** Existe prototipo técnico; el producto educativo sigue pendiente. Fuente vigente: [DECISION_B08_N](DECISION_B08_N.md).
 
-**Siguiente encargo inequívoco: B09, «Diseñar manifiesto de contenido»**. Está listo por B08.N favorable y no se inicia en esta rama. [Dependencias y aceptación](BACKLOG.md#b09-diseñar-manifiesto-de-contenido). No volver a la rama B07.N ni repetir sus pruebas aprobadas.
+**B09 completado en diseño y validación de referencia** en `p1/b09-manifiesto-contenido`, desde `origin/main` merge `7deb5ca` (incluye B08.N `fb23ad3`). [Contrato 1.0.0 y límites](CONTENT_MANIFEST.md), [pruebas y piloto](../contenido_b09/README.md). El piloto queda en cuarentena, con titularidad/licencia y revisión competente pendientes. **Siguiente punto inequívoco: B10, «Persistir eventos y migraciones»**, no iniciado. [Dependencias y aceptación](BACKLOG.md#b10-persistir-eventos-y-migraciones). No volver a B07.N ni repetir sus pruebas aprobadas.
 
 ## Qué se pretende
 Aplicación instalable Windows/Android que organice aprendizaje intensivo de euskera desde cero, con profundidad gramatical, tareas comunicativas, adaptación, repaso, tutor y conversación libre por voz. Uso personal primero; publicación posible. Coste recurrente de servicios contratados: 0 €. B1 funcional en doce meses como meta educativa, B2 condicionado.
@@ -9,7 +9,7 @@ Aplicación instalable Windows/Android que organice aprendizaje intensivo de eus
 ## Conclusión que debes conservar
 GO para validación experimental y núcleo offline. Candidatos concretos eu justifican ensayar tutor y cascada oral, pero no están aprobados como docentes. Pronunciación fonética precisa, IA móvil autónoma y paridad con ChatGPT Voice no son promesas demostradas.
 
-El usuario autorizó y cerró B07.N; hay fuentes, dependencias fijadas y resultados de un spike Windows/Android mergeados en `2a627fa`. Esta rama autoriza solo la decisión B08.N y su documentación. Las capacidades IA no se aceptan por el éxito del núcleo y no son requisito de B09.
+El usuario autorizó y cerró B07.N; hay fuentes, dependencias fijadas y resultados de un spike Windows/Android mergeados en `2a627fa`. B08.N se integró mediante PR #2 en `7deb5ca`. El encargo B09 autoriza solo el contrato editorial, sus ejemplos y validaciones, sin implementar aplicación ni B10. Las capacidades IA no se aceptan por el éxito del núcleo y no son requisito de B09.
 
 ## Qué se investigó
 Prompt ampliado recuperado íntegro, plan/informe previo, inventario de carpeta, contenido real de PDF y solucionarios por muestras, medios y GPU. Fuentes oficiales de currículo/norma, modelos y licencias, papers de Latxa y CAPT eu, escritura HABE–HiTZ C1, runtimes y plataformas. [SOURCES](../SOURCES.md) registra accesos y límites.
@@ -34,11 +34,11 @@ Núcleo offline; arquitectura híbrida con PC propio; progreso por eventos; cont
 - FAIL concreto: UI solo 1× y lint de exportación API26 con minSdk23. Captura física, paridad Android y exportación API23–25 restringidas para aceptación; seguimientos acotados B13/B16/B25, sin reabrir B07.N ni bloquear B09.
 - IA, rendimiento integrado, modelos, revisión lingüística y permisos editoriales siguen sus gates propios. No convertir ausencia de evidencia en PASS ni resultados aprobados en pendientes.
 
-## Próximo trabajo: B09
+## Resultado B09 y próximo trabajo: B10
 
-Diseñar el manifiesto versionado y sus validaciones de procedencia, permisos, revisión y referencias, con ejemplos propios de una unidad piloto mínima. Dependencia crítica B08.N favorable ya satisfecha; R02/R08, DATA_MODEL, PEDAGOGY y EDUCATIONAL_RESOURCES son entradas. Publicar contenido sí requiere derechos y revisión; diseñar su manifiesto no depende de IA.
+El manifiesto editorial 1.0.0 define metadatos por artefacto, referencias/versiones/hashes, acciones, revisión y gates de evidencia externa al paquete. La referencia offline acepta un candidato hipotético de test y rechaza/cuarentena los casos inválidos. El piloto contiene solo textos nuevos de demostración, sin materiales originales del usuario, y no está aprobado para estudio o distribución. No hay unidad A1 completa, importador, motor ni persistencia nuevos.
 
-Seguir los [criterios de aceptación B09](BACKLOG.md#b09-diseñar-manifiesto-de-contenido) y el [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). No iniciar B10, curso completo, IA ni tareas de cierre físico como sustituto de B09. El resultado B08.N permite continuar con alcance reducido, sin declarar cerrado todo P0.
+El siguiente encargo será [B10](BACKLOG.md#b10-persistir-eventos-y-migraciones), con sus criterios de eventos/migración, backup y replay; no se inicia en la rama B09. Preservar el [contrato y límites B09](CONTENT_MANIFEST.md) y el [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). B08.N continúa con alcance reducido, sin cerrar todo P0 ni conceder permisos editoriales.
 
 ## Restricciones innegociables
 No API de pago ni suscripción obligatoria. No Plus como API. No copiar libros/Elhuyar/AISA como si fueran dominio público. No acceso remoto abierto por defecto. No confundir ASR con fonética. No decir B1 porque hay un contador. No usar evaluaciones C1 como prueba de calidad A1–B2. No depender de esta conversación: anotar toda decisión y evidencia nueva en el paquete.

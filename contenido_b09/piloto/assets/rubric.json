@@ -1,0 +1,7 @@
+{
+  "criteria_es": [
+    "Reproducir el saludo del modelo en la tarea de copia."
+  ],
+  "on_uncertainty": "needs_review",
+  "limit_es": "No acredita dominio A1 ni determina automáticamente si una respuesta es correcta."
+}

@@ -1,0 +1,83 @@
+{
+  "milestone": "B09",
+  "editorial_date": "2026-12-03",
+  "timezone": "Europe/Madrid",
+  "base_commit": "7deb5cab84311651666730f13fe71d0239e4c49d",
+  "b08n_commit": "fb23ad3",
+  "branch": "p1/b09-manifiesto-contenido",
+  "python": "3.14.3",
+  "command": "python contenido_b09/check_b09.py",
+  "tests_run": 28,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "result": "PASS",
+  "examples": {
+    "pilot_pending": {
+      "status": "quarantined",
+      "reasons": [
+        "DRAFT: el paquete sigue siendo borrador",
+        "LEVEL: falta validar la asignación de nivel y objetivos",
+        "PROVENANCE euskera.demo.unit.saludo: evidencia de generación incompleta",
+        "RIGHTS euskera.demo.unit.saludo: licencia/permiso no demostrado en registro local",
+        "ACTION euskera.demo.unit.saludo: consult no autorizado",
+        "REVIEW euskera.demo.unit.saludo: falta revisión competente documentada",
+        "PROVENANCE euskera.demo.exercise.saludo: evidencia de generación incompleta",
+        "RIGHTS euskera.demo.exercise.saludo: licencia/permiso no demostrado en registro local",
+        "ACTION euskera.demo.exercise.saludo: consult no autorizado",
+        "REVIEW euskera.demo.exercise.saludo: falta revisión competente documentada",
+        "PROVENANCE euskera.demo.solution.saludo: evidencia de generación incompleta",
+        "RIGHTS euskera.demo.solution.saludo: licencia/permiso no demostrado en registro local",
+        "ACTION euskera.demo.solution.saludo: consult no autorizado",
+        "REVIEW euskera.demo.solution.saludo: falta revisión competente documentada",
+        "PROVENANCE euskera.demo.variant.saludo: evidencia de generación incompleta",
+        "RIGHTS euskera.demo.variant.saludo: licencia/permiso no demostrado en registro local",
+        "ACTION euskera.demo.variant.saludo: consult no autorizado",
+        "REVIEW euskera.demo.variant.saludo: falta revisión competente documentada",
+        "PROVENANCE euskera.demo.rubric.saludo: evidencia de generación incompleta",
+        "RIGHTS euskera.demo.rubric.saludo: licencia/permiso no demostrado en registro local",
+        "ACTION euskera.demo.rubric.saludo: consult no autorizado",
+        "REVIEW euskera.demo.rubric.saludo: falta revisión competente documentada"
+      ]
+    },
+    "hypothetical_valid_test_only": {
+      "status": "accepted",
+      "reasons": []
+    },
+    "missing_license_or_permission": {
+      "status": "rejected",
+      "reasons": [
+        "$manifest.artifacts[0].rights.license_or_permission: campo obligatorio ausente"
+      ]
+    },
+    "missing_reviewer_id": {
+      "status": "rejected",
+      "reasons": [
+        "$manifest.artifacts[0].review.reviewer_id: campo obligatorio ausente"
+      ]
+    },
+    "missing_schema_version": {
+      "status": "rejected",
+      "reasons": [
+        "$manifest.schema_version: campo obligatorio ausente"
+      ]
+    },
+    "missing_package_version": {
+      "status": "rejected",
+      "reasons": [
+        "$manifest.package_version: campo obligatorio ausente"
+      ]
+    }
+  },
+  "files_sha256": {
+    "validate_manifest.py": "f0d8cafa1068e9e26e6cf9fcb462828c688b312b7466bb56d6daf4274ed42b27",
+    "test_manifest.py": "96e77cc38896bd71c33ab91963b8c6cb8aea74b07a33329d31ea355db8a2cd85",
+    "manifest.schema.json": "ea6624b06488f4cd8a15af2056dcd821e4ca15fb19470abb95345fee5801f00d",
+    "piloto/manifest.json": "4c601dc1e12fb9c3e206ae088b364bd4cbb091aa97ce4d9a2d764890f1a6f5c2"
+  },
+  "limits": [
+    "Aceptación positiva solo con fixture y registro hipotéticos en memoria.",
+    "Piloto real en cuarentena; sin licencia ni revisión competente concedidas.",
+    "Sin prueba de importación, persistencia, motor, curso A1 ni paridad física."
+  ]
+}

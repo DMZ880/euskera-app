@@ -52,6 +52,8 @@ erDiagram
 ```
 
 ## Tipos y reglas
+
+El contrato editorial de `ContentPackage`, recursos/derechos, ejercicios/variantes/rúbricas y medios se concreta en [CONTENT_MANIFEST 1.0.0 (B09)](CONTENT_MANIFEST.md). Referencias por ID+versión y archivos por SHA-256; metadatos y evidencia por artefacto, sin heredar una licencia general. El manifiesto editorial y el respaldo personal son formatos separados. La referencia Python B09 solo valida el diseño; no crea tablas, repositorios, importaciones ni migraciones B10. Un paquete estructuralmente válido pero sin derechos/revisión demostrados queda en cuarentena, no en el catálogo de estudio. La aprobación no se deduce del JSON remitido.
 UUID estables para eventos/entidades, IDs de contenido con versión. Fechas persistidas UTC y logical_time por dispositivo para conflictos; due_at convertido a calendario local al presentar. Texto NFC y UTF-8. Duraciones en milisegundos enteros; tamaños en bytes; hashes SHA-256. Si se desconoce duración/confianza, null y estado unknown.
 
 No guardar score ASR como nota de pronunciación. No mezclar corrección normativa con alternativa de estilo. Nunca sobrescribir la respuesta original con una versión corregida.
