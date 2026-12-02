@@ -17,6 +17,15 @@ desktop.ini
 .gradle/
 build/
 .kotlin/
+.tools/
+
+# Local test data and packaged build outputs
+**/datos_pruebas/
+**/entrega/
+*.log
+*.sqlite
+*.sqlite-*
+*.db
 
 # Python validation tools
 __pycache__/
