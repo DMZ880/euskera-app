@@ -1,0 +1,40 @@
+# Experiencia de usuario
+Objetivo: estudiar con claridad y continuidad en Windows y Android. No mostrar detalles del runtime en el flujo de una lección salvo que ayuden a decidir disponibilidad, privacidad o tiempo de espera.
+
+## Pantallas
+| Pantalla | Acción principal | Información necesaria |
+|---|---|---|
+| Inicio | Continuar sesión | Próxima tarea, tiempo realista, repasos pendientes y estado IA discreto. |
+| Plan | Elegir/reordenar trabajo | Competencias, prerrequisitos, ajuste de carga y razón de recomendación. |
+| Unidad/lección | Comprender y practicar | Objetivo, explicación breve, ejemplos y progreso de tarea. |
+| Respuesta/feedback | Revisar y repetir | Qué fue válido, qué revisar, fuente y opción impugnar. |
+| Escucha | Entender audio | Repetición, pausa, velocidad, transcripción revelable después del intento. |
+| Pronunciación | Escuchar/grabarse/comparar | Referencia/variedad, permiso micro, reproducción y borrado. Sin score fonético falso. |
+| Conversación | Hablar libremente | Turno activo, terminar/cancelar, transcripción editable, modo de corrección. |
+| Tutor | Resolver duda | Respuesta, fuente abrible, incertidumbre y consulta de seguimiento. |
+| Diccionario | Consultar/añadir tarjeta | Acepción, ejemplo, forma/lemma y origen. |
+| Repaso | Recuperar antes de revelar | Tarjeta, audio opcional, valoración de recuerdo y carga ajustable. |
+| Evaluación | Realizar tarea nueva | Instrucción, ayudas permitidas, cobertura por destreza y limitaciones de estimación. |
+| Progreso | Decidir refuerzo | Retención diferida, tareas nuevas, errores confirmados, tiempo activo. |
+| Materiales | Consultar/importar | Privado/público, procedencia, licencia y disponibilidad offline. |
+| Ajustes/datos | Controlar privacidad y conexión | Audio guardado, borrado/exportación, PC emparejado, revocación y accesibilidad. |
+
+## Flujos
+- Primera apertura: objetivo y carga → elegir contenido inicial → aviso claro de almacenamiento local → primera tarea. Descargar modelos no es obligatorio.
+- Lección: escuchar/leer → responder → feedback → segundo intento → tarea de transferencia → repaso seleccionado.
+- Palabra: seleccionar → consultar acepción contextual → añadir tarjeta → confirmación editable.
+- Grabación: pulsar grabar → permiso en contexto → indicador visible → detener → comparar → guardar voluntariamente o descartar.
+- Conversación: ver si PC disponible → iniciar → pulsar/soltar o terminar → confirmar transcripción si hace falta → oír respuesta → resumen de correcciones configurado.
+- Sincronización: emparejar con código temporal → confirmar identidad del PC → intercambiar eventos → ver último éxito/conflictos → poder revocar.
+
+## Estados de fallo
+PC apagado: indicar qué funciones necesitan conexión y ofrecer continuar la lección. ASR dudoso: editar/regrabar sin calificación. Tutor sin evidencia: reconocer duda y enlazar referencia. Micrófono denegado: modo texto y explicación de permiso. Audio que tarda: cancelar y repetir. Contenido con permiso desconocido: consulta privada o enlace según acciones autorizadas; no botón de publicación activo.
+
+## Windows y Android
+Windows: navegación lateral, lectura y ejercicio simultáneos si cabe; atajos y foco visible. Android: navegación inferior, una tarea principal por pantalla, controles grandes de voz, teclado que no tape respuesta y reanudación tras suspensión. Guardar intento antes de cambio de orientación/ciclo de vida.
+
+Fuentes escalables, contraste adecuado, feedback por texto además de color/sonido, subtítulos/transcripciones, controles etiquetados para lector, hit targets cómodos y ausencia de penalización temporal automática. El euskera debe renderizar sin truncar sufijos importantes.
+
+## Métricas que evitar
+No presentar una racha como competencia, porcentaje de unidades como nivel ni WER como pronunciación. Panel por destreza con muestras y fecha. No usar castigos, vidas o paywalls; gamificación opcional y secundaria.
+

@@ -1,0 +1,60 @@
+# Diseño pedagógico
+Base: [HEOC S01](../SOURCES.md), norma de pronunciación S04 y plan anterior recuperado en [fuentes_previas](../fuentes_previas/PLAN_ANTERIOR_2026-11-30.md). El plan previo se conserva completo; lo siguiente define cómo convertirlo en producto.
+
+## Objetivo y límites
+Adulto hispanohablante que empieza, con 20 h/semana previstas durante 48 semanas. B1 funcional es meta; B2 depende de evaluación y más tiempo si hace falta. No se asigna nivel por puntos o días consecutivos. La aplicación no reproduce por sí sola el entorno de un euskaltegi.
+
+Lengua principal: euskara batua; pronunciación de referencia cuidada, etiquetando variedad y registro. No castigar automáticamente una realización regional legítima ni equiparar acento extranjero con falta de comprensión.
+
+## Itinerario por competencias
+| Tramo | Funciones comunicativas | Gramática y recursos como apoyo | Evidencia para avanzar |
+|---|---|---|---|
+| Inicio–A1 | Presentarse, origen, familia, lugares, horarios, compra sencilla | Preguntas, negación, NOR/izan, posesión y locativos contextualizados; AISA/BAGOAZ como referencia | Comprende mensajes nuevos cortos y resuelve intercambio básico con apoyo. |
+| A1–A2 | Rutinas, necesidades, experiencias y planes, peticiones | Aspecto y pasado frecuente, casos, dativo y auxiliares usuales; material A2 | Conversación rutinaria, mensaje y escucha sin memorizar respuestas. |
+| A2–B1 | Narrar, explicar problemas, justificar decisiones y cooperar | Conectores, complementación, relativas, condicionales/potenciales frecuentes | Mantiene hilo, pide aclaraciones y produce texto conectado en temas familiares. |
+| B1–B2 | Argumentar, comparar perspectivas, matizar y comprender más voces | Cohesión, registro y precisión; estructuras según errores reales | Dos muestras nuevas por destreza y revisión competente; sin promesa temporal. |
+
+Esto es una progresión propuesta, no una lista oficial exhaustiva de contenidos HEOC por nivel. La asignación final de unidades requerirá mapeo a descriptores y revisión lingüística.
+
+## Organización anual existente
+Meses 1–3: introducción y consolidación A1. Meses 4–6: A2. Meses 7–9: transición/uso B1. Meses 10–12: consolidación, transferencia y decisión sobre B2. El calendario se desplaza si la evidencia lo pide; no convertir seis meses en acreditación A2. El informe anterior contiene las 48 semanas y los primeros 30 días.
+
+Al integrar el plan: registrar horas previstas/reales y tareas de transferencia por semana. Reservar escucha, oral, lectura y escritura; no permitir que las tarjetas absorban todo. Si el usuario estudia 10 h/semana, ajustar plazo o meta sin señalar fracaso.
+
+## Una lección terminada
+1. Objetivo de uso explícito y contexto reconocible: gimnasio, clase, ciudad, compra o informática.
+2. Input humano/autorizado de dificultad controlada, con escucha global antes de mostrar transcripción.
+3. Observación de dos o tres estructuras útiles y explicación breve en español al inicio.
+4. Práctica guiada variada: huecos, reconstrucción, conjugación/casos con contexto.
+5. Producción propia oral o escrita con información nueva.
+6. Feedback que distingue error, alternativa válida y preferencia estilística.
+7. Segundo intento y tarea diferida de transferencia.
+8. Vocabulario seleccionado a repaso con frase, significado, forma flexionada y lema cuando proceda.
+
+Las extensiones y tiempos de las tareas son diseño propio, no criterios oficiales. Evitar frases artificiales diseñadas solo para cubrir paradigmas.
+
+## Corrección
+No imponer orden único en euskera. Para ordenar palabras declarar foco/contexto y varios órdenes permitidos. En traducción evaluar sentido y estructura objetivo; tolerar variantes ortotipográficas definidas sin ignorar errores de caso o persona. No eliminar diacríticos o caracteres de forma indiscriminada. Una solución de libro no necesariamente agota las válidas.
+
+Feedback cerrado: determinista y revisado. Feedback abierto: marca provisional y explicación respaldada; usuario puede impugnar. Al detectar incertidumbre ofrecer modelo correcto y comparación, sin dictar «tu frase es incorrecta» con falsa seguridad.
+
+## Repaso y adaptación
+FSRS gestiona memoria de ítems, no dominio de destrezas. Iniciar con parámetros generales y retención objetivo propuesta 0,9; no entrenar un modelo personal con pocos datos. Guardar calificación de recuerdo, fecha real, respuesta y versión del algoritmo. El usuario puede reducir carga, pausar o aplazar.
+
+Grafo de requisitos por conceptos: recomendación inicial de avance tras ≥80% de aciertos en dos ocasiones separadas más una tarea nueva satisfactoria. Es **umbral de producto propuesto** que debe calibrarse; no criterio MCER oficial. Las tareas abiertas pendientes no se convierten en fallos. El dominio se calcula por competencia, contexto, ayudas y antigüedad, con margen de incertidumbre.
+
+Los errores confirmados alimentan tareas dirigidas; las transcripciones ASR no confirmadas no entran como errores lingüísticos. Reforzar dos problemas frecuentes por semana, sin corregir cada palabra de conversación libre.
+
+## Evaluaciones
+Cada cuatro semanas: comprensión nueva, lectura nueva, escrito y actuación oral/ interacción. Banco de evaluación separado de práctica y de RAG. Mostrar perfil por destreza, número de muestras y fecha, no una nota total engañosa. Estimación automática orientativa; nunca certificado.
+
+Para expresión e interacción, usar revisión de hablante competente o docente cuando exista; si no está disponible, marcar pendiente y utilizar autoevaluación descriptiva, sin inventar validación externa. Conservar consentimiento y criterios de revisión.
+
+## Pronunciación y contacto humano
+Escucha discriminativa → observación de articulación → repetición → uso en frase → comparación diferida. Trabajar s/z/x, ts/tz/tx y r/rr con referencias revisadas y contexto; no crear instrucciones fonéticas desde un LLM sin comprobación. La norma 87 no es una política para invalidar dialectos.
+
+Conversación humana desde intercambios asequibles; intensificar con A2/B1. La IA facilita oportunidades, pero no prueba comprensión de voces, pragmática, negociación y espontaneidad de interlocutores reales. Mantener el estudio con los recursos existentes durante el desarrollo.
+
+## Evidencia
+S47 y S48 apoyan espaciamiento y recuperación en aprendizaje, sin probar esta secuencia para euskera. Las elecciones de tareas, umbrales y distribución son hipótesis pedagógicas que deben evaluarse mediante retención diferida y transferencia, además de satisfacción.
+

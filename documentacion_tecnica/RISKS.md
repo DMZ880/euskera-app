@@ -1,0 +1,28 @@
+# Registro de riesgos
+P = probabilidad cualitativa; I = impacto. Responsable significa rol futuro, no persona contratada.
+
+| ID | Riesgo / P / I | Señal que lo activa | Mitigación y decisión | Responsable |
+|---|---|---|---|---|
+| K01 | Tutor enseña regla falsa / alta / crítico | Error grave o falsa corrección en G2 | Fuentes, revisión y abstención; desactivar categoría afectada. | Revisor lingüístico + IA |
+| K02 | Score fonético engañoso / alta / crítico | ASR correcto con error de fonema, sesgo dialectal | No score en MVP; G6 o retirar función. | Fonética/voz |
+| K03 | Copyright sin permiso / alta / alto | Falta license_id o allowed_actions | Solo catálogo/enlace, contenido propio; gate publicación. | Contenido/licencias |
+| K04 | VRAM agotada / media-alta / alto | OOM, swap o recargas por turno | Contexto corto, ASR pequeño/CPU, TTS CPU; medir conjunto. | Inferencia |
+| K05 | Latencia inaceptable / media-alta / alto | p95>5 s objetivo o cancelación lenta | Perf por etapa, turnos y fallback texto. | Voz/UI |
+| K06 | Moto no ejecuta IA útil / alta / medio | Calor, cierres o mala calidad 2B | Núcleo local y backend PC; no comprar hardware como solución asumida. | Android |
+| K07 | No hay revisión gratuita / media-alta / alto | Gates lingüísticos sin evaluadores | Limitar contenido a lo revisado; no fingir validación. | Pedagogía |
+| K08 | Datos L2 insuficientes / alta / alto | Solo corpus nativo leído | Recoger consentimiento y ampliar muestras; etiquetar evidencia limitada. | Validación |
+| K09 | ASR normaliza errores / alta / alto | Transcribe mejor de lo dicho | Confirmación del texto; no diagnóstico lingüístico directo. | ASR |
+| K10 | Sincronización pierde datos / media / alto | Duplicados, relojes o borrados inconsistentes | Eventos idempotentes, replay, tombstones y copias. | Datos |
+| K11 | Exposición de voz / media / alto | Captura/logs sin elección, servidor abierto | Buffers efímeros, revocación y pruebas de red/borrado. | Seguridad |
+| K12 | Licencia modelo restrictiva / media / alto | Redistribución exige condiciones incompatibles | Manifiesto; comparar Salamandra; no asumir código=pesos. | Arquitectura/licencias |
+| K13 | Cambios de dependencias / media / medio | Nueva versión rompe frontend/audio | Fijar versiones y revalidar antes de actualizar. | Mantenimiento |
+| K14 | RAG recupera texto irrelevante / media / alto | Cita existe pero no fundamenta | G3 y verificación semántica G2; abstenerse. | IA |
+| K15 | Confundir puntos con competencia / alta / alto | Completa lecciones sin transferir | Tareas nuevas por destreza; cobertura e incertidumbre visibles. | Pedagogía |
+| K16 | Desarrollo desplaza estudio / alta / alto | Horas de código sustituyen escucha/oral | Límite P0, mantener plan de aprendizaje y priorizar unidad útil. | Usuario/producto |
+| K17 | Publicación no tiene coste nulo / media / medio | Tasa de canal, firma o verificación | Distinguir uso personal de distribución; revisar condiciones vigentes. | Publicación |
+| K18 | IA autónoma pública sin soporte / alta / medio | Usuarios no instalan modelos | Guías y detección de capacidades; no ofrecer promesa universal. | UX/soporte |
+| K19 | Acento/variedad penalizados / media-alta / alto | Falsos errores por grupo | Norma/variedad explícita, referencias diversas y métricas por grupo. | Fonética/pedagogía |
+| K20 | Evaluación contaminada / media / alto | Test está en RAG/entrenamiento | Banco reservado por hablante y texto; declarar contaminación de benchmarks públicos. | Validación |
+
+No se considera resuelto un riesgo por escribir su mitigación. Estado inicial: abiertos. Actualizar con evidencia y residual después de cada gate.
+

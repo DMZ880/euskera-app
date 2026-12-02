@@ -1,0 +1,10 @@
+PAQUETE PARA LA SIGUIENTE REVISIÓN EN CODEX
+2 de diciembre de 2026
+
+1. Los 25 archivos originales del estudio se conservan con sus rutas y bytes.
+2. Lee revision/AUDITORIA_EUSKERA.pdf o su versión .txt.
+3. Usa PROMPT_CODEX.txt en la carpeta real del proyecto. El prompt conserva una primera intervención de revisión y preparación: no inicia automáticamente el desarrollo completo.
+4. revision/VERIFICACION_FUENTES.txt registra las 55 entradas y fuentes adicionales; revision/COMPROBACIONES.json conserva los resultados documentales.
+5. Las correcciones son una adenda explícita: los 17 documentos originales no se han sobrescrito. El siguiente agente debe armonizar una copia de trabajo y registrar las decisiones.
+6. La ausencia de modelos, corpus y mediciones está declarada. No hay PASS experimental.
+7. El paquete no contiene libros, audios, vídeos, pesos ni credenciales de terceros.

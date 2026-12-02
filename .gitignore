@@ -1,0 +1,25 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+
+# IDE and operating system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Kotlin and Gradle outputs
+.gradle/
+build/
+.kotlin/
+
+# Python validation tools
+__pycache__/
+*.py[cod]
+.venv/
+venv/

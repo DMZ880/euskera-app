@@ -1,0 +1,79 @@
+# Validación técnica, lingüística y pedagógica
+Este es el protocolo para la fase posterior. **No se ha ejecutado.** Los umbrales son criterios propuestos del proyecto, no métricas publicadas ni normas HABE.
+
+## Estado actual de comprobaciones
+Realizadas: inventario recursivo, tamaños/hashes, identidad visual y estructura de los dos libros, muestras de soluciones, formatos/metadatos de siete medios y GPU via nvidia-smi. Recuperación íntegra del prompt y plan. Investigación documental con fuentes primarias.
+No realizadas: inferencia, escucha TTS, WER propio, compatibilidad de una compilación, consumo RAM/VRAM durante IA, inspección Moto, evaluación con participantes o auditoría de un producto.
+
+## Diseño reproducible
+Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
+
+Separar desarrollo, calibración y test por **hablante y texto** cuando corresponda. Ningún ejemplo final se usa para escoger prompts/umbrales. Repetir con igual corpus sobre todos los candidatos; agregar resultados por subgrupo y fallos críticos, sin ocultarlos en promedio. Cuantizar o cambiar frontend exige volver a comparar con baseline. Publicar solo datos autorizados y resultados suficientemente anonimizados.
+
+## G0: corpus y licencias
+Antes de pruebas: conjunto inicial propio/autorizado. Para ASR proponemos piloto 12 hablantes competentes y 12 aprendices, 10 intervenciones por persona (240 audios), con lectura y conversación breve, entorno silencioso y ruido moderado. Es un **diseño mínimo de cribado**, no suficiente para certificar robustez pública. Si solo se dispone del autor y audios abiertos, informar estudio de caso y no estimar rendimiento poblacional.
+
+Transcribir literalmente mediante dos revisores cuando sea posible; conservar desacuerdos y decisiones. Incluir errores reales L2 y pares controlados donde un error de caso, auxiliar o sibilante cambie la frase. No normalizar fuera precisamente los errores que se quieren detectar. Derechos de voluntarios y contenidos confirmados antes de reutilizar.
+
+## G1: ASR
+Comparar small-eu, large-v3-eu, Conformer y control pertinente:
+- WER=(sustituciones+omisiones+inserciones)/palabras de referencia; CER análogo.
+- Versión estricta y normalizada; declarar puntuación, mayúsculas y segmentación.
+- Resultados por L1/nivel, ruido, habla leída/espontánea y variedad; intervalos por bootstrap de hablantes cuando el tamaño lo permita.
+- RTF, latencia, texto alucinando sobre silencio, idioma equivocado y «errores del alumno corregidos por ASR».
+- Evaluación de sentido: ¿el mensaje esencial quedó preservado?
+
+Gate de cribado propuesto: WER L2 ≤20% en condiciones objetivo y ≥90% de mensajes preservados; cero episodios sistemáticos de transcripción inventada sobre silencio en batería crítica. Estas metas no son prueba de pronunciación. Si falla solo un subgrupo, limitar explícitamente uso; no ocultarlo. Si WER pasa pero normaliza errores de aprendizaje, ASR sirve para conversación y no para corrección automática sin confirmación.
+
+## G2: tutor y corrección escrita
+Banco reservado de 200 casos: 40 preguntas de gramática, 40 casos/auxiliares, 30 traducciones con alternativas, 30 correcciones de textos A1–B2, 20 preguntas sin evidencia y 40 pruebas adversarias/de registro/explicación española. Revisores competentes preparan referencia y criterios; no usar otro LLM como único juez.
+
+Medir precisión de correcciones, recall de errores relevantes, falsas correcciones de frases correctas, reglas inventadas, respaldo real de citas, abstención y adecuación al nivel. Propuesta de gate: precisión ≥95%, recall ≥70% para categorías soportadas, ≥95% de citas que respaldan lo dicho y cero reglas gravemente inventadas en batería crítica; preguntas sin evidencia deben activar abstención en ≥90%. Reportar recuentos e incertidumbre: 200 ejemplos no garantizan seguridad universal.
+
+Una respuesta elegante con cita irrelevante falla. Un corrector que acusa como error un orden válido falla aunque la frase propuesta sea correcta. Probar castellano explicativo separadamente: un resultado bueno en eu no valida esa función.
+
+## G3: recuperación
+100 consultas eu/es sobre contenido autorizado, con fragmentos relevantes anotados. Comparar FTS/metadatos, FTS+lemas y BGE-M3 si se incorpora. Meta de propuesta: Recall@5 ≥90% en ambos idiomas; añadir embeddings solo si mejora recuperación y no perjudica fuentes normativas. Medir errores en consultas de formas flexionadas. No indexar preguntas del test de tutor reservado.
+
+## G4: TTS
+100 frases revisadas: frecuentes de nivel, números/fechas, nombres, secuencias flexionadas y contrastes s/z/x, ts/tz/tx, r/rr. Mismas frases, volumen comparable y orden ciego para Maider/Antton/Piper; humano como ancla si hay derechos.
+
+Al menos tres evaluadores competentes de más de una variedad, sin presentar una variedad como única legítima. Transcripción de lo oído, naturalidad 1–5, claridad, contraste y fallos de normalización. Meta de cribado: ≥95% de palabras comprendidas, mediana de claridad ≥4/5 y cero sustituciones sistemáticas de contraste crítico. Conservar todo fallo; «cero observado» no significa tasa real cero. Medir RTF y arranque; gate rendimiento local RTF<1 para frases representativas.
+
+Si no hay evaluadores, el gate queda abierto: no afirmar voz educativa validada. Usar grabaciones humanas revisadas mientras tanto.
+
+## G5: conversación y rendimiento integrado
+30 sesiones de 10 turnos, contextos variados y niveles, incluidas preguntas nuevas, interrupción, silencio prolongado, ruido, corrección diferida y reconexión. Diez sesiones largas de 20 minutos para memoria/temperatura. Diferenciar arranque frío de modelos calientes.
+
+Metas iniciales: fin de voz del usuario→primer audio p50≤3 s y p95≤5 s en turnos cortos con modelos calientes; cancelación audible ≤500 ms. Registrar VAD, ASR, primer token, síntesis y red por separado. Sin OOM, sin colas viejas, contexto coherente y sin cambio arbitrario a castellano. Evaluadores puntúan coherencia, naturalidad, nivel y utilidad de corrección: mediana ≥4/5 como cribado propuesto.
+
+Medir RAM/VRAM pico, GPU offload, uso CPU, contexto 2k/4k y generación sostenida. No comparar solo latencia aislada ASR con UX completa. Si los modelos caben separados pero no juntos, el gate integrado falla hasta probar estrategia alternativa.
+
+## G6: pronunciación experimental
+No desbloquear con G1. Preparar palabras/frases con contrastes y anotaciones de error por fonema; más de una referencia válida. Separar hablantes de calibración/test y variedades; los mínimos pares artificiales no reemplazan errores reales de aprendices.
+
+Dos evaluadores anotan de forma ciega, tercero resuelve desacuerdos. Reportar acuerdo; si no es suficiente, redefinir rúbrica. Cribado propuesto: acuerdo κ≥0,7; precisión de diagnóstico ≥90% y sensibilidad ≥80% por contraste soportado, con intervalos y falsos rechazos de variantes legítimas. Se necesitan suficientes positivos/negativos por contraste para estimarlos; 30 casos por clase/contraste es solo piloto inicial, no validación pública definitiva.
+
+Si no se alcanza el gate, no publicar score o consejos fonéticos individuales generados. Mantener grabación, referencia y ayuda revisada. Pitch, duración y similitud se muestran solo como descriptores si aportan utilidad verificada.
+
+## G7: núcleo, datos y sincronización
+- Ejercicios: variantes válidas, incorrectas cercanas, Unicode, espacios/puntuación y orden informativo. No testear solo el mismo ejemplo del código.
+- FSRS: vectores de referencia del algoritmo, límites, olvido, cambios de zona/DST y replay determinista.
+- Dominio: ayudas, intento pendiente, evidencia antigua y dos dispositivos concurrentes no producen desbloqueo indebido.
+- Migración: abrir/exportar versiones anteriores, preservar intentos, restaurar tras fallo.
+- Sync: entrega duplicada/desordenada, desconexión a mitad, relojes distintos, borrado y copia antigua. Importar dos veces no duplica.
+- Seguridad: zip slip, archivo enorme, token inválido/revocado, documento con instrucciones y modelo fuera de lista.
+- Offline: estudiar y grabar con red bloqueada y PC apagado; se pierde solo la capacidad IA.
+
+Gate: cero pérdida/duplicación en batería y cero autorización indebida; comparación de hashes y recuentos de eventos antes/después.
+
+## G8: Windows y Moto reales
+Instalación limpia sin administración innecesaria; permisos micro, dispositivos audio, suspensión, red intermitente, pantalla/rotación, lector de pantalla y texto ampliado. Moto: registrar variante RAM, Android, espacio, batería y temperatura; 20 minutos de uso sostenido, sin cierres ni throttling que vuelva inusable la tarea.
+
+Meta UI propuesta NF04. La velocidad NPU no se presume; si se ensaya 2B local, comparar con PC y modo sin IA en mismas tareas eu.
+
+## Eficacia pedagógica y liberación
+Piloto de cuatro semanas con tareas nuevas de retención/transferencia y comparación con rendimiento inicial. No afirmar causalidad a partir de una persona sin control; documentar caso y límites. Antes de publicar: más usuarios, más voces, evaluación externa y derechos cerrados.
+
+El registro de cada gate contiene PASS/FAIL/BLOCKED/NOT_RUN, métricas, ejemplos de fallo, versión y decisión. En esta entrega todos los gates experimentales están NOT_RUN; licencia/datos específicos pueden quedar BLOCKED. No convertir documentación en un PASS.
+
