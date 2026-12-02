@@ -1,5 +1,5 @@
 # Euskera: documentación para desarrollo posterior
-Fecha: 02/12/2026. **Estado: estudio, sin aplicación implementada.** Veredicto favorable para validación experimental y núcleo educativo; funciones IA condicionadas.
+Actualizado: 03/12/2026. **B07.N cerrado y mergeado; B08.N completado: continuar con alcance reducido.** Hay prototipo técnico y evidencia parcial Windows/Android; el producto educativo y las funciones IA conservan sus gates. [Decisión y evidencia](DECISION_B08_N.md). **Siguiente encargo: B09, «Diseñar manifiesto de contenido»**, listo y no iniciado; [dependencias y aceptación](BACKLOG.md#b09-diseñar-manifiesto-de-contenido).
 
 Aplicación personal instalable para Windows y Android. Objetivo: apoyar un programa de euskera batua desde cero hacia B1 funcional en doce meses y ampliar a B2 según desempeño. No sustituye interlocutores, revisión competente ni acreditación oficial.
 
@@ -18,5 +18,5 @@ Coste recurrente de API/servidores contratados: 0 €. Núcleo offline, datos pr
 Estudiar contenidos locales, responder y revisar, practicar escucha y grabación, consultar vocabulario y programar repaso. La IA del PC es opcional; el móvil informa de su disponibilidad. La primera unidad debe ser útil incluso con backend apagado.
 
 ## Requisitos para validar
-PC del usuario: Windows 11, i5-12500H declarado, RTX 4060 Laptop observada con 8.188 MiB. RAM y disco libre pendientes. Moto G56 5G declarado, variante RAM/OS y mediciones pendientes. No se ha compilado ni instalado el stack propuesto. Codex comenzará por fase 0 tras revisión del usuario, no por generar todo el producto.
+PC del usuario: Windows 11, i5-12500H declarado, RTX 4060 Laptop observada con 8.188 MiB. RAM y disco libre pendientes. Moto G56 5G declarado, variante RAM/OS y mediciones pendientes. B07.N ya acredita compilación y ejecución parcial; no repetir el hito. La evidencia distingue Windows, emulador Android y uso comunicado de APK 0.1.0; no acredita toda la matriz Moto ni audio físico 0.1.1. B08.N permite B09 sin esperar IA; las restricciones específicas permanecen en la decisión.
 

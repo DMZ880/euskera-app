@@ -1,9 +1,14 @@
 # Validación técnica, lingüística y pedagógica
-Este es el protocolo para la fase posterior. **No se ha ejecutado.** Los umbrales son criterios propuestos del proyecto, no métricas publicadas ni normas HABE.
+Protocolo general del estudio del 02/12/2026; sus umbrales son criterios propuestos, no métricas publicadas ni normas HABE. **Estado actualizado 03/12/2026:** B07.N cerrado y B08.N completado; hay resultados parciales ejecutados, según la [matriz B08.N y evidencia](DECISION_B08_N.md). El protocolo completo no está superado.
 
 ## Estado actual de comprobaciones
-Realizadas: inventario recursivo, tamaños/hashes, identidad visual y estructura de los dos libros, muestras de soluciones, formatos/metadatos de siete medios y GPU via nvidia-smi. Recuperación íntegra del prompt y plan. Investigación documental con fuentes primarias.
-No realizadas: inferencia, escucha TTS, WER propio, compatibilidad de una compilación, consumo RAM/VRAM durante IA, inspección Moto, evaluación con participantes o auditoría de un producto.
+Realizadas en el estudio inicial: inventario, tamaños/hashes, identidad/estructura de libros, muestras de soluciones, metadatos de siete medios, GPU e investigación documental.
+
+Realizadas y aceptadas en su ámbito B07.N: N01/N02/N03/N05 Windows, compilación Windows/Android y regresión digital/permisos 0.1.1 en emulador; los JSON y resultados se enlazan por área en [B08.N](DECISION_B08_N.md). No repetirlos como condición de la decisión ni marcar wrapper/compilación/SQLite Windows como pendientes.
+
+No acreditadas por esa evidencia: N01/N02/N03/N05 completos en Moto, audio/permisos físicos 0.1.1, Windows limpio/desconexión física, velocidades completas y latencia UI. FAIL registrados: velocidades en UI y lint de exportación Android API23–25. Seguimiento específico en B13/B16/B25, sin reabrir B07.N. No se infiere que todo el protocolo sea NOT_RUN ni PASS.
+
+IA, FSRS, sync, aceptación pedagógica y G7/G8 completos conservan sus gates propios. B08.N solo revisa resultados existentes y permite B09 con alcance reducido; no realiza experimentos nuevos.
 
 ## Diseño reproducible
 Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
@@ -75,5 +80,5 @@ Meta UI propuesta NF04. La velocidad NPU no se presume; si se ensaya 2B local, c
 ## Eficacia pedagógica y liberación
 Piloto de cuatro semanas con tareas nuevas de retención/transferencia y comparación con rendimiento inicial. No afirmar causalidad a partir de una persona sin control; documentar caso y límites. Antes de publicar: más usuarios, más voces, evaluación externa y derechos cerrados.
 
-El registro de cada gate contiene PASS/FAIL/BLOCKED/NOT_RUN, métricas, ejemplos de fallo, versión y decisión. En esta entrega todos los gates experimentales están NOT_RUN; licencia/datos específicos pueden quedar BLOCKED. No convertir documentación en un PASS.
+El registro de cada gate contiene PASS/FAIL/BLOCKED/NOT_RUN, métricas, ejemplos de fallo, versión y decisión. La entrega inicial del estudio dejó gates NOT_RUN. Tras B07.N hay PASS/FAIL parciales por plataforma/versión, consolidados en B08.N; no equivalen a cerrar G7/G8 completos. Licencia/datos específicos pueden quedar BLOCKED. No convertir documentación en un PASS ni un resultado ya probado en pendiente.
 

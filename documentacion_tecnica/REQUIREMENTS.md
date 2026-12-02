@@ -44,6 +44,19 @@ Gamificación, sinonimia amplia, sincronización remota fuera de LAN, variantes 
 | NF09 | Actualización | Cambiar modelo o contenido no invalida progreso sin migración explícita. |
 | NF10 | Instalación | Sin privilegios admin innecesarios; permisos micro en contexto y backend personal optativo. |
 
+## Trazabilidad de B08.N · 03/12/2026
+
+[Decisión y matriz de evidencia](DECISION_B08_N.md): continuar con alcance reducido; B07.N cerrado. Estos resultados no completan requisitos de producto enteros.
+
+| Requisito | Evidencia aceptada del spike | Límite / trabajo posterior |
+|---|---|---|
+| R01 / NF08 / NF10 | N01 Windows y compilación Android PASS; Kotlin/Compose y SQLite fijados. | Paridad/ciclos Moto y Windows limpio no acreditados; B25 conserva su gate. |
+| R07 / NF02 | N02 migración/transacciones y N05 12 escenarios Windows PASS; sin pérdida/duplicados en batería. | B10/B16 amplían a producto; exportación Android API23–25 restringida por FAIL NewApi, resto de N05 Android NOT_RUN. |
+| R03, conservación de texto | N03 Windows 24/24 y claves NFC separadas PASS. | No valida variantes lingüísticas ni cierra B11; batería Android no acreditada. |
+| R04 / NF03 / NF10 | Fixtures y regresión de audio/permisos 0.1.1 automatizados PASS. | Audio/permisos físicos NOT_RUN en alcance señalado, UI solo 1× FAIL; B13/B25 antes de aceptación completa. |
+| R09 | Continuidad del núcleo decidida sin depender de IA. | Diseño/base puede continuar; no es prueba de todo el flujo educativo offline. |
+| R02 / R08 | B09 listo por B08.N favorable. | Manifiesto/contenido/revisión/derechos no implementados ni aprobados por B08.N. |
+
 ## Política de aceptación
 Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devolver accepted/rejected/needs_review. El tiempo de respuesta no penaliza por sí solo: puede reflejar accesibilidad, interrupción o micrófono. R16/R19 no son bloqueos para liberar el MVP honesto. Ver [TESTING](TESTING.md) y [DECISIONS](DECISIONS.md).
 
