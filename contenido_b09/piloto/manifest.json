@@ -32,8 +32,8 @@
       "version": "1.0.0",
       "kind": "unit",
       "path": "assets/unit.json",
-      "sha256": "ee1401c7a5d49c280a107df779dc8a3afcbfc24a5f4dc7b0e0b7218f4a0b4282",
-      "bytes": 132,
+      "sha256": "41798e7de8cdbcabedaa0d54da4e0254d2f38b8643f551c0785ea1155036c5f0",
+      "bytes": 128,
       "objective_ids": [
         "euskera.demo.objective.saludo"
       ],
@@ -88,8 +88,8 @@
       "version": "1.0.0",
       "kind": "exercise",
       "path": "assets/exercise.json",
-      "sha256": "8d8f886932b757e2ca4c19045e3864a4b17fc0dba7c7bfeca554c34c06d72a50",
-      "bytes": 156,
+      "sha256": "90bc43a58d346607daf2cacf5a9b98a951d350aa1536efeb334edbb3a1851320",
+      "bytes": 151,
       "objective_ids": [
         "euskera.demo.objective.saludo"
       ],
@@ -158,8 +158,8 @@
       "version": "1.0.0",
       "kind": "solution",
       "path": "assets/solution.json",
-      "sha256": "c90b8e1a7ecbf254aab12e2279e62631808a6a7d3942c815f39696a9ff363be2",
-      "bytes": 118,
+      "sha256": "ef8bea8c599272d478ed848e903a322c9fef39c1db4297f5f0f5ee57cd571900",
+      "bytes": 114,
       "objective_ids": [
         "euskera.demo.objective.saludo"
       ],
@@ -206,8 +206,8 @@
       "version": "1.0.0",
       "kind": "variant",
       "path": "assets/variant.json",
-      "sha256": "ffc02090388f0b421bf90bc0529267246a0d1acfe79d8af53af0447fdb8a1958",
-      "bytes": 190,
+      "sha256": "bcbf16cc7335032ae85c0772ef8f76eb0c0bced4d28076c718bd034b3d9f9efe",
+      "bytes": 183,
       "objective_ids": [
         "euskera.demo.objective.saludo"
       ],
@@ -254,8 +254,8 @@
       "version": "1.0.0",
       "kind": "rubric",
       "path": "assets/rubric.json",
-      "sha256": "d1f71f0dbe223985e9b05b21a2c0f7c79ea947d85d777e7156789801478bd4e7",
-      "bytes": 230,
+      "sha256": "ca525a95992859c96663ebe9664652a38c3d439d81ed6a4b045eb9f2b5c493a4",
+      "bytes": 223,
       "objective_ids": [
         "euskera.demo.objective.saludo"
       ],

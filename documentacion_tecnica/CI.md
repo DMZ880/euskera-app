@@ -86,6 +86,14 @@ Base de código `27ec7f0`, sin cambios previos sin commit al comenzar. No se han
 
 La ejecución hospedada no se ha lanzado desde esta sesión. El primer PR debe confirmar los puntos indicados arriba; la comprobación auxiliar local no se utiliza para aprobar ese check.
 
+## Incidencia B09 en la primera ejecución del PR
+
+El log `Markdown pegado.md` aportado por el usuario registra 28 pruebas con 13 fallos: los cinco artefactos del piloto producen `FILE: tamaño no coincide o excede límite`, de modo que predomina `rejected` sobre la cuarentena esperada. Se reprodujo el mismo resultado extrayendo `contenido_b09` mediante `git archive` del commit `62b2e37`, sin modificar el checkout del usuario.
+
+La causa es una inconsistencia previa del manifiesto: `bytes` y `sha256` describen los JSON con finales CRLF del directorio local, pero los blobs versionados tienen LF, tal como exige `.gitattributes`. Los tamaños declarados/reales versionados son `unit: 132/128`, `exercise: 156/151`, `solution: 118/114`, `variant: 190/183`, `rubric: 230/223`. Esto explica el PASS local anterior y el FAIL de un checkout limpio. No basta con cambiar opciones de Git en Actions: el manifiesto ya discrepa de los bytes almacenados en el repositorio.
+
+Tras autorización explícita del usuario se corrigieron exclusivamente esos cinco pares `bytes`/`sha256` en el manifiesto real para describir los blobs LF existentes. También se ajustaron los saltos de línea de las copias locales de los cinco artefactos a esos mismos blobs, sin diferencias de contenido versionado. Resultado local: **28/28 pruebas**, y el paso de cuarentena del propio YAML verifica **`quarantined`, salida 2**. Una segunda ejecución aislada con los artefactos extraídos de Git y el manifiesto corregido repite **28/28** y **cuarentena/salida 2**. No se modificaron textos, tests, reglas del validador, estados editoriales ni resultados históricos. Se conserva la versión del borrador: la corrección describe los mismos artefactos versionados, sin liberar contenido ni conceder permisos. La confirmación en Actions, Gradle y Android siguen pendientes de ejecución hospedada posterior.
+
 ## Protección de main (configuración manual pendiente)
 
 Nombre exacto del check que se debe exigir: **`Euskera CI`** (job `checks`, workflow `Integracion continua`).
