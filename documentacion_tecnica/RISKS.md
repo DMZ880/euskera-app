@@ -34,7 +34,14 @@ No se considera resuelto un riesgo por escribir su mitigación. Estado inicial d
 
 B08.N permite continuar con alcance reducido; ningún riesgo residual implica repetir el hito B07.N entero.
 
-## Seguimiento B10 · 03/12/2026
+## Seguimiento B11 · 03/12/2026
+
+- K07/K19: [motor y pruebas técnicas](B11_EVALUACION_DETERMINISTA.md) no aprueban variantes. Sin revisión/admisión vinculadas, restricciones soportadas y datos completos → `needs_review`; repertorio abierto no permite rechazo automático por no-match. Los dictámenes de tests son hipotéticos. El piloto sigue en cuarentena.
+- K03/K07: faltan importador/cuerpos B09 ejecutables completos y evidencia real; integración de contenido bloqueada. El futuro adaptador debe verificar el gate B09 y producir instantáneas confiables, sin copiar aprobaciones autoafirmadas del paquete. Un fingerprint no prueba derechos, competencia ni revocaciones.
+- K13: ninguna dependencia nueva; 28 B11 y 45 total JVM Windows PASS, Android compilado. Ejecución Android y paridad NFC de su runtime no acreditadas; ampliar plataforma/runtime exige pruebas específicas.
+- K09/K15: ASR/IA sin confirmación no producen una decisión lingüística; original y traza versionada preservados en B10. Sin similitud ni variantes generadas. G7/G8 completos, adaptación, nivel y eficacia siguen abiertos.
+
+## Seguimiento B10 · 03/12/2026 (histórico)
 
 - K10/NF02: idempotencia, replay, migración aditiva con copia y rollback comprobados en fixtures JVM Windows; [evidencia](B10_EVENTOS_MIGRACIONES.md). Riesgo residual: ejecución Android, datos reales, volumen y formato portátil de producto aún pendientes. No se afirma sincronización o cierre de R07/NF02.
 - K09/K15: IA/ASR no originan evaluación confirmada en la proyección; se conserva el resultado solicitado y la procedencia. El puerto confía en el productor interno, no acredita por sí solo la identidad del revisor ni la revisión editorial.

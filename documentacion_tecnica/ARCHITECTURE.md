@@ -9,6 +9,12 @@ Append, verificación de duplicados y escritura de proyección se confirman junt
 
 Las tablas técnicas v1 y la UI B07.N se conservan separadas de este puerto. No hay pantalla que registre intentos educativos ni tarjeta de producto en B10. Migración aditiva a v2 con copia previa y rollback de todos los pasos pendientes. Copia SQLite completa disponible; ZIP v1 bloqueado si omitiría eventos B10. Ningún transporte, servidor, importador de paquetes, scheduler FSRS o tutor se añade. El funcionamiento local no necesita conexión; la prueba con desconexión física y la ejecución del nuevo repositorio en Moto siguen pendientes.
 
+## Evaluación determinista B11 implementada
+
+`evaluation/DeterministicEvaluator.kt` es dominio puro compartido JVM/Android, con definición tipada, respuesta original y evidencia confiable separada. No depende de Compose, Store, red, reloj o inferencia. Solo compara respuestas declaradas y restricciones ejecutables conocidas; preserva incertidumbre con `needs_review`. `EvaluationAttemptPayload.kt` conecta su resultado/traza con el evento B10 v1 sin cambiar almacenamiento ni replay. [Contrato y reglas 1.0.0, pruebas y límites](B11_EVALUACION_DETERMINISTA.md).
+
+Faltan importador/ContentRepository Kotlin, cuerpos B09 ejecutables completos y revisión/admisión real del piloto: no se simulan. Se prueba el núcleo con fixtures propios y evidencia hipotética en memoria, sin catálogo ni lección. 28 pruebas B11 y regresión JVM Windows PASS; Android compilado, ejecución NOT_RUN. Esta frontera mantiene separados el gate editorial y el mecanismo de comparación; un paquete no puede aprobarse mediante declaraciones que el futuro adaptador copie como confiables.
+
 ## A. Todo local por dispositivo
 ```mermaid
 flowchart TD

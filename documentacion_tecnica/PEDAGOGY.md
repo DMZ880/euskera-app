@@ -38,6 +38,8 @@ No imponer orden único en euskera. Para ordenar palabras declarar foco/contexto
 
 Feedback cerrado: determinista y revisado. Feedback abierto: marca provisional y explicación respaldada; usuario puede impugnar. Al detectar incertidumbre ofrecer modelo correcto y comparación, sin dictar «tu frase es incorrecta» con falsa seguridad.
 
+B11 implementa [comparación de respuestas declaradas, regla y límites](B11_EVALUACION_DETERMINISTA.md), sin generar variantes ni juzgar equivalencia semántica. Huecos se evalúan como respuestas completas por posición; ordenación permite solo secuencias declaradas con contexto; traducción no coincidente queda pendiente salvo conjunto cerrado explícitamente revisado. No-match abierto o ausencia de revisión competente nunca se interpreta como error confirmado. Las opciones de normalización requieren autorización en la regla del ejercicio. Los fixtures prueban mecanismos y no aprueban frases, variantes, nivel ni eficacia pedagógica; el piloto B09 sigue en cuarentena.
+
 ## Repaso y adaptación
 FSRS gestiona memoria de ítems, no dominio de destrezas. Iniciar con parámetros generales y retención objetivo propuesta 0,9; no entrenar un modelo personal con pocos datos. Guardar calificación de recuerdo, fecha real, respuesta y versión del algoritmo. El usuario puede reducir carga, pausar o aplazar.
 

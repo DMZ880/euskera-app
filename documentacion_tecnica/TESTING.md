@@ -40,6 +40,20 @@ PASS JVM Windows: respuesta vacía, fecha de ocurrencia null, payload de tipos e
 
 17/17 pruebas JVM (9 B10 + 8 regresión) y compilación Android PASS. Ejecución B10 en Moto/emulador, migración de datos personales, instalación del nuevo build, desconexión física, volumen y G7/G8 completos NOT_RUN. La regresión automatizada no reemplaza resultados físicos históricos B07.N. Se preservan sus JSON originales; la nueva evidencia se guarda separada. No se ejecutó lint ni se resolvió el FAIL de exportación Android API23–25 (B16/B25).
 
+## Comprobaciones B11 · 03/12/2026
+
+### Evaluación y conservación
+
+**PASS 28/28 B11 JVM Windows**, fixtures propios con evidencia hipotética solo en memoria: respuestas/variantes declaradas, huecos/órdenes completos, restricciones, Unicode, diacríticos, mayúsculas ASCII/puntuación/espacios según regla, negativos cercanos, datos/evidencia ausentes o caducados y tres resultados. Repetición 50 veces y locale turco sin cambios; conservación de original descompuesto, regla/versión y traza en SQLite B10, reapertura/duplicados/replay sin reevaluación. [Matriz y límites](B11_EVALUACION_DETERMINISTA.md), [JSON de ejecución](../prototipo_b07n/evidencias/b11/COMPROBACIONES_B11.json).
+
+### Regresión y piloto
+
+**PASS 45/45 JVM total** (28 B11 + 9 B10 + 8 regresión). Desde `prototipo_b07n`, con el entorno JBR21/caché indicado en el informe B11: `.\gradlew.bat :desktop:test :androidApp:assembleDebug --init-script evidencias/b11/regresion.init.gradle --offline --console=plain`. El init script conserva los JSON históricos B07.N y dirige nuevas salidas a `build/evidencias-b11-regresion`. Filtro ejecutado también: `:desktop:test --tests eu.euskera.prototype.EvaluationTests`. **PASS 28/28 Python B09** (`python -m unittest discover -s contenido_b09 -v`); CLI del piloto conserva `quarantined`, salida 2 esperada. No se convierte evidencia de test en aprobación real.
+
+### Compilación y ejecución por plataforma
+
+Compilación JVM Windows y Android debug **PASS**; ejecución JVM Windows **PASS**. Ejecución B11 Android/Moto/emulador **NOT_RUN**, sin extrapolar paridad de tablas NFC, instalación limpia o desconexión física. UI/accesibilidad educativas, G7/G8 completos y evaluación pedagógica sin acreditar. Sin importador/cuerpos B09 ejecutables ni revisión real: integración de contenido bloqueada, no simulada. No se ejecutó lint ni se resuelve su FAIL histórico API23–25. Entorno, comandos, incidencia del daemon y corrección del init script registrados en el informe.
+
 ## Diseño reproducible general
 Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
 

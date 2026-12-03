@@ -59,6 +59,8 @@ Gamificación, sinonimia amplia, sincronización remota fuera de LAN, variantes 
 
 ## Política de aceptación
 
+R03/NF08 en B11: [motor técnico determinista y límites](B11_EVALUACION_DETERMINISTA.md), con huecos, ordenación y traducción, soluciones/variantes explícitas, restricciones y evidencia de revisión vinculada; `needs_review` ante insuficiencia y no-match abierto. Original y regla/versiones se conservan mediante el contrato B10. 28/28 pruebas B11 JVM Windows y 45/45 total PASS; Android compilado, ejecución NOT_RUN. Sin nueva dependencia IA/red ni aprobación lingüística: faltan importador/cuerpos ejecutables B09 y revisión/admisión real del piloto. R03 de producto y G7/G8 completos no se cierran con fixtures.
+
 La trazabilidad B09 se concreta en [manifiesto 1.0.0, validación y límites](CONTENT_MANIFEST.md): R08 como contrato por artefacto con procedencia, derechos/acciones, revisión y evidencia separada; R02/R03 trazan objetivos, soluciones, variantes y rúbricas; NF02/NF08 aportan versiones, hashes, integridad y compatibilidad estricta. [Pruebas del contrato](../contenido_b09/COMPROBACIONES_B09.json) PASS, sin cerrar esos requisitos de producto completos. El piloto propio está en cuarentena por evidencia pendiente: no se ha aprobado contenido, unidad A1, evaluación, importador ni persistencia. Siguiente punto B10.
 Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devolver accepted/rejected/needs_review. El tiempo de respuesta no penaliza por sí solo: puede reflejar accesibilidad, interrupción o micrófono. R16/R19 no son bloqueos para liberar el MVP honesto. Ver [TESTING](TESTING.md) y [DECISIONS](DECISIONS.md).
 

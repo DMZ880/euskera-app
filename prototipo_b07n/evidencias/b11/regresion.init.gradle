@@ -1,0 +1,6 @@
+// Keep the dated B07.N evidence intact when running the existing regression suite.
+gradle.projectsEvaluated {
+    rootProject.project(':desktop').tasks.named('test') {
+        systemProperty 'evidence.dir', rootProject.file('build/evidencias-b11-regresion').absolutePath
+    }
+}

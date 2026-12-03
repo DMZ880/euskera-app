@@ -1,6 +1,6 @@
 # Backlog concreto para desarrollo posterior
 
-**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente.** No se cierran R07/NF02 ni G7/G8 completos. [Resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). B11 no iniciado; IA y puntos posteriores fuera de este encargo.
+**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente. B11 implementado como núcleo técnico, probado JVM Windows y compilado Android; integración con contenido real bloqueada y ejecución Android pendiente.** No se cierran R03 de producto, R07/NF02 ni G7/G8 completos. [Resultados B11](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). IA y puntos posteriores fuera de este encargo.
 
 Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
 
@@ -136,14 +136,18 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B11. Motor de evaluación determinista
 
+- **Estado:** IMPLEMENTADO el 03/12/2026 en el contrato técnico acotado, **validación parcial por plataforma**. Rama `p1/b11-evaluacion-determinista` desde B10 `bd448e0`, sin merge. No equivale a aprobación de contenido ni cierre global de R03.
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Admitir variantes correctas.
 - **Dependencias:** B09,B10.
 - **Requisitos:** R03; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Tipos hueco, orden y traducción con needs_review.
 - **Pruebas necesarias:** Variantes eu, Unicode y negativos cercanos.
+- **Alcance real:** Dominio puro con huecos posicionales, orden por IDs de ocurrencia y traducción literal; solo soluciones/variantes explícitas, restricciones de contexto soportadas y evidencia confiable vinculada a la definición completa. Regla `declared-exact` 1.0.0, originales intactos y traza versionada persistible mediante B10. Normalización exacta por defecto, opciones explícitas NFC/ASCII/espacios/puntuación; sin similitud ni IA. No-match abierto y casos insuficientes → `needs_review`; rechazo solo con conjunto cerrado revisado.
+- **Pruebas observadas:** 28/28 B11 JVM Windows y regresión total 45/45 PASS; compilación Android PASS, ejecución Android/Moto NOT_RUN. Regresión B09 28/28 y piloto `quarantined` (salida 2 esperada). [Matriz, comandos, reglas y límites](B11_EVALUACION_DETERMINISTA.md), [evidencia](../prototipo_b07n/evidencias/b11/COMPROBACIONES_B11.json).
+- **Dependencias bloqueadas:** B09 carece de importador/ContentRepository Kotlin y de sintaxis ejecutable completa de cuerpos; no hay admisión ni revisión competente real del piloto. No se recrean ni simulan. Se termina el motor/puente/pruebas técnicos; evaluación integrada de contenido real pendiente de esas dependencias. Sin lección B12, FSRS, adaptación, tutor ni otros puntos posteriores.
 - **Complejidad estimada:** L.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Resultado:** Contrato, reglas, trazabilidad, pruebas y límites documentados; fixtures propios con evidencia hipotética solo en memoria. El piloto conserva su cuarentena; G7/G8 y aceptación lingüística/multiplataforma completos siguen abiertos.
 
 ## B12. Lección completa A1
 

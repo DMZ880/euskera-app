@@ -31,6 +31,14 @@ v1→v2 es aditiva: conserva tablas, eventos, respuestas, feedback, tombstones y
 
 `Store.backupDatabase(archivoNuevo)` ofrece una instantánea consistente de la BD completa, incluido WAL. La copia contiene datos privados sin cifrado; no incluye los archivos externos de medios. El ZIP técnico v1 conserva su contrato solo para B07.N y rechaza exportar si existen eventos educativos, evitando una copia aparentemente completa que los omita. Formato portátil/restauración de producto y medios: B16. La copia SQLite se restaura con la app cerrada en un directorio aislado; nunca sustituir una BD abierta ni dejar WAL/SHM de otra BD junto a ella.
 
+## Contrato de evaluación B11 · 1.0.0
+
+`EvaluationContent` y sus `DeclaredAnswer` son valores de dominio, no tablas ni un importador: referencias ID/versión, forma hueco/ordenación/traducción, respuestas completas, restricciones/contexto, regla/política y repertorio abierto/cerrado. `EvaluationEvidence` es una instantánea confiable externa con fingerprint SHA-256 de toda esa definición y referencias a admisión, revisor, competencia y dictamen. Ausencia o cambio no cubierto por evidencia → `needs_review`. Los tests no acreditan revisores reales.
+
+`EvaluationResult` conserva `original` exacto/null, origen, resultado, motivo, referencia coincidente y `traceJson` serializado inmutable. La traza 1.0.0 registra motor 1.0.0, regla `declared-exact` 1.0.0 solicitada/aplicada, política, fingerprint y evidencia. El puente `toAttemptPayload()` usa **los campos B10 existentes**: original en `response_original`, traza en `evaluation_ref`, `evaluation_origin=rule`. No se añade campo desconocido que degrade el evento v1, ni se cambian esquema/proyección. Auditoría desde el evento íntegro; el resumen `AttemptRecord` mantiene su contrato anterior. Replay no reevalúa ni consulta contenido actualizado.
+
+[Formato de originales, reglas Unicode/restricciones, motivos y límites B11](B11_EVALUACION_DETERMINISTA.md). La conservación exacta del original tiene prioridad sobre la convención NFC de contenido. No hay un catálogo persistido B11 ni aceptación editorial del piloto; adaptador/importador y revisión reales permanecen bloqueados.
+
 ## Entidades
 | Entidad | Campos principales | Relaciones / invariantes |
 |---|---|---|
