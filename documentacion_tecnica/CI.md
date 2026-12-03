@@ -21,7 +21,7 @@ La cuarentena es el **caso negativo esperado**, no aceptación editorial. No se 
 - `windows-2025`: `CoreTests` usa `bin/java.exe` y el lockfile desktop contiene artefactos Windows. No se presume que esa batería funcione en Linux.
 - Python **3.14.3**, versión ya probada en B09; su mínimo documentado es 3.12. No hay paquetes Python externos ni caché pip.
 - JDK **21.0.8**, establecido en [TECH_STACK](TECH_STACK.md) y [decisiones B07.N](../prototipo_b07n/DECISIONES.md). En Actions se usa Temurin, frente al JBR local; esa distribución debe confirmarse en el primer PR. Las fuentes declaran toolchain/compatibilidad Java 21.
-- Wrapper versionado **Gradle 9.6.0**, URL y SHA-256 en `prototipo_b07n/gradle/wrapper/gradle-wrapper.properties`; no se usa el Gradle global. Se conservan lockfiles y `gradle/verification-metadata.xml`, sin regenerarlos ni desactivar verificación.
+- Wrapper versionado **Gradle 9.6.0**, URL y SHA-256 en `prototipo_b07n/gradle/wrapper/gradle-wrapper.properties`; no se usa el Gradle global. Se conservan lockfiles y hashes previos de `gradle/verification-metadata.xml`, sin regenerarlos automáticamente ni desactivar verificación. Cualquier entrada faltante se revisa individualmente, como se documenta más abajo.
 - SDK/target **36** y Build Tools **36.1.0**, según `androidApp/build.gradle.kts`. La [imagen oficial Windows 2025](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md) los incluye al consultar el 03/12/2026. El workflow verifica su presencia y falla si faltan; no instala SDK ni acepta licencias. Revisar la imagen/componentes si deja de ofrecerlos.
 - `EUSKERA_PACKAGE_JAVA` apunta al JDK del job para evitar la ruta local predeterminada de Compose. No se invocan tareas de empaquetado nativo ni se valida el runtime 25.0.1 utilizado históricamente para distribuir Windows.
 - Sin caché de dependencias entre ejecuciones en esta primera versión. El runner limpio resuelve las dependencias fijadas y verifica sus hashes; `--rerun-tasks` fuerza los tests/compilaciones. No se usa `--offline` en Actions porque no existe la caché privada del usuario. Fallos de descarga, resolución o verificación son fallos del check, sin fallback a resultados antiguos.
@@ -93,6 +93,21 @@ El log `Markdown pegado.md` aportado por el usuario registra 28 pruebas con 13 f
 La causa es una inconsistencia previa del manifiesto: `bytes` y `sha256` describen los JSON con finales CRLF del directorio local, pero los blobs versionados tienen LF, tal como exige `.gitattributes`. Los tamaños declarados/reales versionados son `unit: 132/128`, `exercise: 156/151`, `solution: 118/114`, `variant: 190/183`, `rubric: 230/223`. Esto explica el PASS local anterior y el FAIL de un checkout limpio. No basta con cambiar opciones de Git en Actions: el manifiesto ya discrepa de los bytes almacenados en el repositorio.
 
 Tras autorización explícita del usuario se corrigieron exclusivamente esos cinco pares `bytes`/`sha256` en el manifiesto real para describir los blobs LF existentes. También se ajustaron los saltos de línea de las copias locales de los cinco artefactos a esos mismos blobs, sin diferencias de contenido versionado. Resultado local: **28/28 pruebas**, y el paso de cuarentena del propio YAML verifica **`quarantined`, salida 2**. Una segunda ejecución aislada con los artefactos extraídos de Git y el manifiesto corregido repite **28/28** y **cuarentena/salida 2**. No se modificaron textos, tests, reglas del validador, estados editoriales ni resultados históricos. Se conserva la versión del borrador: la corrección describe los mismos artefactos versionados, sin liberar contenido ni conceder permisos. La confirmación en Actions, Gradle y Android siguen pendientes de ejecución hospedada posterior.
+
+## Incidencia de verificación de dependencias en el runner limpio
+
+Tras corregir B09, la siguiente ejecución llegó a Gradle 9.6.0 y falló configurando `classpath`, antes de ejecutar tests, por dos metadatos sin SHA-256 autorizado. `org.junit:junit-bom:5.11.0-M2` ya tenía registrado su POM, pero faltaba su `.module`; no existía entrada para el POM de `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0`. No se reemplazó un hash discrepante ni se cambió una versión.
+
+Se calcularon los SHA-256 de los dos archivos presentes en la caché local y se contrastaron directamente con las sumas publicadas por Maven Central vía HTTPS el 03/12/2026:
+
+| Artefacto exacto | SHA-256 y fuente contrastada |
+|---|---|
+| `org.junit:junit-bom:5.11.0-M2`, `junit-bom-5.11.0-M2.module` | `86477abcf490d6ca059aa9973cb108d22a506f49d1a5569bb32cc6cbf43c2cce` — [checksum publicado](https://repo.maven.apache.org/maven2/org/junit/junit-bom/5.11.0-M2/junit-bom-5.11.0-M2.module.sha256). |
+| `org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.8.0`, `kotlinx-coroutines-bom-1.8.0.pom` | `1239e9dbe1397cd5971342956b2511bc3ace7b641842e4372a088dcfa8b9ad55` — [checksum publicado](https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.8.0/kotlinx-coroutines-bom-1.8.0.pom.sha256). |
+
+Se añaden únicamente esas dos declaraciones en `prototipo_b07n/gradle/verification-metadata.xml`, con origen de comprobación explícito. Validación local: XML bien formado, dos altas exactas, hashes de ambos archivos coincidentes y todas las entradas/políticas anteriores intactas. `verify-metadata` sigue activado; no se añaden excepciones, comodines, artefactos confiables sin hash ni modos `off`/`lenient`. El workflow no ejecuta `--write-verification-metadata`: una descarga futura diferente debe seguir fallando.
+
+La batería Gradle completa y Android requieren confirmación en la siguiente ejecución hospedada. El bloqueo local de conexión al daemon ya documentado sigue limitando la validación completa en esta sesión; verificar los checksums no constituye un PASS de tests o compilación. Si aparecen otros artefactos sin verificar, revisar sus coordenadas y procedencia por separado antes de añadirlos.
 
 ## Protección de main (configuración manual pendiente)
 
