@@ -1,4 +1,7 @@
 # Validación técnica, lingüística y pedagógica
+
+Integración continua: [checks, comandos locales y límites](CI.md). El check `Euskera CI` vuelve a ejecutar las comprobaciones técnicas del estado actual; no acredita los gates manuales de este protocolo.
+
 Protocolo general del estudio del 02/12/2026; sus umbrales son criterios propuestos, no métricas publicadas ni normas HABE. **Estado actualizado 03/12/2026:** B07.N cerrado y B08.N completado; hay resultados parciales ejecutados, según la [matriz B08.N y evidencia](DECISION_B08_N.md). El protocolo completo no está superado.
 
 ## Estado actual de comprobaciones
