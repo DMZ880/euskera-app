@@ -1,6 +1,6 @@
 # B11 · Motor de evaluación determinista
 
-03/12/2026, Europe/Madrid. Rama `p1/b11-evaluacion-determinista`, base `bd448e0` (B10). Tras actualizar referencias, `origin/main` estaba en `bc6c766` y solo incluía hasta B09; se conserva B10 como base porque B11 depende de su contrato. Árbol inicial limpio. Sin merge, commit ni push de B11.
+03/12/2026, Europe/Madrid. Rama `p1/b11-evaluacion-determinista`, base `bd448e0` (B10). En la implementación inicial, `origin/main` estaba en `bc6c766` y solo incluía hasta B09; se conserva B10 como base porque B11 depende de su contrato. En la comprobación posterior de este encargo la rama solicitada ya existía, con B11 en `e57998b` y árbol limpio; se conservó esa implementación sin recrear la rama. No se realiza merge ni se crean nuevos commits o pushes en esta comprobación.
 
 **Núcleo técnico implementado y probado en JVM Windows; Android compilado, ejecución NOT_RUN.** R03 queda cubierto en este contrato acotado, sin aceptación lingüística ni cierre global de producto/G7/G8. [Criterios](BACKLOG.md#b11-motor-de-evaluación-determinista), [evidencia de ejecución y hashes](../prototipo_b07n/evidencias/b11/COMPROBACIONES_B11.json).
 
@@ -100,3 +100,23 @@ $env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
 Resultado final: `BUILD SUCCESSFUL`, 45 pruebas. Se ejecutó también el filtro `:desktop:test --tests eu.euskera.prototype.EvaluationTests :androidApp:assembleDebug --offline --console=plain`: 28/28 y APK PASS. La primera llamada dentro del sandbox no conectó con el daemon local; se repitió fuera de esa restricción manteniendo modo offline. El primer init script usaba `project()` sobre Gradle y falló antes de los tests; corregido a `rootProject.project()`. La primera compilación advertía sobre visibilidad del `copy()` del resultado; corregido con `@ConsistentCopyVisibility`, sin ese aviso en la compilación final.
 
 Desde la raíz: `python -m unittest discover -s contenido_b09 -v` y `python contenido_b09/validate_manifest.py contenido_b09/piloto` (salida 2 esperada). Reportes JVM locales: `prototipo_b07n/desktop/build/test-results/test` y `prototipo_b07n/desktop/build/reports/tests/test`. Checks documentales y de alcance en la evidencia B11; no se sobrescriben resultados históricos para presentar este hito como aceptación de contenido o multiplataforma.
+
+## Comprobación posterior del encargo · 03/12/2026
+
+Se revisaron las instrucciones, los criterios B11 de la base B10, los documentos requeridos y las fuentes de dominio/persistencia/pruebas. El motor y sus 28 tests ya estaban implementados en `e57998b`; no se sustituyen ni se añaden variantes. Los cambios de esta comprobación son el script de validación JVM, este registro y la actualización de backlog/pruebas. [Evidencia separada](../prototipo_b07n/evidencias/b11/REVALIDACION_B11.json); la evidencia histórica se conserva intacta.
+
+El comando Gradle de regresión falló antes de compilar con `Could not connect to the Gradle daemon`. El segundo intento con `--no-daemon -Dorg.gradle.jvmargs= -Dorg.gradle.internal.instrumentation.agent=false` también intentó crear un daemon de un solo uso y falló igual. No se solicita elevación ni se modifica el entorno global. Esto bloquea la nueva compilación de aplicación Windows/Android y la regresión Gradle completa en esta sesión; no invalida el PASS histórico ni constituye una nueva ejecución Android.
+
+Se añadió [verificar-jvm.ps1](../prototipo_b07n/evidencias/b11/verificar-jvm.ps1), ejecutado desde `prototipo_b07n` con `.\evidencias\b11\verificar-jvm.ps1`. Usa JBR21 y los JAR de la caché existente, con versiones explícitas, sin red ni instalación. Invoca el compilador Kotlin 2.5.0 directamente, compila desde fuente siete archivos compartidos (dominio B11, puente y dependencias B10/audio/backup) y cuatro archivos de test en un directorio nuevo bajo `build/b11-jvm-direct`. No reutiliza clases precompiladas de aplicación ni simula dependencias. Los parámetros `-JavaHome` y `-CacheRoot` permiten indicar las rutas locales disponibles; si falta un JAR falla explícitamente.
+
+| Ámbito de esta comprobación | Resultado observado |
+|---|---|
+| Compilación JVM del subconjunto indicado | PASS, desde fuentes actuales con dependencias ya fijadas. No incluye Compose ni empaquetado. |
+| Ejecución B11 JVM Windows | PASS 28/28, incluidos puente SQLite, originales, traza y repetibilidad. |
+| Regresión JVM B10 y señal de audio | PASS 11/11 (9 ProgressTests + 2 AudioSignalTests); 39/39 total, sin fallos ni omisiones. |
+| CoreTests / aplicación Windows / Gradle completo | No repetidos con éxito en esta sesión: daemon bloqueado. 45/45 total es evidencia histórica, no resultado de este script. |
+| Compilación Android nueva | BLOCKED antes de las tareas por conexión al daemon; compilación histórica PASS conservada. |
+| Ejecución Android/Moto/emulador | NOT_RUN. |
+| Referencia Python B09 | PASS 28/28; piloto `quarantined`, salida 2 verificada por separado. |
+
+La primera ejecución del nuevo script compiló bien, pero tres pruebas B10 fallaron por resolver `src/test/resources/schema_v1.sql` desde la raíz del prototipo. Se corrigió el directorio de trabajo del proceso JUnit a `desktop` con restauración en `finally`; la ejecución final dio `OK (39 tests)`. No se cambió el fixture ni la lógica de esas pruebas. Los bloqueos de integración editorial/importador, la cuarentena y los límites de producto anteriores se mantienen.
