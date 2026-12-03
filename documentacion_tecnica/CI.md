@@ -1,0 +1,98 @@
+# Integración continua
+
+El workflow [ci.yml](../.github/workflows/ci.yml) añade el check **`Euskera CI`**. Complementa las revisiones de Copilot y humana. Se ejecuta al abrir, actualizar, reabrir o pasar a listo un PR, con cualquier nombre de rama y sin filtros de rutas; también con cada push a `main` y mediante ejecución manual. En PR se comprueba el commit de integración que obtiene `actions/checkout` por defecto. Una ejecución más reciente cancela la anterior de la misma referencia.
+
+## Comprobaciones y procedencia
+
+| Paso | Comando o condición | Fuente y alcance |
+|---|---|---|
+| Contrato B09 | `python -m unittest discover -s contenido_b09 -v` | [TESTING](TESTING.md), [README B09](../contenido_b09/README.md): biblioteca estándar, fixtures hipotéticos de aceptación/rechazo, integridad y permisos/revisión ausentes. |
+| Piloto B09 | `python contenido_b09/validate_manifest.py contenido_b09/piloto` | [CONTENT_MANIFEST](CONTENT_MANIFEST.md): se exige simultáneamente salida **2** y JSON `status=quarantined`. Salida 0, 1, otro código o JSON inválido hacen fallar el check. |
+| Batería JVM completa | `:desktop:test` con el init script existente | [B11](B11_EVALUACION_DETERMINISTA.md) y [B10](B10_EVENTOS_MIGRACIONES.md): evaluador, eventos, migraciones, respaldo, Unicode, procesos JVM y señal de audio sintética. Compila también las fuentes desktop/compartidas. No aplica filtros de clases ni usa el fallback parcial de 39 tests. |
+| Compilación Android | `:androidApp:assembleDebug :androidApp:assembleDebugAndroidTest` | Comandos existentes en [AUDIO_0.1.1](../prototipo_b07n/AUDIO_0.1.1.md): compila aplicación y runner de instrumentación. **No ejecuta** la APK ni sus pruebas en Android. |
+| Integridad del checkout | `git diff --exit-code HEAD -- .` | Incluso tras un fallo, detecta modificaciones de archivos versionados durante los checks. No actualiza evidencias para conseguir verde. |
+
+Los pasos son secuenciales: un fallo impide ejecutar los siguientes, salvo la comprobación final del checkout. Los logs identifican el paso y su error; las comprobaciones omitidas no cuentan como superadas. No se toma el recuento histórico de 45 JVM/28 Python como resultado actual: se vuelve a ejecutar la batería completa. Si se añaden tests, discovery los incorpora.
+
+La cuarentena es el **caso negativo esperado**, no aceptación editorial. No se aporta registro de aprobaciones. Si el piloto se aprueba legítimamente en el futuro, habrá que revisar expresamente este caso y su documentación; no se debe aceptar cualquier salida para mantener verde el workflow.
+
+## Entorno y reproducibilidad
+
+- `windows-2025`: `CoreTests` usa `bin/java.exe` y el lockfile desktop contiene artefactos Windows. No se presume que esa batería funcione en Linux.
+- Python **3.14.3**, versión ya probada en B09; su mínimo documentado es 3.12. No hay paquetes Python externos ni caché pip.
+- JDK **21.0.8**, establecido en [TECH_STACK](TECH_STACK.md) y [decisiones B07.N](../prototipo_b07n/DECISIONES.md). En Actions se usa Temurin, frente al JBR local; esa distribución debe confirmarse en el primer PR. Las fuentes declaran toolchain/compatibilidad Java 21.
+- Wrapper versionado **Gradle 9.6.0**, URL y SHA-256 en `prototipo_b07n/gradle/wrapper/gradle-wrapper.properties`; no se usa el Gradle global. Se conservan lockfiles y `gradle/verification-metadata.xml`, sin regenerarlos ni desactivar verificación.
+- SDK/target **36** y Build Tools **36.1.0**, según `androidApp/build.gradle.kts`. La [imagen oficial Windows 2025](https://github.com/actions/runner-images/blob/main/images/windows/Windows2025-Readme.md) los incluye al consultar el 03/12/2026. El workflow verifica su presencia y falla si faltan; no instala SDK ni acepta licencias. Revisar la imagen/componentes si deja de ofrecerlos.
+- `EUSKERA_PACKAGE_JAVA` apunta al JDK del job para evitar la ruta local predeterminada de Compose. No se invocan tareas de empaquetado nativo ni se valida el runtime 25.0.1 utilizado históricamente para distribuir Windows.
+- Sin caché de dependencias entre ejecuciones en esta primera versión. El runner limpio resuelve las dependencias fijadas y verifica sus hashes; `--rerun-tasks` fuerza los tests/compilaciones. No se usa `--offline` en Actions porque no existe la caché privada del usuario. Fallos de descarga, resolución o verificación son fallos del check, sin fallback a resultados antiguos.
+
+Solo se utilizan acciones oficiales, fijadas por SHA a [checkout 7.0.0](https://github.com/actions/checkout/releases/tag/v7.0.0), [setup-python 7.0.0](https://github.com/actions/setup-python/releases/tag/v7.0.0) y [setup-java 6.0.0](https://github.com/actions/setup-java/releases/tag/v6.0.0), verificadas el 03/12/2026. Usan Node 24, con runner mínimo 2.327.1 según sus README; se emplean runners hospedados actuales. Las versiones de acciones y la imagen pueden necesitar mantenimiento independiente del stack de la app.
+
+`GITHUB_TOKEN` tiene únicamente `contents: read`; checkout no conserva credenciales. Se usa `pull_request`, sin `pull_request_target`, secretos adicionales, despliegues ni escrituras remotas. No se suben artefactos: los logs usan fixtures del repositorio, nunca bases personales, grabaciones, corpus privados ni registros editoriales privados. El coste/cuota de Actions depende del plan y visibilidad del repositorio; no se contratan servicios.
+
+## Reproducir en Windows
+
+Desde la raíz, con Python 3.14.3, JDK 21.0.8 y el SDK ya disponibles (variables solo del proceso):
+
+```powershell
+$env:PYTHONUTF8 = '1'
+python -m unittest discover -s contenido_b09 -v
+python contenido_b09/validate_manifest.py contenido_b09/piloto
+$pilotExit = $LASTEXITCODE
+if ($pilotExit -ne 2) { throw "Se esperaba cuarentena con salida 2; salida real: $pilotExit" }
+```
+
+El JSON debe tener además `status=quarantined`. La comprobación automática de ambas condiciones está en el paso Python del YAML y puede copiarse a un archivo temporal y ejecutarse con `python`; no basta con buscar la palabra en el log.
+
+```powershell
+# JAVA_HOME debe apuntar al JDK 21.0.8 instalado; ANDROID_HOME al SDK instalado.
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+$env:EUSKERA_PACKAGE_JAVA = $env:JAVA_HOME
+Push-Location prototipo_b07n
+try {
+    .\gradlew.bat :desktop:test --init-script evidencias/b11/regresion.init.gradle --rerun-tasks --console=plain
+    if ($LASTEXITCODE -ne 0) { throw 'Fallaron las pruebas JVM.' }
+    .\gradlew.bat :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest --rerun-tasks --console=plain
+    if ($LASTEXITCODE -ne 0) { throw 'Fallo de compilación Android.' }
+} finally { Pop-Location }
+```
+
+Con todas las dependencias previamente disponibles se puede añadir `--offline` para diagnóstico local, como en B11; no es el modo del runner limpio. Si se usa la caché aislada antigua, indicar `GRADLE_USER_HOME` solo en el proceso. El bloqueo local conocido de conexión al daemon no equivale a que los tests pasen.
+
+El init script de B11 dirige las nuevas evidencias a `prototipo_b07n/build/evidencias-b11-regresion`; informes JVM en `desktop/build/test-results/test` y `desktop/build/reports/tests/test`. No se ejecuta `contenido_b09/check_b09.py`, porque reescribe su JSON histórico; discovery cubre su batería sin ese efecto. El diff final no debe incluir evidencias, código de aplicación, lockfiles ni metadatos de verificación alterados.
+
+## Fuera del check y bloqueos conservados
+
+- **Lint Android:** no se ejecuta. Hay un FAIL documentado de `:androidApp:lintDebug` por `NewApi` en exportación API23–25, seguimiento B16/B25. No se silencia con baseline ni se declara resuelto por compilar. Incorporarlo como check obligatorio exige tratar ese defecto en su encargo propio.
+- **Dispositivos e instalación:** Moto/emulador, instrumentación ejecutada, micrófono, audibilidad, permisos físicos, desconexión, Windows limpio, empaquetado/distribución, UX, accesibilidad y rendimiento no se validan aquí. [Matriz manual](../prototipo_b07n/evidencias/MATRIZ_MANUAL.md).
+- **Contenido:** no se validan competencia del revisor, titularidad/licencias reales, calidad del euskera, variantes, nivel ni eficacia pedagógica. La referencia prueba reglas del contrato, no acredita permisos externos. El piloto sigue en cuarentena.
+- **Integración editorial:** faltan importador/ContentRepository y cuerpos B09 ejecutables completos, según B11; no se simulan. Tampoco se validan IA, FSRS, sync ni gates G0–G8 completos.
+- **Primer PR:** debe confirmar la ejecución real de las acciones fijadas, descargas desde cero, Temurin, tests JVM completos y ambos APK. La configuración no es por sí sola evidencia de PASS.
+
+Todas las rutas documentales pedidas existen bajo `documentacion_tecnica/`. Los enlaces de AGENTS a `HANDOFF_CODEX.md`, `PEDAGOGY.md` y `TESTING.md` en la raíz están desactualizados: se consultaron sus equivalentes en esa carpeta; el informe está en `INFORME_VIABILIDAD.md` en la raíz. No se modifican esas instrucciones.
+
+## Validación local de esta implementación (03/12/2026)
+
+Base de código `27ec7f0`, sin cambios previos sin commit al comenzar. No se han modificado lógica, pruebas, versiones, lockfiles, manifiesto piloto ni evidencias históricas.
+
+| Comprobación ejecutada | Resultado real |
+|---|---|
+| Discovery Python B09 | **PASS, 28/28**, Python 3.14.3. |
+| Paso Python de cuarentena extraído del YAML, con `PYTHONUTF8=1` como en el job | **PASS del caso negativo**: salida 2 y JSON `quarantined`. Una primera llamada local sin esa variable falló al decodificar la salida; no se atribuye ese fallo al validador editorial. |
+| YAML con SnakeYAML Engine ya instalado en Android Studio | Parseo **YAML 1.2 correcto**, claves duplicadas prohibidas; revisados los 9 pasos, triggers, permisos y acciones oficiales fijadas por SHA. No equivale al validador completo de GitHub Actions. |
+| `:desktop:test` y, por separado, ambos `assembleDebug`/`assembleDebugAndroidTest`, con `--rerun-tasks --offline --console=plain` y la caché existente | **BLOCKED antes de las tareas**: `Could not connect to the Gradle daemon`. No hay nuevo PASS de batería Gradle completa ni compilación Android. |
+| Script existente `.\evidencias\b11\verificar-jvm.ps1`, desde el prototipo | **PASS, 39/39**, recompilando fuentes: 28 B11 + 9 B10 + 2 AudioSignal. Comprobación auxiliar local; no ejecuta CoreTests ni sustituye los comandos del workflow. |
+| Diff, formato y enlaces locales nuevos | Sin errores de whitespace/enlaces; código, pruebas y evidencias previas intactos. |
+
+La ejecución hospedada no se ha lanzado desde esta sesión. El primer PR debe confirmar los puntos indicados arriba; la comprobación auxiliar local no se utiliza para aprobar ese check.
+
+## Protección de main (configuración manual pendiente)
+
+Nombre exacto del check que se debe exigir: **`Euskera CI`** (job `checks`, workflow `Integracion continua`).
+
+1. Subir los cambios y abrir un PR que incluya el workflow; revisar su primera ejecución y resolver cualquier fallo real antes de mergear.
+2. En GitHub: **Settings → Branches → Branch protection rules**, editar la regla de `main` o usar **Add classic branch protection rule** con patrón `main`.
+3. Activar **Require status checks to pass before merging**, buscar y seleccionar **Euskera CI**. Se recomienda **Require branches to be up to date before merging** para volver a validar la integración con la base actual.
+4. Guardar la regla, manteniendo las revisiones humanas/Copilot que correspondan. Si el check aún no aparece en el selector, esperar a que su primera ejecución se registre.
+
+[Guía oficial de protección de ramas](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule). Este cambio no modifica reglas remotas: el merge no queda bloqueado por este check hasta configurar esa exigencia.
