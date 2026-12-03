@@ -1,5 +1,5 @@
 # Registro de decisiones
-Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. D20 registra exclusivamente el contrato B09. La autorización de cada encargo conserva su alcance.
+Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. D20 registra el contrato B09, D21 el alcance mínimo B10 y D22 el evaluador técnico B11 con validación parcial. La autorización de cada encargo conserva su alcance.
 
 | ID | Decisión / estado | Alternativas consideradas | Motivo y consecuencia | Reabrir cuando |
 |---|---|---|---|---|
@@ -23,6 +23,24 @@ Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del es
 | D18 | Documentar versiones sin lockfile falso | Copiar latest y matrices no probadas | Compatibilidad documental no es compilación verificada. | Fase 0 fija artefactos y pruebas. |
 | D19 | B08.N completado: continuar con alcance reducido | Bloquear todo el núcleo; declarar PASS global | [Decisión y evidencia por área](DECISION_B08_N.md): base offline Windows viable; captura física y paridad/respaldo Android restringidos. IA no bloquea. Habilitó B09; su estado actual figura en D20. | Nueva evidencia específica del módulo o cambio de alcance; conservar B07.N cerrado. |
 | D20 | B09: contrato editorial 1.0.0 y gates de evidencia, completado | Confundir backup/manifiesto; confiar en aprobación declarada por el paquete; inventar revisión del piloto | [Esquema y referencia offline](CONTENT_MANIFEST.md), sin dependencias externas. IDs/versiones/hashes y evidencia por artefacto en registro local separado. Rechazo/cuarentena antes de estudio/distribución. Piloto propio borrador; aceptación positiva solo hipotética en tests. Igualdad estricta de versión prioriza control de permisos frente a extensibilidad. Siguiente B10 sin iniciar. | Evolución explícita de esquema/importador, nueva evidencia de permisos/revisión o necesidad de otros idiomas/perfiles; no aprobar contenido por el mero cierre B09. |
+
+## D21 · Persistencia mínima B10, validación parcial
+
+Se amplía el SQLite existente a esquema 2, sin dependencias nuevas. Puerto educativo independiente de UI y log append-only separado de los fixtures B07.N; eventos v1, proyección v1 y replay por `(logical_time,device_id,event_id)`. Se elige caché JSON reconstruible y replay completo por escritura frente a añadir de antemano tablas de contenido, scheduler o sincronización. Coste lineal, volumen de producto aún no medido.
+
+Migración aditiva v1→v2 sin convertir textos técnicos en evaluaciones; copia SQLite consistente previa y todos los pasos pendientes/marcadores en una transacción. Cuerpos inválidos/incompletos se preservan con incidencias; sobres inválidos fallan sin acuse. `accepted`/`rejected` exigen procedencia/referencia declaradas; hipótesis IA/ASR quedan `needs_review`. No se implementa ni valida el motor B11 ni autoridad editorial externa.
+
+Se conserva el ZIP v1 del spike solo donde representa todo su ámbito; con eventos B10 exportar ese ZIP se rechaza explícitamente y se ofrece el método de copia SQLite completa. Se pospone un nuevo formato portátil a B16 para evitar un respaldo silenciosamente incompleto. Medios externos no incluidos en la copia SQLite. [Contrato](DATA_MODEL.md), [evidencia y límites](B10_EVENTOS_MIGRACIONES.md): 9 pruebas B10 y 8 de regresión JVM PASS Windows, compilación Android PASS; no equivalen a ejecución B10 Android ni cierre R07/NF02/G7/G8.
+
+Reabrir al integrar el productor educativo, cambiar versiones de evento/proyección, medir volumen o implementar backup portátil/borrado/sync en sus tareas propias. Se preserva el alcance reducido B08.N y los derechos pendientes B09.
+
+## D22 · B11, comparación explícita y abstención
+
+Se implementa el núcleo tipado de evaluación separado de UI/persistencia/IA, con regla `declared-exact` 1.0.0. Alternativas descartadas: similitud textual, variantes generadas, orden único implícito, normalización general destructiva o usar el piloto como aprobado. Se comparan respuestas completas declaradas bajo restricciones ejecutables conocidas y contexto editorial fijo. Solo un conjunto cerrado revisado permite rechazo por no-match; en repertorio abierto se deja pendiente. Opciones textuales estrictas por defecto, opt-ins acotados/versionados; diacríticos conservados.
+
+La evidencia confiable separada enlaza admisión y revisión competente a la definición completa mediante fingerprint. No se implementa un registro falso ni un importador sustituto: B09 no tiene cuerpos ejecutables completos ni adaptador Kotlin. Esto bloquea la integración con contenido real, permite probar el mecanismo y conserva la cuarentena del piloto. El puente B10 reutiliza `evaluation_ref` como traza serializada versionada sin modificar eventos/esquema/proyección. Se preserva el original y no se reevalúa durante replay.
+
+[Pruebas, reglas, comandos y límites](B11_EVALUACION_DETERMINISTA.md): 28 B11 y 45 total JVM Windows PASS, Android compilado y ejecución NOT_RUN; B09 28 tests PASS y cuarentena esperada. Reabrir al definir cuerpos/importador, nuevas restricciones o normalizaciones, ampliar plataforma/runtime Unicode o disponer de revisión/admisión reales. No se cierran R03 de producto ni G7/G8 completos.
 
 Fuentes y fundamentos completos: [informe](../INFORME_VIABILIDAD.md) y [SOURCES](../SOURCES.md).
 

@@ -16,6 +16,44 @@ Desde la raíz: `python -m unittest discover -s contenido_b09 -v` o `python cont
 
 `python contenido_b09/validate_manifest.py contenido_b09/piloto` debe devolver salida **2**, `quarantined`: el piloto propio sigue siendo borrador sin derechos ni revisión competente resueltos. Eso es PASS del caso negativo esperado, no PASS editorial. No se prueba importación, persistencia, motor, curso, dispositivos ni gates G7/G8 completos en B09.
 
+## Comprobaciones B10 · 03/12/2026
+
+[Matriz, entorno, resultados y límites](B10_EVENTOS_MIGRACIONES.md); [evidencia de ejecución](../prototipo_b07n/evidencias/b10/COMPROBACIONES_B10.json). Comando existente Gradle desde `prototipo_b07n`: `.\gradlew.bat :desktop:test :androidApp:assembleDebug --offline --console=plain`. Se usaron JBR21 y la caché local previamente instalada, sin nuevas dependencias. El filtro `:desktop:test --tests eu.euskera.prototype.ProgressTests` permite seleccionar la batería nueva. Variables del proceso y rutas efectivamente utilizadas en el informe enlazado.
+
+### Persistencia e idempotencia
+
+PASS JVM Windows: reapertura, originales Unicode exactos, accepted/rejected/needs_review, repaso vinculado, copia SQLite consistente con WAL y recuperación aislada. Reintento idéntico y claves JSON reordenadas no duplican; UUID/cuerpo diferente falla sin modificar eventos/proyección. Triggers impiden editar/borrar el nuevo log. Un fallo SQL al guardar la proyección revierte también el nuevo evento.
+
+### Replay
+
+PASS JVM Windows: ocho órdenes de llegada con empates, eventos duplicados, entidades repetidas y versiones/tipos desconocidos producen el mismo estado. Vínculo a intento llegado después resuelto; referencia ausente conserva incidencia. Caché corrupta/ausente reconstruida desde eventos. Sin reloj, red, catálogo o algoritmo FSRS durante replay.
+
+### Migraciones y rollback
+
+PASS JVM Windows: fixture de DDL v1 congelado desde `47a3578`, con original descompuesto, feedback, historial, tombstone y metadatos de medio. Copia previa v1 comparada con el original; datos conservados en v2. Fallo antes del DDL v2, tras el DDL y tras escribir la versión: mismo esquema/datos/user_version previos; reintento posterior exitoso. BD futura rechazada sin modificación. El caso v0 heredado pasa en la regresión; su nombre histórico N02 no implica que la BD actual siga en v1.
+
+### Intentos incompletos y autoridad
+
+PASS JVM Windows: respuesta vacía, fecha de ocurrencia null, payload de tipos erróneos, duración negativa, resultado desconocido y evento futuro preservados sin inventar campos. Sobre inválido rechazado sin acuse/commit. IA/ASR no se convierten en accepted/rejected por sí solos. Las referencias de evaluación positivas son fixtures declarativos, no revisiones lingüísticas reales.
+
+### Límites de estas comprobaciones
+
+17/17 pruebas JVM (9 B10 + 8 regresión) y compilación Android PASS. Ejecución B10 en Moto/emulador, migración de datos personales, instalación del nuevo build, desconexión física, volumen y G7/G8 completos NOT_RUN. La regresión automatizada no reemplaza resultados físicos históricos B07.N. Se preservan sus JSON originales; la nueva evidencia se guarda separada. No se ejecutó lint ni se resolvió el FAIL de exportación Android API23–25 (B16/B25).
+
+## Comprobaciones B11 · 03/12/2026
+
+### Evaluación y conservación
+
+**PASS 28/28 B11 JVM Windows**, fixtures propios con evidencia hipotética solo en memoria: respuestas/variantes declaradas, huecos/órdenes completos, restricciones, Unicode, diacríticos, mayúsculas ASCII/puntuación/espacios según regla, negativos cercanos, datos/evidencia ausentes o caducados y tres resultados. Repetición 50 veces y locale turco sin cambios; conservación de original descompuesto, regla/versión y traza en SQLite B10, reapertura/duplicados/replay sin reevaluación. [Matriz y límites](B11_EVALUACION_DETERMINISTA.md), [JSON de ejecución](../prototipo_b07n/evidencias/b11/COMPROBACIONES_B11.json).
+
+### Regresión y piloto
+
+**PASS 45/45 JVM total** (28 B11 + 9 B10 + 8 regresión). Desde `prototipo_b07n`, con el entorno JBR21/caché indicado en el informe B11: `.\gradlew.bat :desktop:test :androidApp:assembleDebug --init-script evidencias/b11/regresion.init.gradle --offline --console=plain`. El init script conserva los JSON históricos B07.N y dirige nuevas salidas a `build/evidencias-b11-regresion`. Filtro ejecutado también: `:desktop:test --tests eu.euskera.prototype.EvaluationTests`. **PASS 28/28 Python B09** (`python -m unittest discover -s contenido_b09 -v`); CLI del piloto conserva `quarantined`, salida 2 esperada. No se convierte evidencia de test en aprobación real.
+
+### Compilación y ejecución por plataforma
+
+Compilación JVM Windows y Android debug **PASS**; ejecución JVM Windows **PASS**. Ejecución B11 Android/Moto/emulador **NOT_RUN**, sin extrapolar paridad de tablas NFC, instalación limpia o desconexión física. UI/accesibilidad educativas, G7/G8 completos y evaluación pedagógica sin acreditar. Sin importador/cuerpos B09 ejecutables ni revisión real: integración de contenido bloqueada, no simulada. No se ejecutó lint ni se resuelve su FAIL histórico API23–25. Entorno, comandos, incidencia del daemon y corrección del init script registrados en el informe.
+
 ## Diseño reproducible general
 Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
 

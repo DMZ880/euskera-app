@@ -20,7 +20,16 @@ Voz y texto pueden contener datos personales. No se usa voz para identificación
 | Resurrección de borrados | Tombstones y pruebas de restauración/sync | Copia antigua no restaura silenciosamente voz borrada. |
 | Servicio público involuntario | No port forwarding automático, no bind 0.0.0.0 por defecto | Inspeccionar puertos durante pruebas. |
 
+## Persistencia B10
+
+Los eventos educativos guardan respuestas originales y referencias de evaluación en la BD local del mismo perfil técnico. No se añaden audio, inferencia, telemetría ni transmisiones. Errores e incidencias usan códigos sin incluir respuestas en mensajes de diagnóstico. Los tests usan textos sintéticos propios y directorios temporales; no abren datos personales de la aplicación.
+
+Las copias previas a migración y `Store.backupDatabase` contienen el historial textual completo sin cifrar. Se crean localmente, sin claves ni archivos externos de medios, y no deben publicarse. El ZIP técnico v1 rechaza exportar si hay eventos B10 que no puede representar. Restauración portátil/cifrado y política de eliminación de copias siguen pendientes de B16 y del flujo de producto. B10 no expone una UI nueva ni borrado de eventos educativos: los triggers append-only protegen integridad, no sustituyen control de acceso o una política de retención. El borrado técnico B07.N sigue limitado a sus tablas; no se afirma borrado de producto, forense ni de copias externas.
+
+IA y ASR no acreditan evaluaciones por sí solos. Origen y referencia declarados se conservan; autoridad IA/ASR o entradas incompletas producen `needs_review`. El repositorio es un puerto interno confiable, sin verificación de identidad del revisor, licencias o autoridad de un emisor externo; no es una API de importación pública. [Reglas y límites B10](DATA_MODEL.md#entradas-y-autoridad-de-evaluación).
+
 ## Grabación y retención
+
 Al pedir micro explicar finalidad. Indicador mientras capture; detener al cancelar, cerrar o quedar en segundo plano salvo modo explícitamente diseñado. Buffer temporal con borrado al terminar; no prometer borrado forense del dispositivo. Guardado voluntario con fecha y opción de eliminar; configuración propuesta de limpieza 30 días para grabaciones no marcadas «conservar». Cambiar política debe avisar antes.
 
 Datos de evaluación y corpus experimental requieren consentimiento de participantes y permiso de uso concreto. Separar identidad de ID de hablante; no publicar grabaciones de voluntarios por haberlas recibido. Evitar recoger menores en esta fase personal.

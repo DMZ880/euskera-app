@@ -51,13 +51,15 @@ Gamificación, sinonimia amplia, sincronización remota fuera de LAN, variantes 
 | Requisito | Evidencia aceptada del spike | Límite / trabajo posterior |
 |---|---|---|
 | R01 / NF08 / NF10 | N01 Windows y compilación Android PASS; Kotlin/Compose y SQLite fijados. | Paridad/ciclos Moto y Windows limpio no acreditados; B25 conserva su gate. |
-| R07 / NF02 | N02 migración/transacciones y N05 12 escenarios Windows PASS; sin pérdida/duplicados en batería. | B10/B16 amplían a producto; exportación Android API23–25 restringida por FAIL NewApi, resto de N05 Android NOT_RUN. |
+| R07 / NF02 | N02/N05 Windows del spike PASS. B10: 9 pruebas nuevas + regresión JVM PASS, copia SQLite, replay y migración v1→v2 con rollback en fixtures Windows; compilación Android PASS. | Requisitos completos abiertos: ejecución B10 Android y datos reales sin acreditar; formato portátil/medios B16 pendiente. Exportación Android API23–25 restringida por FAIL NewApi, resto de N05 Android NOT_RUN. [Evidencia B10](B10_EVENTOS_MIGRACIONES.md). |
 | R03, conservación de texto | N03 Windows 24/24 y claves NFC separadas PASS. | No valida variantes lingüísticas ni cierra B11; batería Android no acreditada. |
 | R04 / NF03 / NF10 | Fixtures y regresión de audio/permisos 0.1.1 automatizados PASS. | Audio/permisos físicos NOT_RUN en alcance señalado, UI solo 1× FAIL; B13/B25 antes de aceptación completa. |
 | R09 | Continuidad del núcleo decidida sin depender de IA. | Diseño/base puede continuar; no es prueba de todo el flujo educativo offline. |
 | R02 / R08 | B09 listo por B08.N favorable. | Manifiesto/contenido/revisión/derechos no implementados ni aprobados por B08.N. |
 
 ## Política de aceptación
+
+R03/NF08 en B11: [motor técnico determinista y límites](B11_EVALUACION_DETERMINISTA.md), con huecos, ordenación y traducción, soluciones/variantes explícitas, restricciones y evidencia de revisión vinculada; `needs_review` ante insuficiencia y no-match abierto. Original y regla/versiones se conservan mediante el contrato B10. 28/28 pruebas B11 JVM Windows y 45/45 total PASS; Android compilado, ejecución NOT_RUN. Sin nueva dependencia IA/red ni aprobación lingüística: faltan importador/cuerpos ejecutables B09 y revisión/admisión real del piloto. R03 de producto y G7/G8 completos no se cierran con fixtures.
 
 La trazabilidad B09 se concreta en [manifiesto 1.0.0, validación y límites](CONTENT_MANIFEST.md): R08 como contrato por artefacto con procedencia, derechos/acciones, revisión y evidencia separada; R02/R03 trazan objetivos, soluciones, variantes y rúbricas; NF02/NF08 aportan versiones, hashes, integridad y compatibilidad estricta. [Pruebas del contrato](../contenido_b09/COMPROBACIONES_B09.json) PASS, sin cerrar esos requisitos de producto completos. El piloto propio está en cuarentena por evidencia pendiente: no se ha aprobado contenido, unidad A1, evaluación, importador ni persistencia. Siguiente punto B10.
 Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devolver accepted/rejected/needs_review. El tiempo de respuesta no penaliza por sí solo: puede reflejar accesibilidad, interrupción o micrófono. R16/R19 no son bloqueos para liberar el MVP honesto. Ver [TESTING](TESTING.md) y [DECISIONS](DECISIONS.md).

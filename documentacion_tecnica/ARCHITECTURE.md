@@ -1,5 +1,19 @@
 # Arquitectura propuesta
-**Decisión provisional: escenario C.** El diseño se valida en fase 0 y se detalla sin generar código. Fuentes: [S33–S44](../SOURCES.md).
+**Decisión: escenario C en el alcance reducido B08.N.** El diseño general conserva componentes futuros; B07.N y el subconjunto B10 indicado abajo sí tienen código. Fuentes iniciales: [S33–S44](../SOURCES.md).
+
+## Persistencia educativa B10 implementada
+
+`ProgressRepository` recibe eventos del dominio; `SqliteProgressRepository` usa el `Store` SQLite existente y no depende de Compose, servicios IA ni red. `LearningReplay` es una función pura de eventos: no consulta hora actual, contenido disponible ni inferencia. Las referencias de ejercicios/tarjetas son históricas, no una importación de contenido ni aprobación del piloto B09. [Contrato, esquema e incidencias](DATA_MODEL.md#subconjunto-persistido-b10--esquema-sqlite-2).
+
+Append, verificación de duplicados y escritura de proyección se confirman juntos mediante `BEGIN IMMEDIATE`, con WAL y `synchronous=FULL`. Triggers impiden actualizar/borrar filas del nuevo log desde las operaciones SQL normales. La proyección se compara con el replay al leer; `rebuild()` permite reparar una caché ausente o modificada. El replay completo en cada escritura es deliberadamente sencillo y tiene coste lineal en el historial; aún no hay compactación, snapshots incrementales ni mediciones de volumen de producto. Las operaciones del adaptador comparten el bloqueo de transacciones de `Store`; no deben anidarse dentro de otra transacción del llamante.
+
+Las tablas técnicas v1 y la UI B07.N se conservan separadas de este puerto. No hay pantalla que registre intentos educativos ni tarjeta de producto en B10. Migración aditiva a v2 con copia previa y rollback de todos los pasos pendientes. Copia SQLite completa disponible; ZIP v1 bloqueado si omitiría eventos B10. Ningún transporte, servidor, importador de paquetes, scheduler FSRS o tutor se añade. El funcionamiento local no necesita conexión; la prueba con desconexión física y la ejecución del nuevo repositorio en Moto siguen pendientes.
+
+## Evaluación determinista B11 implementada
+
+`evaluation/DeterministicEvaluator.kt` es dominio puro compartido JVM/Android, con definición tipada, respuesta original y evidencia confiable separada. No depende de Compose, Store, red, reloj o inferencia. Solo compara respuestas declaradas y restricciones ejecutables conocidas; preserva incertidumbre con `needs_review`. `EvaluationAttemptPayload.kt` conecta su resultado/traza con el evento B10 v1 sin cambiar almacenamiento ni replay. [Contrato y reglas 1.0.0, pruebas y límites](B11_EVALUACION_DETERMINISTA.md).
+
+Faltan importador/ContentRepository Kotlin, cuerpos B09 ejecutables completos y revisión/admisión real del piloto: no se simulan. Se prueba el núcleo con fixtures propios y evidencia hipotética en memoria, sin catálogo ni lección. 28 pruebas B11 y regresión JVM Windows PASS; Android compilado, ejecución NOT_RUN. Esta frontera mantiene separados el gate editorial y el mecanismo de comparación; un paquete no puede aprobarse mediante declaraciones que el futuro adaptador copie como confiables.
 
 ## A. Todo local por dispositivo
 ```mermaid

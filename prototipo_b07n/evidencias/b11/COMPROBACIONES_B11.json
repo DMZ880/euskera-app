@@ -1,0 +1,207 @@
+{
+  "milestone": "B11",
+  "editorial_date": "2026-12-03",
+  "timezone": "Europe/Madrid",
+  "recorded_at_utc": "2026-12-03T12:03:48.468902+00:00",
+  "branch": "p1/b11-evaluacion-determinista",
+  "base_commit": "bd448e04ebc8bb46c6b898454d44e4a9d2d7fad5",
+  "origin_main_observed": "bc6c766ebc585cfa7385e371814dce2ccc0c8016",
+  "engine": {
+    "id": "deterministic-evaluator",
+    "version": "1.0.0",
+    "rule_id": "declared-exact",
+    "rule_version": "1.0.0"
+  },
+  "result": "PASS_IN_TECHNICAL_SCOPE",
+  "runtime": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.3",
+    "java": "openjdk version \"21.0.8\" 2025-07-15\nOpenJDK Runtime Environment (build 21.0.8+-14196175-b1038.72)\nOpenJDK 64-Bit Server VM (build 21.0.8+-14196175-b1038.72, mixed mode)",
+    "gradle_cache": "C:/Users/USUARIO/Documents/Euskera/prototipo_b07n/.tools/gradle-home",
+    "new_dependencies": false,
+    "dependency_resolution": "--offline"
+  },
+  "jvm_windows": {
+    "compilation": "PASS",
+    "execution": "PASS",
+    "tests": 45,
+    "b11_tests": 28,
+    "regression_tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "class": "eu.euskera.prototype.AudioSignalTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          "signedPcmAndWavRoundTrip",
+          "silenceLowLevelAndPartialBuffers"
+        ]
+      },
+      {
+        "class": "eu.euskera.prototype.CoreTests",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          "N04_wavFixturesAndIdleCancellationOnly",
+          "N03_twentyFourUnicodeStringsRoundTrip",
+          "N01_threeIndependentProcessCycles",
+          "N02_eventsDuplicatesInvalidsAndCrashRecovery",
+          "N02_migrationV0ToV1PreservesOriginals",
+          "N05_twelveBackupScenarios"
+        ]
+      },
+      {
+        "class": "eu.euskera.prototype.EvaluationTests",
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          "malformedUtf16AndOversizedInputsArePreservedPending",
+          "unknownRuleIdOrVersionDoesNotFallBack",
+          "destructivePolicyCannotAcceptAnEmptyNormalizedAnswer",
+          "noApplicableSolutionIsUndecidableEvenWithMatchingVariant",
+          "missingSolutionsOrVariantsNeverCreateAnAnswer",
+          "asrAiAndUnknownOriginsRequireHumanConfirmation",
+          "nearMissesAreNeverAcceptedBySimilarity",
+          "spacesTabsNewlinesAndInvisibleCharactersArePreserved",
+          "invalidShapesReferencesAndAnswerDataNeedReview",
+          "punctuationIsOnlyIgnoredByExactAsciiWhitelist",
+          "approvalIsBoundToAllBytesContextConstraintsRulesAndVersions",
+          "missingCompetenceAdmissionOrReviewEvidenceAlwaysLeavesPending",
+          "escapedJsonStringsAreDecodedWithoutLosingOriginalRepresentation",
+          "asciiCaseFoldingRequiresOptInAndNeverFoldsOtherScripts",
+          "orderingAcceptsExplicitPermutationsWithoutSortingOrDroppingTokens",
+          "gapPositionsCardinalityAndWholeDeclaredVariantsAreRespected",
+          "constraintsUseReviewedContextAndCannotBeInferredFromStudentText",
+          "nullEmptyAndIncompleteResponsesRemainPendingWithExactOriginals",
+          "normalizationAppliesPerGapNeverAcrossSlotBoundaries",
+          "repetitionAndLocaleChangesKeepResultAndTraceIdentical",
+          "b10BridgePersistsOriginalOutcomeRuleVersionAndReplayWithoutReevaluation",
+          "malformedJsonWrongTypesAndDeepInputsNeverBecomeGrades",
+          "unicodeExactAndNfcAreSeparateExplicitRules",
+          "mapInsertionOrderDoesNotChangeFingerprintOrTrace",
+          "translationsMatchOnlyDeclaredSolutionsAndVariants",
+          "resultTraceIsAnImmutableSnapshotOfMutableCallerCollections",
+          "openTranslationListsLeaveNonMatchesPending",
+          "repeatedWordsUseDistinctOccurrenceIds"
+        ]
+      },
+      {
+        "class": "eu.euskera.prototype.ProgressTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          "migrationFailuresPreservePreviousVersionSchemaAndData",
+          "incompleteInvalidAndUnknownInputsRemainRecoverable",
+          "deterministicReplayAcrossArrivalOrdersTiesAndMissingLinks",
+          "retriesCanonicalKeysAndConflictingIds",
+          "migrationFromFrozenV1PreservesHistoryAndVerifiedBackup",
+          "hypothesesNeverBecomeConfirmedGrades",
+          "persistenceReopenAndCompleteSqliteBackup",
+          "futureDatabaseVersionIsRejectedWithoutMutation",
+          "projectionWriteFailureRollsBackEventAndCacheCanBeRebuilt"
+        ]
+      }
+    ]
+  },
+  "android": {
+    "compilation": "PASS :androidApp:assembleDebug",
+    "execution": "NOT_RUN",
+    "installed": false
+  },
+  "b09_regression": {
+    "command": "python -m unittest discover -s contenido_b09 -v",
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "result": "PASS"
+  },
+  "pilot": {
+    "command": "python contenido_b09/validate_manifest.py contenido_b09/piloto",
+    "exit_code": 2,
+    "status": "quarantined",
+    "approved": false,
+    "reasons": [
+      "DRAFT: el paquete sigue siendo borrador",
+      "LEVEL: falta validar la asignaci�n de nivel y objetivos",
+      "PROVENANCE euskera.demo.unit.saludo: evidencia de generaci�n incompleta",
+      "RIGHTS euskera.demo.unit.saludo: licencia/permiso no demostrado en registro local",
+      "ACTION euskera.demo.unit.saludo: consult no autorizado",
+      "REVIEW euskera.demo.unit.saludo: falta revisi�n competente documentada",
+      "PROVENANCE euskera.demo.exercise.saludo: evidencia de generaci�n incompleta",
+      "RIGHTS euskera.demo.exercise.saludo: licencia/permiso no demostrado en registro local",
+      "ACTION euskera.demo.exercise.saludo: consult no autorizado",
+      "REVIEW euskera.demo.exercise.saludo: falta revisi�n competente documentada",
+      "PROVENANCE euskera.demo.solution.saludo: evidencia de generaci�n incompleta",
+      "RIGHTS euskera.demo.solution.saludo: licencia/permiso no demostrado en registro local",
+      "ACTION euskera.demo.solution.saludo: consult no autorizado",
+      "REVIEW euskera.demo.solution.saludo: falta revisi�n competente documentada",
+      "PROVENANCE euskera.demo.variant.saludo: evidencia de generaci�n incompleta",
+      "RIGHTS euskera.demo.variant.saludo: licencia/permiso no demostrado en registro local",
+      "ACTION euskera.demo.variant.saludo: consult no autorizado",
+      "REVIEW euskera.demo.variant.saludo: falta revisi�n competente documentada",
+      "PROVENANCE euskera.demo.rubric.saludo: evidencia de generaci�n incompleta",
+      "RIGHTS euskera.demo.rubric.saludo: licencia/permiso no demostrado en registro local",
+      "ACTION euskera.demo.rubric.saludo: consult no autorizado",
+      "REVIEW euskera.demo.rubric.saludo: falta revisi�n competente documentada"
+    ]
+  },
+  "commands": [
+    ".\\gradlew.bat :desktop:test --tests eu.euskera.prototype.EvaluationTests :androidApp:assembleDebug --offline --console=plain",
+    ".\\gradlew.bat :desktop:test :androidApp:assembleDebug --init-script evidencias/b11/regresion.init.gradle --offline --console=plain"
+  ],
+  "observed_issues": [
+    "Sandbox could not connect to local Gradle daemon; rerun outside that restriction, still offline.",
+    "Initial regression init script failed before tests: Gradle.project() unavailable; fixed to rootProject.project().",
+    "Initial data-class copy visibility warning fixed with @ConsistentCopyVisibility; final compilation passed."
+  ],
+  "files_sha256": {
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt": "7ada424462ab51c91e0e79e83293b9c98d31722c020d132dba6dcfe74b3150c7",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EvaluationAttemptPayload.kt": "699b60102621969874d85f292ad233564cb50ddb16bf2625cf30c34727080a88",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationFixtures.kt": "9c65fc1cfeffd8ee7f78e6d6f93ee47ec92091c42df071884a4026fc35292b95",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationTests.kt": "5939a2f1643da65472fec0e3a66b8327ed4ca4d6938cdf4a032cb70d77f76356",
+    "prototipo_b07n/evidencias/b11/regresion.init.gradle": "cdd36855c51b67043cf50d343815f911a1ee0b8aaeba2d4582d8d8efa38943ee",
+    "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk": "151328a3544cddd2ba27143b3e507da0d6d226e6957c5fb3cb751ddbe672badc"
+  },
+  "limits": [
+    "Fixtures and review/admission snapshots are technical and hypothetical, not linguistic approval.",
+    "No Kotlin content importer/repository or complete executable B09 body contract; real-content integration blocked, not simulated.",
+    "Pilot rights/admission and competent review remain pending; pilot stays quarantined.",
+    "Android engine execution and NFC runtime parity NOT_RUN; Windows installer not regenerated.",
+    "No physical disconnection, pedagogical use, new UI/accessibility, lint, FSRS, adaptation, AI tutor or later backlog scope.",
+    "No complete R03/R07/NF02/G7/G8 acceptance; no merge/commit/push."
+  ],
+  "repository_checks": {
+    "diff_check": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'documentacion_tecnica/ARCHITECTURE.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'documentacion_tecnica/CONTENT_MANIFEST.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'documentacion_tecnica/DATA_MODEL.md', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'documentacion_tecnica/PEDAGOGY.md', LF will be replaced by CRLF the next time Git touches it"
+    },
+    "historical_content_evidence_unchanged": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "dependencies_unchanged": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docs": {
+      "markdown_files": 13,
+      "local_links_and_anchors": 146,
+      "missing": []
+    }
+  }
+}

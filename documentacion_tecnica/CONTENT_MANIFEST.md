@@ -108,6 +108,10 @@ Los motivos incluyen códigos/rutas comprensibles y no imprimen el cuerpo educat
 
 ## Inmutabilidad y evolución
 
+### Frontera posterior B11
+
+[B11](B11_EVALUACION_DETERMINISTA.md) implementa un contrato **tipado de dominio** 1.0.0 para huecos, ordenación y traducción, con restricciones ejecutables conocidas y evidencia vinculada a toda la definición. No modifica este manifiesto 1.0.0 ni convierte los cuerpos ilustrativos del piloto en ejercicios ejecutables. Falta adaptador/importador Kotlin y sintaxis editorial completa de cuerpos; no se recrean ni simulan. La evidencia de B09 deberá comprobarse realmente antes de producir una instantánea confiable B11. El piloto conserva sus bytes, metadatos y cuarentena; los dictámenes hipotéticos B11 existen solo en tests en memoria. Una coincidencia de cadenas no sustituye permisos ni revisión competente.
+
 - Cambiar bytes implica nueva versión de artefacto y nuevo hash; actualizar referencias y versión del paquete. Conservar IDs solo si sigue siendo la misma entidad editorial. Una variante nueva puede tener otro ID. No sobrescribir una versión liberada ni reasignar su ID a otro ejercicio.
 - Cambiar objetivo, nivel, variedad, audiencia, vínculos de soluciones/variantes o rúbricas exige nueva revisión vinculada al contexto. Los registros de revisión incluyen ese contexto para evitar reutilización indebida. Un cambio de permiso exige nueva comprobación de evidencia; no se infiere de la revisión lingüística.
 - Versionar el esquema aparte del paquete: parche para aclaraciones/correcciones compatibles; menor para ampliaciones aditivas optativas con lectores actualizados; mayor para cambios de significado, campos obligatorios nuevos o retirada de campos/valores. Publicar esquema y matriz de compatibilidad por versión, con pruebas válidas/negativas y documentación de migración.

@@ -1,0 +1,144 @@
+{
+  "objective": "B10",
+  "collected_at_utc": "2026-12-03T11:38:47.542701+00:00",
+  "branch": "p1/b10-eventos-migraciones",
+  "base_commit": "47a3578",
+  "scope": "JVM Windows with synthetic fixtures; Android build only",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "command": ".\\gradlew.bat :desktop:test :androidApp:assembleDebug --offline --console=plain",
+  "build_status": "PASS",
+  "jvm_test_total": 17,
+  "reports": [
+    {
+      "suite": "eu.euskera.prototype.AudioSignalTests",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "signedPcmAndWavRoundTrip",
+          "status": "PASS"
+        },
+        {
+          "name": "silenceLowLevelAndPartialBuffers",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "eu.euskera.prototype.CoreTests",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "N04_wavFixturesAndIdleCancellationOnly",
+          "status": "PASS"
+        },
+        {
+          "name": "N03_twentyFourUnicodeStringsRoundTrip",
+          "status": "PASS"
+        },
+        {
+          "name": "N01_threeIndependentProcessCycles",
+          "status": "PASS"
+        },
+        {
+          "name": "N02_eventsDuplicatesInvalidsAndCrashRecovery",
+          "status": "PASS"
+        },
+        {
+          "name": "N02_migrationV0ToV1PreservesOriginals",
+          "status": "PASS"
+        },
+        {
+          "name": "N05_twelveBackupScenarios",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "suite": "eu.euskera.prototype.ProgressTests",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "migrationFailuresPreservePreviousVersionSchemaAndData",
+          "status": "PASS"
+        },
+        {
+          "name": "incompleteInvalidAndUnknownInputsRemainRecoverable",
+          "status": "PASS"
+        },
+        {
+          "name": "deterministicReplayAcrossArrivalOrdersTiesAndMissingLinks",
+          "status": "PASS"
+        },
+        {
+          "name": "retriesCanonicalKeysAndConflictingIds",
+          "status": "PASS"
+        },
+        {
+          "name": "migrationFromFrozenV1PreservesHistoryAndVerifiedBackup",
+          "status": "PASS"
+        },
+        {
+          "name": "hypothesesNeverBecomeConfirmedGrades",
+          "status": "PASS"
+        },
+        {
+          "name": "persistenceReopenAndCompleteSqliteBackup",
+          "status": "PASS"
+        },
+        {
+          "name": "futureDatabaseVersionIsRejectedWithoutMutation",
+          "status": "PASS"
+        },
+        {
+          "name": "projectionWriteFailureRollsBackEventAndCacheCanBeRebuilt",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "android": {
+    "assembleDebug": "PASS",
+    "execution": "NOT_RUN",
+    "apk_bytes": 16874798,
+    "apk_sha256": "eece87340def596bfaabff5f62ae903d039a6fae4fa26bd3d6aa071f8dcb749b"
+  },
+  "sources": {
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "42eb382e9c2c243073d8bb7a64265b75672944ec14d843098bbd846ae3f54017",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt": "70f0b17c5251a6d04f8cd0dabba38c9c667af0d3a4dbf362b0e52d07192c1ba9",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt": "2c3e8a4be99c9263883b68d20d6c45e9da9afc3dfef7764abaa1b58f63bcc200",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt": "500a872d052f617f91db2c0af128b110e37655f0685549d6c51b4b09c07051dc",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "48853a87c51058fa0e64c57d8e44349508263e208fde10d2d2cedf8b7fdfb4b4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": "5401fd1a146a9628c61ceb3312f2523d82c4c2b3023aa3252dea74eac5e278fe",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt": "8f93d4f412ea3b9f90d62200cef3377a3ccd050b37bdf96702dbd3d274dbffdd",
+    "prototipo_b07n/desktop/src/test/resources/schema_v1.sql": "e20d742c05253fd9448512cfbe47f6f938c9c5f51a2bcd348d45901b776d8a4c"
+  },
+  "limitations": [
+    "No Moto/emulator execution of B10",
+    "No personal database migration",
+    "No physical network disconnection or power cut in B10",
+    "No portable product backup or external media backup",
+    "No full G7/G8 or R07/NF02 acceptance"
+  ],
+  "initial_checks": [
+    {
+      "status": "BLOCKED",
+      "reason": "Sandbox prevented local Gradle daemon connection; rerun outside sandbox offline"
+    },
+    {
+      "status": "FAIL",
+      "tests": 9,
+      "failed": 3,
+      "reason": "Fixture loader split SQL on semicolon inside prompt; corrected before successful full run"
+    }
+  ],
+  "final_verification": "Full JVM suite and Android assembleDebug passed after configuring WAL before schema migration"
+}
