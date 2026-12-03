@@ -1,0 +1,135 @@
+{
+  "milestone": "B11",
+  "recorded_at_utc": "2026-12-03T12:19:03.511252+00:00",
+  "timezone": "Europe/Madrid",
+  "branch": "p1/b11-evaluacion-determinista",
+  "existing_implementation_commit": "e57998bc4235a5c1df950d68ab01f21ffa6e75da",
+  "initial_worktree_clean": true,
+  "branch_already_existed": true,
+  "engine_code_changed": false,
+  "result": "PASS_DOMAIN_JVM_WITH_BUILD_LIMITS",
+  "commands": [
+    {
+      "cwd": "prototipo_b07n",
+      "command": ".\\gradlew.bat :desktop:test :androidApp:assembleDebug --init-script evidencias/b11/regresion.init.gradle --offline --console=plain",
+      "exit_code": 1,
+      "result": "BLOCKED",
+      "reason": "Could not connect to the Gradle daemon; failed before build tasks."
+    },
+    {
+      "cwd": "prototipo_b07n",
+      "command": ".\\gradlew.bat :desktop:test :androidApp:assembleDebug --init-script evidencias/b11/regresion.init.gradle --offline --console=plain --no-daemon -Dorg.gradle.jvmargs= -Dorg.gradle.internal.instrumentation.agent=false",
+      "exit_code": 1,
+      "result": "BLOCKED",
+      "reason": "Single-use daemon still required; same connection error before tasks."
+    },
+    {
+      "cwd": "prototipo_b07n",
+      "command": ".\\evidencias\\b11\\verificar-jvm.ps1",
+      "exit_code": 0,
+      "result": "PASS",
+      "stdout_summary": "OK (39 tests)"
+    },
+    {
+      "cwd": ".",
+      "command": "python -m unittest discover -s contenido_b09 -v",
+      "exit_code": 0,
+      "result": "PASS",
+      "tests": 28
+    },
+    {
+      "cwd": ".",
+      "command": "python contenido_b09/validate_manifest.py contenido_b09/piloto",
+      "exit_code": 2,
+      "result": "EXPECTED_QUARANTINE",
+      "status": "quarantined",
+      "exit_code_checked_separately": true
+    }
+  ],
+  "jvm_windows": {
+    "compilation": "PASS_SUBSET_FROM_SOURCE",
+    "compiler": "Kotlin 2.5.0",
+    "java_home": "C:/Program Files/Android/Android Studio/jbr",
+    "execution": "PASS",
+    "tests": 39,
+    "b11_tests": 28,
+    "b10_tests": 9,
+    "audio_signal_tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "compiled_sources": [
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EvaluationAttemptPayload.kt",
+      "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt",
+      "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationFixtures.kt",
+      "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationTests.kt",
+      "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt",
+      "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSignalTests.kt"
+    ],
+    "uses_precompiled_application_classes": false,
+    "core_tests_rerun": false,
+    "compose_or_installer_compiled": false
+  },
+  "android": {
+    "new_compilation": "BLOCKED_GRADLE_DAEMON",
+    "execution": "NOT_RUN",
+    "historical_compilation": "PASS_IN_ORIGINAL_EVIDENCE"
+  },
+  "initial_direct_runner_issue": {
+    "compilation": "PASS",
+    "tests_run": 39,
+    "failures": 3,
+    "reason": "B10 schema fixture path resolved from prototipo_b07n instead of desktop.",
+    "fix": "Push-Location desktop for JUnit and Pop-Location in finally; fixture and test logic unchanged.",
+    "final_execution": "PASS_39_OF_39"
+  },
+  "limits": [
+    "No new dependency, installation, network service or simulated content importer.",
+    "Real content blocked by missing Kotlin importer/ContentRepository, executable B09 bodies and real competent review/admission.",
+    "Pilot remains quarantined; no linguistic approval.",
+    "Full 45-test Gradle result and Android compilation remain historical; not claimed for this run.",
+    "No Android execution, physical offline test, educational UI, FSRS, adaptation, AI tutor, merge, new commit or push."
+  ],
+  "historical_evidence": "COMPROBACIONES_B11.json",
+  "files_sha256": {
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt": "70f0b17c5251a6d04f8cd0dabba38c9c667af0d3a4dbf362b0e52d07192c1ba9",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt": "2c3e8a4be99c9263883b68d20d6c45e9da9afc3dfef7764abaa1b58f63bcc200",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": "5401fd1a146a9628c61ceb3312f2523d82c4c2b3023aa3252dea74eac5e278fe",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt": "500a872d052f617f91db2c0af128b110e37655f0685549d6c51b4b09c07051dc",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "48853a87c51058fa0e64c57d8e44349508263e208fde10d2d2cedf8b7fdfb4b4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EvaluationAttemptPayload.kt": "699b60102621969874d85f292ad233564cb50ddb16bf2625cf30c34727080a88",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt": "7ada424462ab51c91e0e79e83293b9c98d31722c020d132dba6dcfe74b3150c7",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationFixtures.kt": "9c65fc1cfeffd8ee7f78e6d6f93ee47ec92091c42df071884a4026fc35292b95",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationTests.kt": "5939a2f1643da65472fec0e3a66b8327ed4ca4d6938cdf4a032cb70d77f76356",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt": "8f93d4f412ea3b9f90d62200cef3377a3ccd050b37bdf96702dbd3d274dbffdd",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSignalTests.kt": "20b010054bc607f9b32b4633193ff64b1c76173c9a4358dde84b0a161a41e506",
+    "prototipo_b07n/desktop/src/test/resources/schema_v1.sql": "e20d742c05253fd9448512cfbe47f6f938c9c5f51a2bcd348d45901b776d8a4c",
+    "prototipo_b07n/evidencias/b11/verificar-jvm.ps1": "4e20df6394cd355ab5a58dd47bc1b8327f1f23d912e9ff0d47e2b0b612be7dac"
+  },
+  "repository_checks": {
+    "diff_check": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'documentacion_tecnica/B11_EVALUACION_DETERMINISTA.md', LF will be replaced by CRLF the next time Git touches it"
+    },
+    "historical_evidence_and_content_unchanged": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "implementation_and_dependencies_unchanged": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "local_document_links": {
+      "checked": 43,
+      "missing": []
+    }
+  }
+}
