@@ -34,3 +34,9 @@ No se considera resuelto un riesgo por escribir su mitigación. Estado inicial d
 
 B08.N permite continuar con alcance reducido; ningún riesgo residual implica repetir el hito B07.N entero.
 
+## Seguimiento B09 · 03/12/2026
+
+- K03/K07: [contrato y pruebas](CONTENT_MANIFEST.md) especifican evidencia de permisos y revisión por artefacto en registro confiable externo al paquete. Declaraciones del remitente sin evidencia no bastan. El piloto queda en cuarentena: no se resuelven titularidad/licencia ni revisión competente por generar un manifiesto.
+- K20: audiencia `reserved_assessment` separada de práctica y de indexación/entrenamiento; el gate se prueba en la referencia. El aislamiento real de bancos y RAG requerirá implementación y pruebas futuras.
+- Integridad: hashes/rutas/versiones/referencias se comprueban en directorio local, sin afirmar extracción ZIP segura, autenticidad del remitente ni registro de confianza protegido. Estos riesgos siguen abiertos para la futura integración. B10 es el siguiente punto, no iniciado en B09.
+

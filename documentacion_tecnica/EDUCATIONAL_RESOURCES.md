@@ -51,3 +51,9 @@ Primero resolver origen/derechos; después catalogar. Contenido autorizado: extr
 
 Paquetes distribuibles solo con licencia clara y autoría propia o compatible. Paquetes privados no se exportan junto a contenido público. Todo recurso tiene allowed_actions: consult, index_private, adapt_private, redistribute, train; desconocido implica deshabilitado. Son permisos registrados, no una forma de concedérselos al usuario.
 
+## Contrato editorial B09 · 03/12/2026
+
+[Manifiesto 1.0.0](CONTENT_MANIFEST.md) concreta procedencia, titular/autoría, permiso/acciones y revisión por artefacto, sin herencia automática de licencia. La evidencia se comprueba mediante registro local confiable fuera del paquete. Sin permiso demostrado para la acción o sin revisión competente, rechazar o mantener en cuarentena antes de incorporar al catálogo de estudio o distribuir. «Uso educativo» no autoriza redistribución.
+
+El [piloto B09](../contenido_b09/piloto/manifest.json) contiene cinco textos nuevos de demostración generados en este encargo, sin PDF, audios ni otros recursos del usuario o externos. Derechos/titularidad y revisión lingüística están explícitamente pendientes; no se le aplica una licencia ni se le atribuye un revisor inventado. [Origen y evidencia faltante](../contenido_b09/ORIGEN_PILOTO.md). No es una unidad A1 de producción ni cambia los permisos del inventario anterior.
+

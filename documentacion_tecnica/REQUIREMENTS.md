@@ -58,5 +58,7 @@ Gamificación, sinonimia amplia, sincronización remota fuera de LAN, variantes 
 | R02 / R08 | B09 listo por B08.N favorable. | Manifiesto/contenido/revisión/derechos no implementados ni aprobados por B08.N. |
 
 ## Política de aceptación
+
+La trazabilidad B09 se concreta en [manifiesto 1.0.0, validación y límites](CONTENT_MANIFEST.md): R08 como contrato por artefacto con procedencia, derechos/acciones, revisión y evidencia separada; R02/R03 trazan objetivos, soluciones, variantes y rúbricas; NF02/NF08 aportan versiones, hashes, integridad y compatibilidad estricta. [Pruebas del contrato](../contenido_b09/COMPROBACIONES_B09.json) PASS, sin cerrar esos requisitos de producto completos. El piloto propio está en cuarentena por evidencia pendiente: no se ha aprobado contenido, unidad A1, evaluación, importador ni persistencia. Siguiente punto B10.
 Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devolver accepted/rejected/needs_review. El tiempo de respuesta no penaliza por sí solo: puede reflejar accesibilidad, interrupción o micrófono. R16/R19 no son bloqueos para liberar el MVP honesto. Ver [TESTING](TESTING.md) y [DECISIONS](DECISIONS.md).
 

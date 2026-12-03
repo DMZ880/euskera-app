@@ -1,5 +1,5 @@
 # Euskera: documentación para desarrollo posterior
-Actualizado: 03/12/2026. **B07.N cerrado y mergeado; B08.N completado: continuar con alcance reducido.** Hay prototipo técnico y evidencia parcial Windows/Android; el producto educativo y las funciones IA conservan sus gates. [Decisión y evidencia](DECISION_B08_N.md). **Siguiente encargo: B09, «Diseñar manifiesto de contenido»**, listo y no iniciado; [dependencias y aceptación](BACKLOG.md#b09-diseñar-manifiesto-de-contenido).
+Actualizado: 03/12/2026. **B07.N cerrado y mergeado; B08.N completado: continuar con alcance reducido; B09 completado en diseño y validación de referencia.** Hay prototipo técnico y evidencia parcial Windows/Android; el producto educativo y las funciones IA conservan sus gates. [Decisión B08.N](DECISION_B08_N.md), [manifiesto y evidencia B09](CONTENT_MANIFEST.md). Piloto propio en cuarentena, sin aprobación de unidad A1. **Siguiente punto: B10, «Persistir eventos y migraciones»**, no iniciado; [dependencias y aceptación](BACKLOG.md#b10-persistir-eventos-y-migraciones).
 
 Aplicación personal instalable para Windows y Android. Objetivo: apoyar un programa de euskera batua desde cero hacia B1 funcional en doce meses y ampliar a B2 según desempeño. No sustituye interlocutores, revisión competente ni acreditación oficial.
 
@@ -13,6 +13,7 @@ Coste recurrente de API/servidores contratados: 0 €. Núcleo offline, datos pr
 4. [Pedagogía](PEDAGOGY.md), [IA y voz](AI_AND_VOICE.md), [materiales](EDUCATIONAL_RESOURCES.md).
 5. [UI/UX](UI_UX.md), [seguridad](SECURITY_AND_PRIVACY.md), [pruebas](TESTING.md).
 6. [Roadmap](ROADMAP.md), [backlog](BACKLOG.md), [decisiones](DECISIONS.md), [riesgos](RISKS.md).
+7. [Manifiesto de contenido B09](CONTENT_MANIFEST.md), [esquema, piloto y pruebas](../contenido_b09/README.md).
 
 ## Funcionamiento previsto
 Estudiar contenidos locales, responder y revisar, practicar escucha y grabación, consultar vocabulario y programar repaso. La IA del PC es opcional; el móvil informa de su disponibilidad. La primera unidad debe ser útil incluso con backend apagado.

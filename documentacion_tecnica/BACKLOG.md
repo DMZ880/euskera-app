@@ -1,6 +1,6 @@
 # Backlog concreto para desarrollo posterior
 
-**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**. Siguiente encargo: **B09, «Diseñar manifiesto de contenido»**, listo y no iniciado. [Decisión y evidencia](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). Los estados de tareas IA no se resuelven ni bloquean esta ruta.
+**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. Siguiente punto: **B10, «Persistir eventos y migraciones»**, no iniciado. [Manifiesto y evidencia B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). Los estados de tareas IA no se resuelven ni bloquean esta ruta.
 
 Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
 
@@ -110,19 +110,20 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B09. Diseñar manifiesto de contenido
 
-- **Estado:** SIGUIENTE ENCARGO, listo; NO INICIADO en B08.N.
+- **Estado:** COMPLETADO el 03/12/2026, solo diseño y validación del contrato. No equivale a aprobación de contenido ni unidad A1.
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Garantizar trazabilidad editorial, revisión y derechos mediante el diseño del manifiesto.
 - **Dependencia crítica:** B08.N favorable con alcance reducido, satisfecha. Sin dependencia de B08.IA ni de cerrar paridad/audio físicos.
 - **Entradas:** REQUIREMENTS R02/R08, DATA_MODEL, PEDAGOGY y EDUCATIONAL_RESOURCES. Permisos por artefacto y revisión competente exigidos para publicación; no se presuponen obtenidos.
 - **Criterios de aceptación:** Especificación versionada con IDs/referencias/hashes; procedencia/autor/licencia o permiso/acciones permitidas/uso privado o distribuible; revisor/fecha/versión/estado de validación por recurso; objetivos/soluciones/variantes/rúbricas; audio humano/sintético y práctica/evaluación diferenciados; unidad piloto mínima con ejemplos propios.
-- **Validación prevista:** Ejemplos válidos y negativos; rechazar publicación sin permisos, metadatos o revisión y ante referencias inconsistentes; unknown no autoriza distribución. [Detalle del encargo futuro](DECISION_B08_N.md#siguiente-encargo-b09-diseñar-manifiesto-de-contenido).
+- **Validación realizada:** Batería de referencia offline PASS; aceptación positiva con registro hipotético solo en memoria; rechazo por ausencia de licencia, revisor o versiones, referencias/rutas/hashes inválidos; cuarentena ante evidencia pendiente o no demostrada. [Resultados reproducibles](../contenido_b09/COMPROBACIONES_B09.json), [criterios de origen B08.N](DECISION_B08_N.md#siguiente-encargo-b09-diseñar-manifiesto-de-contenido).
 - **Límite:** No construir aquí el curso, el importador, B10 ni la unidad de producción B12.
 - **Complejidad estimada:** M.
-- **Resultado esperado:** Diseño y aceptación verificables en su propio encargo. Esta rama solo deja definidos sus criterios.
+- **Resultado:** [Especificación 1.0.0 y límites](CONTENT_MANIFEST.md), [esquema](../contenido_b09/manifest.schema.json), [piloto propio](../contenido_b09/piloto/manifest.json), validación y pruebas. Titularidad/licencia y revisión competente del piloto pendientes; no se inventan aprobaciones. El piloto queda en cuarentena. Siguiente B10.
 
 ## B10. Persistir eventos y migraciones
 
+- **Estado:** SIGUIENTE PUNTO del plan; NO INICIADO en B09. B07.N/B08.N/B09 satisfacen las dependencias de diseño; no presuponer aprobación editorial del piloto.
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Conservar intentos y memoria.
 - **Dependencias:** B07.N cerrado, B08.N favorable (alcance reducido) y B09. No repetir el spike; ampliar las garantías a los cambios del modelo de producto.
