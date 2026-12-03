@@ -1,0 +1,94 @@
+name: Integracion continua
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Euskera CI
+    # CoreTests starts bin/java.exe; the desktop lockfile also targets Windows.
+    runs-on: windows-2025
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+
+    steps:
+      - name: Obtener el codigo del PR o push
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Preparar Python 3.14.3 (B09)
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.14.3'
+
+      - name: Probar el contrato de contenido B09
+        run: python -m unittest discover -s contenido_b09 -v
+
+      - name: Verificar cuarentena del piloto (estado y salida 2)
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import sys
+
+          result = subprocess.run(
+              [sys.executable, "contenido_b09/validate_manifest.py", "contenido_b09/piloto"],
+              capture_output=True, text=True, encoding="utf-8", check=False,
+          )
+          print(result.stdout)
+          print(result.stderr, file=sys.stderr)
+          if result.returncode != 2:
+              raise SystemExit(f"El piloto debe salir con 2; salida real: {result.returncode}")
+          if json.loads(result.stdout).get("status") != "quarantined":
+              raise SystemExit("El piloto debe conservar status=quarantined")
+          print("Caso negativo esperado verificado; no concede aprobacion editorial.")
+
+      - name: Preparar JDK 21.0.8 (compilacion y pruebas)
+        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
+        with:
+          distribution: temurin
+          java-version: '21.0.8'
+
+      - name: Comprobar SDK Android 36 y Build Tools 36.1.0
+        run: |
+          if (!$env:ANDROID_HOME) { throw 'El runner no ofrece ANDROID_HOME.' }
+          foreach ($relative in @('platforms/android-36/android.jar', 'build-tools/36.1.0/aapt2.exe')) {
+              if (!(Test-Path -LiteralPath (Join-Path $env:ANDROID_HOME $relative))) {
+                  throw "Falta el componente Android requerido: $relative. Consultar documentacion_tecnica/CI.md."
+              }
+          }
+          "ANDROID_SDK_ROOT=$env:ANDROID_HOME" >> $env:GITHUB_ENV
+          # Avoid the local C:/Program Files/Java/jdk-25 default in Compose configuration.
+          # These checks do not invoke jpackage or createDistributable.
+          "EUSKERA_PACKAGE_JAVA=$env:JAVA_HOME" >> $env:GITHUB_ENV
+          java -version
+          if ($LASTEXITCODE -ne 0) { throw 'No se pudo ejecutar Java.' }
+
+      - name: Ejecutar todas las pruebas JVM desde fuentes actuales
+        working-directory: prototipo_b07n
+        run: .\gradlew.bat :desktop:test --init-script evidencias/b11/regresion.init.gradle --rerun-tasks --console=plain
+
+      - name: Compilar APK Android y APK de instrumentacion (sin ejecutarlas)
+        working-directory: prototipo_b07n
+        run: .\gradlew.bat :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest --rerun-tasks --console=plain
+
+      - name: Comprobar que no se han reescrito fuentes ni evidencias versionadas
+        if: ${{ always() }}
+        run: git diff --exit-code HEAD -- .
