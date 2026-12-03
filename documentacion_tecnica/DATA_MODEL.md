@@ -1,5 +1,35 @@
-# Modelo de datos propuesto
-Especificación conceptual, sin DDL implementado. [Arquitectura](ARCHITECTURE.md) y [privacidad](SECURITY_AND_PRIVACY.md).
+# Modelo de datos
+Especificación conceptual salvo el subconjunto B10 implementado abajo y los fixtures técnicos B07.N. No se declaran implementadas todas las entidades de esta tabla. [Arquitectura](ARCHITECTURE.md) y [privacidad](SECURITY_AND_PRIVACY.md).
+
+## Subconjunto persistido B10 · esquema SQLite 2
+
+Implementación compartida JVM/Android en `prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/`: contrato `ProgressRepository`, eventos/entidades y reducer `LearningReplay` en `Progress.kt`; adaptador `SqliteProgressRepository.kt`; migraciones y copia SQLite en `Store.kt`. Sin UI educativa, red, catálogo importado ni cálculo FSRS. [Evidencia y límites](B10_EVENTOS_MIGRACIONES.md).
+
+| Registro | Contrato implementado |
+|---|---|
+| `LearningEvent` / `learning_events` | UUID de evento, entidad, perfil y dispositivo; `logical_time` entero no negativo; `recorded_at` UTC obligatorio; `occurred_at` UTC o null si se desconoce; tipo, `schema_version`, cuerpo JSON y SHA-256. PK `(profile_id,id)` y FK al perfil local. Índice `(profile_id,logical_time,device_id,id)`. |
+| `AttemptRecord` | Evento `attempt_recorded`; referencia externa `exercise_id` + `exercise_version`, `response_original`, origen de respuesta, resultado solicitado y procedencia/referencia de evaluación. Ayuda y duración activa opcionales se conservan en el payload. Original exacto, sin recortar ni normalizar; ausencia no equivale a cadena vacía. |
+| `ReviewRecord` | Evento `review_recorded`; UUID propio, referencia UUID de tarjeta, intento opcional, calificación de recuerdo 1–4 declarada por usuario, versiones de algoritmo y parámetros. No es una nota lingüística. Sin estabilidad, dificultad ni próxima fecha inventadas. |
+| `LearningState` / `learning_state` | Una caché JSON por perfil, `projection_version=1`: intentos, repasos e IDs de eventos pendientes. Entidades persistidas mediante sus eventos; no se crean catálogos ni tablas de tarjetas ficticias. Caché reemplazable desde el log. |
+
+El esquema de BD (2), el de evento (1) y el de proyección (1) tienen versiones separadas. Continúa el perfil técnico único de B07.N; `device_id` es identidad estable del productor, no emparejamiento. El productor debe conservar UUID, reloj lógico y cuerpo al reintentar: el repositorio no genera IDs, horas o incrementos durante append/replay. Marcas temporales presentes en formato canónico de `Instant.toString()` con `Z`; no se usa el reloj del sistema en el reducer. `recorded_at` no sustituye una fecha de ocurrencia desconocida.
+
+Orden total: `(logical_time, device_id, event_id)`. La llegada, el orden de claves JSON y el orden físico SQL no alteran el resultado. Mismo ID/cuerpo canónico: no-op; mismo ID/cuerpo distinto: conflicto con rollback. Dos capturas distintas para una misma entidad se conservan: gana en la proyección la primera según ese orden, y las otras quedan pendientes, sin sobrescribir el original. Intentos y vínculos de repaso se resuelven en dos pasadas; un repaso sin su intento queda registrado con incidencia y se resuelve al estar presentes ambos. La ausencia de contenido local no borra referencias históricas ni afirma aprobación editorial.
+
+### Entradas y autoridad de evaluación
+
+- Sobre inválido (UUID/perfil/reloj/fecha/tipo sintáctico/versiones no positivas, tamaño >64 KiB, JSON fuera de límites): excepción antes del commit; sin acuse de guardado. El llamante debe conservar la entrada y corregir el sobre; no se asigna un ID o fecha de sustitución. Se aplican también los límites del parser compartido: profundidad 12 y hasta 2.000 elementos por array.
+- Payload incompleto, campo desconocido o valor inválido: el evento íntegro se guarda. En un intento conocido se conserva el texto si existe, el resto desconocido permanece null y el resultado efectivo es `needs_review` con códigos de incidencia. Una respuesta vacía se distingue de una ausente o de tipo incorrecto. Repasos inválidos se conservan con incidencias y no son entradas aptas para un futuro scheduler.
+- Tipo o versión de evento desconocidos: cuerpo opaco conservado, ID en `pending_events`, sin aplicar efectos educativos. No se interpreta usando el esquema actual.
+- `accepted`/`rejected` solo se proyectan con respuesta de usuario o texto confirmado por humano, respuesta/referencia completas, origen de evaluación `human`/`rule` y referencia de evaluación no vacía, sin incidencias. IA/ASR y autoridad desconocida quedan en `needs_review`; el resultado solicitado sigue en el evento original. Son declaraciones del productor confiable: B10 no comprueba una revisión lingüística externa ni implementa el evaluador B11. Una referencia textual no demuestra por sí sola derechos, revisión editorial o calidad pedagógica.
+
+### Compatibilidad y migraciones B10
+
+`Store` aplica los pasos versionados v0→v1→v2 pendientes dentro de **una sola transacción**, incluidos los marcadores `user_version`. Antes de modificar una BD existente crea `pre_migration_<UUID>.sqlite` con `VACUUM INTO` y verifica integridad/FK. Fallar DDL, validación o antes/después del marcador revierte esquema, datos y versión. Versión futura: apertura rechazada. Conexión cerrada si falla inicialización. No hay downgrade automático.
+
+v1→v2 es aditiva: conserva tablas, eventos, respuestas, feedback, tombstones y metadatos de medios B07.N sin reclasificarlos como intentos evaluados. Los datos técnicos siguen accesibles por `Store` y su UI. No se copian al log educativo ni se inventan ejercicios, tiempos o calificaciones; el log educativo empieza vacío. El adaptador v0 histórico conserva su fecha sintética de fixture; no constituye evidencia de la hora real de aprendizaje y B10 no la reutiliza como tal.
+
+`Store.backupDatabase(archivoNuevo)` ofrece una instantánea consistente de la BD completa, incluido WAL. La copia contiene datos privados sin cifrado; no incluye los archivos externos de medios. El ZIP técnico v1 conserva su contrato solo para B07.N y rechaza exportar si existen eventos educativos, evitando una copia aparentemente completa que los omita. Formato portátil/restauración de producto y medios: B16. La copia SQLite se restaura con la app cerrada en un directorio aislado; nunca sustituir una BD abierta ni dejar WAL/SHM de otra BD junto a ella.
 
 ## Entidades
 | Entidad | Campos principales | Relaciones / invariantes |

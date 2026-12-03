@@ -51,7 +51,7 @@ Gamificación, sinonimia amplia, sincronización remota fuera de LAN, variantes 
 | Requisito | Evidencia aceptada del spike | Límite / trabajo posterior |
 |---|---|---|
 | R01 / NF08 / NF10 | N01 Windows y compilación Android PASS; Kotlin/Compose y SQLite fijados. | Paridad/ciclos Moto y Windows limpio no acreditados; B25 conserva su gate. |
-| R07 / NF02 | N02 migración/transacciones y N05 12 escenarios Windows PASS; sin pérdida/duplicados en batería. | B10/B16 amplían a producto; exportación Android API23–25 restringida por FAIL NewApi, resto de N05 Android NOT_RUN. |
+| R07 / NF02 | N02/N05 Windows del spike PASS. B10: 9 pruebas nuevas + regresión JVM PASS, copia SQLite, replay y migración v1→v2 con rollback en fixtures Windows; compilación Android PASS. | Requisitos completos abiertos: ejecución B10 Android y datos reales sin acreditar; formato portátil/medios B16 pendiente. Exportación Android API23–25 restringida por FAIL NewApi, resto de N05 Android NOT_RUN. [Evidencia B10](B10_EVENTOS_MIGRACIONES.md). |
 | R03, conservación de texto | N03 Windows 24/24 y claves NFC separadas PASS. | No valida variantes lingüísticas ni cierra B11; batería Android no acreditada. |
 | R04 / NF03 / NF10 | Fixtures y regresión de audio/permisos 0.1.1 automatizados PASS. | Audio/permisos físicos NOT_RUN en alcance señalado, UI solo 1× FAIL; B13/B25 antes de aceptación completa. |
 | R09 | Continuidad del núcleo decidida sin depender de IA. | Diseño/base puede continuar; no es prueba de todo el flujo educativo offline. |

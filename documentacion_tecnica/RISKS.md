@@ -34,6 +34,13 @@ No se considera resuelto un riesgo por escribir su mitigación. Estado inicial d
 
 B08.N permite continuar con alcance reducido; ningún riesgo residual implica repetir el hito B07.N entero.
 
+## Seguimiento B10 · 03/12/2026
+
+- K10/NF02: idempotencia, replay, migración aditiva con copia y rollback comprobados en fixtures JVM Windows; [evidencia](B10_EVENTOS_MIGRACIONES.md). Riesgo residual: ejecución Android, datos reales, volumen y formato portátil de producto aún pendientes. No se afirma sincronización o cierre de R07/NF02.
+- K09/K15: IA/ASR no originan evaluación confirmada en la proyección; se conserva el resultado solicitado y la procedencia. El puerto confía en el productor interno, no acredita por sí solo la identidad del revisor ni la revisión editorial.
+- K11: eventos y copias SQLite incluyen originales privados sin cifrado. No hay telemetría ni audio nuevo; retención/borrado de producto y copias requieren flujo posterior. El borrado técnico B07.N no elimina eventos educativos.
+- K13: sin cambios de versiones/dependencias; compilación Android y regresión JVM PASS. No se extrapola a Moto, instalación limpia o G7/G8 completos.
+
 ## Seguimiento B09 · 03/12/2026
 
 - K03/K07: [contrato y pruebas](CONTENT_MANIFEST.md) especifican evidencia de permisos y revisión por artefacto en registro confiable externo al paquete. Declaraciones del remitente sin evidencia no bastan. El piloto queda en cuarentena: no se resuelven titularidad/licencia ni revisión competente por generar un manifiesto.

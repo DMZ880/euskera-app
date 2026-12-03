@@ -1,0 +1,17 @@
+CREATE TABLE profiles(id TEXT PRIMARY KEY, epoch INTEGER NOT NULL CHECK(epoch=1));
+INSERT INTO profiles VALUES('00000000-0000-4000-8000-000000000001',1);
+CREATE TABLE exercises(id TEXT PRIMARY KEY, prompt TEXT NOT NULL);
+INSERT INTO exercises VALUES('fixture-eu-v1','Texto propio para comprobar Unicode; sin evaluación lingüística');
+CREATE TABLE events(profile_id TEXT NOT NULL REFERENCES profiles(id), id TEXT NOT NULL, entity TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('attempt','delete')), original TEXT NOT NULL, at TEXT NOT NULL, exercise TEXT NOT NULL REFERENCES exercises(id), digest TEXT NOT NULL, PRIMARY KEY(profile_id,id));
+CREATE TABLE attempts(profile_id TEXT NOT NULL, id TEXT NOT NULL, event_id TEXT NOT NULL, original TEXT NOT NULL, normalized TEXT NOT NULL, outcome TEXT NOT NULL CHECK(outcome='needs_review'), PRIMARY KEY(profile_id,id), FOREIGN KEY(profile_id,event_id) REFERENCES events(profile_id,id));
+CREATE TABLE feedback(profile_id TEXT NOT NULL, attempt_id TEXT NOT NULL, origin TEXT NOT NULL CHECK(origin='fixture'), review_state TEXT NOT NULL CHECK(review_state='needs_review'), PRIMARY KEY(profile_id,attempt_id), FOREIGN KEY(profile_id,attempt_id) REFERENCES attempts(profile_id,id) ON DELETE CASCADE);
+CREATE TABLE tombstones(profile_id TEXT NOT NULL REFERENCES profiles(id), entity TEXT NOT NULL, PRIMARY KEY(profile_id,entity));
+CREATE TABLE media(hash TEXT PRIMARY KEY, bytes INTEGER NOT NULL);
+INSERT INTO events VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','attempt','  Jatorrizko ñ · ñ  ','2026-12-02T00:00:00Z','fixture-eu-v1','a470b913257bb40704ec61557a707f7f8530d8877844decc68bd3f15e303b746');
+INSERT INTO attempts VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','10000000-0000-4000-8000-000000000001','  Jatorrizko ñ · ñ  ','  Jatorrizko ñ · ñ  ','needs_review');
+INSERT INTO feedback VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000002','fixture','needs_review');
+INSERT INTO events VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000003','10000000-0000-4000-8000-000000000004','attempt','','2026-12-02T00:00:00Z','fixture-eu-v1','50a569f7c356fd67e59e9f783db374613c83de40130e86e41802b5b6834f3c65');
+INSERT INTO events VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000005','10000000-0000-4000-8000-000000000004','delete','','2026-12-02T00:00:00Z','fixture-eu-v1','cb3b4607665c24ade847f4b8156dad61ad78254f7d82a61e4c06b22f2d7e9360');
+INSERT INTO tombstones VALUES('00000000-0000-4000-8000-000000000001','10000000-0000-4000-8000-000000000004');
+INSERT INTO media VALUES('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','160044');
+PRAGMA user_version=1;

@@ -1,6 +1,6 @@
 # Backlog concreto para desarrollo posterior
 
-**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. Siguiente punto: **B10, «Persistir eventos y migraciones»**, no iniciado. [Manifiesto y evidencia B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). Los estados de tareas IA no se resuelven ni bloquean esta ruta.
+**Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente.** No se cierran R07/NF02 ni G7/G8 completos. [Resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). B11 no iniciado; IA y puntos posteriores fuera de este encargo.
 
 Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
 
@@ -123,15 +123,16 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B10. Persistir eventos y migraciones
 
-- **Estado:** SIGUIENTE PUNTO del plan; NO INICIADO en B09. B07.N/B08.N/B09 satisfacen las dependencias de diseño; no presuponer aprobación editorial del piloto.
+- **Estado:** IMPLEMENTADO el 03/12/2026 en el alcance mínimo de este encargo, **validación parcial**, sin cierre de requisitos completos ni aceptación multiplataforma. Rama `p1/b10-eventos-migraciones`; sin merge. El piloto B09 sigue sin aprobación editorial.
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Conservar intentos y memoria.
 - **Dependencias:** B07.N cerrado, B08.N favorable (alcance reducido) y B09. No repetir el spike; ampliar las garantías a los cambios del modelo de producto.
 - **Requisitos:** R07,NF02; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Modelo DATA_MODEL aplicado con backup y replay.
-- **Pruebas necesarias:** Migración vieja, rollback, intento incompleto.
+- **Alcance real:** Contrato y adaptador offline de eventos de intento/repaso; IDs, UTC/null explícito, versiones, originales exactos, resultados con procedencia; idempotencia/conflictos, replay determinista y caché reconstruible. Migración SQLite v1→v2 aditiva con copia consistente previa y transacción de todos los pasos pendientes. Tablas/UI técnicas B07.N conservadas; no se inventan intentos educativos a partir de fixtures.
+- **Pruebas observadas:** 9/9 pruebas B10 y 8/8 de regresión JVM PASS en Windows (17/17 total), incluida migración desde DDL v1 congelado, tres puntos de rollback, intento incompleto, duplicados, replay desordenado, reapertura y copia SQLite con recuperación en directorio aislado. Compilación Android PASS; ejecución B10 en Android/Moto NOT_RUN. [Matriz y comandos](B10_EVENTOS_MIGRACIONES.md), [evidencia](../prototipo_b07n/evidencias/b10/COMPROBACIONES_B10.json).
+- **Límites de aceptación:** Fixtures propios; sin migración observada de datos personales reales, desconexión física ni pruebas de volumen. Copia SQLite completa de BD, sin medios externos ni formato portátil B16; ZIP técnico v1 bloqueado si omitiría eventos B10. Sin UI educativa, importador de contenido, sync, servidor, motor B11, FSRS completo o tutor. No se declaran completos R07/NF02 ni G7/G8 por esta batería.
 - **Complejidad estimada:** L.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Resultado:** [Modelo y políticas implementadas](DATA_MODEL.md#subconjunto-persistido-b10--esquema-sqlite-2), arquitectura, privacidad, pruebas, decisiones y riesgos actualizados. La aceptación multiplataforma permanece pendiente de evidencia específica, sin reabrir B07.N.
 
 ## B11. Motor de evaluación determinista
 

@@ -37,47 +37,73 @@ data class Event(val id: String, val entity: String, val kind: String, val origi
     }
 }
 
-class Store(val directory: File) : AutoCloseable {
+class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : AutoCloseable {
     private val connection: SQLiteConnection
     val media = File(directory, "media")
     init {
         directory.mkdirs(); media.mkdirs()
         connection = BundledSQLiteDriver().open(File(directory, "euskera.sqlite").absolutePath)
-        exec("PRAGMA foreign_keys=ON"); exec("PRAGMA busy_timeout=5000")
-        val version = scalar("PRAGMA user_version").toInt()
-        require(version in 0..1) { "Versión de esquema futura: $version; no se escribe" }
-        if (version == 0) migrate()
-        exec("PRAGMA journal_mode=WAL"); exec("PRAGMA synchronous=FULL")
+        try {
+            exec("PRAGMA foreign_keys=ON"); exec("PRAGMA busy_timeout=5000"); exec("PRAGMA synchronous=FULL")
+            val version = scalar("PRAGMA user_version").toInt()
+            require(version in 0..2) { "Versión de esquema futura: $version; no se escribe" }
+            // Configure durability before any schema commit; a WAL setup failure cannot
+            // report initialization failure after having already upgraded the schema.
+            exec("PRAGMA journal_mode=WAL")
+            if (version < 2) {
+                if (scalar("SELECT count(*) FROM sqlite_master WHERE type='table'") != "0") {
+                    backupDatabase(File(directory, "pre_migration_${uuid()}.sqlite"))
+                }
+                // All pending steps and their version markers commit together.
+                transaction {
+                    if (version == 0) migrateV1()
+                    migrationCheckpoint(0)
+                    ProgressMigrationV2.apply(this)
+                    migrationCheckpoint(1)
+                    checkIntegrity()
+                    exec("PRAGMA user_version=2")
+                    migrationCheckpoint(2)
+                }
+            }
+        } catch (t: Throwable) {
+            connection.close()
+            throw t
+        }
         // A crash cannot retain a recording: only explicit future save may persist it.
         File(directory, "ephemeral").listFiles()?.forEach { it.delete() }
     }
-    private fun migrate() {
+    private fun migrateV1() {
         val old = scalar("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='legacy_attempts'") == "1"
+        exec("CREATE TABLE profiles(id TEXT PRIMARY KEY, epoch INTEGER NOT NULL CHECK(epoch=1))")
+        exec("INSERT INTO profiles VALUES('$PROFILE',1)")
+        exec("CREATE TABLE exercises(id TEXT PRIMARY KEY, prompt TEXT NOT NULL)")
+        exec("INSERT INTO exercises VALUES('$EXERCISE','Texto propio para comprobar Unicode; sin evaluación lingüística')")
+        exec("CREATE TABLE events(profile_id TEXT NOT NULL REFERENCES profiles(id), id TEXT NOT NULL, entity TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('attempt','delete')), original TEXT NOT NULL, at TEXT NOT NULL, exercise TEXT NOT NULL REFERENCES exercises(id), digest TEXT NOT NULL, PRIMARY KEY(profile_id,id))")
+        exec("CREATE TABLE attempts(profile_id TEXT NOT NULL, id TEXT NOT NULL, event_id TEXT NOT NULL, original TEXT NOT NULL, normalized TEXT NOT NULL, outcome TEXT NOT NULL CHECK(outcome='needs_review'), PRIMARY KEY(profile_id,id), FOREIGN KEY(profile_id,event_id) REFERENCES events(profile_id,id))")
+        exec("CREATE TABLE feedback(profile_id TEXT NOT NULL, attempt_id TEXT NOT NULL, origin TEXT NOT NULL CHECK(origin='fixture'), review_state TEXT NOT NULL CHECK(review_state='needs_review'), PRIMARY KEY(profile_id,attempt_id), FOREIGN KEY(profile_id,attempt_id) REFERENCES attempts(profile_id,id) ON DELETE CASCADE)")
+        exec("CREATE TABLE tombstones(profile_id TEXT NOT NULL REFERENCES profiles(id), entity TEXT NOT NULL, PRIMARY KEY(profile_id,entity))")
+        exec("CREATE TABLE media(hash TEXT PRIMARY KEY, bytes INTEGER NOT NULL)")
         if (old) {
-            connection.prepare("VACUUM INTO ?").use { it.bindText(1, File(directory, "pre_migration_${uuid()}.sqlite").absolutePath); it.step() }
-            // Read back a consistent pre-migration snapshot before changing the source.
-            val backup = directory.listFiles()!!.filter { it.name.startsWith("pre_migration_") }.maxBy { it.lastModified() }
-            BundledSQLiteDriver().open(backup.absolutePath).use { c -> c.prepare("PRAGMA integrity_check").use { s -> check(s.step() && s.getText(0) == "ok") } }
+            val legacy = rows("SELECT id,original FROM legacy_attempts")
+            legacy.forEach { r -> applyEvent(Event(r[0],r[0],"attempt",r[1],"2026-12-02T00:00:00Z")) }
+            exec("DROP TABLE legacy_attempts")
         }
-        transaction {
-            exec("CREATE TABLE profiles(id TEXT PRIMARY KEY, epoch INTEGER NOT NULL CHECK(epoch=1))")
-            exec("INSERT INTO profiles VALUES('$PROFILE',1)")
-            exec("CREATE TABLE exercises(id TEXT PRIMARY KEY, prompt TEXT NOT NULL)")
-            exec("INSERT INTO exercises VALUES('$EXERCISE','Texto propio para comprobar Unicode; sin evaluación lingüística')")
-            exec("CREATE TABLE events(profile_id TEXT NOT NULL REFERENCES profiles(id), id TEXT NOT NULL, entity TEXT NOT NULL, kind TEXT NOT NULL CHECK(kind IN ('attempt','delete')), original TEXT NOT NULL, at TEXT NOT NULL, exercise TEXT NOT NULL REFERENCES exercises(id), digest TEXT NOT NULL, PRIMARY KEY(profile_id,id))")
-            exec("CREATE TABLE attempts(profile_id TEXT NOT NULL, id TEXT NOT NULL, event_id TEXT NOT NULL, original TEXT NOT NULL, normalized TEXT NOT NULL, outcome TEXT NOT NULL CHECK(outcome='needs_review'), PRIMARY KEY(profile_id,id), FOREIGN KEY(profile_id,event_id) REFERENCES events(profile_id,id))")
-            exec("CREATE TABLE feedback(profile_id TEXT NOT NULL, attempt_id TEXT NOT NULL, origin TEXT NOT NULL CHECK(origin='fixture'), review_state TEXT NOT NULL CHECK(review_state='needs_review'), PRIMARY KEY(profile_id,attempt_id), FOREIGN KEY(profile_id,attempt_id) REFERENCES attempts(profile_id,id) ON DELETE CASCADE)")
-            exec("CREATE TABLE tombstones(profile_id TEXT NOT NULL REFERENCES profiles(id), entity TEXT NOT NULL, PRIMARY KEY(profile_id,entity))")
-            exec("CREATE TABLE media(hash TEXT PRIMARY KEY, bytes INTEGER NOT NULL)")
-            if (old) {
-                val legacy = rows("SELECT id,original FROM legacy_attempts")
-                legacy.forEach { r -> applyEvent(Event(r[0],r[0],"attempt",r[1],"2026-12-02T00:00:00Z")) }
-                exec("DROP TABLE legacy_attempts")
-            }
-            exec("PRAGMA user_version=1")
-        }
+        exec("PRAGMA user_version=1")
     }
-    fun exec(sql: String, vararg args: String) { connection.prepare(sql).use { s -> args.forEachIndexed { i,v -> s.bindText(i+1,v) }; s.step() } }
+    /** Consistent SQLite snapshot, including WAL; target must be a new local file.
+     * Contains private text, without encryption. Never copy a live DB with File.copyTo.
+     */
+    @Synchronized fun backupDatabase(target: File) {
+        require(!target.exists()) { "La copia debe usar un archivo nuevo" }
+        try {
+            connection.prepare("VACUUM INTO ?").use { it.bindText(1, target.absolutePath); it.step() }
+            BundledSQLiteDriver().open(target.absolutePath).use { c ->
+                c.prepare("PRAGMA integrity_check").use { s -> check(s.step() && s.getText(0) == "ok") }
+                c.prepare("PRAGMA foreign_key_check").use { s -> check(!s.step()) }
+            }
+        } catch (t: Throwable) { target.delete(); throw t }
+    }
+    fun exec(sql: String, vararg args: String?) { connection.prepare(sql).use { s -> args.forEachIndexed { i,v -> if (v == null) s.bindNull(i+1) else s.bindText(i+1,v) }; s.step() } }
     fun rows(sql: String, vararg args: String): List<List<String>> = connection.prepare(sql).use { s ->
         args.forEachIndexed { i,v -> s.bindText(i+1,v) }
         buildList { while(s.step()) add((0 until s.getColumnCount()).map { s.getText(it) }) }

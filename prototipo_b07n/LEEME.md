@@ -1,5 +1,11 @@
 # Prototipo mínimo B07.N
 
+## Extensión de persistencia B10 · 03/12/2026
+
+El código compartido incorpora un puerto educativo sin UI (`ProgressRepository`), eventos de intento/repaso y replay determinista. `Store` migra a esquema SQLite 2, con copia consistente previa y rollback transaccional; los datos técnicos B07.N permanecen sin reclasificación. [Contrato y resultados B10](../documentacion_tecnica/B10_EVENTOS_MIGRACIONES.md): 17 pruebas JVM PASS Windows y compilación Android PASS; ejecución B10 en Moto pendiente. No cambia la UI ni los paquetes de entrega históricos.
+
+El ZIP v1 descrito abajo sigue siendo técnico: si hay eventos educativos B10, exportar ese ZIP falla para evitar omitirlos. `Store.backupDatabase(archivoNuevo)` crea una copia completa de la BD, sin medios externos y sin cifrado; el formato portátil de producto queda para B16. No sustituir una BD abierta con una copia ni abrir el esquema 2 con una versión antigua del programa. La copia previa permite volver al esquema anterior con la app cerrada.
+
 ## Actualización de audio Android · 0.1.1
 
 La APK corregida está en `entrega/Android/EuskeraB07N-0.1.1-audio-debug.apk`. Instálala como actualización de la anterior, sin desinstalar ni borrar datos. La pantalla debe indicar Android v0.1.1. Los resultados y límites de las pruebas están en `AUDIO_0.1.1.md`.
