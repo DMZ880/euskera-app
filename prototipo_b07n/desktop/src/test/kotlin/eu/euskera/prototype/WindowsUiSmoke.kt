@@ -27,6 +27,9 @@ object WindowsUiSmoke {
             check(root.listFiles()!!.isEmpty()) { "PROFILE: expected an empty temporary directory" }
             check(runSession("create", root, File(output, "create.log")) == 0) { "CREATE: learning journey failed; see create.log" }
             check(runSession("reopen", root, File(output, "reopen.log")) == 0) { "REOPEN: progress/card did not survive; see reopen.log" }
+            check(runSession("restore", root, File(output, "restore.log")) == 0) { "RESTORE: import into empty profile failed; see restore.log" }
+            check(runSession("restored-reopen", root, File(output, "restored-reopen.log")) == 0) { "RESTORED_REOPEN: restored data did not survive; see restored-reopen.log" }
+            println("PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card")
             println("PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored")
             // Deliberate DATA fault, only after the positive run and only in this throwaway profile.
             // The very same UI verifier must fail specifically at the missing-card assertion.
@@ -78,14 +81,20 @@ object WindowsUiSmoke {
     }
 
     private fun session(mode: String, root: File) {
-        require(mode in setOf("create", "reopen"))
+        require(mode in setOf("create", "reopen", "restore", "restored-reopen"))
         require(root.canonicalFile.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
         val repo = UiSmokeFixture.repository(root, install = mode == "create")
-        val home = File(root, "profile") // Explicit host injection: never reads EUSKERA_DATA_HOME or the default DB.
-        if (mode == "create") check(!home.exists())
+        val home = File(root, if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
+        if (mode in setOf("create","restore")) check(!home.exists())
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                fun importCopy() {
+                    ui.click("Importar copia local")
+                    ui.click("Confirmar importación local")
+                    ui.read("Estado de la copia","B16_IMPORT_COMMITTED") { it.startsWith("Importación completada") }
+                }
+                if(mode=="restore") importCopy()
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: ${UiSmokeFixture.title}")
                 if (mode == "create") {
@@ -130,10 +139,13 @@ object WindowsUiSmoke {
                     File(root,"review-next.txt").writeText(next,Charsets.UTF_8)
                     println("PASS FSRS UI next date: $next")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_NO_LONGER_DUE")
+                    ui.click("Exportar copia local")
+                    ui.read("Estado de la copia","B16_EXPORT_COMPLETE") { it.startsWith("Copia v2 exportada sin cifrar") }
                 } else {
                     ui.text("Próxima fecha de tarjeta",File(root,"review-next.txt").readText(Charsets.UTF_8),"FSRS_REOPEN_EXACT_DATE")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_REOPEN_NO_LONGER_DUE")
                 }
+                if(mode=="restore") importCopy() // Same selected archive; no duplicated IDs or changed date on next reopen.
                 println("PASS session $mode: all assertions through real window accessibility")
                 ui.close()
             } catch (e: Throwable) {
@@ -143,7 +155,13 @@ object WindowsUiSmoke {
             }
         }
         // Same launcher, window, lifecycle, PrototypeApp and LessonPanel as the shipping desktop entry point.
-        runDesktop(home, repo)
+        runDesktop(home, repo) { selection ->
+            check(selection==java.awt.FileDialog.SAVE || selection==java.awt.FileDialog.LOAD)
+            // Only the native file chooser is deterministic in tests. Real FilePort, codecs, IO,
+            // preview/preflight dialog and transaction are the shipping implementations.
+            println("TEST_FILE_SELECTION: isolated portable.zip")
+            File(root,"portable.zip")
+        }
     }
 }
 

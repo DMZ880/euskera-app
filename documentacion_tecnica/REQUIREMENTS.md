@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## Actualización B16 — 05/12/2026
+
+R07/NF02 implementan copia personal portátil ZIP v2, independiente de SQLite 3, con eventos B10/B12, tarjetas B14 y repaso B15/fechas originales, medios técnicos registrados, validación completa, previsualización, conflictos, doble importación sin escrituras y rollback SQL/archivos. Conserva lector v1 como subconjunto, sin inventar datos. Windows tiene evidencia de motor y ciclo UI con perfil vacío/reapertura; Android compila y lint no presenta NewApi con minSdk23. Ejecución Android/SAF y Moto permanecen pendientes/bloqueadas según la [evidencia B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md); no se cierra paridad ni R07/NF02/G7/G8 globalmente. [Contrato y exclusiones](B16_EXPORTACION_IMPORTACION.md). Esta actualización prevalece sobre los pendientes B16 históricos de debajo. Pilotos A1 en cuarentena; 57 casos físicos B13 NOT_RUN.
+
 **Actualización B15 (04/12/2026):** R05 añade programación de memoria de tarjetas B14 e historial de valoraciones B10 con FSRS 5.0 verificable, retención 0,90, carga ajustable, pausa/aplazamiento separados y próxima fecha tras reapertura. Errores lingüísticos confirmados siguen pendientes; FSRS no mide dominio. NF02 conserva esquema SQLite 3 y datos previos, con pruebas de rollback de append/proyección, duplicados y replay determinista. Windows técnico/UI verificados; ejecución Android/Moto y requisitos globales siguen abiertos. [Resultados y límites](B15_REPASO_FSRS.md). Esta actualización amplía el estado histórico B14 de debajo.
 
 **Estado R05 (B14, 04/12/2026):** selección y consulta de acepciones declaradas en contenido admitido, frase/nota personal y tarjetas locales implementadas en alcance técnico. Historial de revisiones, errores confirmados y programación de repaso siguen pendientes; no se declara R05 completo. [Evidencia](B14_VOCABULARIO.md).

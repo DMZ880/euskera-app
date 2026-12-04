@@ -1,5 +1,9 @@
 # Regresión de interfaz Windows
 
+## Extensión B16 — 05/12/2026
+
+Se conserva el recorrido B12/B14/B15 y la detección negativa `UI_ASSERT[REOPEN_CARD]`. Se añade exportación de producto desde el botón existente, importación/confirmación dos veces en un directorio de perfil inicialmente ausente, y otra JVM que verifica desde accesibilidad el mismo siguiente paso, tarjeta/acepción/frase y texto exacto de fecha UTC B15. La autoridad del fixture se instala por separado; el ZIP no otorga permisos. Solo la selección de archivo se inyecta con una ruta temporal determinista; se ejecutan FilePort, IO, vista previa/preflight, confirmación y transacción de producto. No se prueba el diálogo nativo del SO ni SAF. Logs `restore.log` y `restored-reopen.log` junto a los anteriores; [evidencia B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md). Esta extensión prevalece sobre las exclusiones históricas de exportación/repaso.
+
 ## Extensión B15 vigente (04/12/2026)
 
 El mismo task/check incorpora ahora la tarjeta creada por el recorrido existente a una sesión limitada a una tarjeta: comprueba pregunta sin valoraciones disponibles, revela, valora Bien y exige una fecha futura mostrada. Captura ese texto desde accesibilidad y lo compara exactamente al reabrir en otra JVM, junto con cero pendientes. Conserva todas las aserciones previas y el mismo verificador negativo que debe fallar en `UI_ASSERT[REOPEN_CARD]`. No se introduce ruta alternativa de producto ni lectura SQLite en el recorrido positivo. [Resultados y logs B15](../prototipo_b07n/evidencias/b15/RESULTADOS.md). Esta ampliación prevalece sobre la exclusión histórica de repaso de la entrega inicial de este documento. Mantiene sus límites de teclado/lector completo, apariencia, Android, red física y pedagogía; los pilotos siguen en cuarentena.

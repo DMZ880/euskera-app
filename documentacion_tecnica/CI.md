@@ -1,5 +1,9 @@
 # Integración continua
 
+## Extensión B16 — 05/12/2026
+
+`Euskera CI` incorpora `:androidApp:lintDebug` antes de compilar las APK: conserva minSdk23 y evita reintroducir NewApi en el respaldo API23–25. Sin baseline ni supresión de errores. Discovery estándar incluye `BackupTests` (16 métodos nuevos); el check de UI Windows existente incorpora exportación/restauración/reapertura manteniendo su aserción negativa. No hay fallback de Actions ni cambios de protección de ramas. [Evidencia local y límites](../prototipo_b07n/evidencias/b16/RESULTADOS.md): workers estándar locales pueden quedar BLOCKED por loopback; el lanzador JUnit directo existente prueba las mismas fuentes/clases y se informa aparte. Android/SAF requieren ejecución independiente. No se ha ejecutado CI hospedado desde esta rama.
+
 ## Extensión B15 (04/12/2026)
 
 Se mantienen sin cambios el workflow, los nombres **Euskera CI** y **Euskera UI Smoke (Windows)**, sus condiciones y el worker estándar. Discovery incluye `CardReviewTests` y sus recursos oficiales. El smoke conserva todas las aserciones y el fallo controlado de tarjeta ausente; añade recuerdo/revelado/valoración y fecha FSRS exacta tras nueva JVM. Los únicos ajustes Gradle empaquetan el aviso MIT compartido, sin dependencias nuevas. [Ejecución local real, bloqueos y límites](B15_REPASO_FSRS.md). No se ha ejecutado Actions desde esta sesión; JUnit directo local no sustituye el check hospedado.

@@ -1,0 +1,7 @@
+JUnit version 4.13.2
+....
+Time: 0,357
+
+OK (4 tests)
+
+B14 direct JVM classes: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\build\b14-jvm-direct\626d18fb-6827-4c64-be79-3ebbac82fe3d\classes

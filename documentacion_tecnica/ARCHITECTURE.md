@@ -1,5 +1,9 @@
 # Arquitectura propuesta
 
+## Respaldo B16 — 05/12/2026
+
+`ProductBackup` serializa un snapshot lógico personal ZIP v2 bajo el bloqueo/transacción Store. `Backup.preview` es el lector público versionado v1/v2 con límites/allowlist/manifiesto/hash/referencias; `Backup.restore` aplica datos al Store abierto en una sola transacción, sin sustituir SQLite. Preflight de solo lectura y comprobación repetida al confirmar. Nuevos medios con staging/renombrado y journal local de recuperación ligado a la confirmación SQLite; archivos existentes no se reemplazan. `Store` recoge restos pendientes al abrir. FilePort Windows/SAF Android reutilizan selección explícita; UI refresca sus paneles tras éxito. Sin sincronización ni red. [Contrato, aislamiento, límites y evidencia](B16_EXPORTACION_IMPORTACION.md). Prevalece sobre las restricciones históricas de formato portátil de B10/B14/B15.
+
 ## Subconjunto B15 vigente (04/12/2026)
 
 `Fsrs5` porta el scheduler oficial de largo plazo FSRS 5.0/ts-fsrs 4.1.0 (MIT) como cálculo puro. `CardReviewReplay` proyecta reviews/políticas del log B10; `CardReviewService` selecciona tarjetas B14 y usa `ProgressRepository` sin acoplar cálculo a SQLite. `ReviewPanel`, integrado en la pantalla existente, permite revelar, valorar, ver fecha próxima, limitar sesión, pausar y aplazar. SQLite 3 y contratos B10 sin DDL nuevo; configuración completa en cada revisión. [Contrato, versión y resultados](B15_REPASO_FSRS.md). Esto amplía B14 y prevalece sobre sus límites históricos de ausencia de scheduler; no incorpora adaptación B17, IA, red o dominio lingüístico.

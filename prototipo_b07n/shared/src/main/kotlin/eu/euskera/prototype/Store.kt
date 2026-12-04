@@ -67,6 +67,7 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
                     migrationCheckpoint(2)
                 }
             }
+            BackupMediaJournal.recover(this)
         } catch (t: Throwable) {
             connection.close()
             throw t

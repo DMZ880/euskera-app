@@ -33,7 +33,7 @@ $compiler = @(
     (Jar 'org.jetbrains.kotlinx' 'kotlinx-coroutines-core-jvm' '1.8.0')
 ) + $libraries
 $main = Join-Path $root 'shared/src/main/kotlin/eu/euskera/prototype'
-$sources = @('Audio.kt','Backup.kt','Store.kt','Progress.kt','SqliteProgressRepository.kt','Vocabulary.kt',
+$sources = @('Audio.kt','Backup.kt','ProductBackup.kt','CardReview.kt','Fsrs5.kt','Store.kt','Progress.kt','SqliteProgressRepository.kt','Vocabulary.kt',
     'EvaluationAttemptPayload.kt','evaluation/DeterministicEvaluator.kt',
     'content/ContentFiles.kt','content/ContentJson.kt','content/ContentRepository.kt',
     'content/ManifestSchema.kt','content/LessonContent.kt','content/LessonJourney.kt') | ForEach-Object { Join-Path $main $_ }

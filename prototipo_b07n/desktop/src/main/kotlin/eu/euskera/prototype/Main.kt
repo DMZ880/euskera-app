@@ -18,18 +18,20 @@ fun main(args: Array<String>) {
 }
 
 /** Host seam for an isolated, admitted test catalog; the normal launcher supplies no authority. */
-internal fun runDesktop(home: File, content: eu.euskera.prototype.content.ContentRepository? = null) {
+internal fun runDesktop(home: File, content: eu.euskera.prototype.content.ContentRepository? = null,
+    selectBackup: ((Int) -> File?)? = null) {
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
     val audioSession = AudioSession(audio, File(home, "ephemeral"))
     val files=object: FilePort {
         fun pick(mode: Int,done: (File?) -> Unit) {
+            if(selectBackup!=null) { done(selectBackup(mode)); return }
             val d=FileDialog(null as Frame?,if(mode==FileDialog.SAVE) "Exportar copia propia" else "Importar copia propia",mode)
             d.file="euskera-backup.zip"; d.isVisible=true
             done(d.file?.let { File(d.directory,it) }); d.dispose()
         }
         override fun export(includeMedia: Boolean,done: (String) -> Unit) = pick(FileDialog.SAVE) { file ->
             if(file==null) done("Exportación cancelada") else io.submit {
-                try { Backup.export(store,file,includeMedia); done("Copia exportada: ${file.absolutePath}") }
+                try { ProductBackup.export(store,file); done("Copia v2 exportada sin cifrar al archivo elegido") }
                 catch(t: Throwable) { done("Exportación rechazada: ${t.message}") }
             }.let { Unit }
         }

@@ -44,8 +44,14 @@ fun strictJson(text: String): JsonElement {
     return Json.parseToJsonElement(text)
 }
 private fun utf8(bytes: ByteArray): String = Charsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(bytes)).toString()
-data class BackupPreview(val sourceHash: String, val events: List<JsonObject>, val media: Map<String,ByteArray>, val tombstones: Set<String>) {
-    val description get() = "${events.size} eventos, ${tombstones.size} borrados y ${media.size} medios. Copia propia sin firma; no autentica al remitente. El historial de texto se incluye."
+data class BackupPreview(val sourceHash: String, val events: List<JsonObject>, val media: Map<String,ByteArray>, val tombstones: Set<String>,
+    val product: ProductSnapshot? = null) {
+    val description get() = "${events.size} eventos técnicos, ${tombstones.size} borrados y ${media.size} medios. " +
+        (product?.let { "Copia v2: ${it.learning.size} eventos educativos y ${it.cards.size} tarjetas con su historial de repaso. " +
+            "${it.projection.getValue("blocked_cards").jsonArray.size} tarjetas con historial no compatible quedarán bloqueadas, sin inventar fechas. " }
+            ?: "ZIP técnico v1: no contiene progreso B10/B12, tarjetas B14 ni repaso B15. Solo se importa ese subconjunto. ") +
+        "Sin cifrar y sin firma. Incluye texto personal; los hashes comprueban integridad, no autenticidad ni privacidad. " +
+        "No incluye catálogo curricular ni aprobaciones: deberán instalarse por separado con sus permisos y revisión."
 }
 object Backup {
     const val TOTAL_LIMIT = 16 * 1024 * 1024
@@ -55,10 +61,10 @@ object Backup {
         val files = linkedMapOf<String,ByteArray>()
         store.transaction {
             require(store.scalar("SELECT count(*) FROM learning_events") == "0") {
-                "El ZIP técnico v1 no admite eventos B10. Usa Store.backupDatabase para una copia SQLite completa; formato portátil pendiente de B16."
+                "El ZIP técnico v1 no admite eventos B10. Usa ProductBackup.export para la copia portátil v2 con sus medios."
             }
             require(store.scalar("SELECT count(*) FROM vocabulary_cards") == "0") {
-                "El ZIP técnico v1 omitiría tarjetas B14. Usa Store.backupDatabase; exportación portátil pendiente de B16."
+                "El ZIP técnico v1 omitiría tarjetas B14. Usa ProductBackup.export para la copia portátil v2."
             }
             val rows = store.rows("SELECT id,entity,kind,original,at,exercise,digest FROM events ORDER BY id")
             val deleted = store.rows("SELECT entity FROM tombstones").map { it[0] }.toSet()
@@ -86,7 +92,7 @@ object Backup {
                 }
             }
             preview(temp)
-            java.nio.file.Files.move(temp.toPath(),target.toPath(),java.nio.file.StandardCopyOption.REPLACE_EXISTING,java.nio.file.StandardCopyOption.ATOMIC_MOVE)
+            publishBackup(temp, target)
         } finally { temp.delete() }
     }
     fun preview(file: File): BackupPreview {
@@ -100,7 +106,7 @@ object Backup {
             val names=mutableSetOf<String>()
             entries.forEach { e ->
                 // Exact allowlist; no extraction, symlink, executable or arbitrary path is acted on.
-                require(e.name in setOf("manifest.json","events.jsonl","preferences.json","content.json") || Regex("media/[a-f0-9]{64}\\.wav").matches(e.name)) { "Ruta no permitida" }
+                require(e.name in setOf("manifest.json","events.jsonl","preferences.json","content.json","learning.jsonl","cards.jsonl","review.json","media.json") || Regex("media/[a-f0-9]{64}\\.wav").matches(e.name)) { "Ruta no permitida" }
                 require(names.add(nfc(e.name).lowercase())) { "Ruta duplicada" }
                 require(e.size in 0..FILE_LIMIT.toLong() && e.compressedSize >= 0)
                 require(e.size <= maxOf(1,e.compressedSize)*100) { "Razón de compresión excesiva" }
@@ -114,13 +120,19 @@ object Backup {
         require(manifest.keys==setOf("format_version","schema_version","profile_id","profile_epoch","export_id","created_at","files"))
         require(java.util.UUID.fromString(manifest.string("export_id")).toString()==manifest.string("export_id"))
         java.time.Instant.parse(manifest.string("created_at"))
-        require(manifest.number("format_version")==1 && manifest.number("schema_version")==1) { "Versión no soportada" }
+        val version = manifest.number("format_version")
+        require((version == 1 && manifest.number("schema_version") == 1) ||
+            (version == 2 && manifest.number("schema_version") == 3)) { "Versión no soportada" }
+        val required = setOf("manifest.json","events.jsonl","preferences.json","content.json") +
+            if (version == 2) setOf("learning.jsonl","cards.jsonl","review.json","media.json") else emptySet()
+        require(files.keys.filterNot { it.startsWith("media/") }.toSet() == required) { "Archivos incompletos o ajenos a la versión" }
         require(manifest.string("profile_id")==PROFILE && manifest.number("profile_epoch")==1) { "Perfil o epoch ajeno: no se fusiona" }
         val refs=manifest.getValue("files").jsonArray
         require(refs.size==files.size-1)
         val listed=mutableSetOf<String>()
         refs.forEach { item ->
             val r=item.jsonObject; val path=r.string("path"); require(listed.add(path)); val bytes=files.getValue(path)
+            require(r.keys==setOf("path","bytes","sha256"))
             require(path!="manifest.json" && r.number("bytes")==bytes.size && r.string("sha256")==sha(bytes)) { "Hash o tamaño incorrecto" }
         }
         require(listed==files.keys-setOf("manifest.json"))
@@ -141,7 +153,8 @@ object Backup {
         require(records.map { Event.parse(it.getValue("event").jsonObject) }.filter { it.kind=="attempt" && it.entity !in tombstones }.groupBy { it.entity }.all { it.value.size==1 })
         val media=files.filterKeys { it.startsWith("media/") }.mapKeys { it.key.removePrefix("media/").removeSuffix(".wav") }
         media.forEach { (hash,bytes) -> require(sha(bytes)==hash); Wav.durationMs(bytes) }
-        return BackupPreview(sourceHash,records,media,tombstones)
+        val product = if (version == 2) ProductBackup.parse(files) else null
+        return BackupPreview(sourceHash,records,media,tombstones,product)
     }
     private fun validateCentralDirectory(bytes: ByteArray) {
         val b=java.nio.ByteBuffer.wrap(bytes).order(java.nio.ByteOrder.LITTLE_ENDIAN)
@@ -168,8 +181,14 @@ object Backup {
     fun restore(store: Store, preview: BackupPreview, cancelled: () -> Boolean = { false }) {
         require(!cancelled()) { "Cancelado" }
         val created=mutableListOf<File>()
+        var journal: File?=null
         try {
             store.transaction {
+                val absent=preview.media.keys.filter { !safeMediaFile(store,it).exists() }
+                // Missing registered media is corruption of the destination, not permission to repair it silently.
+                absent.forEach { require(store.rows("SELECT hash FROM media WHERE hash=?",it).isEmpty()) { "Falta medio del destino" } }
+                if(absent.isNotEmpty()) journal=BackupMediaJournal.begin(store,absent)
+                preview.product?.let { ProductBackup.restoreWithin(store, it) }
                 // Deletions dominate old and concurrent attempts; never remove existing tombstones.
                 preview.events.sortedBy { if(it.getValue("event").jsonObject.string("kind")=="delete") 0 else 1 }.forEach { r ->
                     require(!cancelled()) { "Cancelado" }
@@ -182,14 +201,45 @@ object Backup {
                 }
                 preview.media.forEach { (hash,bytes) ->
                     require(!cancelled())
-                    val f=File(store.media,"$hash.wav")
-                    if(!f.exists()) { created.add(f); f.writeBytes(bytes) } else require(sha(f.readBytes())==hash)
+                    require(Regex("[a-f0-9]{64}").matches(hash) && sha(bytes)==hash)
+                    Wav.durationMs(bytes)
+                    val f=safeMediaFile(store,hash)
+                    if(!f.exists()) {
+                        val stage=File(store.directory,".b16-${uuid()}.tmp")
+                        try {
+                            java.io.FileOutputStream(stage).use { out -> out.write(bytes); out.fd.sync() }
+                            require(stage.renameTo(f)) { "No se pudo publicar el medio" }
+                            created.add(f)
+                        } finally { stage.delete() }
+                    } else require(f.isFile && f.length()==bytes.size.toLong() && sha(f.readBytes())==hash)
+                    val previous=store.rows("SELECT bytes FROM media WHERE hash=?",hash)
+                    require(previous.isEmpty() || previous.single().single()==bytes.size.toString()) { "Conflicto de medio" }
                     store.exec("INSERT OR IGNORE INTO media VALUES(?,?)",hash,bytes.size.toString())
                 }
                 store.checkIntegrity(); require(!cancelled())
             }
-        } catch(t: Throwable) { created.forEach { it.delete() }; throw t }
+        } catch(t: Throwable) {
+            created.forEach { runCatching { it.delete() } }
+            if(created.none { it.exists() }) runCatching { journal?.delete() }
+            throw t
+        }
+        // After COMMIT, cleanup must never enter the rollback branch and delete committed files.
+        // A retained journal is harmless: next opening recognizes committed media and retains it.
+        runCatching { journal?.delete() }
     }
+}
+/** API 23 compatible atomic publication to a NEW name; never delete an existing user's backup. */
+internal fun publishBackup(temp: File, target: File) {
+    require(!target.exists()) { "Elige un archivo nuevo; no se sustituye una copia existente" }
+    require(temp.renameTo(target)) { "No se pudo publicar la copia; datos anteriores conservados" }
+}
+internal fun safeMediaFile(store: Store, hash: String): File {
+    require(Regex("[a-f0-9]{64}").matches(hash))
+    val parent=File(store.directory.canonicalFile,"media")
+    require(store.media.canonicalFile == parent) { "Carpeta de medios redirigida" }
+    val file=File(parent,"$hash.wav")
+    require(file.canonicalFile == file.absoluteFile) { "Medio redirigido" }
+    return file
 }
 fun java.io.InputStream.readBytesLimited(limit: Int): ByteArray {
     val out=java.io.ByteArrayOutputStream(); val buffer=ByteArray(8192)

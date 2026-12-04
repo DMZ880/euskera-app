@@ -36,8 +36,10 @@ $compiler = @(
 ) + $libraries
 $mainDirectory = Join-Path $projectRoot 'shared/src/main/kotlin/eu/euskera/prototype'
 $testDirectory = Join-Path $projectRoot 'desktop/src/test/kotlin/eu/euskera/prototype'
-$sources = @('Audio.kt', 'Backup.kt', 'Store.kt', 'Progress.kt', 'SqliteProgressRepository.kt',
-    'EvaluationAttemptPayload.kt', 'evaluation/DeterministicEvaluator.kt') | ForEach-Object { Join-Path $mainDirectory $_ }
+$sources = @('Audio.kt', 'Backup.kt', 'ProductBackup.kt', 'CardReview.kt', 'Fsrs5.kt', 'Vocabulary.kt', 'Store.kt', 'Progress.kt', 'SqliteProgressRepository.kt',
+    'EvaluationAttemptPayload.kt', 'evaluation/DeterministicEvaluator.kt',
+    'content/ContentFiles.kt','content/ContentJson.kt','content/ContentRepository.kt',
+    'content/ManifestSchema.kt','content/LessonContent.kt','content/LessonJourney.kt') | ForEach-Object { Join-Path $mainDirectory $_ }
 $sources += @('EvaluationFixtures.kt', 'EvaluationTests.kt', 'ProgressTests.kt', 'AudioSignalTests.kt') |
     ForEach-Object { Join-Path $testDirectory $_ }
 $classes = Join-Path $outputRoot 'classes'
