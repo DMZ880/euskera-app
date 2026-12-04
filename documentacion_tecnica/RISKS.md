@@ -61,3 +61,10 @@ B08.N permite continuar con alcance reducido; ningún riesgo residual implica re
 - Integridad: instantáneas, hashes/referencias/cuerpos y versiones inmutables; autoridad externa comprobada antes de nuevo uso. El anfitrión debe protegerla. No se afirma identidad criptográfica, escritores multiproceso, árbol de origen hostil que mute durante lectura, corte físico ni una prueba observada de junction/enlace real; creación de la prueba de junction denegada por el entorno.
 - K10/NF02: intentos/checkpoints conservados/reabiertos y en copia SQLite con fixtures; catálogo y autoridad no forman parte de esa copia. B16 sigue pendiente; ZIP técnico B07.N no se usa como respaldo educativo completo.
 - K13/NF05: worker Gradle/ADB restringidos por loopback, alternativa JUnit documentada; compilación Android no es ejecución ni prueba física en Moto. UI/accesibilidad y eficacia sin validar, sin cierre G7/G8/P1. [Resultados B12](B12_LECCION_A1.md).
+
+
+## Seguimiento de cierre técnico B13 - 04/12/2026
+
+- K13/R04: Windows ofrece las tres velocidades mediante WSOLA sin nuevas dependencias; duración/tono y adaptación Java Sound probados digitalmente (100/100 métodos JVM). Medición con tolerancia del 1 % no garantiza voz natural/inteligible, transitorios sin artefactos o frecuencia acústica real. Escucha y captura físicas en auriculares/Moto siguen NOT_RUN; aceptación BLOCKED.
+- K13/NF05: APK Android generado y Kotlin de instrumentación verificado, unitarios NO-SOURCE (cero ejecutados); empaquetado/instrumentación BLOCKED por worker localhost y ADB no inicia servidor. No se infiere presencia/ausencia de dispositivo ni paridad por compilar. Salidas exactas y reintentos en [cierre B13](../prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md).
+- K11: el PCM procesado solo vive en memoria, sin nuevos archivos ni medios de respaldo. Se conservan las garantías efímeras anteriores y sus límites (sin borrado forense ni ejecución mientras el proceso está muerto). No hay nuevas voces humanas recopiladas ni aprobación del piloto.

@@ -1,6 +1,7 @@
 package eu.euskera.prototype.content
 
 import eu.euskera.prototype.readBytesLimited
+import eu.euskera.prototype.LocalWav
 import eu.euskera.prototype.evaluation.*
 import kotlinx.serialization.json.*
 import java.io.File
@@ -16,8 +17,10 @@ data class DefinitionReview(val packageRef: PackageRef, val exercise: ContentRef
  * A fresh snapshot is consulted for import, open, evaluation and every journey operation.
  * The host owns authentication/protection of this source; JSON assertions are not evidence.
  */
+data class MediaConsent(val packageRef: PackageRef, val artifact: ContentRef, val sha256: String, val evidenceRef: String)
+
 data class EvidenceSnapshot(val rights: List<JsonObject> = emptyList(), val reviews: List<JsonObject> = emptyList(),
-    val definitions: List<DefinitionReview> = emptyList(), val revokedPackages: Set<PackageRef> = emptySet())
+    val definitions: List<DefinitionReview> = emptyList(), val revokedPackages: Set<PackageRef> = emptySet(), val mediaConsents: Set<MediaConsent> = emptySet())
 fun interface ContentAuthority { fun current(): EvidenceSnapshot }
 
 interface ContentRepository {
@@ -26,6 +29,8 @@ interface ContentRepository {
     fun lessons(): List<Lesson>
     fun open(packageRef: PackageRef, unit: ContentRef): Lesson
     fun exercise(lesson: Lesson, exercise: ContentRef): LessonExercise
+    fun audio(lesson: Lesson): List<ContentRef> = emptyList()
+    fun audioBytes(lesson: Lesson, media: ContentRef): ByteArray = error("UNSUPPORTED_MEDIA_PROFILE")
     fun evaluate(lesson: Lesson, exercise: ContentRef, original: String?, origin: ResponseOrigin): EvaluationResult
 }
 
@@ -119,7 +124,16 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
             val data = files.getValue(a.text("path"))
             require(data.size == a.getValue("bytes").jsonPrimitive.int && digest(data) == a.text("sha256")) { "HASH_OR_SIZE:$id" }
             require(a.strings("objective_ids").all { it in objectives }) { "OBJECTIVE_REFERENCE" }
-            require(a["media"] == JsonNull && a.text("kind") !in setOf("media", "transcript")) { "UNSUPPORTED_MEDIA_PROFILE" }
+            if (a.text("kind") == "media") {
+                val media = a.getValue("media").jsonObject
+                require(media.text("mime") == "audio/wav" && a.text("path").endsWith(".wav") &&
+                    media["transcript"] == JsonNull && media.text("origin") in setOf("human", "synthetic") && a.list("relations").isEmpty()) { "UNSUPPORTED_MEDIA_PROFILE" }
+                LocalWav.validate(data)
+                if (media.text("origin") == "human") {
+                    val consent = media["consent_evidence_ref"] as? JsonPrimitive
+                    if (consent == null || MediaConsent(ref, ContentRef(id, a.text("version")), a.text("sha256"), consent.content) !in trust.mediaConsents) blocked.add("MEDIA_CONSENT:$id")
+                } else require(media["consent_evidence_ref"] == JsonNull) { "SYNTHETIC_CONSENT" }
+            } else require(a["media"] == JsonNull && a.text("kind") != "transcript") { "UNSUPPORTED_MEDIA_PROFILE" }
             val relations = a.list("relations").map { it.jsonObject }
             relations.forEach { resolve(reference(it.getValue("target")), it.text("role")) }
             graph[id] = relations.map { reference(it.getValue("target")).id }
@@ -242,6 +256,19 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         val p = forLesson(lesson)
         require(p.bodies.units.getValue(lesson.unit).second.any { it.exercise == exercise }) { "EXERCISE_OUTSIDE_UNIT" }
         return p.bodies.exercises.getValue(exercise)
+    }
+    private fun linkedAudio(p: PackageSnapshot, lesson: Lesson): List<ContentRef> {
+        val owners = setOf(lesson.unit) + p.bodies.units.getValue(lesson.unit).second.mapNotNull { it.exercise }
+        return p.manifest.list("artifacts").map { it.jsonObject }.filter { ContentRef(it.text("id"), it.text("version")) in owners }
+            .flatMap { it.list("relations") }.map { it.jsonObject }.filter { it.text("role") == "media" }
+            .map { reference(it.getValue("target")) }.distinct()
+    }
+    override fun audio(lesson: Lesson): List<ContentRef> = linkedAudio(forLesson(lesson), lesson)
+    override fun audioBytes(lesson: Lesson, media: ContentRef): ByteArray {
+        val p = forLesson(lesson) // Renew rights, review, consent, paths, sizes and hashes at each use.
+        require(media in linkedAudio(p, lesson)) { "MEDIA_OUTSIDE_UNIT" }
+        val artifact = p.manifest.list("artifacts").map { it.jsonObject }.single { it.text("id") == media.id && it.text("version") == media.version }
+        return p.files.getValue(artifact.text("path")).copyOf().also { LocalWav.validate(it) }
     }
     override fun evaluate(lesson: Lesson, exercise: ContentRef, original: String?, origin: ResponseOrigin): EvaluationResult {
         val p = forLesson(lesson)

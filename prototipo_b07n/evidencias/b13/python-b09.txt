@@ -1,0 +1,33 @@
+test_altered_bytes_with_updated_hash_invalidates_approvals (test_manifest.ManifestTests.test_altered_bytes_with_updated_hash_invalidates_approvals) ... ok
+test_changed_objectives_invalidate_review (test_manifest.ManifestTests.test_changed_objectives_invalidate_review) ... ok
+test_changed_package_identity_invalidates_evidence (test_manifest.ManifestTests.test_changed_package_identity_invalidates_evidence) ... ok
+test_changed_provenance_invalidates_rights_evidence (test_manifest.ManifestTests.test_changed_provenance_invalidates_rights_evidence) ... ok
+test_date_non_nfc_and_size_limits (test_manifest.ManifestTests.test_date_non_nfc_and_size_limits) ... ok
+test_denied_or_withdrawn_rejected (test_manifest.ManifestTests.test_denied_or_withdrawn_rejected) ... ok
+test_educational_use_is_not_permission (test_manifest.ManifestTests.test_educational_use_is_not_permission) ... ok
+test_hash_and_size_mismatch (test_manifest.ManifestTests.test_hash_and_size_mismatch) ... ok
+test_human_voice_requires_external_consent (test_manifest.ManifestTests.test_human_voice_requires_external_consent) ... ok
+test_incompatible_versions_rejected (test_manifest.ManifestTests.test_incompatible_versions_rejected) ... ok
+test_invalid_reference_id_type_and_version (test_manifest.ManifestTests.test_invalid_reference_id_type_and_version) ... ok
+test_invalid_register_rejected (test_manifest.ManifestTests.test_invalid_register_rejected) ... ok
+test_media_requires_origin_and_transcript (test_manifest.ManifestTests.test_media_requires_origin_and_transcript) ... ok
+test_missing_solution_variant_rubric_links (test_manifest.ManifestTests.test_missing_solution_variant_rubric_links) ... ok
+test_null_license_or_reviewer_cannot_be_accepted (test_manifest.ManifestTests.test_null_license_or_reviewer_cannot_be_accepted) ... ok
+test_per_artifact_action_is_enforced (test_manifest.ManifestTests.test_per_artifact_action_is_enforced) ... ok
+test_pilot_shape_valid_but_quarantined (test_manifest.ManifestTests.test_pilot_shape_valid_but_quarantined) ... ok
+test_private_is_not_distributable (test_manifest.ManifestTests.test_private_is_not_distributable) ... ok
+test_reference_cycle_rejected (test_manifest.ManifestTests.test_reference_cycle_rejected) ... ok
+test_required_license_reviewer_versions_missing_rejected (test_manifest.ManifestTests.test_required_license_reviewer_versions_missing_rejected) ... ok
+test_reserved_assessment_not_practice_or_rag (test_manifest.ManifestTests.test_reserved_assessment_not_practice_or_rag) ... ok
+test_schema_file_matches_reference (test_manifest.ManifestTests.test_schema_file_matches_reference) ... ok
+test_self_declared_approvals_do_not_authorize (test_manifest.ManifestTests.test_self_declared_approvals_do_not_authorize) ... ok
+test_strict_json_and_limit (test_manifest.ManifestTests.test_strict_json_and_limit) ... ok
+test_unknown_fields_duplicate_ids_and_objectives (test_manifest.ManifestTests.test_unknown_fields_duplicate_ids_and_objectives) ... ok
+test_unlisted_file_rejected (test_manifest.ManifestTests.test_unlisted_file_rejected) ... ok
+test_unsafe_paths_rejected (test_manifest.ManifestTests.test_unsafe_paths_rejected) ... ok
+test_valid_hypothetical_candidate_accepted (test_manifest.ManifestTests.test_valid_hypothetical_candidate_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.475s
+
+OK

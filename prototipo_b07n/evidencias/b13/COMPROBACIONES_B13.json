@@ -1,0 +1,250 @@
+{
+  "id": "B13",
+  "recorded_at_utc": "2026-12-04T17:19:53.307682+00:00",
+  "user_date": "2026-12-04 Europe/Madrid",
+  "branch": "p1/b13-audio-reproductor-grabadora",
+  "base_commit": "a55986bbe317f42ec27aa660fd3c7b12889e46f9",
+  "working_tree_initially_clean": true,
+  "merge_performed": false,
+  "fetch": {
+    "status": "BLOCKED",
+    "error": "getaddrinfo() thread failed to start"
+  },
+  "acceptance": {
+    "status": "BLOCKED",
+    "implementation": "partial",
+    "reason": "Physical capture/permission/listening evidence unavailable; Windows non-1x speed not implemented; Android execution blocked"
+  },
+  "checks": [
+    {
+      "id": "jvm-current-sources",
+      "status": "PASS",
+      "tests": 93,
+      "regression_methods": 66,
+      "new_methods": 27,
+      "groups": {
+        "media": 6,
+        "session": 13,
+        "java_sound_synthetic": 8
+      },
+      "task": ":desktop:b13RestrictedTests",
+      "log": "final-tests.txt",
+      "scope": "Logic, content, synthetic endpoints; no microphone, headphones or Moto used"
+    },
+    {
+      "id": "jvm-standard-task",
+      "status": "BLOCKED",
+      "task": ":desktop:test",
+      "error": "Worker localhost Permission denied: getsockopt",
+      "log": "jvm-standard.txt",
+      "assertions_executed": 0
+    },
+    {
+      "id": "android-application-apk",
+      "status": "PASS",
+      "task": ":androidApp:assembleDebug",
+      "log": "final-tests.txt",
+      "scope": "Build only; not installed or run on a device"
+    },
+    {
+      "id": "android-instrumentation-kotlin",
+      "status": "PASS",
+      "task": ":androidApp:compileDebugAndroidTestKotlin",
+      "log": "final-tests.txt",
+      "scope": "Compilation only"
+    },
+    {
+      "id": "android-local-unit-tests",
+      "status": "NOT_RUN",
+      "task": ":androidApp:testDebugUnitTest",
+      "observed": "NO-SOURCE",
+      "assertions_executed": 0,
+      "log": "final-tests.txt"
+    },
+    {
+      "id": "android-instrumentation-apk",
+      "status": "BLOCKED",
+      "task": ":androidApp:assembleDebugAndroidTest",
+      "failed_task": ":androidApp:compileDebugAndroidTestJavaWithJavac",
+      "error": "Could not connect to server 127.0.0.1; Permission denied: getsockopt",
+      "log": "android-build.txt"
+    },
+    {
+      "id": "android-instrumentation-connected",
+      "status": "BLOCKED",
+      "task": ":androidApp:connectedDebugAndroidTest",
+      "requested_mode": "b13 synthetic only",
+      "error": "Instrumentation packaging blocked by worker; runner not reached",
+      "log": "android-connected.txt",
+      "assertions_executed": 0
+    },
+    {
+      "id": "adb",
+      "status": "BLOCKED",
+      "command": "adb devices -l",
+      "error": "could not read ok from ADB Server; failed to start daemon; cannot connect to daemon",
+      "log": "adb-devices.txt"
+    },
+    {
+      "id": "python-b09",
+      "status": "PASS",
+      "tests": 28,
+      "log": "python-b09.txt"
+    },
+    {
+      "id": "pilots-remain-quarantined",
+      "status": "PASS",
+      "log": "pilotos.json",
+      "observed": "B09 and B12 quarantined; expected exit code 2; no content approval"
+    },
+    {
+      "id": "historical-evidence-and-fixtures-preserved",
+      "status": "PASS",
+      "paths": [
+        "contenido_b09",
+        "contenido_b12",
+        "prototipo_b07n/evidencias/automaticas",
+        "prototipo_b07n/evidencias/b10",
+        "prototipo_b07n/evidencias/b11",
+        "prototipo_b07n/evidencias/b12"
+      ]
+    },
+    {
+      "id": "windows-three-speeds-criterion",
+      "status": "FAIL",
+      "reason": "0.75x/1.25x with fixed pitch not implemented; UI disabled. This is a scope criterion, not a physical test."
+    },
+    {
+      "id": "android-speeds-acoustic-acceptance",
+      "status": "NOT_RUN",
+      "requested_speeds": [
+        0.75,
+        1,
+        1.25
+      ],
+      "requested_pitch": 1,
+      "reason": "No device or real listening evidence; parameter readback is not acoustic validation."
+    },
+    {
+      "id": "physical-manual-matrix",
+      "status": "NOT_RUN",
+      "matrix": "MATRIZ_MANUAL.md",
+      "scenarios": 19,
+      "targets": [
+        "Windows with headphones",
+        "Moto built-in audio",
+        "Moto with headphones"
+      ],
+      "all_cells": "NOT_RUN",
+      "device_settings_or_drivers_changed": false
+    },
+    {
+      "id": "documentation-local-link-targets",
+      "status": "PASS",
+      "targets": 134
+    },
+    {
+      "id": "git-diff-check",
+      "status": "PASS"
+    },
+    {
+      "id": "final-source-hash-verification",
+      "status": "PASS",
+      "source_files": 37,
+      "meaning": "Production and test Kotlin files unchanged since recorded 93-test run"
+    }
+  ],
+  "apk": {
+    "path": "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+    "sha256": "79bb902ff6a7d8fd797472387e66be8508c957c2ee72764464348f4e643d0376",
+    "bytes": 17127452,
+    "installed": false
+  },
+  "source_sha256": {
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt": "cd9708647b51ce904f68b48c5c05e7d389c7714920c3e3026d73e48acaa637f8",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/B13AudioRegression.kt": "696887cf27b59483c17cfdf720048937818fbd43589d9061c3c8ec31065ce25f",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/LearningRegression.kt": "a61378ede27ea587c1fd5cd09379d71882e74076fec2807ea44a15b96fb4ce63",
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt": "48c75b41fcf92f89eea376fd59f4b153aeb65d7a2abffa46d9476c77e2c1c262",
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/MainActivity.kt": "a91dcf8b50ad2eb63cd849de4ff3659ef1e0793a25de3a385ee9bfdba9580019",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt": "fa980c2675f30b0a7413864287273455f7ab8eb74e64dd3f66bfa0bda55dfd39",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": "f2d10c4bcb618bdfef4d940cc90da55777b3dfd878cb8414d942cb38f481b549",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Probe.kt": "4ef2e7ca884db6319bf2e9c663acfc7fb0284e3d4c1d19fca4d77d7021fc4f91",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSessionTests.kt": "5065dc7ab2ca7b3cfd985996562e1ea0cf1f93671464f89eef2f2e82e3044003",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSignalTests.kt": "20b010054bc607f9b32b4633193ff64b1c76173c9a4358dde84b0a161a41e506",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ContentTests.kt": "4f6cb8e96ebbd75f0ec83381dfa602a45380603d78a1aa73f00b313cb7bee650",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/CoreTests.kt": "f7101455732d6c0b0058430e3d633664b021fd5764b49723979106902b1c986a",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/DesktopAudioTests.kt": "77cbd88530502967dad1d9497182ff492076421f524aa3164f4aaad8d1044aed",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationFixtures.kt": "e4411633733a2ceb8776b63719c434c693e426d728c6e9f6657688817f0eba0c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationTests.kt": "d95ee212b0c50d2061a5627e5fc559e7baaeaa55fd61600dc9e1f46265a8fb05",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt": "22eed1004f85ced179dd4bcb2a06b28903c9c23b82a426b96955cb6e5e9c7c85",
+    "prototipo_b07n/evidencias/b13/restricted.init.gradle": "55a47e25ccb82990d1c5d99c5b612043bec9eb9b5964c91e01676eecffd334eb",
+    "prototipo_b07n/evidencias/b13/run-checks.ps1": "0e03f85723d4b45046f956cbcfbde5ddff07d2152b35275e1b1bdc5566728676",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "c9fbb052d449a8f7363408dc02f77b57b20700a5cfe0da8dcaf39047700f1bd2",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt": "3d67dcba3cf16cb0acdcfb31aa9a3cfd82bd0567ba44a648850a191d61c86f49",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioPanel.kt": "86b3c421d6c4a3981f568b4528b256ac5c0b2b740af179535ef19b26472c5cc7",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt": "e8fbd2dc50de820468fe6829f80f79ba74265519be2746aa59f33ff2352a907a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt": "2c3e8a4be99c9263883b68d20d6c45e9da9afc3dfef7764abaa1b58f63bcc200",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentFiles.kt": "006803c991be8272811a7535a0f7d0b3cee9ab200327ecf5b31d6ec276a7202f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentJson.kt": "c9a07a33e1c5fbb3c3f46fdd32b045616f4f4bb6cfb2c0530eabb01854df65b4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "3e31e9ea563ad6993d790e31d47092fc237306f710c90c69b5f8ab1b0aa6b02c",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonContent.kt": "b74908982094ce439bf76ff4d5fd144558f84b2fff18571cb5637cbedb9b348f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonJourney.kt": "eec1dbe4c5bcfd78290529b68f880fa2f2a06d3af0123303d10664d36e942780",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ManifestSchema.kt": "a8e6cdcb1d9f6748caa71d9f660954d89b01fd47e81aa899b6a87a1bc03ec838",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt": "c171534cf6a237cf827aea22956ad3c42bfa8193664871c9e7f532516a4e64b6",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EvaluationAttemptPayload.kt": "d752a168e1924eb91f1f3d92381d3ace5d2d4bae8043eb3084f94049342f658c",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "5ca4a8af664ebc1d4370501226021f2f1cdea8e79fb06c3c897102c4a6dd001a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt": "de12e926788d38fc45ff6eee8bd364adf2bdb389e086677e9c1d4e1ec7886c00",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "7444e3a8d902ee197061724135d5cebbe9b1c57688b3e886639d3f2595b881d1",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": "5401fd1a146a9628c61ceb3312f2523d82c4c2b3023aa3252dea74eac5e278fe",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/AudioScenarios.kt": "db670d1288638a0c0f32ce1d50981d53dc7be5f4cee9e8b1145e35e1451aeaa3",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/content/ContentScenarios.kt": "0211347fcea2709f86667dc8e7930683ba1715db86f924a42a1b2180c6b32778"
+  },
+  "logs": {
+    "adb-devices.txt": {
+      "sha256": "ee3823cbd4248dad20fa8e16cc8cb4f1af488e4d96fbf4c2f97d55117e5b2d82",
+      "bytes": 176
+    },
+    "android-build.txt": {
+      "sha256": "7417e178f6e8fbaa800d719c1fc2d1122d8d7823f39804ca4560c892d45ae639",
+      "bytes": 8339
+    },
+    "android-connected.txt": {
+      "sha256": "2c497b1e652dc9fff260d1b183a2b3730ccd795ada7844fc99b16f2498a0b91f",
+      "bytes": 4400
+    },
+    "compilacion-inicial.txt": {
+      "sha256": "db4f32c468ddaedc53712aeb6eb88a1d4a43e3592ab91f716fce8e17f0d26fc1",
+      "bytes": 4066
+    },
+    "final-tests.txt": {
+      "sha256": "3bf09af072966adfb7f40aedb6471c84b22cc85fb5012788317cb2a29aa9569e",
+      "bytes": 7577
+    },
+    "jvm-inicial.txt": {
+      "sha256": "8a0cf2f35014a5d2c3f03d745a79bcb65b8ccfd3b8d27cea4c16c2c291bdab74",
+      "bytes": 3239
+    },
+    "jvm-standard.txt": {
+      "sha256": "f0c3a5e2925a2c7ea677692b17bcffd3a23a56e67ad8553013f07f2de8e3937b",
+      "bytes": 28544
+    },
+    "python-b09.txt": {
+      "sha256": "35316f846e009cc496d71c099b6c1400516fcf27677dc83504fa44b1d2a89b6c",
+      "bytes": 3414
+    }
+  },
+  "limitations": [
+    "No ASR/TTS/phonetic assessment/sync/AI tutor",
+    "Windows fixed-pitch time stretching unsupported",
+    "Android physical permissions, capture, audibility, speed/pitch and lifecycle not accepted",
+    "Pilot draft/quarantine and editorial gates unchanged",
+    "No forensic deletion or deletion while process is not running",
+    "No claim that lint export API23-25 is resolved"
+  ],
+  "execution_notes": [
+    "JUnit alternative uses the same compiled test classes/dependencies as the standard task without Gradle worker loopback.",
+    "Initial pilot evidence wrapper failed to decode child process output; re-run with PYTHONUTF8=1 successfully verified both expected quarantines.",
+    "An initial command used a wrong working-directory prefix before files were created; corrected, no source changes from that attempt."
+  ],
+  "manual_matrix_sha256": "35bdc898f5b96d6d05fd565e8f80efcb877d5e7c230b2ed8878e0fcc533aacdb"
+}

@@ -90,3 +90,8 @@ La configuración inicial que usaba `$env:LOCALAPPDATA` no encontró el SDK dent
 La instrumentación disponible amplía el runner existente: `adb shell am instrument -w -e mode learning eu.euskera.prototype.test/eu.euskera.prototype.AudioRegressionInstrumentation`. Ejecuta los escenarios comunes B12 y subconjuntos técnicos B10/B11, sin abrir el micrófono ni afirmar audibilidad/UI. Para ejecutarlo primero hay que instalar ambos APK en un dispositivo/emulador seleccionado. `adb devices -l` no pudo iniciar el servidor en esta sesión; Android ejecutado **NOT_RUN**, no equivalente a fallo de las aserciones. No se arrancó un emulador ni se instaló nada en el Moto. Lint y su FAIL histórico de exportación API23-25 no se cierran aquí.
 
 Desde raíz: `python -m unittest discover -s contenido_b09 -v`; ambos pilotos con `validate_manifest.py` conservan `quarantined`, salida 2 esperada. La prueba Kotlin `pilotQuarantine` verifica además el aislamiento B12 y la copia congelada del esquema. Fixtures positivos con derechos/revisores hipotéticos solo en memoria; no acreditan contenido real.
+
+
+## Seguimiento de audio B13 — 04/12/2026
+
+El rechazo de todos los medios descrito arriba corresponde a la entrega histórica B12. [B13](B13_AUDIO.md) añade al lector únicamente WAV PCM16 mono16k local con rutas/tamaños/hash y autoridad editorial/consentimiento vigentes. No cambia ni aprueba este piloto, sus variantes, permisos o nivel; B12 pedagógico continúa BLOCKED y en cuarentena. La instrumentación se volvió a intentar: continúa BLOCKED por worker localhost; ejecución Android no acreditada. No se reescriben los resultados históricos de esta página.

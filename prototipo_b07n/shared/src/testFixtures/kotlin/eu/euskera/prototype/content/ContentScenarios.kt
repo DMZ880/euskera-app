@@ -13,7 +13,7 @@ object ContentScenarios {
     val names = listOf("pilotQuarantine", "admissionAndSnapshot", "missingAuthority", "pendingAndDenied", "schemaAndVersions",
         "hashAndSize", "references", "inventoryAndPaths", "bodySyntax", "bodyLinksAndPhases", "reviewBinding", "definitionReview",
         "immutableVersions", "revocation", "deterministicEvaluation", "journeyAndReopen", "journeyGuards", "historyWithoutContent",
-        "checkpointReplay", "b11Unicode", "b10RollbackAndBackup")
+        "checkpointReplay", "b11Unicode", "b10RollbackAndBackup", "audioAdmission", "audioAuthority", "audioConsent", "audioFormats", "audioIntegrity", "audioRevocation")
     private val packageRef = PackageRef("euskera.demo.presentarse", "1.0.0")
     private val unit = ContentRef("b12.demo.unit", "1.0.0")
     private fun id(name: String) = UUID.nameUUIDFromBytes(name.toByteArray(Charsets.UTF_8)).toString()
@@ -48,6 +48,24 @@ object ContentScenarios {
             }
             trust = EvidenceSnapshot(artifacts.map { rightsRecord(m, it) }, artifacts.map { reviewRecord(m, it) }, definitions)
         }
+        fun addAudio(origin: String = "synthetic") {
+            val bytes = Wav.tone(1); File(source, "reference.wav").writeBytes(bytes)
+            val m = manifest(); val template = m.list("artifacts").first().jsonObject
+            val media = template.withText("id", "b13.demo.audio").withText("kind", "media").withText("path", "reference.wav")
+                .withText("sha256", digest(bytes)).with("bytes", JsonPrimitive(bytes.size)).with("relations", JsonArray(emptyList()))
+                .with("media", obj("mime" to str("audio/wav"), "origin" to str(origin), "transcript" to JsonNull,
+                    "consent_evidence_ref" to if (origin == "human") str("test.consent") else JsonNull))
+            val relation = obj("role" to str("media"), "target" to obj("id" to str("b13.demo.audio"), "version" to str("1.0.0")))
+            val artifacts = m.list("artifacts").map { raw -> raw.jsonObject.let { a ->
+                if (a.text("kind") == "unit") a.with("relations", JsonArray(a.list("relations") + relation)) else a
+            } } + media
+            writeManifest(m.with("artifacts", JsonArray(artifacts))); approve()
+        }
+        fun changeAudio(bytes: ByteArray) {
+            File(source, "reference.wav").writeBytes(bytes)
+            editArtifacts { a -> if (a.text("kind") == "media") a.withText("sha256", digest(bytes)).with("bytes", JsonPrimitive(bytes.size)) else a }
+            approve()
+        }
         fun accept(): Lesson {
             val admission = repo.importPackage(source); check(admission.status == AdmissionStatus.ACCEPTED) { admission.toString() }
             return repo.open(PackageRef(manifest().text("package_id"), manifest().text("package_version")), unit)
@@ -72,6 +90,50 @@ object ContentScenarios {
         val f = Fixture(root, pilot)
         fun case(label: String, test: (Fixture) -> Unit) = test(Fixture(File(root, label).apply { mkdirs() }, pilot))
         when (name) {
+            "audioAdmission" -> {
+                f.addAudio(); val lesson = f.accept()
+                val media = ContentRef("b13.demo.audio", "1.0.0")
+                check(f.repo.audio(lesson) == listOf(media))
+                check(f.repo.audioBytes(lesson, media).contentEquals(Wav.tone(1)))
+                val first = f.repo.audioBytes(lesson, media); first[0] = 0
+                check(f.repo.audioBytes(lesson, media)[0] != 0.toByte())
+                requireFailure { f.repo.audioBytes(lesson, ContentRef("outside.audio", "1.0.0")) }
+            }
+            "audioAuthority" -> {
+                f.addAudio(); f.trust = EvidenceSnapshot(); f.status(AdmissionStatus.QUARANTINED)
+                check(f.repo.importPackage(f.source).status == AdmissionStatus.QUARANTINED && !f.catalog.exists())
+                f.approve(); f.editArtifacts { a -> if (a.text("kind") == "media") a.with("rights", a.getValue("rights").jsonObject.withText("status", "denied")) else a }
+                f.status(AdmissionStatus.REJECTED)
+            }
+            "audioConsent" -> {
+                f.addAudio("human"); f.status(AdmissionStatus.QUARANTINED)
+                f.trust = f.trust.copy(mediaConsents = setOf(MediaConsent(packageRef, ContentRef("b13.demo.audio", "1.0.0"), digest(Wav.tone(1)), "test.consent")))
+                val lesson = f.accept(); check(f.repo.audio(lesson).size == 1)
+                f.trust = f.trust.copy(mediaConsents = emptySet())
+                requireFailure { f.repo.audioBytes(lesson, ContentRef("b13.demo.audio", "1.0.0")) }
+            }
+            "audioFormats" -> {
+                for ((i, bytes) in listOf(Wav.tone(1).also { it[22] = 2 }, Wav.tone(1).also { it[34] = 8 }, Wav.tone(1).copyOf(100), ByteArray(LocalWav.LIMIT + 1)).withIndex()) case("format$i") { c ->
+                    c.addAudio(); c.changeAudio(bytes); c.status(AdmissionStatus.REJECTED)
+                }
+                case("mime") { c -> c.addAudio(); c.editArtifacts { a -> if (a.text("kind") == "media") a.with("media", a.getValue("media").jsonObject.withText("mime", "audio/mpeg")) else a }; c.status(AdmissionStatus.REJECTED) }
+                case("transcript") { c -> c.addAudio(); c.editArtifacts { a -> if (a.text("kind") == "media") a.with("media", a.getValue("media").jsonObject.with("transcript", obj("id" to str("other.transcript"), "version" to str("1.0.0")))) else a }; c.status(AdmissionStatus.REJECTED) }
+            }
+            "audioIntegrity" -> {
+                f.addAudio(); val lesson = f.accept()
+                val media = ContentRef("b13.demo.audio", "1.0.0")
+                File(f.source, "reference.wav").writeBytes(Wav.tone(2)) // Source change cannot replace the admitted snapshot.
+                check(f.repo.audioBytes(lesson, media).contentEquals(Wav.tone(1)))
+                f.status(AdmissionStatus.REJECTED)
+                val installed = f.catalog.listFiles()!!.single()
+                File(installed, "reference.wav").writeBytes(Wav.tone(2))
+                requireFailure { f.repo.audioBytes(lesson, media) }
+            }
+            "audioRevocation" -> {
+                f.addAudio(); val lesson = f.accept(); val media = ContentRef("b13.demo.audio", "1.0.0")
+                f.trust = f.trust.copy(revokedPackages = setOf(packageRef))
+                requireFailure { f.repo.audio(lesson) }; requireFailure { f.repo.audioBytes(lesson, media) }
+            }
             "admissionAndSnapshot" -> {
                 val lesson = f.accept()
                 check(f.repo.importPackage(f.source).status == AdmissionStatus.ACCEPTED)

@@ -78,3 +78,8 @@ La implementación y validación de ese manifiesto pertenecen al encargo B09. Es
 Revisión de enlaces locales y coherencia de estados/dependencias; verificación de que el diff es documental y no altera B07.N. No se ejecutan nuevas pruebas de dispositivos ni de código: todos los resultados experimentales de esta decisión proceden de la evidencia mergeada.
 
 Resultado de la comprobación documental: **PASS**, 11 archivos Markdown y 97 enlaces/anclas locales válidos dentro del repositorio. `git diff --check` sin errores y `git diff --exit-code 2a627fa -- prototipo_b07n` sin diferencias. Se contrastaron los estados/recuentos de los JSON citados y se verificó el SHA-256 del plan original externo, conservado sin cambios.
+
+
+## Seguimiento acotado B13 — 04/12/2026
+
+[B13](B13_AUDIO.md) amplía reproducción/captura y validación local de WAV, con 93 pruebas JVM PASS y APK aplicación compilado. Mantiene el PASS histórico automatizado 0.1.1 sin convertirlo en aceptación física actual. Auriculares/Moto, permisos reales, suspensión/cierre y escucha siguen NOT_RUN; aceptación física BLOCKED. Android implementa la petición de velocidades con altura fija, pendiente de escucha; Windows sigue solo 1× (criterio completo no cumplido). Instrumentación nueva BLOCKED por worker localhost/ADB. No se reabre B07.N ni se cierran R04/paridad/G7/G8 o aprobación editorial del piloto.

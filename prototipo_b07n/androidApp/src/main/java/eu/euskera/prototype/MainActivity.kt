@@ -2,6 +2,12 @@ package eu.euskera.prototype
 
 import android.Manifest
 import android.os.Bundle
+import android.os.Build
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +17,12 @@ import java.util.concurrent.Executors
 class MainActivity : ComponentActivity() {
     private lateinit var store: Store
     private lateinit var audio: AndroidAudio
+    private lateinit var audioSession: AudioSession
+    private val noisy = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY && ::audioSession.isInitialized) audioSession.cancel(suspended = true)
+        }
+    }
     private val worker=Executors.newSingleThreadExecutor()
     private var exportPending: Pair<File,(String)->Unit>?=null
     private var importPending: ((BackupPreview?,String)->Unit)?=null
@@ -44,6 +56,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         store=Store(File(filesDir,"EuskeraB07N"))
         audio=AndroidAudio(this, { permission.launch(Manifest.permission.RECORD_AUDIO) })
+        removeAudioTemporaries(File(store.directory, "ephemeral"))
+        audioSession = AudioSession(audio, File(cacheDir, "b13-audio"))
+        val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(noisy, filter)
         val files=object: FilePort {
             override fun export(includeMedia: Boolean,done: (String)->Unit) {
                 worker.submit {
@@ -54,8 +70,8 @@ class MainActivity : ComponentActivity() {
             }
             override fun importPreview(done: (BackupPreview?,String)->Unit) { importPending=done; openBackup.launch(arrayOf("application/zip","application/octet-stream")) }
         }
-        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}") }
+        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}", audioSession = audioSession) }
     }
-    override fun onStop() { audio.stop(); File(store.directory,"ephemeral").listFiles()?.forEach { it.delete() }; super.onStop() }
-    override fun onDestroy() { audio.close(); worker.shutdown(); store.close(); super.onDestroy() }
+    override fun onStop() { audioSession.cancel(suspended = true); super.onStop() }
+    override fun onDestroy() { unregisterReceiver(noisy); audioSession.close(); worker.shutdown(); store.close(); super.onDestroy() }
 }

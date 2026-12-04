@@ -15,6 +15,7 @@ fun main(args: Array<String>) {
     if(args.firstOrNull()=="--probe") { Probe.run(args.drop(1)); return }
     val home=(System.getProperty("euskera.data") ?: System.getenv("EUSKERA_DATA_HOME"))?.let(::File) ?: File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"),"EuskeraB07N")
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
+    val audioSession = AudioSession(audio, File(home, "ephemeral"))
     val files=object: FilePort {
         fun pick(mode: Int,done: (File?) -> Unit) {
             val d=FileDialog(null as Frame?,if(mode==FileDialog.SAVE) "Exportar copia propia" else "Importar copia propia",mode)
@@ -35,16 +36,16 @@ fun main(args: Array<String>) {
         }
     }
     application {
-        Window(onCloseRequest={ audio.close(); io.shutdown(); store.close(); File(home,"ephemeral").listFiles()?.forEach { it.delete() }; exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
+        Window(onCloseRequest={ audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
             DisposableEffect(Unit) {
                 val listener=object: WindowAdapter() {
-                    override fun windowIconified(e: WindowEvent?) { audio.stop(); File(home,"ephemeral").listFiles()?.forEach { it.delete() } }
-                    override fun windowDeactivated(e: WindowEvent?) { audio.stop() }
+                    override fun windowIconified(e: WindowEvent?) { audioSession.cancel(suspended = true) }
+                    override fun windowDeactivated(e: WindowEvent?) { audioSession.cancel(suspended = true) }
                 }
                 window.addWindowListener(listener)
                 onDispose { window.removeWindowListener(listener) }
             }
-            PrototypeApp(store,audio,files,"Windows x64")
+            PrototypeApp(store,audio,files,"Windows x64", audioSession = audioSession)
         }
     }
 }

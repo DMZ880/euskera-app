@@ -29,10 +29,37 @@ object Wav {
     }
 }
 interface AudioPort : AutoCloseable {
+    val speeds: Set<Float> get() = setOf(1f)
+    fun playback(): PlaybackSnapshot
+    fun pause()
+    fun resume()
     fun play(file: File, speed: Float)
     fun record(file: File, finished: (String) -> Unit, progress: (CaptureProgress) -> Unit = {})
     fun stop()
     override fun close() = stop()
+}
+
+enum class PlaybackState { STOPPED, PLAYING, PAUSED, COMPLETED, ERROR }
+data class PlaybackSnapshot(val state: PlaybackState = PlaybackState.STOPPED, val positionMs: Int = 0,
+    val durationMs: Int = 0, val speed: Float = 1f, val error: String? = null)
+
+/** Strict, bounded local profile. No decoder-dependent acceptance of arbitrary media. */
+object LocalWav {
+    const val LIMIT = 960044 // 30 seconds; capture remains bounded to 10 seconds.
+    fun validate(bytes: ByteArray): Int {
+        require(bytes.size in 46..LIMIT) { "WAV_SIZE" }
+        return Wav.durationMs(bytes).also { require(it in 1..30000) { "WAV_DURATION" } }
+    }
+    fun captureSignal(bytes: ByteArray): Boolean {
+        if (validate(bytes) != 10000) return false
+        val samples = ByteBuffer.wrap(bytes, 44, bytes.size - 44).order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+        val pcm = ShortArray(samples.remaining()); samples.get(pcm)
+        return PcmSignal.peak(pcm) >= PcmSignal.MIN_PEAK
+    }
+    fun read(file: File): ByteArray {
+        require(file.isFile && file.length() in 46..LIMIT.toLong()) { "WAV_FILE_SIZE" }
+        return file.inputStream().use { it.readBytesLimited(LIMIT) }.also(::validate)
+    }
 }
 
 data class CaptureProgress(val secondsRemaining: Int, val level: Float, val input: String)

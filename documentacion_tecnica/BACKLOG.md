@@ -1,5 +1,7 @@
 # Backlog concreto para desarrollo posterior
 
+**Seguimiento B13 · 04/12/2026, cierre técnico:** Windows implementa 0,75×/1×/1,25× con altura fija mediante WSOLA; PASS digital de duración/tono. Instrumentación Android y aceptación física siguen BLOCKED. [B13](B13_AUDIO.md).
+
 **Actualización 04/12/2026:** B12 parcialmente implementado; integración técnica de contenido y recorrido disponibles, piloto A1 en cuarentena y aceptación pedagógica bloqueada. Los resultados del 03/12 que siguen son históricos; estado y límites actuales en [B12](B12_LECCION_A1.md).
 
 **Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente. B11 implementado como núcleo técnico, probado JVM Windows y compilado Android; integración con contenido real bloqueada y ejecución Android pendiente.** No se cierran R03 de producto, R07/NF02 ni G7/G8 completos. [Resultados B11](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). IA y puntos posteriores fuera de este encargo.
@@ -167,14 +169,16 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B13. Reproductor y grabadora
 
+- **Estado al 04/12/2026, cierre técnico:** IMPLEMENTADO en el perfil local, con validación digital Windows; aceptación B13 física y ejecución Android BLOCKED. Rama `fix/b13-cierre-audio` desde B13 local `135de65`, árbol inicialmente limpio. Sin merge; nuevo fetch remoto BLOCKED (`getaddrinfo() thread failed to start`), sin afirmar remoto actualizado. Estado previo y FAIL histórico conservados en el informe/evidencia original.
 - **Fase / prioridad:** P1 / P1.
-- **Descripción y objetivo:** Practicar audio sin IA obligatoria.
-- **Dependencias:** B07,B10.
-- **Requisitos:** R04,NF03; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Permiso en contexto, comparar y borrar sin capturas ocultas.
-- **Pruebas necesarias:** Auriculares, denegación/revocación, suspensión, cierre y cancelación reales; validar velocidades 0,75/1/1,25× conservando altura. Seguimiento acotado de los NOT_RUN/FAIL de [B08.N](DECISION_B08_N.md), conservando el PASS automatizado 0.1.1. Captura física BLOCKED para aceptación hasta evidencia; no reabrir B07.N.
+- **Descripción y objetivo:** Practicar audio local sin IA obligatoria. Dependencias B07.N/B10 presentes; se extiende el perfil de medios B12 sin aprobar su piloto.
+- **Requisitos:** R04,NF03; no se cierran completos ni se reabre B07.N.
+- **Alcance:** Inicio, pausa/reanudación, parada, estados/posición/errores; consentimiento de captura en contexto, permiso Android, señal/tiempo, comparación secuencial y borrado. Temporales fuera de SQLite/medios de respaldo, limpieza al abandonar/suspender/cerrar y al recuperar restos; sin red ni conservación automática. WAV local PCM16 mono16k de hasta 30 s, con rutas/tipos/tamaño/hash y autoridad de derechos/revisión/consentimiento humano vigente.
+- **Velocidades:** Windows 0,75/1/1,25× mediante WSOLA en memoria, PCM16 mono16k sin cambiar tasa de muestreo; duración exacta con redondeo ≤0,5 muestra y tono medido con tolerancia ±1 %. FAIL previo por ausencia de implementación resuelto técnicamente; escucha física NOT_RUN. Android mantiene speed=0,75/1/1,25 y pitch=1, con rechazo explícito si no las admite; ejecución/escucha NOT_RUN.
+- **Pruebas observadas en cierre:** PASS 100/100 métodos JVM (93 previos + 7 nuevos; endpoints sintéticos, sin hardware); task estándar BLOCKED por loopback. APK de aplicación actual PASS; Kotlin principal compilado y Kotlin de instrumentación verificado UP-TO-DATE. Unitarios Android NO-SOURCE (NOT_RUN, cero tests); APK de instrumentación y runner BLOCKED en worker localhost `Permission denied: getsockopt`; ADB no inicia servidor. Python B09 PASS 28/28, pilotos B09/B12 `quarantined`, salida 2. [Resultados actuales](../prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md), [JSON actual](../prototipo_b07n/evidencias/b13/cierre/COMPROBACIONES_CIERRE_B13.json); [93/93 y FAIL históricos](../prototipo_b07n/evidencias/b13/COMPROBACIONES_B13.json) intactos.
+- **Pendientes:** Instrumentación Android ejecutada con conteo/resultados, permisos reales concedidos/denegados/revocados, captura/silencio, auriculares/Moto, acústica/inteligibilidad/tiempos/tono, suspensión/cierre/cancelación/limpieza y respaldo/UI. Las 57 celdas siguen NOT_RUN en la [matriz física e instrucciones](../prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md); aceptación BLOCKED hasta evidencia observada. No hay un nuevo bloqueo de implementación de velocidades Windows. Se conserva el PASS histórico automatizado 0.1.1 y los pendientes B08.N/B25.
 - **Complejidad estimada:** M.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Límites:** Sin ASR/TTS, evaluación fonética, sync, tutor, guardado de voz ni aprobación de lección/variantes. Piloto `draft`/cuarentena por permisos y revisión competente pendientes.
 
 ## B14. Vocabulario y tarjetas
 
