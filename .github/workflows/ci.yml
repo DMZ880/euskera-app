@@ -85,6 +85,10 @@ jobs:
         working-directory: prototipo_b07n
         run: .\gradlew.bat :desktop:test --init-script evidencias/b11/regresion.init.gradle --rerun-tasks --console=plain
 
+      - name: Comprobar lint Android con minSdk 23 (incluye respaldo API23-25)
+        working-directory: prototipo_b07n
+        run: .\gradlew.bat :androidApp:lintDebug --console=plain
+
       - name: Compilar APK Android y APK de instrumentacion (sin ejecutarlas)
         working-directory: prototipo_b07n
         run: .\gradlew.bat :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest --rerun-tasks --console=plain

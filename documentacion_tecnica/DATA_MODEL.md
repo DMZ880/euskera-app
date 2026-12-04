@@ -1,5 +1,9 @@
 # Modelo de datos
 
+## Contrato de respaldo B16 — 05/12/2026
+
+ZIP producto 2 y SQLite fuente 3 son versiones distintas. Sin DDL nuevo. [Contrato de archivos, inventarios, referencias, conflictos y compatibilidad v1](B16_EXPORTACION_IMPORTACION.md). Guarda los sobres/payloads/digests B10/B12/B15 y todos los campos B14 sin transformar originales. La proyección exportada de progreso/memoria/fecha/pausa/aplazamiento debe coincidir con replay histórico; no se consulta la hora actual durante restauración. Medios locales registrados bajo hash y tamaño, catálogo curricular/autoridad y voz efímera excluidos. IDs contradictorios, identidad B14 distinta o historia de repaso local divergente rechazan la operación. ZIP v1 importa únicamente sus datos técnicos. [Resultados B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md); no elimina restricciones editoriales o Android físico.
+
 ## B15 vigente: programación derivada del log B10
 
 SQLite sigue en **3**, sin tablas, DDL ni migración B15. `review_recorded` v1 conserva sus campos: valoración 1–4/origen user/tarjeta/fechas UTC/UUID/orden lógico y versión de algoritmo; `parameters_version` contiene el JSON canónico íntegro de `b15-general-1` con pesos generales, retención 0,90, modo long-term, redondeo y zona Europe/Madrid. Configuración desconocida no se sustituye por la actual. `attempt_id=null`: recuerdo mental, sin intento lingüístico fabricado.

@@ -210,6 +210,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B16. Exportación e importación
 
+- **Estado 05/12/2026:** IMPLEMENTADO técnicamente; aceptación multiplataforma PARCIAL. Rama `p1/b16-exportacion-importacion`, base `d5c3e9d17300887bd4992dbaa14e7f2d71f17e8e` (merge B15), sin push/PR/merge.
+- **Alcance:** ZIP personal v2/SQLite3, eventos/progreso B10/B12, tarjetas/ediciones B14, historial/configuración/fecha B15, medios registrados N05; v1 como subconjunto. Validación, preview, conflicto explícito y rollback SQL/archivos; recuperación de medios pendientes. Sin catálogo/autoridad curricular ni voz efímera.
+- **Evidencia:** [Contrato y decisiones](B16_EXPORTACION_IMPORTACION.md), [comandos/resultados B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md). Motor y ciclo UI real Windows con perfil vacío, doble importación y fecha idéntica tras nueva JVM. Lint sin NewApi con minSdk23, sin ocultar avisos. Ejecución Android/SAF/Moto pendiente; workers/ADB bloqueados según evidencia. Pilotos A1 en cuarentena y 57 celdas físicas B13 NOT_RUN. R07/NF02/G7/G8 globales abiertos.
+
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Tener respaldo antes de sincronizar.
 - **Dependencias:** B10,B15.

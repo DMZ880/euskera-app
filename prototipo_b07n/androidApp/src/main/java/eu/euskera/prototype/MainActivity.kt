@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
             override fun export(includeMedia: Boolean,done: (String)->Unit) {
                 worker.submit {
                     val f=File(cacheDir,"export-${uuid()}.zip")
-                    try { Backup.export(store,f,includeMedia); runOnUiThread { exportPending=f to done; createBackup.launch("euskera-backup.zip") } }
+                    try { ProductBackup.export(store,f); runOnUiThread { exportPending=f to done; createBackup.launch("euskera-backup.zip") } }
                     catch(t: Throwable) { f.delete(); done("Exportación rechazada: ${t.message}") }
                 }
             }

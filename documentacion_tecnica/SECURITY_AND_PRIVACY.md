@@ -1,5 +1,9 @@
 # Seguridad y privacidad
 
+## Copias personales B16 — 05/12/2026
+
+El flujo real exporta ZIP v2 **sin cifrar y sin firma** con originales, notas, progreso, valoraciones/fechas/configuración FSRS y medios técnicos guardados. UI y previsualización lo explican: hashes verifican integridad, no autenticidad ni privacidad. Solo copiar/restaurar archivos propios de confianza. Catálogo/autoridad/consentimiento, modelos/secretos, copias SQLite brutas y voz efímera se excluyen; no se habilita el piloto ni se redistribuye un curso. Directorio de destino explícito, límites estrictos, allowlist, rechazo de conflictos y recuperación de medios nuevos no confirmados; sin extracción de rutas arbitrarias ni escritura de una BD abierta por sustitución. Sin logs de respuestas/notas/audio ni peticiones de red. SAF escribe exclusivamente al URI elegido por el usuario; fallo del proveedor puede dejar un documento parcial que será rechazado al leer. Copias externas, cifrado, política de borrado y escritores externos no se resuelven mediante hashes. [Contrato y resultados por plataforma](B16_EXPORTACION_IMPORTACION.md).
+
 ## Datos B15 (04/12/2026)
 
 Valoraciones autorreportadas, horas reales UTC, referencias de tarjetas, configuración FSRS y políticas de pausa/aplazamiento permanecen en el log SQLite local B10. Sin telemetría, IA, red, voces nuevas ni identificador de hardware; productor derivado de la instalación. La próxima fecha se reconstruye sin consultar servicios. Los fixtures y logs de evidencia son sintéticos y usan directorios temporales, sin abrir la BD personal. Se renueva admisión editorial antes de mostrar/valorar fuente.

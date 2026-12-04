@@ -1,0 +1,214 @@
+{
+  "recorded_at_utc": "2026-12-04T23:24:28.112165+00:00",
+  "branch": "p1/b16-exportacion-importacion",
+  "base_sha": "d5c3e9d17300887bd4992dbaa14e7f2d71f17e8e",
+  "initial_tree_clean": true,
+  "fetch_repeated": false,
+  "push_pr_merge": false,
+  "format": {
+    "product_zip": 2,
+    "sqlite_source": 3,
+    "legacy_zip_reader": 1,
+    "encrypted": false,
+    "signed": false,
+    "curriculum_included": false
+  },
+  "results": {
+    "jvm_direct": {
+      "status": "PASS",
+      "tests": 126,
+      "b16": 16,
+      "regression": 110,
+      "log": "JUNIT_FINAL.txt"
+    },
+    "n05_windows": {
+      "status": "PASS",
+      "cases": 12,
+      "log": "N05_WINDOWS.json"
+    },
+    "windows_ui": {
+      "status": "PASS",
+      "empty_destination": true,
+      "double_import": true,
+      "reopen_new_jvm": true,
+      "date_assertion": "FSRS_REOPEN_EXACT_DATE",
+      "native_chooser_automated": false,
+      "deterministic_file_selection": true,
+      "controlled_failure_retained": true
+    },
+    "android_lint": {
+      "status": "PASS",
+      "errors": 0,
+      "new_api": 0,
+      "warnings": 5,
+      "hints": 1,
+      "min_sdk": 23,
+      "log": "LINT_ANDROID.txt"
+    },
+    "android_main_apk": {
+      "status": "PASS",
+      "artifact": "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+      "bytes": 17253414,
+      "sha256": "aaeb8560c6fbb7f7c1391acd9edc85dd447583723db298af05310411c51b0f8f"
+    },
+    "android_instrumentation_kotlin": {
+      "status": "PASS"
+    },
+    "android_instrumentation_apk": {
+      "status": "BLOCKED",
+      "reason": "Gradle worker loopback Permission denied: getsockopt"
+    },
+    "standard_gradle_test": {
+      "status": "BLOCKED",
+      "reason": "Gradle Test Executor loopback Permission denied: getsockopt"
+    },
+    "android_saf_emulator": {
+      "status": "NOT_RUN",
+      "gate": "BLOCKED",
+      "avd": "Medium_Phone",
+      "reason": "adb devices -l: failed to start daemon; cannot connect to daemon"
+    },
+    "moto": {
+      "status": "NOT_RUN"
+    },
+    "b13_physical": {
+      "status": "NOT_RUN",
+      "cells": 57
+    },
+    "python": {
+      "status": "PASS",
+      "tests": 28
+    },
+    "pilots": {
+      "b09": "quarantined",
+      "b12": "quarantined",
+      "expected_exit_codes": [
+        2,
+        2
+      ]
+    },
+    "standalone_runners": {
+      "b11": 39,
+      "b14": 4,
+      "status": "PASS"
+    },
+    "power_cut_physical": {
+      "status": "NOT_RUN"
+    },
+    "cross_process_writers": {
+      "status": "NOT_RUN"
+    }
+  },
+  "sources": {
+    ".github/workflows/ci.yml": {
+      "bytes": 5083,
+      "sha256": "872986a7f6feae959112222cb410cd541514e4c2445925a97a604978fa36307b"
+    },
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt": {
+      "bytes": 16785,
+      "sha256": "7bafd6bcaf7b39187be2d6ecc35ec7c434f143cd76c07d51428c4b0865426bf1"
+    },
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProductBackup.kt": {
+      "bytes": 15633,
+      "sha256": "1450a2e99da9935d21c385507ea7ec891ac477c9cd42db2c40cf15fffda72408"
+    },
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": {
+      "bytes": 10318,
+      "sha256": "2e6f9c3bc99c4ae604e3fb39281bc91e4b688fad257d56e42e1e70e670b77c2f"
+    },
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": {
+      "bytes": 6647,
+      "sha256": "7e7f0ae5e5628f4192c21f4e3df4c88d729ce299d5c148d9c6ae902c195a8c51"
+    },
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": {
+      "bytes": 3171,
+      "sha256": "29eeeaa97e8244f21810182d50c96e50c6abcaf6e81b4c1f2df8f265335af316"
+    },
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/MainActivity.kt": {
+      "bytes": 4368,
+      "sha256": "fbc3e1fd4e4fa983fd5b3e9b31265e0bfbef766115c2246a7c9226b25c2b014d"
+    },
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/BackupTests.kt": {
+      "bytes": 1318,
+      "sha256": "972f147086a32dacefc2f835c9b5b112a534865fd07bddc151ba3153c2f75019"
+    },
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": {
+      "bytes": 16507,
+      "sha256": "e375c95a652443deb1e0ceb2758d05e1d14831b33b3cc3beda772378ed24340f"
+    },
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/BackupScenarios.kt": {
+      "bytes": 13459,
+      "sha256": "f33959662a35c41058892a901dd387f532539b316f65ec9246e9691db07f9611"
+    },
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/BackupRegression.kt": {
+      "bytes": 1220,
+      "sha256": "d9e01f53f716a266c5f0137734f3688b9b85d7e14de7f64672d88523083fcc42"
+    },
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt": {
+      "bytes": 8966,
+      "sha256": "bbfdbb3bca8c5ea9f55d2df0b0a1605d23153b23711d1928ec77c3aa9e555265"
+    },
+    "prototipo_b07n/evidencias/b11/verificar-jvm.ps1": {
+      "bytes": 3777,
+      "sha256": "2d2e8c4c10dac88de6f252fd78af6ae6f61223ffcf47301215f261f7c4d99f37"
+    },
+    "prototipo_b07n/evidencias/b14/verificar-jvm.ps1": {
+      "bytes": 3594,
+      "sha256": "2c7217cd485337254be19951e666c04e72dd1c6782b1a29f6adcc646566b4ec3"
+    }
+  },
+  "evidence": {
+    "BLOCKERS.txt": {
+      "bytes": 8039,
+      "sha256": "9b83916bb7b7ce1eb3cec12090c483e54fd60419cb21eb193209cf1d2fa71e1c"
+    },
+    "GRADLE_FINAL.txt": {
+      "bytes": 14580,
+      "sha256": "caebe8cbb9538ef83092561d4c67434a82c8f13f56a2d865eecf5be16ee44c4f"
+    },
+    "JUNIT_FINAL.txt": {
+      "bytes": 8094,
+      "sha256": "b563237ff9a4a8701bf846cc543937849d47bc7bfa4cc7e33930e165433da4e4"
+    },
+    "LINT_ANDROID.txt": {
+      "bytes": 6005,
+      "sha256": "4c2c61df3b5005bc793a4e7af6942193fd378f1078dd8d10c1415700e903c6b0"
+    },
+    "N05_WINDOWS.json": {
+      "bytes": 1245,
+      "sha256": "2bbba232a4f22f26f73996762b1872a75bc36be52c56d98a0f7119de7d54c81e"
+    },
+    "pilot-b09.json": {
+      "bytes": 1778,
+      "sha256": "f814d96053338d55dc782330cd253f52b366f6116a00f41364f44551befd2143"
+    },
+    "pilot-b12.json": {
+      "bytes": 6546,
+      "sha256": "bc6ba00552c4d6df14972b79c3428534f8cb3b2e142d15fac6cd3ce85903906a"
+    },
+    "PYTHON.txt": {
+      "bytes": 3414,
+      "sha256": "e50f83436479a8e38342b6fb5354d247601d0f7ba5700052b5e7490961a857df"
+    },
+    "UI_CREATE.txt": {
+      "bytes": 1941,
+      "sha256": "0f8842a762eca593e7a8d217fc5fd9785f0d3909256a0f7eb8cfb34a5cec78a6"
+    },
+    "UI_NEGATIVE_EXPECTED.txt": {
+      "bytes": 543,
+      "sha256": "5d9bb570b40e92cefe3611911e3c103fb835be6795ffb6f123293dedcf76ae55"
+    },
+    "UI_REOPEN.txt": {
+      "bytes": 500,
+      "sha256": "55cd75e74f0a8f2a771ee542c3b946f7a413a659939a4baa88ce537fa9829741"
+    },
+    "UI_RESTORE.txt": {
+      "bytes": 861,
+      "sha256": "45ca00f5defca6a80569ca7e5fba7c6409dd98b6ec3caf3f9e76537f08af5e53"
+    },
+    "UI_RESTORED_REOPEN.txt": {
+      "bytes": 509,
+      "sha256": "878817910fb93155d8b75476f1d53d00a1c659e0b6c97eb4cd14390d0a2a1067"
+    }
+  }
+}

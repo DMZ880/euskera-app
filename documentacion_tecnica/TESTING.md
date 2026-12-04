@@ -1,5 +1,9 @@
 # Validación técnica, lingüística y pedagógica
 
+## B16 — 05/12/2026
+
+`BackupTests`/`BackupScenarios` añaden 16 escenarios propios a la regresión: roundtrip/reapertura, doble importación sin escrituras, v1, corrupto/futuro/límites/rutas, referencias/medios, conflictos de UUID/identidad/ediciones/historial, rollback SQL y posterior a publicación WAV, recuperación simulada antes/después de commit y publicación sin sobrescribir copia previa. Mismos escenarios disponibles en instrumentación Android modo `b16`; compilación no es ejecución. El smoke Windows existente exporta desde UI, restaura dos veces en un perfil temporal vacío y reabre en otra JVM para comprobar progreso/tarjeta/frase y fecha B15 exacta, conservando el fallo controlado original. El selector de test elige un archivo temporal determinista; codecs/FilePort/confirmación/paneles son reales. [Comandos, resultados, bloqueo de workers/ADB y pendientes](../prototipo_b07n/evidencias/b16/RESULTADOS.md). Lint Android sin NewApi, minSdk23; check añadido al CI sin supresiones ni fallback. Pilotos en cuarentena y 57 pruebas físicas B13 NOT_RUN.
+
 ## B15 (04/12/2026)
 
 `CardReviewTests` se descubre por `:desktop:test`: seis métodos, cinco vectores oficiales FSRS 5.0 long-term/45 transiciones, intervalos exactos y tolerancia absoluta 1e-8 en estabilidad/dificultad; olvido, DST, zona explícita, replay/duplicados/empates, versiones desconocidas, aplazamiento/pausa, límite de carga, SQLite offline/reapertura, preservación B10/B14 y rollback transaccional. `:desktop:uiSmoke` conserva todo el recorrido anterior y añade valoración/proxima fecha futura e idéntica en una nueva JVM. No usa SQL para comprobar resultados positivos.

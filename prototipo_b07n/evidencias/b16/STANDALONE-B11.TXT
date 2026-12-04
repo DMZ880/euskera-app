@@ -1,0 +1,7 @@
+JUnit version 4.13.2
+.......................................
+Time: 2,143
+
+OK (39 tests)
+
+Compiled sources and executed JVM tests; output: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\build\b11-jvm-direct\2745caee-0e99-494c-a267-7bb335a03dc6
