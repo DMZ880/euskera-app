@@ -96,3 +96,8 @@ Eventos de intentos y revisiones se conservan; duplicados por UUID se ignoran. P
 ## Integración B12 — 04/12/2026
 
 `content/ContentRepository` es un puerto independiente de UI/inferencia; adaptador de directorio local con autoridad externa, cuerpos acotados, instantáneas y catálogo privado. `LessonJourney` orquesta admisión vigente → B11 → eventos B10 y proyecta checkpoints B12 sin modificar esquema SQLite/proyección B10. `LessonPanel` consume el puerto y muestra solo contenido admitido; anfitrión inyectable y autoridad vacía por defecto. No hay un modo de estudio del borrador ni editor de aprobaciones para el alumno. Importación/registro editorial por API del anfitrión, no interpretación de prosa o instrucciones dentro del paquete. [Contrato y fronteras](B12_LECCION_A1.md).
+
+
+## Audio local B13 — 04/12/2026
+
+`AudioSession` coordina un `AudioPort` por pantalla; `AudioPanel` consume estados de reproducción/captura. Java Sound y MediaPlayer implementan pausa/reanudación/parada y liberación. Generaciones y cola de callbacks impiden que operaciones antiguas actualicen una captura nueva. Las comprobaciones de señal son de PCM, sin dominio IA ni evaluación educativa. Temporales separados de contenido y progreso; lifecycle cancela sin reinicio automático. El reproductor recibe instantáneas de `ContentRepository.audioBytes` con autoridad vigente, y vuelve a comprobar referencias pausadas antes de reanudar. Las relaciones `media` de unidad/ejercicio enlazan solo el perfil WAV implementado. [Funciones, velocidades por plataforma y pruebas](B13_AUDIO.md). Las pruebas físicas y la instrumentación ejecutada siguen pendientes/bloqueadas; Windows mantiene 1×.

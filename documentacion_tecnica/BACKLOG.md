@@ -1,5 +1,7 @@
 # Backlog concreto para desarrollo posterior
 
+**Seguimiento B13 · 04/12/2026:** Audio local implementado parcialmente; velocidades Windows limitadas a 1× y aceptación física pendiente. [B13](B13_AUDIO.md).
+
 **Actualización 04/12/2026:** B12 parcialmente implementado; integración técnica de contenido y recorrido disponibles, piloto A1 en cuarentena y aceptación pedagógica bloqueada. Los resultados del 03/12 que siguen son históricos; estado y límites actuales en [B12](B12_LECCION_A1.md).
 
 **Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente. B11 implementado como núcleo técnico, probado JVM Windows y compilado Android; integración con contenido real bloqueada y ejecución Android pendiente.** No se cierran R03 de producto, R07/NF02 ni G7/G8 completos. [Resultados B11](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). IA y puntos posteriores fuera de este encargo.
@@ -166,14 +168,16 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B13. Reproductor y grabadora
 
+- **Estado al 04/12/2026:** PARCIALMENTE IMPLEMENTADO; aceptación física BLOCKED. Rama `p1/b13-audio-reproductor-grabadora` desde B12 local `a55986b`. Sin merge; fetch remoto BLOCKED por conexión.
 - **Fase / prioridad:** P1 / P1.
-- **Descripción y objetivo:** Practicar audio sin IA obligatoria.
-- **Dependencias:** B07,B10.
-- **Requisitos:** R04,NF03; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Permiso en contexto, comparar y borrar sin capturas ocultas.
-- **Pruebas necesarias:** Auriculares, denegación/revocación, suspensión, cierre y cancelación reales; validar velocidades 0,75/1/1,25× conservando altura. Seguimiento acotado de los NOT_RUN/FAIL de [B08.N](DECISION_B08_N.md), conservando el PASS automatizado 0.1.1. Captura física BLOCKED para aceptación hasta evidencia; no reabrir B07.N.
+- **Descripción y objetivo:** Practicar audio local sin IA obligatoria. Dependencias B07.N/B10 presentes; se extiende el perfil de medios B12 sin aprobar su piloto.
+- **Requisitos:** R04,NF03; no se cierran completos ni se reabre B07.N.
+- **Alcance:** Inicio, pausa/reanudación, parada, estados/posición/errores; consentimiento de captura en contexto, permiso Android, señal/tiempo, comparación secuencial y borrado. Temporales fuera de SQLite/medios de respaldo, limpieza al abandonar/suspender/cerrar y al recuperar restos; sin red ni conservación automática. WAV local PCM16 mono16k de hasta 30 s, con rutas/tipos/tamaño/hash y autoridad de derechos/revisión/consentimiento humano vigente.
+- **Velocidades:** Android solicita 0,75/1/1,25× con pitch=1 y rechazo explícito si no las admite; escucha y ejecución física NOT_RUN. Windows solo 1×; 0,75/1,25× con altura fija no implementadas, limitación visible. El criterio completo de velocidades Windows sigue FAIL por alcance.
+- **Pruebas observadas:** PASS 93/93 métodos JVM (regresión, lógica, medios y adaptador con endpoints sintéticos); APK de aplicación y Kotlin de instrumentación PASS. Unit task Android NO-SOURCE (NOT_RUN); APK de instrumentación y ejecución conectada BLOCKED por worker localhost, ADB también bloqueado. Python B09 PASS 28/28, pilotos B09/B12 en cuarentena. [Resultados, comandos y límites](B13_AUDIO.md), [evidencia](../prototipo_b07n/evidencias/b13/COMPROBACIONES_B13.json).
+- **Pendientes:** Captura, permisos reales denegados/revocados, auriculares/Moto, acústica, velocidades, suspensión/cierre/UI: todos NOT_RUN en la [matriz física](../prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md). Aceptación BLOCKED hasta observación real; Windows requiere implementación adicional de cambio temporal con altura fija. Se conserva el PASS histórico automatizado 0.1.1 y los pendientes B08.N/B25.
 - **Complejidad estimada:** M.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Límites:** Sin ASR/TTS, evaluación fonética, sync, tutor, guardado de voz ni aprobación de lección/variantes. Piloto `draft`/cuarentena por permisos y revisión competente pendientes.
 
 ## B14. Vocabulario y tarjetas
 

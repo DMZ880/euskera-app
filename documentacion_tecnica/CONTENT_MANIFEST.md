@@ -133,3 +133,10 @@ No se implementan persistencia, importación en aplicación, motor de ejercicios
 [ContentRepository Kotlin y cuerpos ejecutables 1.0.0](B12_LECCION_A1.md) resuelven el bloqueo de importador de B11 para el perfil textual `consult`/práctica. Se conserva sin modificar el esquema/bytes/piloto histórico B09. Su validador Python continúa siendo referencia editorial; no ejecuta los cuerpos nuevos. El lector Kotlin comprueba el esquema B09 congelado más cuerpos, integridad, grafo y autoridad externa antes de instalar una instantánea completa. Perfil con medios/transcripciones no soportado: rechazo; banco reservado: cuarentena, sin mostrarlo en práctica.
 
 El [piloto B12](../contenido_b12/README.md) es distinto, con 21 artefactos propios; sigue `draft`/`quarantined`, sin permisos ni revisión competente reales. El productor de `EvaluationEvidence` exige además dictamen externo sobre el fingerprint íntegro B11. Un registro hipotético de test no se incorpora al paquete ni se presenta como aprobación. El anfitrión protege y proporciona la autoridad por API; no hay PKI ni verificación automática de la competencia del revisor.
+
+
+## Perfil local de medios B13 — 04/12/2026
+
+El esquema editorial 1.0.0 no cambia. El lector Kotlin permite exclusivamente `kind=media`, path `.wav`, `media.mime=audio/wav`, origen `human` o `synthetic`, transcripción `null` y relaciones salientes vacías. Cabecera WAV fija de 44 bytes RIFF/PCM16 mono16k, 1 ms–30 s, máximo 960044 bytes; se rechazan otros formatos/chunks. Las unidades y ejercicios enlazan mediante relaciones `media`; los cuerpos de texto siguen 1.0.0. No hay perfil de transcripciones ni descarga.
+
+Se exige admisión completa B12 y las mismas comprobaciones de ruta/tipo/tamaño/hash, derechos `consult`, revisión externa y versiones. Audio humano requiere además consentimiento en autoridad externa ligado al paquete/artefacto/versiones/hash; una referencia declarada no constituye evidencia. Lectura y reanudación renuevan autoridad, y solo exponen medios enlazados a la unidad. [Contrato y límites B13](B13_AUDIO.md). Los pilotos existentes no se modifican ni aprueban.

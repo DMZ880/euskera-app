@@ -39,6 +39,7 @@ class AudioRegressionInstrumentation : Instrumentation() {
         override val description = "entrada sintética de prueba"
     }
     override fun onStart() {
+        if (mode == "b13") { B13AudioRegression.run(this); return }
         if (mode == "learning") { LearningRegression.run(this); return }
         val report = StringBuilder()
         var activity: MainActivity? = null

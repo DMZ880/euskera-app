@@ -14,9 +14,10 @@ import java.time.Instant
 import java.util.UUID
 
 /** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
-@Composable fun LessonPanel(store: Store, content: ContentRepository) {
+@Composable fun LessonPanel(store: Store, content: ContentRepository, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
+    var audioRefs by remember { mutableStateOf<List<eu.euskera.prototype.evaluation.ContentRef>>(emptyList()) }
     var lessons by remember { mutableStateOf<List<Lesson>>(emptyList()) }
     var lesson by remember { mutableStateOf<Lesson?>(null) }
     var state by remember { mutableStateOf<JourneyProgress?>(null) }
@@ -50,6 +51,7 @@ import java.util.UUID
     fun refresh(selected: Lesson) {
         val current = journey.state(selected)
         state = current
+        audioRefs = content.audio(selected)
         exercise = current.nextStep?.exercise?.let { content.exercise(selected, it) }
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
@@ -64,6 +66,7 @@ import java.util.UUID
     val selected = lesson
     val step = state?.nextStep
     if (selected != null && step != null) {
+        audioRefs.forEach { media -> TextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
         Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
         Text(step.textEs); step.textEu?.let { Text(it) }
         exercise?.let { e ->

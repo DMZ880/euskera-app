@@ -1,0 +1,14 @@
+{
+  "contenido_b09/piloto": {
+    "exit_code": 2,
+    "status": "quarantined",
+    "result": "PASS",
+    "meaning": "Expected quarantine; no approval"
+  },
+  "contenido_b12/piloto": {
+    "exit_code": 2,
+    "status": "quarantined",
+    "result": "PASS",
+    "meaning": "Expected quarantine; no approval"
+  }
+}

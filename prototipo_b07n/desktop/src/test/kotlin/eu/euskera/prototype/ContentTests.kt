@@ -36,4 +36,10 @@ class ContentTests {
     @Test fun checkpointReplay() = run("checkpointReplay")
     @Test fun b11Unicode() = run("b11Unicode")
     @Test fun b10RollbackAndBackup() = run("b10RollbackAndBackup")
+    @Test fun audioAdmission() = run("audioAdmission")
+    @Test fun audioAuthority() = run("audioAuthority")
+    @Test fun audioConsent() = run("audioConsent")
+    @Test fun audioFormats() = run("audioFormats")
+    @Test fun audioIntegrity() = run("audioIntegrity")
+    @Test fun audioRevocation() = run("audioRevocation")
 }

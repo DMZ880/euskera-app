@@ -26,11 +26,12 @@ private fun ids(values: List<String>) { require(values.isNotEmpty() && values.si
 internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): ParsedBodies {
     val artifacts = manifest.list("artifacts").map { it.jsonObject }
     val byRef = artifacts.associateBy { ContentRef(it.text("id"), it.text("version")) }
-    val bodies = byRef.mapValues { (_, a) -> contentJson(files.getValue(a.text("path"))).also { require(it.text("body_version") == "1.0.0") { "BODY_VERSION" } } }
+    val bodies = byRef.filterValues { it.text("kind") != "media" }.mapValues { (_, a) -> contentJson(files.getValue(a.text("path"))).also { require(it.text("body_version") == "1.0.0") { "BODY_VERSION" } } }
     val units = linkedMapOf<ContentRef, Pair<String, List<LessonStep>>>()
     val exercises = linkedMapOf<ContentRef, LessonExercise>()
     fun targets(a: JsonObject, role: String) = a.list("relations").map { it.jsonObject }.filter { it.text("role") == role }.map { reference(it.getValue("target")) }
     byRef.forEach { (ref, a) ->
+        if (a.text("kind") == "media") return@forEach
         val b = bodies.getValue(ref)
         when (a.text("kind")) {
             "unit" -> {
@@ -48,7 +49,7 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
                 require(steps.filter { it.phase in setOf(LessonPhase.PRACTICE, LessonPhase.PRODUCTION, LessonPhase.REVIEW) }.all { it.exercise != null })
                 val refs = steps.mapNotNull { it.exercise }
                 require(refs.distinct().size == refs.size && refs.toSet() == targets(a, "exercise").toSet()) { "BODY_UNIT_LINKS" }
-                require(a.list("relations").all { it.jsonObject.text("role") == "exercise" }) { "BODY_UNIT_ROLES" }
+                require(a.list("relations").all { it.jsonObject.text("role") in setOf("exercise", "media") }) { "BODY_UNIT_ROLES" }
                 units[ref] = b.text("title_es") to steps
             }
             "exercise" -> {
@@ -70,7 +71,7 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
                 val solutions = b.refList("solutions"); val variants = b.refList("variants"); val rubricRef = reference(b.getValue("rubric"))
                 require(solutions.isNotEmpty() && variants.isNotEmpty()) { "BODY_ANSWER_REFS" }
                 require(solutions == targets(a, "solution") && variants == targets(a, "variant") && listOf(rubricRef) == targets(a, "rubric")) { "BODY_EXERCISE_LINKS" }
-                require(a.list("relations").all { it.jsonObject.text("role") in setOf("solution", "variant", "rubric") })
+                require(a.list("relations").all { it.jsonObject.text("role") in setOf("solution", "variant", "rubric", "media") })
                 fun answers(refs: List<ContentRef>, variant: Boolean): List<DeclaredAnswer> = refs.flatMap { answerRef ->
                     val body = bodies.getValue(answerRef)
                     body.fields("body_version", "answers")

@@ -1,0 +1,20 @@
+// Alternative JUnit launch for environments that forbid Gradle Test Executor loopback.
+// Uses the SAME compiled test classes/dependencies, no new framework or simulated results.
+gradle.projectsEvaluated {
+    def desktop = rootProject.project(':desktop')
+    desktop.tasks.named('test') {
+        systemProperty 'evidence.dir', rootProject.file('build/evidencias-b13-standard').absolutePath
+    }
+    desktop.tasks.register('b13RestrictedTests', JavaExec) {
+        dependsOn desktop.tasks.named('testClasses')
+        classpath = desktop.sourceSets.test.runtimeClasspath
+        mainClass = 'org.junit.runner.JUnitCore'
+        workingDir desktop.projectDir
+        executable = new File(System.getProperty('java.home'), 'bin/java.exe').absolutePath
+        jvmArgs '--enable-native-access=ALL-UNNAMED', '-Dfile.encoding=UTF-8'
+        systemProperty 'probe.classpath', desktop.sourceSets.main.runtimeClasspath.asPath
+        systemProperty 'evidence.dir', rootProject.file('build/evidencias-b13-regresion').absolutePath
+        args 'eu.euskera.prototype.CoreTests', 'eu.euskera.prototype.AudioSignalTests',
+            'eu.euskera.prototype.ProgressTests', 'eu.euskera.prototype.EvaluationTests', 'eu.euskera.prototype.ContentTests', 'eu.euskera.prototype.AudioSessionTests', 'eu.euskera.prototype.DesktopAudioTests'
+    }
+}

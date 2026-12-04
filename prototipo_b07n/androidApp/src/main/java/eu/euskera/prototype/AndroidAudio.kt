@@ -34,10 +34,7 @@ private class MicrophoneInput(activity: ComponentActivity) : RecordingInput {
             record.release()
             error("Android no pudo inicializar el micrófono.")
         }
-        // This local test records the handset, even when a headset is attached.
-        manager.getDevices(AudioManager.GET_DEVICES_INPUTS)
-            .firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC }
-            ?.let { record.setPreferredDevice(it) }
+        // Use the system's current route; report the actual input during capture.
     }
     override fun start() {
         check(!manager.isMicrophoneMute) { "El micrófono está silenciado en Android. Revisa el acceso al micrófono en los ajustes rápidos." }
@@ -62,7 +59,8 @@ private class MicrophoneInput(activity: ComponentActivity) : RecordingInput {
 class AndroidAudio internal constructor(
     private val activity: ComponentActivity,
     private val requestPermission: () -> Unit,
-    private val inputFactory: () -> RecordingInput = { MicrophoneInput(activity) }
+    private val inputFactory: () -> RecordingInput = { MicrophoneInput(activity) },
+    private val hasPermission: () -> Boolean = { activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED }
 ) : AudioPort {
     private data class Capture(val file: File, val finished: (String) -> Unit, val progress: (CaptureProgress) -> Unit)
     private var current: Capture? = null
@@ -73,14 +71,28 @@ class AndroidAudio internal constructor(
         Thread(task, "microphone-explicit-consent").apply { isDaemon = true }
     }
 
-    override fun close() { stop(); worker.shutdownNow() }
+    private var closed = false
+    private var snapshot = PlaybackSnapshot()
+    override val speeds = setOf(.75f, 1f, 1.25f)
+    @Synchronized override fun playback(): PlaybackSnapshot {
+        return try { snapshot.copy(positionMs = player?.currentPosition ?: snapshot.positionMs) }
+        catch (e: Exception) { snapshot = PlaybackSnapshot(PlaybackState.ERROR, error = "Reproductor no disponible."); snapshot }
+    }
+    @Synchronized override fun pause() {
+        check(snapshot.state == PlaybackState.PLAYING); player!!.pause(); snapshot = snapshot.copy(state = PlaybackState.PAUSED)
+    }
+    @Synchronized override fun resume() {
+        check(!closed && snapshot.state == PlaybackState.PAUSED); player!!.start(); snapshot = snapshot.copy(state = PlaybackState.PLAYING)
+    }
+    @Synchronized override fun close() { stop(); closed = true; worker.shutdownNow() }
 
     @Synchronized override fun stop() {
         val cancelled = current ?: pending
         current = null
         pending = null
-        player?.let { runCatching { it.stop() }; it.release() }
+        player?.let { runCatching { it.stop() }; runCatching { it.release() } }
         player = null
+        snapshot = PlaybackSnapshot()
         recorder?.let { runCatching { it.stop() } }
         recorder = null // The worker owns release(), including cancellation/error paths.
         cancelled?.file?.delete()
@@ -88,30 +100,36 @@ class AndroidAudio internal constructor(
     }
 
     @Synchronized override fun play(file: File, speed: Float) {
-        check(current == null && pending == null) { "Espera a que termine la grabación." }
-        require(file.isFile) { "No hay grabación temporal lista." }
+        check(!closed && current == null && pending == null) { "Espera a que termine la grabación." }
+        require(speed in speeds) { "Velocidad no admitida." }
+        val duration = LocalWav.validate(LocalWav.read(file))
         stop()
         val p = MediaPlayer()
         try {
             p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
             p.setDataSource(file.absolutePath)
-            p.setOnCompletionListener { synchronized(this) { if (player === it) { player = null; it.release() } } }
+            p.setOnCompletionListener { synchronized(this) { if (player === it) {
+                player = null; snapshot = snapshot.copy(state = PlaybackState.COMPLETED, positionMs = snapshot.durationMs); it.release()
+            } } }
             p.setOnErrorListener { failed, _, _ -> synchronized(this) {
-                if (player === failed) { player = null; failed.release() }
+                if (player === failed) { player = null; failed.release(); snapshot = snapshot.copy(state = PlaybackState.ERROR, error = "Error de reproducción Android.") }
             }; true }
             p.prepare()
             player = p
-            if (speed != 1f) p.playbackParams = PlaybackParams().setSpeed(speed).setPitch(1f)
+            p.playbackParams = PlaybackParams().setAudioFallbackMode(PlaybackParams.AUDIO_FALLBACK_MODE_FAIL).setSpeed(speed).setPitch(1f)
+            check(kotlin.math.abs(p.playbackParams.speed - speed) < .001f && kotlin.math.abs(p.playbackParams.pitch - 1f) < .001f) { "El dispositivo no admite esta velocidad con altura fija." }
+            snapshot = PlaybackSnapshot(PlaybackState.PLAYING, durationMs = duration, speed = speed)
             p.start()
-        } catch (t: Exception) { if (player === p) player = null; p.release(); throw t }
+        } catch (t: Exception) { if (player === p) player = null; p.release(); snapshot = PlaybackSnapshot(PlaybackState.ERROR, error = "Velocidad o salida de audio no disponible."); throw t }
     }
 
     @Synchronized override fun record(file: File, finished: (String) -> Unit, progress: (CaptureProgress) -> Unit) {
+        check(!closed)
         stop()
         file.delete()
         pending = Capture(file, finished, progress)
-        if (activity.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) permissionResult(true)
+        if (hasPermission()) permissionResult(true)
         else requestPermission()
     }
 
@@ -143,6 +161,7 @@ class AndroidAudio internal constructor(
             var lastData = started
             while (total < Wav.RATE * 10) {
                 synchronized(this) { if (current !== job) return }
+                check(hasPermission()) { "Permiso de micrófono revocado." }
                 check(!input.silenced) { "Android está silenciando la captura. Revisa el acceso al micrófono y cierra llamadas u otras aplicaciones que lo estén usando." }
                 val count = input.read(samples, minOf(samples.size, Wav.RATE * 10 - total))
                 check(count >= 0) { "Error de lectura del micrófono ($count). Vuelve a preparar la grabación." }
