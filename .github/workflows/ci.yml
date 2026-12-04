@@ -92,3 +92,36 @@ jobs:
       - name: Comprobar que no se han reescrito fuentes ni evidencias versionadas
         if: ${{ always() }}
         run: git diff --exit-code HEAD -- .
+
+  ui-smoke-windows:
+    name: Euskera UI Smoke (Windows)
+    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' }}
+    runs-on: windows-2025
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Obtener el codigo del PR o push
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: Preparar JDK 21.0.8 (igual que Euskera CI)
+        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
+        with:
+          distribution: temurin
+          java-version: '21.0.8'
+
+      - name: Preparar el entorno del prototipo
+        run: |
+          "EUSKERA_PACKAGE_JAVA=$env:JAVA_HOME" >> $env:GITHUB_ENV
+          "ANDROID_SDK_ROOT=$env:ANDROID_HOME" >> $env:GITHUB_ENV
+
+      - name: Recorrido real de interfaz, reapertura y fallo controlado
+        working-directory: prototipo_b07n
+        run: .\gradlew.bat :desktop:uiSmoke --rerun-tasks --console=plain
+
+      - name: Comprobar integridad del checkout
+        if: ${{ always() }}
+        run: git diff --exit-code HEAD -- .

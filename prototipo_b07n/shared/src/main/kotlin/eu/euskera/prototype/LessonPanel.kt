@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import eu.euskera.prototype.content.*
 import eu.euskera.prototype.evaluation.ResponseOrigin
@@ -68,35 +70,35 @@ import java.util.UUID
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
     Text("Lecciones", style = MaterialTheme.typography.titleLarge)
-    Text(status)
+    Text(status, Modifier.semantics { contentDescription = "Estado de la lección: $status" })
     recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
-    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones verificadas para consulta offline." } }, enabled = !busy) { Text("Actualizar lecciones") }
+    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones verificadas para consulta offline." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
     lessons.forEach { available ->
-        TextButton(onClick = { work { refresh(available); lesson = available } }, enabled = !busy) { Text(available.titleEs) }
+        TextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
     }
     val selected = lesson
     val step = state?.nextStep
     if (selected != null && step != null) {
         audioRefs.forEach { media -> TextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
         Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
-        Text(step.textEs); step.textEu?.let { Text(it) }
+        Text(step.textEs, Modifier.semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it) }
         if (entries.isNotEmpty()) {
             Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
             entries.forEach { entry -> TextButton(onClick = {
                 chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
-            }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
+            }, modifier = Modifier.semantics { contentDescription = "Seleccionar palabra: ${entry.form}" }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
             chosen?.let { entry ->
                 Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
-                entry.senses.forEach { sense -> TextButton(onClick = { chosenSense = sense }, enabled = !busy) {
+                entry.senses.forEach { sense -> TextButton(onClick = { chosenSense = sense }, modifier = Modifier.semantics { contentDescription = "Elegir acepción: ${sense.meaningEs}" }, enabled = !busy) {
                     Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
                 } }
                 chosenSense?.let { sense ->
-                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth(),
+                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase personal de la tarjeta" },
                         label = { Text("Frase personal editable") })
                     Button(onClick = { work {
                         val saved = vocabulary.add(selected, step.id, entry.id, sense.id, sentence)
                         cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
-                    } }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
+                    } }, modifier = Modifier.semantics { contentDescription = "Añadir acepción al vocabulario" }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
                 }
             }
         }
@@ -109,7 +111,7 @@ import java.util.UUID
                 TextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
             } else parts.forEachIndexed { index, value ->
                 OutlinedTextField(value, { new -> if (new.length <= 4096) { parts = parts.toMutableList().also { it[index] = new }; attemptId = null } },
-                    Modifier.fillMaxWidth(), enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") })
+                    Modifier.fillMaxWidth().semantics { contentDescription = "Respuesta ${index + 1} de la lección" }, enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") })
             }
             Button(onClick = { work {
                 val raw = when (e.content.shape) {
@@ -125,10 +127,10 @@ import java.util.UUID
                     "rejected" -> "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
                     else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
                 }
-            } }, enabled = !busy) { Text("Enviar respuesta") }
+            } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy) { Text("Enviar respuesta") }
         }
         Button(onClick = { work { journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
-            enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
+            modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")
     Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
@@ -141,15 +143,16 @@ import java.util.UUID
                 entry.id == card.entryId && entry.form == card.form && entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
             })
         }.isSuccess
-        Text(if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible")
+        val cardText = if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible"
+        Text(cardText, Modifier.semantics { contentDescription = "Forma de la tarjeta: $cardText" })
         if (admitted) {
             Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
-            TextButton(onClick = { revealed = if (revealed == card.id) null else card.id }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
-            if (revealed == card.id) { Text(card.meaningEs); Text(card.context) }
+            TextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
+            if (revealed == card.id) { Text(card.meaningEs, Modifier.semantics { contentDescription = "Acepción de la tarjeta: ${card.meaningEs}" }); Text(card.context) }
         }
-        TextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }) { Text("Editar frase y nota") }
+        TextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }, modifier = Modifier.semantics { contentDescription = "Editar tarjeta: ${card.form}" }) { Text("Editar frase y nota") }
         if (editing == card.id) {
-            OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth(), label = { Text("Frase") })
+            OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase guardada de la tarjeta" }, label = { Text("Frase") })
             OutlinedTextField(personalNote, { if (it.length <= 4096) personalNote = it }, Modifier.fillMaxWidth(), label = { Text("Nota personal") })
             Button(onClick = { work {
                 vocabulary.edit(card.id, sentence, personalNote)
