@@ -44,3 +44,11 @@ La evidencia confiable separada enlaza admisión y revisión competente a la def
 
 Fuentes y fundamentos completos: [informe](../INFORME_VIABILIDAD.md) y [SOURCES](../SOURCES.md).
 
+
+## D23 — B12, integración técnica y aceptación pedagógica separadas
+
+Se implementan importador Kotlin B09 y cuerpos ejecutables 1.0.0 dentro del encargo explícito B12, usando las dependencias mergeadas presentes en la base. Se elige un perfil textual para `consult`/práctica y se rechazan medios no soportados; no se reinterpreta el piloto B09 ni prosa como código. Autoridad externa y dictamen íntegro B11 antes de estudio, vacíos por defecto. Alternativas descartadas: autoaprobación por metadatos, variantes inventadas, copiar materiales del usuario, ejecutar borradores y aceptar por compilación.
+
+Catálogo privado de instantáneas inmutables, staging/renombrado e idempotencia dentro de un proceso; no se cambia SQLite 2. B12 proyecta sus checkpoints desde el log B10 opaco, y envuelve la traza B11 con contexto completo para preservar historia por paquete/versión. Una tarea enviada/pending permite seguir sin calificar dominio. Copia de contenido/autoridad y respaldo portatil siguen fuera del contrato SQLite B10.
+
+[Alcance, evidencia y límites](B12_LECCION_A1.md): piloto propio en cuarentena, sin derechos/revisión/input humano aprobados. Pruebas JVM separadas de APK compilado y ejecución Android no realizada. Reabrir al recibir dictamen/permiso verificable, ampliar cuerpos/medios, medir UI/volumen/concurrencia y completar plataformas. No anticipa vocabulario, FSRS, adaptación, tutor, sincronización ni publicación.

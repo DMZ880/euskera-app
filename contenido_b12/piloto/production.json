@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Estás en un taller de fotografía. Saluda y preséntate por escrito con tu propio nombre. Puedes volver a intentarlo.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b12.demo.production-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b12.demo.production-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b12.demo.production-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "task": "personal_production"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "EXACT",
+    "case": "EXACT",
+    "spaces": "EXACT",
+    "ignored_punctuation": []
+  }
+}

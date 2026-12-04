@@ -64,3 +64,11 @@ R03/NF08 en B11: [motor técnico determinista y límites](B11_EVALUACION_DETERMI
 La trazabilidad B09 se concreta en [manifiesto 1.0.0, validación y límites](CONTENT_MANIFEST.md): R08 como contrato por artefacto con procedencia, derechos/acciones, revisión y evidencia separada; R02/R03 trazan objetivos, soluciones, variantes y rúbricas; NF02/NF08 aportan versiones, hashes, integridad y compatibilidad estricta. [Pruebas del contrato](../contenido_b09/COMPROBACIONES_B09.json) PASS, sin cerrar esos requisitos de producto completos. El piloto propio está en cuarentena por evidencia pendiente: no se ha aprobado contenido, unidad A1, evaluación, importador ni persistencia. Siguiente punto B10.
 Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devolver accepted/rejected/needs_review. El tiempo de respuesta no penaliza por sí solo: puede reflejar accesibilidad, interrupción o micrófono. R16/R19 no son bloqueos para liberar el MVP honesto. Ver [TESTING](TESTING.md) y [DECISIONS](DECISIONS.md).
 
+
+## Trazabilidad B12 — 04/12/2026
+
+- R02: cuerpos tipados, secuencia de cinco fases, recorrido offline e intentos conservados implementados técnicamente. Aceptación pedagógica BLOCKED por derechos/procedencia/revisión/input humano; no declarar unidad A1 aprobada.
+- R03/R08: admisión externa B09 y definición íntegra B11 integradas; comparación declarada y abstención en tareas abiertas. Revisores/permiso reales del piloto pendientes.
+- R04: sin audio educativo nuevo ni validación de pronunciación; input escrito solo, requisito completo pendiente de materiales autorizados/B13.
+- R07/NF02/NF08/NF09: B10 conservado, eventos de recorrido versionados, importación idempotente, inmutabilidad y progreso histórico con contenido ausente/nueva versión comprobados con fixtures. Sin formato portatil nuevo ni cierre global de requisitos.
+- R01/R09/NF05: código compartido y panel offline; compilación no sustituye ejecución Android, prueba manual de UI o accesibilidad. [Evidencia y límites](B12_LECCION_A1.md).

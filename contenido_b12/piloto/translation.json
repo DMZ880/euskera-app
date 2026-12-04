@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Reproduce en euskera el modelo para «Yo soy Ane.». Usa exactamente el modelo del diálogo.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b12.demo.translation-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b12.demo.translation-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b12.demo.translation-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "task": "reproduce_model"
+  },
+  "closed_answer_set": true,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "EXACT",
+    "case": "EXACT",
+    "spaces": "EXACT",
+    "ignored_punctuation": []
+  }
+}

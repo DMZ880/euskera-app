@@ -49,3 +49,7 @@ P0.N/B08.N→P1→P2; P3 exige además gates IA propios; P4 conserva los gates p
 ## Criterio de salida hacia producto
 Una unidad completa que enseñe algo verificable, conserve progreso, funcione offline y admita feedback honesto vale más que una demo de muchas funciones sin revisión. La aprobación técnica exige pruebas y las funciones lingüísticas exigen evaluación específica eu, no solo compilación.
 
+
+## Actualización vigente B12 — 04/12/2026
+
+Rama `p1/b12-leccion-a1` desde `main` local `3a0460f` con B09/B10/B11 y CI presentes; fetch remoto falló y no se copian otras ramas. **B12 parcialmente implementado, aceptación pedagógica bloqueada.** [Alcance, contrato y pruebas](B12_LECCION_A1.md): importador/cuerpos Kotlin resuelven los bloqueos técnicos B11, catálogo de texto admitido, recorrido/evaluación/eventos/progreso integrados y panel Compose mínimo. No modifica SQLite 2 ni reglas B11. Autoridad vacía por defecto, importación editorial por API del anfitrión; ningún registro real de aprobaciones inventado. Piloto de 21 artefactos/5 ejercicios/7 pasos propio generado IA sigue en cuarentena, sin revisión/derechos/input humano resueltos. R02/R04/P1/G7/G8 y ejecución Android/Moto completos no se cierran. Sin merge ni inicio de B13 u otras funciones excluidas. Esta actualización prevalece sobre la descripción histórica de dependencias de integración aún inexistentes en la entrega B11.

@@ -1,0 +1,178 @@
+{
+  "milestone": "B12",
+  "recorded_at_utc": "2026-12-04T16:06:35.947383+00:00",
+  "user_timezone": "Europe/Madrid",
+  "branch": "p1/b12-leccion-a1",
+  "base_commit": "3a0460f8e7e980f69900c37016a26807de6d55fb",
+  "remote_refresh": "BLOCKED: git fetch origin: getaddrinfo() thread failed to start",
+  "status": "PARTIALLY_IMPLEMENTED",
+  "pedagogical_acceptance": "BLOCKED",
+  "dependencies": {
+    "B09": "PRESENT in local base",
+    "B10": "PRESENT in local base",
+    "B11": "PRESENT in local base",
+    "B12_authorized_technical_gaps": "ContentRepository and executable bodies implemented; no other branches copied"
+  },
+  "checks": [
+    {
+      "id": "JVM_CURRENT_SOURCES",
+      "status": "PASS",
+      "tests": 66,
+      "failures": 0,
+      "skipped": 0,
+      "regression_tests": 45,
+      "new_shared_scenarios": 21,
+      "runner": "same JUnit 4.13.2 classes through :desktop:b12RestrictedTests JavaExec, existing dependencies",
+      "log": "ejecucion-final.txt",
+      "gradle_exit_code": 0
+    },
+    {
+      "id": "STANDARD_GRADLE_TEST_TASK",
+      "status": "BLOCKED",
+      "detail": ":desktop:test Test Executor could not connect through loopback; not reported as PASS"
+    },
+    {
+      "id": "ANDROID_APP_COMPILE",
+      "status": "PASS",
+      "task": ":androidApp:assembleDebug",
+      "execution_claim": false,
+      "apk": "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+      "sha256": "d52751a493d499c99359f6f161ad32235a9777c203d129bd07d87c5558154f4b"
+    },
+    {
+      "id": "ANDROID_TEST_KOTLIN_COMPILE",
+      "status": "PASS",
+      "scope": "instrumentation sources compiled before javac worker failure; no Android runtime execution"
+    },
+    {
+      "id": "ANDROID_TEST_APK_ASSEMBLY",
+      "status": "BLOCKED",
+      "task": ":androidApp:assembleDebugAndroidTest",
+      "detail": "compileDebugAndroidTestJavaWithJavac: Gradle Worker Daemon loopback Permission denied: getsockopt",
+      "log": "instrumentacion-bloqueada.txt"
+    },
+    {
+      "id": "ANDROID_B10_B11_B12_EXECUTION",
+      "status": "NOT_RUN",
+      "detail": "adb devices -l failed to start/connect server; no emulator or Moto installation/execution"
+    },
+    {
+      "id": "PYTHON_B09",
+      "status": "PASS",
+      "tests": 28,
+      "failures": 0,
+      "log": "python-b09.txt"
+    },
+    {
+      "id": "PILOT_B09",
+      "status": "PASS_EXPECTED_QUARANTINE",
+      "exit_code": 2,
+      "pedagogical_status": "BLOCKED"
+    },
+    {
+      "id": "PILOT_B12",
+      "status": "PASS_EXPECTED_QUARANTINE",
+      "exit_code": 2,
+      "pedagogical_status": "BLOCKED",
+      "kotlin_quarantine_test": "pilotQuarantine"
+    },
+    {
+      "id": "CREATED_WINDOWS_JUNCTION",
+      "status": "BLOCKED",
+      "detail": "New-Item Junction in isolated temporary directory returned Access denied; no real junction test claimed"
+    },
+    {
+      "id": "UI_MANUAL_ACCESSIBILITY",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "PHYSICAL_MOTO_AUDIO_DISCONNECT_POWER_LOSS",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "LINGUISTIC_RIGHTS_HUMAN_INPUT",
+      "status": "BLOCKED",
+      "detail": "No competent reviewer, verified per-artifact permission, resolved generation evidence or authorized reviewed human input"
+    }
+  ],
+  "new_scenarios": [
+    "pilotQuarantine",
+    "admissionAndSnapshot",
+    "missingAuthority",
+    "pendingAndDenied",
+    "schemaAndVersions",
+    "hashAndSize",
+    "references",
+    "inventoryAndPaths",
+    "bodySyntax",
+    "bodyLinksAndPhases",
+    "reviewBinding",
+    "definitionReview",
+    "immutableVersions",
+    "revocation",
+    "deterministicEvaluation",
+    "journeyAndReopen",
+    "journeyGuards",
+    "historyWithoutContent",
+    "checkpointReplay",
+    "b11Unicode",
+    "b10RollbackAndBackup"
+  ],
+  "limitations": [
+    "Text JSON consult/practice profile only; media/transcript execution rejected; reserved assessment quarantined",
+    "Authority is a protected host-provided API, empty by default, not reviewer identity authentication",
+    "Positive test approvals hypothetical in memory only, never real pilot approvals",
+    "Same-process writer serialization; no multi-process or hostile simultaneous filesystem mutation guarantee",
+    "SQLite backup includes B10/B12 events but not content catalog; portable product backup remains B16",
+    "No physical device, pedagogy, efficacy, accessibility or full G7/G8 acceptance",
+    "No flashcards/FSRS/adaptation/tutor/sync/publication"
+  ],
+  "source_sha256": {
+    "contenido_b12/piloto/gap-rubric.json": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "contenido_b12/piloto/gap-solution.json": "495873b98ae5482324e0faea18a362ab879557ee0388135801e39d0d7bc6569a",
+    "contenido_b12/piloto/gap-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "contenido_b12/piloto/gap.json": "df39cc13c3347377203413aaf5458acb784467914a0bd3eb0feaf2a940b9b065",
+    "contenido_b12/piloto/manifest.json": "8f201d8d249ef8585da21067c2a904fcf0417becbeb15d682cec789f0ff7d132",
+    "contenido_b12/piloto/order-rubric.json": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "contenido_b12/piloto/order-solution.json": "18dd5c9e54969199db6989924bed3be81b75cbd089a29b29715a014ba607b946",
+    "contenido_b12/piloto/order-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "contenido_b12/piloto/order.json": "45c73852e8fe8fa3f9f0620e898c9fdf6db6f69a67f3cccce9b604bc4a3ee3b5",
+    "contenido_b12/piloto/production-rubric.json": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+    "contenido_b12/piloto/production-solution.json": "6243a774ce1a621d2247e5f0d97daf3759f294b2603f9a0c50aa12daed3d5e7c",
+    "contenido_b12/piloto/production-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "contenido_b12/piloto/production.json": "87b8d211cab13f4aaa57fc7433e90fdf6d3506c9c07f88a5f08af37a9b6d7122",
+    "contenido_b12/piloto/transfer-rubric.json": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+    "contenido_b12/piloto/transfer-solution.json": "41ef031a9f48195a78cf8ca719d7c64077cd9637b3d680b11f65ad467f2a6590",
+    "contenido_b12/piloto/transfer-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "contenido_b12/piloto/transfer.json": "1bf92d2ad8fff4a4f7938ebe74cb90973b6c66d317128876212d46c455dc6e84",
+    "contenido_b12/piloto/translation-rubric.json": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "contenido_b12/piloto/translation-solution.json": "263c4dc13e557929b7921d32f8ef02bf87d5b187c42620e2c89048bd75ea025c",
+    "contenido_b12/piloto/translation-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "contenido_b12/piloto/translation.json": "48cfbe05c309509b4b2911836407f27128fc56a40bb1220bb8e871d4fe8878d2",
+    "contenido_b12/piloto/unit.json": "e06982d49fb94c600039733e1ef384e07da4aff190a1df48f0ac2d45ba49fd5b",
+    "prototipo_b07n/androidApp/build.gradle.kts": "73c2bffe26d0d99dec4f9b75da206a460962100ff560a53eb758732e38bcbc54",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt": "cda9db53b2d476295428b0dc61857039bdd97b38c5d36345c64b913d36410c3c",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/LearningRegression.kt": "a61378ede27ea587c1fd5cd09379d71882e74076fec2807ea44a15b96fb4ce63",
+    "prototipo_b07n/desktop/build.gradle.kts": "66b0efe39db70866542d084a1256f9655c4e1ad5a5bd539d189fe87bcc4b4857",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ContentTests.kt": "3d1f1fa3569c9019989037ba1ec5221ee6b756fd8dcea31acb2adf8d0b6b42ea",
+    "prototipo_b07n/evidencias/b12/restricted.init.gradle": "3fe1f35ee9b8a1f18d0b23f7517f4b2ad206d35cc35b7dc86bf632fcb3e667bc",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "9dc796bd30b946926d0282b704b737a9a8eb6db94748d60e38b67d87e0494272",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentFiles.kt": "006803c991be8272811a7535a0f7d0b3cee9ab200327ecf5b31d6ec276a7202f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentJson.kt": "c9a07a33e1c5fbb3c3f46fdd32b045616f4f4bb6cfb2c0530eabb01854df65b4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "b20833d4fb2384181e4aa77dd503eb1987dffcf36dcfe091b818740701246be4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonContent.kt": "a66f484fa6774e11db62674f4dbcdb4e5cb1fd6b1a177b4a233cbba025c24b7a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonJourney.kt": "eec1dbe4c5bcfd78290529b68f880fa2f2a06d3af0123303d10664d36e942780",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ManifestSchema.kt": "a8e6cdcb1d9f6748caa71d9f660954d89b01fd47e81aa899b6a87a1bc03ec838",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "2725dcdadfb27b9a8078f226f88a5ee6efa4ebe29b1e458763e2bb995994786d",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/content/ContentScenarios.kt": "faa8ce3e47a8a89b13c05ab24db3fb937685a53a26bf00d0937d11f4217e9fad"
+  },
+  "evidence_sha256": {
+    "ejecucion-final.txt": "15b6c78d47ff03aa097548dfd87ec895f0980873568d848b3588af6b3d827c5a",
+    "instrumentacion-bloqueada.txt": "dcd7eeb4876a95109343c1e1efe6a2823f7982c1b89b579f71fb64bc4e34fddb",
+    "python-b09.txt": "a5618a06638cefd13282445bf4dc4ff6ff1c107a51e2c0552e8327f375b93ee5",
+    "pilotos.json": "a15b72edcceb3e5dda9e562a5654f95c2986c6c7c3a1b92deb6aa4ad44e368c6"
+  },
+  "merge_performed": false,
+  "commit_performed": false,
+  "push_performed": false
+}

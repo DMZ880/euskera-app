@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "model",
+      "parts": [
+        "Kaixo. Ni Ane naiz."
+      ],
+      "required_context": {}
+    }
+  ]
+}

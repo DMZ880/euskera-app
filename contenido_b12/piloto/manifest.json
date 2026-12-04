@@ -1,0 +1,1207 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "euskera.demo.presentarse",
+  "package_version": "1.0.0",
+  "created_at": "2026-12-04T12:00:00Z",
+  "title": "Primer encuentro: demostración técnica B12",
+  "language": "eu",
+  "variety": "batua",
+  "level": "A1",
+  "level_status": "proposed",
+  "release_state": "draft",
+  "audience": "practice",
+  "objectives": [
+    {
+      "id": "b12.objective.presentarse",
+      "description": "Propuesta: comprender un intercambio escrito breve y saludar y presentarse por escrito en una situación nueva.",
+      "skills": [
+        "reading",
+        "writing",
+        "interaction"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "b12.demo.unit",
+      "version": "1.0.0"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "b12.demo.gap",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gap.json",
+      "sha256": "df39cc13c3347377203413aaf5458acb784467914a0bd3eb0feaf2a940b9b065",
+      "bytes": 697,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:gap",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b12.demo.gap-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b12.demo.gap-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b12.demo.gap-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b12.demo.gap-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gap-solution.json",
+      "sha256": "495873b98ae5482324e0faea18a362ab879557ee0388135801e39d0d7bc6569a",
+      "bytes": 153,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:gap-solution",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.gap-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gap-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:gap-variant",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.gap-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gap-rubric.json",
+      "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+      "bytes": 238,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:gap-rubric",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.order",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "order.json",
+      "sha256": "45c73852e8fe8fa3f9f0620e898c9fdf6db6f69a67f3cccce9b604bc4a3ee3b5",
+      "bytes": 927,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:order",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b12.demo.order-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b12.demo.order-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b12.demo.order-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b12.demo.order-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "order-solution.json",
+      "sha256": "18dd5c9e54969199db6989924bed3be81b75cbd089a29b29715a014ba607b946",
+      "bytes": 182,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:order-solution",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.order-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "order-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:order-variant",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.order-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "order-rubric.json",
+      "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+      "bytes": 238,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:order-rubric",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.translation",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "translation.json",
+      "sha256": "48cfbe05c309509b4b2911836407f27128fc56a40bb1220bb8e871d4fe8878d2",
+      "bytes": 720,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:translation",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b12.demo.translation-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b12.demo.translation-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b12.demo.translation-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b12.demo.translation-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "translation-solution.json",
+      "sha256": "263c4dc13e557929b7921d32f8ef02bf87d5b187c42620e2c89048bd75ea025c",
+      "bytes": 161,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:translation-solution",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.translation-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "translation-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:translation-variant",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.translation-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "translation-rubric.json",
+      "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+      "bytes": 238,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:translation-rubric",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.production",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "production.json",
+      "sha256": "87b8d211cab13f4aaa57fc7433e90fdf6d3506c9c07f88a5f08af37a9b6d7122",
+      "bytes": 748,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:production",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b12.demo.production-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b12.demo.production-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b12.demo.production-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b12.demo.production-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "production-solution.json",
+      "sha256": "6243a774ce1a621d2247e5f0d97daf3759f294b2603f9a0c50aa12daed3d5e7c",
+      "bytes": 168,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:production-solution",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.production-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "production-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:production-variant",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.production-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "production-rubric.json",
+      "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+      "bytes": 285,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:production-rubric",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.transfer",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "transfer.json",
+      "sha256": "1bf92d2ad8fff4a4f7938ebe74cb90973b6c66d317128876212d46c455dc6e84",
+      "bytes": 790,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:transfer",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b12.demo.transfer-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b12.demo.transfer-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b12.demo.transfer-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b12.demo.transfer-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "transfer-solution.json",
+      "sha256": "41ef031a9f48195a78cf8ca719d7c64077cd9637b3d680b11f65ad467f2a6590",
+      "bytes": 191,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:transfer-solution",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.transfer-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "transfer-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:transfer-variant",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.transfer-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "transfer-rubric.json",
+      "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+      "bytes": 285,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:transfer-rubric",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b12.demo.unit",
+      "version": "1.0.0",
+      "kind": "unit",
+      "path": "unit.json",
+      "sha256": "e06982d49fb94c600039733e1ef384e07da4aff190a1df48f0ac2d45ba49fd5b",
+      "bytes": 2458,
+      "objective_ids": [
+        "b12.objective.presentarse"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "original-b12-2026-12-04:unit",
+        "authors": [
+          "Asistente de desarrollo: borrador IA"
+        ],
+        "rights_holder": null,
+        "generation": {
+          "model": "OpenAI Codex (identificador exacto no expuesto)",
+          "revision": null,
+          "prompt_ref": "contenido_b12/ORIGEN_PILOTO.md",
+          "missing_evidence": [
+            "Revisión exacta del modelo no disponible",
+            "Validación humana pendiente"
+          ]
+        }
+      },
+      "rights": {
+        "status": "pending",
+        "license_or_permission": null,
+        "scope": "private",
+        "allowed_actions": [],
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Comprobar titularidad y permiso de consulta por artefacto"
+        ]
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Revisión competente de euskera, nivel, objetivos, soluciones, variantes y rúbrica"
+        ]
+      },
+      "relations": [
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b12.demo.gap",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b12.demo.order",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b12.demo.translation",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b12.demo.production",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b12.demo.transfer",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    }
+  ]
+}

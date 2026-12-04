@@ -57,3 +57,7 @@ Paquetes distribuibles solo con licencia clara y autoría propia o compatible. P
 
 El [piloto B09](../contenido_b09/piloto/manifest.json) contiene cinco textos nuevos de demostración generados en este encargo, sin PDF, audios ni otros recursos del usuario o externos. Derechos/titularidad y revisión lingüística están explícitamente pendientes; no se le aplica una licencia ni se le atribuye un revisor inventado. [Origen y evidencia faltante](../contenido_b09/ORIGEN_PILOTO.md). No es una unidad A1 de producción ni cambia los permisos del inventario anterior.
 
+
+## Material propio B12 — 04/12/2026
+
+Se añade [piloto textual de demostración](../contenido_b12/README.md), generado de nuevo y con origen IA declarado. No se incorporan libros, audios, voces ni recursos externos del inventario. Derechos/titularidad y revisión competente siguen pendientes por artefacto; no se autoriza estudio ni distribución. El importador admite solo texto JSON para consulta/práctica con evidencia externa completa; medios/transcripciones requieren perfil futuro. [Procedencia y condiciones faltantes](../contenido_b12/ORIGEN_PILOTO.md), [contrato técnico](B12_LECCION_A1.md).

@@ -92,3 +92,7 @@ Backend separado inicialmente para cambiar runtimes sin rehacer UI. No depender 
 ## Conflictos
 Eventos de intentos y revisiones se conservan; duplicados por UUID se ignoran. Para programación de repaso usar historial ordenado por marca temporal lógica y desempate device_id, reconstruir determinísticamente y señalar revisiones concurrentes; no sumar sin más dos estados FSRS. Ajustes: latest logical version con historial. Borrado: tombstones persistentes hasta confirmación de todos los dispositivos, evitando resurrección por una copia antigua. Exportaciones requieren advertencia ante restauración de borrados.
 
+
+## Integración B12 — 04/12/2026
+
+`content/ContentRepository` es un puerto independiente de UI/inferencia; adaptador de directorio local con autoridad externa, cuerpos acotados, instantáneas y catálogo privado. `LessonJourney` orquesta admisión vigente → B11 → eventos B10 y proyecta checkpoints B12 sin modificar esquema SQLite/proyección B10. `LessonPanel` consume el puerto y muestra solo contenido admitido; anfitrión inyectable y autoridad vacía por defecto. No hay un modo de estudio del borrador ni editor de aprobaciones para el alumno. Importación/registro editorial por API del anfitrión, no interpretación de prosa o instrucciones dentro del paquete. [Contrato y fronteras](B12_LECCION_A1.md).

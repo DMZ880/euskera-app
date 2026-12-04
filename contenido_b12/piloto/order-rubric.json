@@ -1,0 +1,8 @@
+{
+  "body_version": "1.0.0",
+  "mode": "declared_exact",
+  "criteria_es": [
+    "Reproduce el modelo literal en el contexto de esta tarea; no juzga todos los órdenes o traducciones posibles."
+  ],
+  "uncertain_outcome": "needs_review"
+}

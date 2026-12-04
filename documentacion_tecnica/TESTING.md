@@ -129,3 +129,9 @@ Piloto de cuatro semanas con tareas nuevas de retención/transferencia y compara
 
 El registro de cada gate contiene PASS/FAIL/BLOCKED/NOT_RUN, métricas, ejemplos de fallo, versión y decisión. La entrega inicial del estudio dejó gates NOT_RUN. Tras B07.N hay PASS/FAIL parciales por plataforma/versión, consolidados en B08.N; no equivalen a cerrar G7/G8 completos. Licencia/datos específicos pueden quedar BLOCKED. No convertir documentación en un PASS ni un resultado ya probado en pendiente.
 
+
+## Comprobaciones B12 — 04/12/2026
+
+[Comandos, casos, resultados y límites](B12_LECCION_A1.md), [JSON observado](../prototipo_b07n/evidencias/b12/COMPROBACIONES_B12.json). `ContentTests` usa 21 escenarios compartidos con instrumentación Android: admisión hipotética/cuarentena/rechazo, esquema/JSON/versiones/rutas/inventario/límites/hashes/referencias, cuerpos/rúbricas/contexto, autoridad/fingerprint/retirada, inmutabilidad, evaluación, recorrido con segundo intento/checkpoints, reapertura, caché y copia SQLite. Incluye subconjuntos técnicos de Unicode B11 y rollback del DDL v1 congelado B10. Regresión JVM completa de las fuentes actuales. Fixtures positivos no acreditan derechos, revisores o frases reales.
+
+El runner estándar Gradle Test Executor encuentra bloqueo de loopback en este entorno. Se proporciona `evidencias/b12/restricted.init.gradle` para ejecutar **las mismas clases JUnit** mediante JavaExec directo, sin nuevo framework y sin sobrescribir evidencia histórica. No se presenta `:desktop:test` como PASS si no pudo ejecutar su worker. Android: distinguir fuentes compiladas/APK de aplicación/APK de pruebas de ejecución en emulador/Moto; ADB no pudo arrancar servidor, ejecución NOT_RUN. UI educativa manual, accesibilidad, enlaces/junctions reales, desconexión/corte físico, eficacia pedagógica y gates completos sin acreditar. Python B09 y ambos pilotos se vuelven a verificar; cuarentena y salida 2 son el resultado correcto de los casos negativos.

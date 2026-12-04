@@ -104,3 +104,9 @@ Exportación versionada: manifest, eventos y preferencias, paquetes de contenido
 
 Borrado elimina contenido personal y derivados; tombstone mínimo sin texto mantiene sincronización. Definir política de respaldo para que «restaurar» no reintroduzca grabaciones borradas sin advertencia.
 
+
+## Subconjunto B12 — cuerpos, catálogo y recorrido
+
+[Contrato completo](B12_LECCION_A1.md). `PackageRef`, `Lesson`, `LessonStep` y `LessonExercise` son valores de dominio derivados exclusivamente de paquetes admitidos. Cuerpos JSON versión 1.0.0; manifiesto B09 1.0.0 independiente. Catálogo de instantáneas de bytes en directorio privado, identidad paquete/versión y artefacto/versión inmutables. Autoridad externa renovada antes de uso; retirada no elimina intentos históricos. No se añaden tablas ni migraciones: SQLite 2, evento B10 1 y proyección B10 1 se conservan.
+
+Intentos B12 reutilizan `attempt_recorded`; `evaluation_ref` contiene la envoltura `b12-lesson-attempt-1.0.0` con contexto de paquete/versión/hash del manifiesto/unidad/versión/paso y traza B11 íntegra. Originales intactos y segundos intentos separados. `lesson_step_completed` v1 guarda `{body_version, lesson_context, attempt_id}` en el log B10; el reducer B10 lo conserva como opaco/pendiente y `LessonJourney` lo proyecta separadamente por secuencia y orden lógico. Enviar una tarea pendiente no acredita aprendizaje. Reapertura/caché reconstruida, contenido ausente/retirado y nueva versión no reinterpretan intentos antiguos. Copia SQLite completa incluye log/checkpoints, sin catálogo ni archivos externos; formato portatil de producto sigue en B16.

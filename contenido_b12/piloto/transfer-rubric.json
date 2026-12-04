@@ -1,0 +1,9 @@
+{
+  "body_version": "1.0.0",
+  "mode": "human_review",
+  "criteria_es": [
+    "Comunica el saludo y la identidad solicitados.",
+    "Una persona competente revisa la adecuación y las alternativas; el ejemplo no agota respuestas válidas."
+  ],
+  "uncertain_outcome": "needs_review"
+}

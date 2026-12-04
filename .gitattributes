@@ -1,2 +1,3 @@
 # Hashes B09 se calculan sobre bytes UTF-8/LF, también tras checkout en Windows.
 contenido_b09/** text eol=lf
+contenido_b12/** text eol=lf

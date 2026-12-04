@@ -1,0 +1,14 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "model",
+      "parts": [
+        "ni",
+        "ane",
+        "naiz"
+      ],
+      "required_context": {}
+    }
+  ]
+}

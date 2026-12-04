@@ -1,0 +1,38 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Completa el modelo «Ni Ane ___.» con la forma que has leído.",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "verb"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "b12.demo.gap-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b12.demo.gap-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b12.demo.gap-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "task": "reproduce_model"
+  },
+  "closed_answer_set": true,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "EXACT",
+    "case": "EXACT",
+    "spaces": "EXACT",
+    "ignored_punctuation": []
+  }
+}

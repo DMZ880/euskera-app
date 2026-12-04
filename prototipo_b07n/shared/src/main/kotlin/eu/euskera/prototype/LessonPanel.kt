@@ -1,0 +1,100 @@
+package eu.euskera.prototype
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import eu.euskera.prototype.content.*
+import eu.euskera.prototype.evaluation.ResponseOrigin
+import eu.euskera.prototype.evaluation.ResponseShape
+import kotlinx.coroutines.*
+import kotlinx.serialization.json.*
+import java.time.Instant
+import java.util.UUID
+
+/** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
+@Composable fun LessonPanel(store: Store, content: ContentRepository) {
+    val progress = remember(store) { SqliteProgressRepository(store) }
+    val journey = remember(content, progress) { LessonJourney(content, progress) }
+    var lessons by remember { mutableStateOf<List<Lesson>>(emptyList()) }
+    var lesson by remember { mutableStateOf<Lesson?>(null) }
+    var state by remember { mutableStateOf<JourneyProgress?>(null) }
+    var exercise by remember { mutableStateOf<LessonExercise?>(null) }
+    var parts by remember { mutableStateOf<List<String>>(emptyList()) }
+    var tokenOrder by remember { mutableStateOf<List<String>>(emptyList()) }
+    var attemptId by remember { mutableStateOf<String?>(null) }
+    var pending by remember { mutableStateOf<Pair<String, EventStamp>?>(null) }
+    var recovery by remember { mutableStateOf<String?>(null) }
+    var status by remember { mutableStateOf("El piloto A1 está pendiente de permisos y revisión competente. No está habilitado para estudio.") }
+    var busy by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    // Installation-local producer identity; no hardware identifier or network service.
+    val device = remember(store) { UUID.nameUUIDFromBytes(("b12:" + store.directory.absolutePath).toByteArray(Charsets.UTF_8)).toString() }
+    fun stamp(): EventStamp {
+        val now = Instant.now().toString()
+        return EventStamp(uuid(), uuid(), device, (progress.events().maxOfOrNull { it.logicalTime } ?: -1) + 1, now, now)
+    }
+    fun work(action: () -> Unit) {
+        busy = true
+        scope.launch {
+            try { withContext(Dispatchers.IO) { action() } }
+            catch (e: Exception) {
+                recovery = pending?.first ?: recovery
+                lesson = null; state = null; exercise = null; lessons = emptyList()
+                status = "No se completó la operación. La respuesta se conserva en esta sesión; vuelve a cargar la lección. ${e.message}"
+            }
+            finally { busy = false }
+        }
+    }
+    fun refresh(selected: Lesson) {
+        val current = journey.state(selected)
+        state = current
+        exercise = current.nextStep?.exercise?.let { content.exercise(selected, it) }
+        parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
+        tokenOrder = emptyList(); attemptId = null; pending = null
+    }
+    Text("Lecciones", style = MaterialTheme.typography.titleLarge)
+    Text(status)
+    recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
+    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones verificadas para consulta offline." } }, enabled = !busy) { Text("Actualizar lecciones") }
+    lessons.forEach { available ->
+        TextButton(onClick = { work { refresh(available); lesson = available } }, enabled = !busy) { Text(available.titleEs) }
+    }
+    val selected = lesson
+    val step = state?.nextStep
+    if (selected != null && step != null) {
+        Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
+        Text(step.textEs); step.textEu?.let { Text(it) }
+        exercise?.let { e ->
+            Text(e.promptEs)
+            e.criteriaEs.forEach { Text(it) }
+            if (e.content.shape is ResponseShape.Ordering) {
+                e.tokens.forEach { (id, label) -> TextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null }, enabled = !busy && id !in tokenOrder) { Text(label) } }
+                Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
+                TextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
+            } else parts.forEachIndexed { index, value ->
+                OutlinedTextField(value, { new -> if (new.length <= 4096) { parts = parts.toMutableList().also { it[index] = new }; attemptId = null } },
+                    Modifier.fillMaxWidth(), enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") })
+            }
+            Button(onClick = { work {
+                val raw = when (e.content.shape) {
+                    is ResponseShape.Ordering -> JsonArray(tokenOrder.map(::JsonPrimitive)).toString()
+                    is ResponseShape.Gap -> JsonArray(parts.map(::JsonPrimitive)).toString()
+                    ResponseShape.Translation -> parts.single()
+                }
+                val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
+                val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second)
+                attemptId = submission.second.entityId; pending = null; recovery = null
+                status = when (result.outcome.wire) {
+                    "accepted" -> "Coincide con una respuesta declarada para esta tarea."
+                    "rejected" -> "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
+                    else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
+                }
+            } }, enabled = !busy) { Text("Enviar respuesta") }
+        }
+        Button(onClick = { work { journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
+            enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
+    }
+    if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")
+}

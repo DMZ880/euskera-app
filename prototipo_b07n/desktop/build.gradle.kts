@@ -1,6 +1,7 @@
 plugins { kotlin("jvm"); id("org.jetbrains.compose"); id("org.jetbrains.kotlin.plugin.compose") }
 kotlin { jvmToolchain(21) }
 sourceSets.main { kotlin.srcDir("../shared/src/main/kotlin") }
+sourceSets.test { kotlin.srcDir("../shared/src/testFixtures/kotlin") }
 dependencies {
     implementation(compose.desktop.currentOs)
     implementation(compose.material3)

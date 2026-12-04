@@ -57,3 +57,7 @@ Primera comprobación: Gradle no pudo conectar con su proceso local dentro del s
 - Borrado/retención educativa no expuestos en este alcance; la UI de borrado B07.N sigue afectando solo a sus datos técnicos. [Privacidad](SECURITY_AND_PRIVACY.md#persistencia-b10).
 
 El backlog registra **implementación con validación parcial**, sin dar por completados requisitos de producto a partir de fixtures o una plataforma.
+
+## Productor B12 — 04/12/2026
+
+[B12](B12_LECCION_A1.md) integra contenido admitido/evaluación B11 con `ProgressRepository`, sin modificar SQLite 2, sobres v1 ni replay/proyección B10. Añade el tipo de evento `lesson_step_completed`, preservado opacamente por B10 en `pendingEvents` y proyectado por B12. Intentos siguen `attempt_recorded`, originales exactos y traza/contexto en `evaluation_ref`. La copia SQLite completa incluye estos registros; no incluye catálogo de contenido. La nueva evidencia ejecuta regresión y conservación/reapertura/copia con fixtures propios. No sustituye ni reescribe los resultados históricos B10, ni acredita prueba física/migración real en Moto.
