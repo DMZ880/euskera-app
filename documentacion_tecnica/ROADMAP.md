@@ -34,3 +34,7 @@ B08.N ya decide continuar con el alcance reducido documentado; los siguientes cr
 
 El objetivo de aprender en doce meses sigue el plan anterior. El desarrollo no debe detener el estudio ni justificar promesas de calendario imposibles.
 
+
+## Actualización B12 — 04/12/2026
+
+B12 avanza parcialmente en `p1/b12-leccion-a1` sobre `main` local `3a0460f`, que ya contiene B09/B10/B11. Se implementan importador/cuerpos ejecutables, catálogo offline, puente B11/B10 y recorrido con progreso conservado; [alcance y evidencia](B12_LECCION_A1.md). El piloto propio sigue en cuarentena por permisos/procedencia/revisión pendientes y carece de input humano autorizado. No cierra el gate P1 ni acredita lección revisada, R04, paridad Android o eficacia. B13 y tareas posteriores no se implementan. Esta actualización sustituye la indicación histórica de no iniciar B12 del estado al 03/12.

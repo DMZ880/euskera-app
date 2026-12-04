@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Tras una pausa elegida por ti: estás en una clase nueva. Escribe dos intervenciones: te presentas como Unai y otra persona como Nora. No copies el diálogo anterior.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b12.demo.transfer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b12.demo.transfer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b12.demo.transfer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "task": "personal_production"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "EXACT",
+    "case": "EXACT",
+    "spaces": "EXACT",
+    "ignored_punctuation": []
+  }
+}

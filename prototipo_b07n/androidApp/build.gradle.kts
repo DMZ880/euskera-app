@@ -13,6 +13,10 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     sourceSets.named("main") { kotlin.directories.add("../shared/src/main/kotlin") }
+    sourceSets.named("androidTest") {
+        kotlin.directories.add("../shared/src/testFixtures/kotlin")
+        assets.srcDirs("../../contenido_b12", "../desktop/src/test/resources")
+    }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21; isCoreLibraryDesugaringEnabled = true }
 }
 dependencies {

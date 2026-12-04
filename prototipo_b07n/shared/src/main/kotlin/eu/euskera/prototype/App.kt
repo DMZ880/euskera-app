@@ -14,7 +14,9 @@ interface FilePort {
     fun export(includeMedia: Boolean, done: (String) -> Unit)
     fun importPreview(done: (BackupPreview?, String) -> Unit)
 }
-@Composable fun PrototypeApp(store: Store, audio: AudioPort, files: FilePort, platform: String) {
+@Composable fun PrototypeApp(store: Store, audio: AudioPort, files: FilePort, platform: String,
+    content: eu.euskera.prototype.content.ContentRepository? = null) {
+    val lessonContent = remember(store, content) { content ?: eu.euskera.prototype.content.DirectoryContentRepository(File(store.directory, "content-catalog")) }
     var text by remember { mutableStateOf("Kaixo! Zer moduz? Ñ ñ · Etxea · agur\u0301") }
     var items by remember { mutableStateOf(store.attempts()) }
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
@@ -44,6 +46,7 @@ interface FilePort {
                 Text("Euskera · prototipo B07.N",style=MaterialTheme.typography.headlineMedium)
                 Text("$platform · fixtures propios · sin evaluación lingüística")
                 Text(status,style=MaterialTheme.typography.bodyLarge)
+                LessonPanel(store, lessonContent)
                 HorizontalDivider()
                 Text("1. Texto y SQLite",style=MaterialTheme.typography.titleLarge)
                 OutlinedTextField(text,{ if(it.length<=4096) text=it },Modifier.fillMaxWidth(),label={ Text("Texto original (se conserva exactamente)") },minLines=2)

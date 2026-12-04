@@ -1,5 +1,7 @@
 # Backlog concreto para desarrollo posterior
 
+**Actualización 04/12/2026:** B12 parcialmente implementado; integración técnica de contenido y recorrido disponibles, piloto A1 en cuarentena y aceptación pedagógica bloqueada. Los resultados del 03/12 que siguen son históricos; estado y límites actuales en [B12](B12_LECCION_A1.md).
+
 **Estado al 03/12/2026:** B07.N cerrado y mergeado; B08.N completado con decisión de **continuar con alcance reducido**; **B09 completado en diseño y validación de referencia**. **B10 implementado en alcance mínimo, con validación parcial Windows y compilación Android; aceptación de ejecución Android pendiente. B11 implementado como núcleo técnico, probado JVM Windows y compilado Android; integración con contenido real bloqueada y ejecución Android pendiente.** No se cierran R03 de producto, R07/NF02 ni G7/G8 completos. [Resultados B11](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [manifiesto B09](CONTENT_MANIFEST.md), [decisión B08.N](DECISION_B08_N.md), [plan vigente](../revision_ingenieria_2026-12-02/PLAN_FASE_0.md). IA y puntos posteriores fuera de este encargo.
 
 Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 orientativas sumadas dentro del rango ROADMAP. Las tareas posteriores se estiman por fase hasta descomposición; las de autoría no se dan por resueltas mediante generación de código. Cada tarea incluye objetivo, dependencias, requisitos y aceptación.
@@ -152,14 +154,16 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B12. Lección completa A1
 
+- **Estado al 04/12/2026:** PARCIALMENTE IMPLEMENTADO; aceptación pedagógica BLOCKED. Rama `p1/b12-leccion-a1`, base local `main` `3a0460f` con B09/B10/B11 y CI. Sin merge. No se pudo actualizar el remoto por fallo de conexión; no se copiaron dependencias de otras ramas.
 - **Fase / prioridad:** P1 / P1.
-- **Descripción y objetivo:** Primera herramienta educativa útil.
-- **Dependencias:** B09,B11.
-- **Requisitos:** R02,R04; consultar REQUIREMENTS y matriz funcional.
-- **Criterios de aceptación:** Situación→input→práctica→producción→repaso, revisados.
-- **Pruebas necesarias:** Recorrido completo y tarea nueva.
+- **Objetivo y dependencias:** Primera lección útil; B09 y B11 presentes, persistencia B10 disponible. Se resuelven en este encargo sus bloqueos técnicos de integración (importador Kotlin y cuerpos ejecutables), autorizados expresamente.
+- **Requisitos:** R02/R04 y trazabilidad R03/R08/NF02/NF08. No se declaran completos globalmente.
+- **Alcance real:** `ContentRepository` offline de directorios, esquema B09 estricto, cuerpos 1.0.0, integridad/referencias, autoridad editorial externa y revisión de fingerprint B11, catálogo inmutable e importación idempotente. `LessonJourney` une contenido admitido, B11 y B10, conserva originales/intentos/checkpoints y reconstruye el recorrido tras reapertura. Pantalla Compose mínima consume solo catálogo admitido; autoridad vacía por defecto, sin autoaprobación.
+- **Piloto propio:** 7 pasos / 5 ejercicios / 21 artefactos, situación → input escrito → práctica → producción → repaso con tarea nueva y segundo intento. Generación IA declarada, sin libros/audio/recursos copiados. `draft`, A1 propuesto y `quarantined`; no se instala para estudio.
+- **Pruebas y alcance por plataforma:** [Matriz, comandos e incidencias](B12_LECCION_A1.md), [resultados observados y hashes](../prototipo_b07n/evidencias/b12/COMPROBACIONES_B12.json). Paquetes admitidos hipotéticos/rechazados/cuarentena, hashes/referencias/cuerpos, autoridad vigente, versiones inmutables, evaluación, recorrido/reintentos/replay, reapertura y copia SQLite. Distinguir ejecución JVM, compilación APK y ejecución Android NOT_RUN. `:desktop:test` estándar bloqueado por loopback; runner JUnit alternativo con las mismas fuentes/clases. Sin pruebas físicas Moto ni aprobación lingüística.
+- **Criterio pendiente de aceptación:** Secuencia revisada y input humano autorizado, derechos/procedencia/generación resueltos, dictamen competente de euskera sobre nivel/objetivos/soluciones/variantes/rúbricas y prueba humana de tarea nueva. Completar ejecución Android y UI/accesibilidad antes de afirmar paridad. B12 no cierra P1 ni G7/G8.
 - **Complejidad estimada:** L.
-- **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+- **Límites:** Perfil de texto para `consult`/práctica; no ZIP/medios/bancos reservados ejecutables. Autoridad suministrada por el anfitrión mediante API, sin registro real inventado. Sin vocabulario/tarjetas, FSRS, adaptación, tutor IA, sync ni publicación. R04 completo pendiente; no se reabre B07.N.
 
 ## B13. Reproductor y grabadora
 
@@ -384,4 +388,3 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 ## Reglas de ejecución
 
 Continuar por B09 conforme a B08.N; B07.N permanece cerrado. La ruta IA conserva sus propias dependencias. La autorización y el alcance de cada encargo gobiernan su ejecución; B09 no se inicia en esta rama. Mantener relación tarea→requisito→prueba→resultado. No continuar una dependencia crítica con FAIL sin registrar reducción de alcance o alternativa validada. BLOCKED por revisión/derechos no significa PASS. [TESTING](TESTING.md), [ROADMAP](ROADMAP.md) y [AGENTS](../AGENTS.md) gobiernan el orden.
-

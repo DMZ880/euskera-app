@@ -54,3 +54,10 @@ B08.N permite continuar con alcance reducido; ningún riesgo residual implica re
 - K20: audiencia `reserved_assessment` separada de práctica y de indexación/entrenamiento; el gate se prueba en la referencia. El aislamiento real de bancos y RAG requerirá implementación y pruebas futuras.
 - Integridad: hashes/rutas/versiones/referencias se comprueban en directorio local, sin afirmar extracción ZIP segura, autenticidad del remitente ni registro de confianza protegido. Estos riesgos siguen abiertos para la futura integración. B10 es el siguiente punto, no iniciado en B09.
 
+
+## Seguimiento B12 — 04/12/2026
+
+- K03/K07: piloto propio generado IA, revisión exacta de modelo no expuesta, derechos/revisor competentes pendientes; cuarentena efectiva fuera del catálogo. No hay aprobaciones reales inventadas. Input humano/audio todavía ausente.
+- Integridad: instantáneas, hashes/referencias/cuerpos y versiones inmutables; autoridad externa comprobada antes de nuevo uso. El anfitrión debe protegerla. No se afirma identidad criptográfica, escritores multiproceso, árbol de origen hostil que mute durante lectura, corte físico ni una prueba observada de junction/enlace real; creación de la prueba de junction denegada por el entorno.
+- K10/NF02: intentos/checkpoints conservados/reabiertos y en copia SQLite con fixtures; catálogo y autoridad no forman parte de esa copia. B16 sigue pendiente; ZIP técnico B07.N no se usa como respaldo educativo completo.
+- K13/NF05: worker Gradle/ADB restringidos por loopback, alternativa JUnit documentada; compilación Android no es ejecución ni prueba física en Moto. UI/accesibilidad y eficacia sin validar, sin cierre G7/G8/P1. [Resultados B12](B12_LECCION_A1.md).

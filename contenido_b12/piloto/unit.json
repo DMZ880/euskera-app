@@ -1,0 +1,70 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Primer encuentro: presentarse (demostración A1 pendiente de revisión)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Objetivo propuesto A1: saludar y dar tu nombre en un primer encuentro. Imagina que llegas a una clase. Al final escribirás una presentación nueva. Borrador técnico sin aprobación lingüística.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Lee primero el intercambio y localiza los nombres. Después observa «Ni … naiz» en estos modelos de presentación. Explicación provisional: aquí sirve para expresar «Yo soy …». No se evalúa pronunciación ni comprensión auditiva; falta input humano autorizado y revisado.",
+      "text_eu": "Ane: Kaixo. Ni Ane naiz. Eta zu?\nIker: Kaixo. Ni Iker naiz.\nAne: Agur.",
+      "exercise": null
+    },
+    {
+      "id": "gap",
+      "phase": "PRACTICE",
+      "text_es": "Envía tu respuesta. «needs_review» significa pendiente, no incorrecta. Puedes hacer un segundo intento.",
+      "text_eu": null,
+      "exercise": {
+        "id": "b12.demo.gap",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "order",
+      "phase": "PRACTICE",
+      "text_es": "Envía tu respuesta. «needs_review» significa pendiente, no incorrecta. Puedes hacer un segundo intento.",
+      "text_eu": null,
+      "exercise": {
+        "id": "b12.demo.order",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "translation",
+      "phase": "PRACTICE",
+      "text_es": "Envía tu respuesta. «needs_review» significa pendiente, no incorrecta. Puedes hacer un segundo intento.",
+      "text_eu": null,
+      "exercise": {
+        "id": "b12.demo.translation",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "production",
+      "phase": "PRODUCTION",
+      "text_es": "Envía tu respuesta. «needs_review» significa pendiente, no incorrecta. Puedes hacer un segundo intento.",
+      "text_eu": null,
+      "exercise": {
+        "id": "b12.demo.production",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "transfer",
+      "phase": "REVIEW",
+      "text_es": "Envía tu respuesta. «needs_review» significa pendiente, no incorrecta. Puedes hacer un segundo intento.",
+      "text_eu": null,
+      "exercise": {
+        "id": "b12.demo.transfer",
+        "version": "1.0.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "model",
+      "parts": [
+        "Kaixo. Ni Unai naiz.\nKaixo. Ni Nora naiz."
+      ],
+      "required_context": {}
+    }
+  ]
+}

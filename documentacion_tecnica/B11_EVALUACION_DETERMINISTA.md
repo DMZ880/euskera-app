@@ -101,6 +101,9 @@ Resultado final: `BUILD SUCCESSFUL`, 45 pruebas. Se ejecutó también el filtro 
 
 Desde la raíz: `python -m unittest discover -s contenido_b09 -v` y `python contenido_b09/validate_manifest.py contenido_b09/piloto` (salida 2 esperada). Reportes JVM locales: `prototipo_b07n/desktop/build/test-results/test` y `prototipo_b07n/desktop/build/reports/tests/test`. Checks documentales y de alcance en la evidencia B11; no se sobrescriben resultados históricos para presentar este hito como aceptación de contenido o multiplataforma.
 
+## Integración posterior B12 — 04/12/2026
+
+Los bloqueos técnicos de importador/cuerpos se resuelven en [B12](B12_LECCION_A1.md), sobre la base mergeada local `3a0460f`. `DirectoryContentRepository` traduce solo cuerpos tipados admitidos y exige revisión externa B09 más `DefinitionReview` confiable del fingerprint completo B11. No cambia el motor, sus reglas, resultados ni fixtures históricos. Producción/rúbrica humana se conserva `needs_review` incluso ante coincidencia; el piloto sigue en cuarentena. Persistencia mediante la envoltura B12 de `evaluation_ref`, conservando dentro la traza B11 original. Se mantiene la distinción de ejecución JVM, compilación Android y ejecución Android/Moto no realizada; resultados nuevos en evidencia B12.
 ## Comprobación posterior del encargo · 03/12/2026
 
 Se revisaron las instrucciones, los criterios B11 de la base B10, los documentos requeridos y las fuentes de dominio/persistencia/pruebas. El motor y sus 28 tests ya estaban implementados en `e57998b`; no se sustituyen ni se añaden variantes. Los cambios de esta comprobación son el script de validación JVM, este registro y la actualización de backlog/pruebas. [Evidencia separada](../prototipo_b07n/evidencias/b11/REVALIDACION_B11.json); la evidencia histórica se conserva intacta.
