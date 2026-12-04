@@ -1,4 +1,7 @@
 # Registro de riesgos
+
+- B14/R05: sin paquete editorial admitido disponible para una sesión visual real, la UI Windows queda sin recorrido manual observado; las pruebas JVM propias no validan derechos ni pedagogía. Android/Moto tampoco ejecutado. [Estado](B14_VOCABULARIO.md).
+- B14/NF02: ZIP técnico v1 no incluye tarjetas; se bloquea su uso si existen. La copia SQLite completa conserva datos privados sin cifrado ni formato portátil. Restauración/B16 y borrado siguen abiertos.
 P = probabilidad cualitativa; I = impacto. Responsable significa rol futuro, no persona contratada.
 
 | ID | Riesgo / P / I | Señal que lo activa | Mitigación y decisión | Responsable |

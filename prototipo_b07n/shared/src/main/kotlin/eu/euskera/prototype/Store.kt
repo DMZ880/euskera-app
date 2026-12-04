@@ -46,11 +46,11 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
         try {
             exec("PRAGMA foreign_keys=ON"); exec("PRAGMA busy_timeout=5000"); exec("PRAGMA synchronous=FULL")
             val version = scalar("PRAGMA user_version").toInt()
-            require(version in 0..2) { "Versión de esquema futura: $version; no se escribe" }
+            require(version in 0..3) { "Versión de esquema futura: $version; no se escribe" }
             // Configure durability before any schema commit; a WAL setup failure cannot
             // report initialization failure after having already upgraded the schema.
             exec("PRAGMA journal_mode=WAL")
-            if (version < 2) {
+            if (version < 3) {
                 if (scalar("SELECT count(*) FROM sqlite_master WHERE type='table'") != "0") {
                     backupDatabase(File(directory, "pre_migration_${uuid()}.sqlite"))
                 }
@@ -58,10 +58,12 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
                 transaction {
                     if (version == 0) migrateV1()
                     migrationCheckpoint(0)
-                    ProgressMigrationV2.apply(this)
+                    if (version < 2) ProgressMigrationV2.apply(this)
                     migrationCheckpoint(1)
+                    VocabularyMigrationV3.apply(this)
+                    migrationCheckpoint(3)
                     checkIntegrity()
-                    exec("PRAGMA user_version=2")
+                    exec("PRAGMA user_version=3")
                     migrationCheckpoint(2)
                 }
             }

@@ -1,4 +1,8 @@
 # Seguridad y privacidad
+
+## Datos B14
+
+Frase y nota personales permanecen en la SQLite local; no hay red ni telemetría añadida. El texto fuente solo aparece en tarjetas si el paquete sigue admitido y la huella coincide. La copia SQLite local contiene estos datos sin cifrar; el ZIP técnico v1 rechaza exportar si omitiría tarjetas. Borrado de tarjetas y exportación portátil quedan pendientes de diseño B16; no afirmar borrado o respaldo completo mediante el ZIP anterior. [Contrato B14](B14_VOCABULARIO.md).
 Diseño propuesto; no auditoría de aplicación ejecutada. Fuentes jurídicas: [S49–S50](../SOURCES.md). Aplicar a los flujos reales antes de publicar; la política debe explicar lo que el producto hace.
 
 ## Principios de producto

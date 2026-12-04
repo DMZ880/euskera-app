@@ -1,0 +1,34 @@
+{
+  "date_local": "2026-12-04",
+  "base_ref": "origin/main",
+  "base_sha": "f63bfe44bbbe828866ca58c216e0f73ae0effe5d",
+  "branch": "p1/b14-vocabulario-tarjetas",
+  "jvm_direct": {
+    "command": ".\\evidencias\\b14\\verificar-jvm.ps1",
+    "result": "PASS",
+    "junit_methods": 70,
+    "b14_methods": 4,
+    "regression_methods": 66,
+    "scope": "Kotlin domain, SQLite, content importer and JUnit before final identity adjustment; excludes Compose UI and Android build"
+  },
+  "final_identity_check": {
+    "command": ".\\evidencias\\b14\\verificar-jvm.ps1 -OnlyB14",
+    "result": "PASS",
+    "junit_methods": 4,
+    "scope": "Recompiled current core including equivalent entries across steps; full regression not repeated after adjustment"
+  },
+  "desktop_gradle": {
+    "task": ":desktop:compileTestKotlin",
+    "result": "BLOCKED",
+    "error": "Could not connect to the Gradle daemon."
+  },
+  "android_build": {
+    "task": ":androidApp:assembleDebug",
+    "result": "BLOCKED",
+    "error": "Could not connect to the Gradle daemon."
+  },
+  "windows_visual_flow": "NOT_RUN",
+  "android_moto_execution": "NOT_RUN",
+  "b13_physical_cells": "57 NOT_RUN; unchanged",
+  "pilot_a1": "quarantined; no B14 admission granted"
+}

@@ -1,4 +1,8 @@
 # Arquitectura propuesta
+
+## Subconjunto B14
+
+`ContentRepository.vocabulary` vuelve a verificar admisión y expone acepciones declaradas en el cuerpo de unidad; `VocabularyService` valida la selección frente al origen actual; `SqliteVocabularyRepository` guarda tarjetas locales en SQLite v3; `LessonPanel` presenta selección, edición y recuperación manual. El almacenamiento no depende de Compose ni de red. Sin scheduler ni métricas. [Contrato y evidencia](B14_VOCABULARIO.md).
 **Decisión: escenario C en el alcance reducido B08.N.** El diseño general conserva componentes futuros; B07.N y el subconjunto B10 indicado abajo sí tienen código. Fuentes iniciales: [S33–S44](../SOURCES.md).
 
 ## Persistencia educativa B10 implementada

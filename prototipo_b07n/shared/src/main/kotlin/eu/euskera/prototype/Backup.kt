@@ -57,6 +57,9 @@ object Backup {
             require(store.scalar("SELECT count(*) FROM learning_events") == "0") {
                 "El ZIP técnico v1 no admite eventos B10. Usa Store.backupDatabase para una copia SQLite completa; formato portátil pendiente de B16."
             }
+            require(store.scalar("SELECT count(*) FROM vocabulary_cards") == "0") {
+                "El ZIP técnico v1 omitiría tarjetas B14. Usa Store.backupDatabase; exportación portátil pendiente de B16."
+            }
             val rows = store.rows("SELECT id,entity,kind,original,at,exercise,digest FROM events ORDER BY id")
             val deleted = store.rows("SELECT entity FROM tombstones").map { it[0] }.toSet()
             files["events.jsonl"] = rows.joinToString("\n") { r ->

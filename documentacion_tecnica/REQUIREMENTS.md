@@ -1,4 +1,6 @@
 # Requisitos y trazabilidad
+
+**Estado R05 (B14, 04/12/2026):** selección y consulta de acepciones declaradas en contenido admitido, frase/nota personal y tarjetas locales implementadas en alcance técnico. Historial de revisiones, errores confirmados y programación de repaso siguen pendientes; no se declara R05 completo. [Evidencia](B14_VOCABULARIO.md).
 Ver [matriz](../MATRIZ_VIABILIDAD.md) para F01–F58; esos IDs son requisitos funcionales estables. Prioridad P1 = núcleo; P2 = extensión tras gate; P3 = opcional/investigación. No hay requisito «obligatorio» que obligue a fingir una capacidad sin evidencia.
 
 ## Obligatorios del núcleo

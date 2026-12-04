@@ -1,4 +1,8 @@
 # Registro de decisiones
+
+## D24 · B14: identidad y persistencia local
+
+Se guarda la forma exacta y el ID de acepción versionados, sin normalización destructiva ni clave basada solo en lema. La misma forma/acepción en otro paso es idempotente y preserva edición personal; el importador rechaza significados contradictorios con la misma identidad. Una forma o acepción diferente conserva otra tarjeta. SQLite v3 usa migración aditiva transaccional y copia previa. El ZIP técnico v1 falla si omitiría tarjetas. Recuperación manual sin calendario; exportación portátil y borrado se difieren. [Motivación y pruebas](B14_VOCABULARIO.md).
 Actualizado 03/12/2026. Las decisiones iniciales del 02/12 son de diseño del estudio; D03/D04 y D19 reflejan la evidencia mergeada B07.N y el cierre documental B08.N. D20 registra el contrato B09, D21 el alcance mínimo B10 y D22 el evaluador técnico B11 con validación parcial. La autorización de cada encargo conserva su alcance.
 
 | ID | Decisión / estado | Alternativas consideradas | Motivo y consecuencia | Reabrir cuando |

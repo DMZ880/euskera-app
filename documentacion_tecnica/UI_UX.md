@@ -1,4 +1,8 @@
 # Experiencia de usuario
+
+## Flujo B14
+
+En una lección admitida, seleccionar la forma asociada al paso, ver acepciones, elegir una, editar la frase y guardar. Las tarjetas muestran forma antes de revelar significado/contexto y ofrecen edición de frase/nota. Si el origen deja de estar admitido, se indica que no está disponible y no se muestra su texto. [Límites de validación](B14_VOCABULARIO.md).
 Objetivo: estudiar con claridad y continuidad en Windows y Android. No mostrar detalles del runtime en el flujo de una lección salvo que ayuden a decidir disponibilidad, privacidad o tiempo de espera.
 
 ## Pantallas
