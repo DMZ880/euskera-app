@@ -182,6 +182,8 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B14. Vocabulario y tarjetas
 
+- **Avance 04/12/2026:** Implementación B14 en `p1/b14-vocabulario-tarjetas` desde `origin/main` `f63bfe44bbbe828866ca58c216e0f73ae0effe5d`. Entradas y acepciones solo desde cuerpos de unidades admitidas; tarjetas locales SQLite v3 y recuperación manual sin planificación. [Contrato y evidencia](B14_VOCABULARIO.md). El piloto A1 permanece en cuarentena. R05 completo requiere historial de revisiones y errores confirmados en puntos posteriores; aceptación Windows UI/Android pendiente de ejecución.
+
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Convertir consulta en recuperación contextual.
 - **Dependencias:** B10,B12.

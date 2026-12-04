@@ -17,6 +17,15 @@ import java.util.UUID
 @Composable fun LessonPanel(store: Store, content: ContentRepository, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
+    val vocabulary = remember(store, content) { VocabularyService(content, SqliteVocabularyRepository(store)) }
+    var cards by remember { mutableStateOf(vocabulary.cards()) }
+    var entries by remember { mutableStateOf<List<VocabularyEntry>>(emptyList()) }
+    var chosen by remember { mutableStateOf<VocabularyEntry?>(null) }
+    var chosenSense by remember { mutableStateOf<VocabularySense?>(null) }
+    var sentence by remember { mutableStateOf("") }
+    var editing by remember { mutableStateOf<String?>(null) }
+    var personalNote by remember { mutableStateOf("") }
+    var revealed by remember { mutableStateOf<String?>(null) }
     var audioRefs by remember { mutableStateOf<List<eu.euskera.prototype.evaluation.ContentRef>>(emptyList()) }
     var lessons by remember { mutableStateOf<List<Lesson>>(emptyList()) }
     var lesson by remember { mutableStateOf<Lesson?>(null) }
@@ -53,6 +62,8 @@ import java.util.UUID
         state = current
         audioRefs = content.audio(selected)
         exercise = current.nextStep?.exercise?.let { content.exercise(selected, it) }
+        entries = current.nextStep?.let { vocabulary.choices(selected, it.id) } ?: emptyList()
+        chosen = null; chosenSense = null; sentence = ""
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
@@ -69,6 +80,26 @@ import java.util.UUID
         audioRefs.forEach { media -> TextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
         Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
         Text(step.textEs); step.textEu?.let { Text(it) }
+        if (entries.isNotEmpty()) {
+            Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
+            entries.forEach { entry -> TextButton(onClick = {
+                chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
+            }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
+            chosen?.let { entry ->
+                Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
+                entry.senses.forEach { sense -> TextButton(onClick = { chosenSense = sense }, enabled = !busy) {
+                    Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
+                } }
+                chosenSense?.let { sense ->
+                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth(),
+                        label = { Text("Frase personal editable") })
+                    Button(onClick = { work {
+                        val saved = vocabulary.add(selected, step.id, entry.id, sense.id, sentence)
+                        cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
+                    } }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
+                }
+            }
+        }
         exercise?.let { e ->
             Text(e.promptEs)
             e.criteriaEs.forEach { Text(it) }
@@ -100,4 +131,30 @@ import java.util.UUID
             enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")
+    Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
+    cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
+        val admitted = runCatching {
+            val current = content.open(PackageRef(card.packageId, card.packageVersion),
+                eu.euskera.prototype.evaluation.ContentRef(card.unitId, card.unitVersion))
+            require(current.manifestSha256 == card.manifestSha256)
+            require(content.vocabulary(current, card.stepId).any { entry ->
+                entry.id == card.entryId && entry.form == card.form && entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
+            })
+        }.isSuccess
+        Text(if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible")
+        if (admitted) {
+            Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
+            TextButton(onClick = { revealed = if (revealed == card.id) null else card.id }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
+            if (revealed == card.id) { Text(card.meaningEs); Text(card.context) }
+        }
+        TextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }) { Text("Editar frase y nota") }
+        if (editing == card.id) {
+            OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth(), label = { Text("Frase") })
+            OutlinedTextField(personalNote, { if (it.length <= 4096) personalNote = it }, Modifier.fillMaxWidth(), label = { Text("Nota personal") })
+            Button(onClick = { work {
+                vocabulary.edit(card.id, sentence, personalNote)
+                cards = vocabulary.cards(); editing = null; status = "Texto personal actualizado."
+            } }, enabled = !busy) { Text("Guardar edición") }
+        }
+    } } }
 }

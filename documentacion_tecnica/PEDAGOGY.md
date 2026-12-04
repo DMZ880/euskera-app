@@ -1,4 +1,8 @@
 # Diseño pedagógico
+
+## Límite B14
+
+Una tarjeta pide recordar antes de revelar la acepción y el contexto declarado. No califica recuerdo, dominio o corrección lingüística, ni decide fecha de repaso. Ningún texto del piloto A1 en cuarentena se convierte en vocabulario aprobado; acepciones y ejemplos proceden exclusivamente de paquetes admitidos. [Implementación B14](B14_VOCABULARIO.md).
 Base: [HEOC S01](../SOURCES.md), norma de pronunciación S04 y plan anterior recuperado en [fuentes_previas](../fuentes_previas/PLAN_ANTERIOR_2026-11-30.md). El plan previo se conserva completo; lo siguiente define cómo convertirlo en producto.
 
 ## Objetivo y límites

@@ -1,5 +1,9 @@
 # Validación técnica, lingüística y pedagógica
 
+## B14 (04/12/2026)
+
+La batería JVM directa compila fuentes actuales del dominio, importador y adaptadores con dependencias locales y ejecuta casos de duplicado, edición conservada, acepciones/formas, Unicode, reapertura offline, migración v2→v3 con rollback y copia SQLite. [Comandos, resultados y pasos manuales pendientes](B14_VOCABULARIO.md). Gradle/Compose y Android se informan por separado; ninguna compilación sustituye el flujo visual Windows o Moto.
+
 Integración continua: [checks, comandos locales y límites](CI.md). El check `Euskera CI` vuelve a ejecutar las comprobaciones técnicas del estado actual; no acredita los gates manuales de este protocolo.
 
 Protocolo general del estudio del 02/12/2026; sus umbrales son criterios propuestos, no métricas publicadas ni normas HABE. **Estado actualizado 03/12/2026:** B07.N cerrado y B08.N completado; hay resultados parciales ejecutados, según la [matriz B08.N y evidencia](DECISION_B08_N.md). El protocolo completo no está superado.

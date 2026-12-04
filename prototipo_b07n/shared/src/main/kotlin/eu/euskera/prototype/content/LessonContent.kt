@@ -7,11 +7,14 @@ data class PackageRef(val id: String, val version: String)
 enum class LessonPhase { SITUATION, INPUT, PRACTICE, PRODUCTION, REVIEW }
 data class LessonStep(val id: String, val phase: LessonPhase, val textEs: String, val textEu: String?, val exercise: ContentRef?)
 data class Lesson(val packageRef: PackageRef, val manifestSha256: String, val unit: ContentRef, val titleEs: String, val steps: List<LessonStep>)
+data class VocabularySense(val id: String, val meaningEs: String)
+data class VocabularyEntry(val id: String, val stepId: String, val form: String, val lemma: String?, val category: String?, val senses: List<VocabularySense>)
 data class LessonExercise(
     val promptEs: String, val tokens: Map<String, String>, val content: EvaluationContent,
     val humanReview: Boolean, val criteriaEs: List<String>
 )
-internal data class ParsedBodies(val units: Map<ContentRef, Pair<String, List<LessonStep>>>, val exercises: Map<ContentRef, LessonExercise>)
+internal data class ParsedBodies(val units: Map<ContentRef, Pair<String, List<LessonStep>>>, val exercises: Map<ContentRef, LessonExercise>,
+    val vocabulary: Map<ContentRef, List<VocabularyEntry>>)
 
 internal fun reference(v: JsonElement): ContentRef = v.jsonObject.let {
     it.fields("id", "version"); ContentRef(it.text("id"), it.text("version"))
@@ -29,13 +32,14 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
     val bodies = byRef.filterValues { it.text("kind") != "media" }.mapValues { (_, a) -> contentJson(files.getValue(a.text("path"))).also { require(it.text("body_version") == "1.0.0") { "BODY_VERSION" } } }
     val units = linkedMapOf<ContentRef, Pair<String, List<LessonStep>>>()
     val exercises = linkedMapOf<ContentRef, LessonExercise>()
+    val vocabulary = linkedMapOf<ContentRef, List<VocabularyEntry>>()
     fun targets(a: JsonObject, role: String) = a.list("relations").map { it.jsonObject }.filter { it.text("role") == role }.map { reference(it.getValue("target")) }
     byRef.forEach { (ref, a) ->
         if (a.text("kind") == "media") return@forEach
         val b = bodies.getValue(ref)
         when (a.text("kind")) {
             "unit" -> {
-                b.fields("body_version", "title_es", "steps")
+                require(b.keys == setOf("body_version", "title_es", "steps") || b.keys == setOf("body_version", "title_es", "steps", "vocabulary")) { "BODY_FIELDS" }
                 val steps = b.list("steps").map { raw -> raw.jsonObject.let { s ->
                     s.fields("id", "phase", "text_es", "text_eu", "exercise")
                     LessonStep(s.text("id"), LessonPhase.valueOf(s.text("phase")), s.text("text_es"),
@@ -51,6 +55,22 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
                 require(refs.distinct().size == refs.size && refs.toSet() == targets(a, "exercise").toSet()) { "BODY_UNIT_LINKS" }
                 require(a.list("relations").all { it.jsonObject.text("role") in setOf("exercise", "media") }) { "BODY_UNIT_ROLES" }
                 units[ref] = b.text("title_es") to steps
+                val entries = b["vocabulary"]?.jsonArray?.map { raw -> raw.jsonObject.let { item ->
+                    item.fields("id", "step_id", "form", "lemma", "category", "senses")
+                    val form = item.text("form"); val stepId = item.text("step_id")
+                    val source = steps.single { it.id == stepId }.textEu ?: error("VOCAB_STEP_TEXT")
+                    require(form in source && form.length <= 256) { "VOCAB_FORM" }
+                    val senses = item.list("senses").map { rawSense -> rawSense.jsonObject.let { sense ->
+                        sense.fields("id", "meaning_es")
+                        VocabularySense(sense.text("id"), sense.text("meaning_es").also { require(it.length <= 512) })
+                    } }
+                    ids(senses.map { it.id }); require(senses.size <= 16) { "VOCAB_SENSES" }
+                    fun optional(key: String) = if (item[key] == JsonNull) null else item.text(key).also { require(it.length <= 256) }
+                    VocabularyEntry(item.text("id"), stepId, form, optional("lemma"), optional("category"), senses)
+                } } ?: emptyList()
+                if (entries.isNotEmpty()) ids(entries.map { it.id })
+                require(entries.size <= 128) { "VOCAB_ENTRIES" }
+                vocabulary[ref] = entries
             }
             "exercise" -> {
                 b.fields("body_version", "prompt_es", "shape", "solutions", "variants", "rubric", "context", "closed_answer_set", "rule")
@@ -111,5 +131,12 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
         if (a.text("kind") in setOf("solution", "variant", "rubric")) require(a.list("relations").isEmpty()) { "BODY_LEAF" }
     }
     units.values.forEach { (_, steps) -> steps.filter { it.phase == LessonPhase.PRODUCTION }.forEach { require(exercises.getValue(it.exercise!!).humanReview) { "BODY_PRODUCTION_RUBRIC" } } }
-    return ParsedBodies(units, exercises)
+    val identities = mutableMapOf<Pair<String, String>, Triple<String, String?, String?>>()
+    vocabulary.values.flatten().forEach { entry -> entry.senses.forEach { sense ->
+        val key = entry.form to sense.id
+        val value = Triple(sense.meaningEs, entry.lemma, entry.category)
+        val previous = identities.putIfAbsent(key, value)
+        require(previous == null || previous == value) { "VOCAB_SENSE_CONFLICT" }
+    } }
+    return ParsedBodies(units, exercises, vocabulary)
 }

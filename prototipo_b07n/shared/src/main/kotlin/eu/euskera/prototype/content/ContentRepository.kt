@@ -29,6 +29,7 @@ interface ContentRepository {
     fun lessons(): List<Lesson>
     fun open(packageRef: PackageRef, unit: ContentRef): Lesson
     fun exercise(lesson: Lesson, exercise: ContentRef): LessonExercise
+    fun vocabulary(lesson: Lesson, stepId: String): List<VocabularyEntry> = emptyList()
     fun audio(lesson: Lesson): List<ContentRef> = emptyList()
     fun audioBytes(lesson: Lesson, media: ContentRef): ByteArray = error("UNSUPPORTED_MEDIA_PROFILE")
     fun evaluate(lesson: Lesson, exercise: ContentRef, original: String?, origin: ResponseOrigin): EvaluationResult
@@ -256,6 +257,11 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         val p = forLesson(lesson)
         require(p.bodies.units.getValue(lesson.unit).second.any { it.exercise == exercise }) { "EXERCISE_OUTSIDE_UNIT" }
         return p.bodies.exercises.getValue(exercise)
+    }
+    override fun vocabulary(lesson: Lesson, stepId: String): List<VocabularyEntry> {
+        val p = forLesson(lesson) // Renew admission and hash before exposing any sense.
+        require(p.bodies.units.getValue(lesson.unit).second.any { it.id == stepId }) { "VOCAB_STEP_OUTSIDE_UNIT" }
+        return p.bodies.vocabulary.getValue(lesson.unit).filter { it.stepId == stepId }
     }
     private fun linkedAudio(p: PackageSnapshot, lesson: Lesson): List<ContentRef> {
         val owners = setOf(lesson.unit) + p.bodies.units.getValue(lesson.unit).second.mapNotNull { it.exercise }

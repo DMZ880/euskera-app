@@ -1,4 +1,8 @@
 # Modelo de datos
+
+## Extensión B14: vocabulario SQLite v3 (04/12/2026)
+
+`vocabulary_cards` agrega al esquema v2: perfil, UUID de tarjeta, paquete/versión/hash del manifiesto, unidad/versión, paso, entrada, forma exacta, lema/categoría opcionales, ID/texto de acepción, contexto y frase/nota personales. Clave única: perfil + paquete/versión + forma exacta + ID de acepción; las entradas equivalentes en distintos pasos reutilizan tarjeta si significado, lema y categoría coinciden. El importador rechaza contradicciones de esa identidad en un paquete. Repetir devuelve la tarjeta original sin sobrescribir frase/nota; formas y acepciones distintas permanecen separadas. Solo frase y nota son editables. Migración v0/v1/v2→v3 con copia previa y transacción; ZIP técnico v1 bloquea omisión de tarjetas. [Detalle](B14_VOCABULARIO.md).
 Especificación conceptual salvo el subconjunto B10 implementado abajo y los fixtures técnicos B07.N. No se declaran implementadas todas las entidades de esta tabla. [Arquitectura](ARCHITECTURE.md) y [privacidad](SECURITY_AND_PRIVACY.md).
 
 ## Subconjunto persistido B10 · esquema SQLite 2
