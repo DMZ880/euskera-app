@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## B15 (04/12/2026)
+
+`CardReviewTests` se descubre por `:desktop:test`: seis métodos, cinco vectores oficiales FSRS 5.0 long-term/45 transiciones, intervalos exactos y tolerancia absoluta 1e-8 en estabilidad/dificultad; olvido, DST, zona explícita, replay/duplicados/empates, versiones desconocidas, aplazamiento/pausa, límite de carga, SQLite offline/reapertura, preservación B10/B14 y rollback transaccional. `:desktop:uiSmoke` conserva todo el recorrido anterior y añade valoración/proxima fecha futura e idéntica en una nueva JVM. No usa SQL para comprobar resultados positivos.
+
+110/110 JVM por lanzador directo existente y smoke Windows PASS; worker estándar BLOCKED por localhost, sin modificarlo ni atribuirle PASS. Python 28/28 y cuarentena B09/B12. Compilación Android se informa por separado de ejecución Android/Moto NOT_RUN; 57 celdas físicas B13 NOT_RUN. [Comandos, origen de vectores y resultados](B15_REPASO_FSRS.md), [evidencia B15](../prototipo_b07n/evidencias/b15/RESULTADOS.md). Ningún resultado acredita eficacia pedagógica ni cierra gates completos.
+
 ## Smoke de interfaz Windows
 
 Desde `prototipo_b07n`: `.\gradlew.bat :desktop:uiSmoke --rerun-tasks --console=plain`. Abre la app real con fixture admitido y perfil temporal, acciona respuesta/corrección y tarjeta mediante accesibilidad, cierra y reabre en otra JVM y verifica progreso y datos desde UI. Incluye fallo controlado de tarjeta ausente; no altera el piloto. [Contrato, resultados y límites](UI_SMOKE_WINDOWS.md). Check separado: **`Euskera UI Smoke (Windows)`**; no sustituye la regresión JVM/Python/Android ni acredita G8 completo.

@@ -1,5 +1,13 @@
 # Registro de riesgos
 
+## Seguimiento B15 - 04/12/2026
+
+- Memoria no equivale a dominio: autorreporte FSRS, retención propuesta 0,90 y pesos generales sin personalizar; eficacia/transferencia en euskera sin medir. Modo largo plazo sin reaprendizaje de minutos; cambio futuro exige versionar y revalidar.
+- Integridad: replay B10 con configuración completa y fechas UTC, empates/duplicados definidos; no hay DDL nuevo. Fallo SQL en proyección revierte valoración. Configuración/fecha desconocida bloquea programación de su tarjeta conservando evento. Múltiples escritores y gran volumen sin acreditar; reconstrucción completa por lectura/escritura.
+- Reloj local: se registra su instante declarado; no hay servicio de hora ni sync. Zona civil fija Europe/Madrid, pruebas DST 23/25 h; no depende de zona JVM. Cambiar configuración exige compatibilidad explícita del historial.
+- Privacidad/B16: BD e instantáneas sin cifrar, sin nuevo formato de respaldo/restauración o borrado. ZIP técnico v1 conserva bloqueo para evitar omisiones. No publicar perfiles personales como evidencia.
+- Plataforma: JVM y ventana real Windows verificadas; Android compilado no acredita ejecución Moto. Worker JVM e instrumentación APK bloqueados por loopback. Las 57 celdas físicas B13 siguen NOT_RUN; pilotos A1 en cuarentena. [Evidencia y límites](B15_REPASO_FSRS.md).
+
 - B14/R05: sin paquete editorial admitido disponible para una sesión visual real, la UI Windows queda sin recorrido manual observado; las pruebas JVM propias no validan derechos ni pedagogía. Android/Moto tampoco ejecutado. [Estado](B14_VOCABULARIO.md).
 - B14/NF02: ZIP técnico v1 no incluye tarjetas; se bloquea su uso si existen. La copia SQLite completa conserva datos privados sin cifrado ni formato portátil. Restauración/B16 y borrado siguen abiertos.
 P = probabilidad cualitativa; I = impacto. Responsable significa rol futuro, no persona contratada.

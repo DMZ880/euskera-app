@@ -1,5 +1,9 @@
 # Experiencia de usuario
 
+## Flujo B15 (04/12/2026)
+
+En la pantalla existente se muestra carga pendiente, máximo por sesión (1–100) e inicio de repaso. La tarjeta pide recordar antes de revelar y entonces habilita las cuatro valoraciones; al guardar muestra próxima fecha. Todas las tarjetas conservan fecha futura visible tras reabrir, estado de pausa y acción de reanudar. Aplazar al próximo día no es valorar ni olvidar. Carga/pausa no penalizan dominio lingüístico; contenido sin admisión no se muestra ni se valora. No se rediseñan tema ni navegación. [Contrato y evidencia](B15_REPASO_FSRS.md).
+
 ## Flujo B14
 
 En una lección admitida, seleccionar la forma asociada al paso, ver acepciones, elegir una, editar la frase y guardar. Las tarjetas muestran forma antes de revelar significado/contexto y ofrecen edición de frase/nota. Si el origen deja de estar admitido, se indica que no está disponible y no se muestra su texto. [Límites de validación](B14_VOCABULARIO.md).

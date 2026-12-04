@@ -1,5 +1,9 @@
 # B10 · Eventos de aprendizaje y migraciones
 
+## Productor B15 - 04/12/2026
+
+[B15](B15_REPASO_FSRS.md) reutiliza `review_recorded` v1 sin modificar el adaptador, las reglas/proyección B10 ni SQLite 3 actual. Conserva configuración FSRS íntegra en `parameters_version`, versión e instante real UTC; otra proyección pura calcula memoria/fecha. `fsrs_policy_changed` permanece opaco/pendiente para B10 y lo proyecta B15 como política de selección/aplazamiento, sin review ni olvido. Pruebas preservan eventos previos, tarjetas B14 y texto técnico, con reapertura y rollback de append/proyección si falla SQL. Resultados históricos de debajo se conservan; no se acepta Android/Moto ni B16 por esta extensión.
+
 03/12/2026. Rama `p1/b10-eventos-migraciones`, base `47a3578` (B09), sin merge. **Alcance mínimo implementado, validación parcial:** JVM Windows y compilación Android; no cierre global de B10 multiplataforma, R07/NF02 ni G7/G8. [Contrato y políticas](DATA_MODEL.md#subconjunto-persistido-b10--esquema-sqlite-2), [decisión D21](DECISIONS.md#d21--persistencia-mínima-b10-validación-parcial).
 
 ## Cambios

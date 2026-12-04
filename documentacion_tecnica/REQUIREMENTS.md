@@ -1,5 +1,7 @@
 # Requisitos y trazabilidad
 
+**Actualización B15 (04/12/2026):** R05 añade programación de memoria de tarjetas B14 e historial de valoraciones B10 con FSRS 5.0 verificable, retención 0,90, carga ajustable, pausa/aplazamiento separados y próxima fecha tras reapertura. Errores lingüísticos confirmados siguen pendientes; FSRS no mide dominio. NF02 conserva esquema SQLite 3 y datos previos, con pruebas de rollback de append/proyección, duplicados y replay determinista. Windows técnico/UI verificados; ejecución Android/Moto y requisitos globales siguen abiertos. [Resultados y límites](B15_REPASO_FSRS.md). Esta actualización amplía el estado histórico B14 de debajo.
+
 **Estado R05 (B14, 04/12/2026):** selección y consulta de acepciones declaradas en contenido admitido, frase/nota personal y tarjetas locales implementadas en alcance técnico. Historial de revisiones, errores confirmados y programación de repaso siguen pendientes; no se declara R05 completo. [Evidencia](B14_VOCABULARIO.md).
 Ver [matriz](../MATRIZ_VIABILIDAD.md) para F01–F58; esos IDs son requisitos funcionales estables. Prioridad P1 = núcleo; P2 = extensión tras gate; P3 = opcional/investigación. No hay requisito «obligatorio» que obligue a fingir una capacidad sin evidencia.
 

@@ -195,6 +195,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B15. Repaso FSRS
 
+- **Estado 04/12/2026:** IMPLEMENTADO en el perfil local, con validación técnica Windows; aceptación de ejecución Android/Moto pendiente. Rama `p1/b15-repaso-fsrs`, base exacta `origin/main` `2336fb15d03eb3a98014ffe3089c4b0e190d11c2`, árbol inicialmente limpio; sin fetch repetido, push, PR ni merge.
+- **Alcance real:** port verificable FSRS 5.0 / ts-fsrs 4.1.0 long-term (MIT), parámetros generales fijos y retención 0,90; tarjetas B14, recuerdo antes de revelar, cuatro valoraciones, fecha próxima, carga limitada, pausa/aplazamiento separados. Eventos B10 y configuración íntegra, replay determinista con duplicados/empates explícitos, SQLite 3 sin cambios de esquema.
+- **Evidencia:** 110/110 métodos JVM por JUnit directo existente (seis B15, con cinco vectores oficiales/45 transiciones), 28/28 Python, pilotos B09/B12 en cuarentena. Smoke real Windows ampliado con valoración y misma próxima fecha tras cerrar/reabrir, conservando el fallo controlado original. Worker `:desktop:test` y empaquetado de instrumentación Android BLOCKED por loopback; compilación/APK principal y ejecución se distinguen en [B15](B15_REPASO_FSRS.md) y [resultados](../prototipo_b07n/evidencias/b15/RESULTADOS.md).
+- **Límites:** no mide dominio lingüístico ni cierra R05/NF02/G7/G8 completos; ejecución Moto y desconexión física NOT_RUN. Las 57 celdas físicas B13 permanecen NOT_RUN. Sin B16/B17, sincronización, IA o cambios de audio.
 - **Fase / prioridad:** P1 / P1.
 - **Descripción y objetivo:** Programar memoria reproducible.
 - **Dependencias:** B14.

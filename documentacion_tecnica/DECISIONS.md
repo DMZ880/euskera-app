@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## D26 - B15, FSRS 5.0 y memoria separada de políticas
+
+04/12/2026. Se porta `LongTermScheduler` de ts-fsrs 4.1.0, FSRS 5.0, MIT, con fuentes fijadas por tag/árbol/blobs y cinco vectores oficiales (45 transiciones). Perfil oficial sin pasos intradía ni fuzz; no es la versión más reciente. Pesos generales, retención 0,90, sin optimización por usuario. El cálculo puro no depende de UI/SQLite. Configuración íntegra en cada `review_recorded` B10; fecha real UTC y orden de empates explícito permiten replay sin reloj actual. SQLite permanece en 3, sin DDL nuevo ni cambio del historial previo.
+
+Aplazar/pausar/reanudar son políticas separadas que no alteran memoria ni cuentan como recuerdo/olvido. Calendario Europe/Madrid; FSRS usa segundos UTC. Carga de sesión acotada sin eliminar pendientes. No se asigna dominio lingüístico ni se adelanta B17. Se mantienen los checks y se amplía el smoke real con valoración/fecha exacta tras nueva JVM, conservando su detección negativa. [Contrato y resultados](B15_REPASO_FSRS.md). Reabrir al cambiar modelo/configuración o perfil intradía, medir volumen/concurrencia, obtener evidencia Android/Moto o abordar B16. No atribuir PASS al worker estándar bloqueado ni eficacia pedagógica a vectores técnicos.
+
 ## D24 · B14: identidad y persistencia local
 
 Se guarda la forma exacta y el ID de acepción versionados, sin normalización destructiva ni clave basada solo en lema. La misma forma/acepción en otro paso es idempotente y preserva edición personal; el importador rechaza significados contradictorios con la misma identidad. Una forma o acepción diferente conserva otra tarjeta. SQLite v3 usa migración aditiva transaccional y copia previa. El ZIP técnico v1 falla si omitiría tarjetas. Recuperación manual sin calendario; exportación portátil y borrado se difieren. [Motivación y pruebas](B14_VOCABULARIO.md).

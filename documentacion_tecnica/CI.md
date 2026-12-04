@@ -1,5 +1,9 @@
 # Integración continua
 
+## Extensión B15 (04/12/2026)
+
+Se mantienen sin cambios el workflow, los nombres **Euskera CI** y **Euskera UI Smoke (Windows)**, sus condiciones y el worker estándar. Discovery incluye `CardReviewTests` y sus recursos oficiales. El smoke conserva todas las aserciones y el fallo controlado de tarjeta ausente; añade recuerdo/revelado/valoración y fecha FSRS exacta tras nueva JVM. Los únicos ajustes Gradle empaquetan el aviso MIT compartido, sin dependencias nuevas. [Ejecución local real, bloqueos y límites](B15_REPASO_FSRS.md). No se ha ejecutado Actions desde esta sesión; JUnit directo local no sustituye el check hospedado.
+
 ## Regresión de interfaz Windows (04/12/2026)
 
 El job independiente **`Euskera UI Smoke (Windows)`** ejecuta `:desktop:uiSmoke` sobre la ventana real del prototipo, en los PR hacia `main`, push a `main` y ejecución manual. Conserva el job `Euskera CI`. [Recorrido, aislamiento, fallo controlado, comandos y resultados](UI_SMOKE_WINDOWS.md). Requiere escritorio Windows; un fallo de UI no se sustituye por compilación. No se han modificado reglas de protección ni se ha ejecutado Actions desde esta sesión.

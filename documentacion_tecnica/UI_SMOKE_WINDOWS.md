@@ -1,5 +1,9 @@
 # Regresión de interfaz Windows
 
+## Extensión B15 vigente (04/12/2026)
+
+El mismo task/check incorpora ahora la tarjeta creada por el recorrido existente a una sesión limitada a una tarjeta: comprueba pregunta sin valoraciones disponibles, revela, valora Bien y exige una fecha futura mostrada. Captura ese texto desde accesibilidad y lo compara exactamente al reabrir en otra JVM, junto con cero pendientes. Conserva todas las aserciones previas y el mismo verificador negativo que debe fallar en `UI_ASSERT[REOPEN_CARD]`. No se introduce ruta alternativa de producto ni lectura SQLite en el recorrido positivo. [Resultados y logs B15](../prototipo_b07n/evidencias/b15/RESULTADOS.md). Esta ampliación prevalece sobre la exclusión histórica de repaso de la entrega inicial de este documento. Mantiene sus límites de teclado/lector completo, apariencia, Android, red física y pedagogía; los pilotos siguen en cuarentena.
+
 ## Base y alcance
 
 Rama `ci/check-interfaz-windows`, creada con árbol limpio directamente desde `origin/main`, SHA **`01943755592857593dc49abb2070acf965bdfe66`** (merge B14). Base exacta autorizada por el usuario tras fallar el acceso de red; no se repitió fetch ni se afirma una consulta remota nueva. Se consultaron AGENTS, CI, TESTING, UI_UX, B12, B14 y el workflow existente.

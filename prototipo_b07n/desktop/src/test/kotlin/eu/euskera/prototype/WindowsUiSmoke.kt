@@ -113,6 +113,27 @@ object WindowsUiSmoke {
                 ui.text("Acepción de la tarjeta", UiSmokeFixture.meaning, "REOPEN_SENSE")
                 ui.click("Editar tarjeta: kaixo")
                 ui.text("Frase guardada de la tarjeta", UiSmokeFixture.sentence, "REOPEN_SENTENCE")
+                if (mode == "create") {
+                    ui.enter("Límite de tarjetas por sesión", "1")
+                    ui.click("Iniciar repaso")
+                    ui.text("Pregunta de repaso", "Recuerda: kaixo", "FSRS_QUESTION")
+                    ui.absent("Valorar repaso: 3", "FSRS_RECALL_BEFORE_REVEAL")
+                    ui.click("Revelar respuesta de repaso")
+                    ui.click("Valorar repaso: 3")
+                    ui.read("Estado del repaso", "FSRS_RATING_SAVED") { it.startsWith("Valoración guardada. Próximo repaso:") }
+                    val next = ui.read("Próxima fecha de tarjeta", "FSRS_NEXT_DATE") {
+                        it.contains(" / UTC ") && runCatching {
+                            java.time.Instant.parse(it.substringAfter(" / UTC ")) > java.time.Instant.now()
+                        }.getOrDefault(false)
+                    }
+                    // This is a captured UI assertion, not a database read or injected schedule.
+                    File(root,"review-next.txt").writeText(next,Charsets.UTF_8)
+                    println("PASS FSRS UI next date: $next")
+                    ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_NO_LONGER_DUE")
+                } else {
+                    ui.text("Próxima fecha de tarjeta",File(root,"review-next.txt").readText(Charsets.UTF_8),"FSRS_REOPEN_EXACT_DATE")
+                    ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_REOPEN_NO_LONGER_DUE")
+                }
                 println("PASS session $mode: all assertions through real window accessibility")
                 ui.close()
             } catch (e: Throwable) {
@@ -186,6 +207,19 @@ private class AccessibleUi {
         text(selector, value, "ENTERED:$selector")
     }
     fun text(selector: String, expected: String, code: String) = await(code, selector) { renderedText(it) == expected }
+    fun read(selector: String, code: String, accept: (String) -> Boolean): String {
+        val result = AtomicReference("")
+        await(code,selector) { node -> renderedText(node).let { text ->
+            if (accept(text)) { result.set(text); true } else false
+        } }
+        return result.get()
+    }
+    fun absent(selector: String, code: String) {
+        SwingUtilities.invokeAndWait {
+            check(nodes().none { it.accessibleDescription == selector }) { "UI_ASSERT[$code]: unexpected $selector" }
+        }
+        println("PASS UI_ASSERT[$code]")
+    }
     private fun descendants(node: AccessibleContext): List<AccessibleContext> = buildList {
         add(node)
         for (i in 0 until node.accessibleChildrenCount) node.getAccessibleChild(i)?.accessibleContext?.let { addAll(descendants(it)) }
