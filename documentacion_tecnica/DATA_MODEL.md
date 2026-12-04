@@ -1,5 +1,11 @@
 # Modelo de datos
 
+## B15 vigente: programación derivada del log B10
+
+SQLite sigue en **3**, sin tablas, DDL ni migración B15. `review_recorded` v1 conserva sus campos: valoración 1–4/origen user/tarjeta/fechas UTC/UUID/orden lógico y versión de algoritmo; `parameters_version` contiene el JSON canónico íntegro de `b15-general-1` con pesos generales, retención 0,90, modo long-term, redondeo y zona Europe/Madrid. Configuración desconocida no se sustituye por la actual. `attempt_id=null`: recuerdo mental, sin intento lingüístico fabricado.
+
+`fsrs_policy_changed` v1 añade al mismo log operaciones pause/resume/postpone (`card_id,version,operation,until,zone`); B10 las conserva opacamente y B15 las proyecta aparte. No son valoraciones. Replay puro por instante real y desempate lógico/dispositivo/UUID, con validación/deduplicación B10 previa; fechas FSRS suman segundos UTC y los límites civiles usan ZoneId explícito. Estado en memoria reconstruible, sin caché SQLite nueva. [Reglas completas, entidades duplicadas y compatibilidad](B15_REPASO_FSRS.md). Pruebas preservan B10/B14 y verifican rollback de append/proyección ante fallo SQL. No hay exportación/restauración B16.
+
 ## Extensión B14: vocabulario SQLite v3 (04/12/2026)
 
 `vocabulary_cards` agrega al esquema v2: perfil, UUID de tarjeta, paquete/versión/hash del manifiesto, unidad/versión, paso, entrada, forma exacta, lema/categoría opcionales, ID/texto de acepción, contexto y frase/nota personales. Clave única: perfil + paquete/versión + forma exacta + ID de acepción; las entradas equivalentes en distintos pasos reutilizan tarjeta si significado, lema y categoría coinciden. El importador rechaza contradicciones de esa identidad en un paquete. Repetir devuelve la tarjeta original sin sobrescribir frase/nota; formas y acepciones distintas permanecen separadas. Solo frase y nota son editables. Migración v0/v1/v2→v3 con copia previa y transacción; ZIP técnico v1 bloquea omisión de tarjetas. [Detalle](B14_VOCABULARIO.md).

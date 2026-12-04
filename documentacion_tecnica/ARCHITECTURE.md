@@ -1,5 +1,9 @@
 # Arquitectura propuesta
 
+## Subconjunto B15 vigente (04/12/2026)
+
+`Fsrs5` porta el scheduler oficial de largo plazo FSRS 5.0/ts-fsrs 4.1.0 (MIT) como cálculo puro. `CardReviewReplay` proyecta reviews/políticas del log B10; `CardReviewService` selecciona tarjetas B14 y usa `ProgressRepository` sin acoplar cálculo a SQLite. `ReviewPanel`, integrado en la pantalla existente, permite revelar, valorar, ver fecha próxima, limitar sesión, pausar y aplazar. SQLite 3 y contratos B10 sin DDL nuevo; configuración completa en cada revisión. [Contrato, versión y resultados](B15_REPASO_FSRS.md). Esto amplía B14 y prevalece sobre sus límites históricos de ausencia de scheduler; no incorpora adaptación B17, IA, red o dominio lingüístico.
+
 ## Subconjunto B14
 
 `ContentRepository.vocabulary` vuelve a verificar admisión y expone acepciones declaradas en el cuerpo de unidad; `VocabularyService` valida la selección frente al origen actual; `SqliteVocabularyRepository` guarda tarjetas locales en SQLite v3; `LessonPanel` presenta selección, edición y recuperación manual. El almacenamiento no depende de Compose ni de red. Sin scheduler ni métricas. [Contrato y evidencia](B14_VOCABULARIO.md).

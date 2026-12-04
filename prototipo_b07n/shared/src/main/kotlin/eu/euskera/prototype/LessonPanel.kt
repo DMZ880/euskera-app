@@ -133,6 +133,7 @@ import java.util.UUID
             modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")
+    ReviewPanel(store, content, cards)
     Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
     cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
         val admitted = runCatching {

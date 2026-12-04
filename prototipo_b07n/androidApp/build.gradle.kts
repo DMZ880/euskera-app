@@ -12,7 +12,10 @@ android {
         testInstrumentationRunner = "eu.euskera.prototype.AudioRegressionInstrumentation"
     }
     buildFeatures { compose = true; buildConfig = true }
-    sourceSets.named("main") { kotlin.directories.add("../shared/src/main/kotlin") }
+    sourceSets.named("main") {
+        kotlin.directories.add("../shared/src/main/kotlin")
+        resources.srcDirs("../shared/src/main/resources")
+    }
     sourceSets.named("androidTest") {
         kotlin.directories.add("../shared/src/testFixtures/kotlin")
         assets.srcDirs("../../contenido_b12", "../desktop/src/test/resources")

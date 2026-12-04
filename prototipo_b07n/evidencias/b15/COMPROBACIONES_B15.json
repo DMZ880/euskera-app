@@ -1,0 +1,101 @@
+{
+  "recorded_at_utc": "2026-12-04T22:19:53.028319+00:00",
+  "branch": "p1/b15-repaso-fsrs",
+  "base_sha": "2336fb15d03eb3a98014ffe3089c4b0e190d11c2",
+  "initial_tree_clean": true,
+  "fetch_repeated": false,
+  "push_pr_merge": false,
+  "fsrs": {
+    "model": "FSRS 5.0",
+    "upstream": "ts-fsrs 4.1.0",
+    "scheduler": "LongTermScheduler",
+    "license": "MIT",
+    "retention": 0.9,
+    "personal_optimization": false,
+    "source_tree": "e25151b694d2ce6a0f42845e89401918b8f0883b",
+    "official_vectors": 5,
+    "official_transitions": 45,
+    "absolute_sd_tolerance": 1e-08,
+    "interval_tolerance_days": 0
+  },
+  "results": {
+    "jvm_direct": {
+      "status": "PASS",
+      "tests": 110,
+      "b15_methods": 6,
+      "regression_methods": 104,
+      "log": "JUNIT_FINAL.txt"
+    },
+    "standard_gradle_test": {
+      "status": "BLOCKED",
+      "reason": "worker localhost: Permission denied: getsockopt"
+    },
+    "windows_ui_smoke": {
+      "status": "PASS",
+      "real_window": true,
+      "reopen_in_new_jvm": true,
+      "exact_due_after_reopen": true,
+      "controlled_missing_card": "PASS: expected UI_ASSERT[REOPEN_CARD] failure",
+      "observed_due_text": "kaixo: 2026-12-07T23:15:26.79485+01:00 / UTC 2026-12-07T22:15:26.794850Z"
+    },
+    "android_app_apk": {
+      "status": "PASS",
+      "sha256": "c2ca359bee094d89c5810abbb39c4839b27f9a0f9c22e3ef7a973bd60aee3363",
+      "bytes": 17231408
+    },
+    "android_instrumentation_kotlin": {
+      "status": "PASS",
+      "note": "compiled; not executed"
+    },
+    "android_instrumentation_apk": {
+      "status": "BLOCKED",
+      "task": "compileDebugAndroidTestJavaWithJavac",
+      "reason": "worker localhost: Permission denied: getsockopt"
+    },
+    "android_moto_execution": "NOT_RUN",
+    "python_b09": {
+      "status": "PASS",
+      "tests": 28
+    },
+    "pilot_b09": {
+      "status": "quarantined",
+      "exit_code": 2
+    },
+    "pilot_b12": {
+      "status": "quarantined",
+      "exit_code": 2
+    },
+    "b13_physical_cells": {
+      "status": "NOT_RUN",
+      "count": 57
+    },
+    "sqlite": {
+      "schema": 3,
+      "ddl_changed": false,
+      "preservation_and_append_rollback": "PASS"
+    },
+    "offline": {
+      "local_sqlite_and_ui_fixtures": "PASS",
+      "gradle_dependency_resolution": "offline",
+      "physical_adapter_disconnection": "NOT_RUN"
+    },
+    "packaged_license_desktop_android": "PASS (byte comparison)",
+    "official_source_blob_hashes": "PASS"
+  },
+  "limits": [
+    "No Android tests or Moto execution",
+    "No physical network disconnection, installer or personal database migration",
+    "No B16/B17, synchronization, AI or audio changes",
+    "No linguistic mastery, course approval or pedagogical efficacy claim"
+  ],
+  "sha256": {
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Fsrs5.kt": "921ab4a01c20368b4e1a075c18d6af41b8c4acb1a8c4764e70945cb094a0314a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/CardReview.kt": "b3dcc3eb17fcfeefd9dcbc7e14d2ace06727fd06a3ae9409b04d139f3ef752f2",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ReviewPanel.kt": "627c2e0e9baa50d38bfeaef505aed9109d6e33a4344291222536a4ba90f7672b",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "971d695b0d13730fdd85f1d76454961319e83fa63d53593880155609d1eca465",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/CardReviewTests.kt": "bff18d56bb3e95680528c2d529458450974b2cd55d872d87839448e1acf84b4a",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": "9b4e1eda86a8c62adbc11f680d2af9ef59b84bfdccc346dcd836c62ac148a124",
+    "prototipo_b07n/desktop/src/test/resources/fsrs5-official-vectors.json": "aec6758422d461171599e9ceae63f3ca89e0595f01902dd70fcd584bdd039421",
+    "prototipo_b07n/shared/src/main/resources/third-party/ts-fsrs-LICENSE.txt": "486609317548d5fc6639607d0668cd7520bf09195bd7be7c351a01ff6f832db7"
+  }
+}

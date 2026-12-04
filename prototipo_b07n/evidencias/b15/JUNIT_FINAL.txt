@@ -1,0 +1,63 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.CardReviewTests eu.euskera.prototype.VocabularyTests eu.euskera.prototype.ProgressTests eu.euskera.prototype.EvaluationTests eu.euskera.prototype.ContentTests eu.euskera.prototype.CoreTests eu.euskera.prototype.AudioSignalTests eu.euskera.prototype.AudioSessionTests eu.euskera.prototype.DesktopAudioTests eu.euskera.prototype.PitchPreservingTempoTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:compileTestKotlin UP-TO-DATE
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+...........................................................................................................TEMPO tone=110.0 speed=0.75 frames=42689 hz=110.05902295675962 relative_error=5.365723341783646E-4 tolerance=0.01
+TEMPO tone=110.0 speed=1.0 frames=32017 hz=110.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=110.0 speed=1.25 frames=25614 hz=109.94248818314382 relative_error=5.228346986925203E-4 tolerance=0.01
+TEMPO tone=220.0 speed=0.75 frames=42689 hz=219.8768801733706 relative_error=5.596355755881355E-4 tolerance=0.01
+TEMPO tone=220.0 speed=1.0 frames=32017 hz=220.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=220.0 speed=1.25 frames=25614 hz=220.12604751439395 relative_error=5.729432472452167E-4 tolerance=0.01
+TEMPO tone=440.0 speed=0.75 frames=42689 hz=440.0000615771812 relative_error=1.399481390773616E-7 tolerance=0.01
+TEMPO tone=440.0 speed=1.0 frames=32017 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=440.0 speed=1.25 frames=25614 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=997.0 speed=0.75 frames=42689 hz=997.7500722320744 relative_error=7.523292197335607E-4 tolerance=0.01
+TEMPO tone=997.0 speed=1.0 frames=32017 hz=996.9999036764094 relative_error=9.661343092215446E-8 tolerance=0.01
+TEMPO tone=997.0 speed=1.25 frames=25614 hz=996.2499326747932 relative_error=7.523242981011258E-4 tolerance=0.01
+TEMPO tone=3300.0 speed=0.75 frames=42689 hz=3300.0026485622425 relative_error=8.025946189871291E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.0 frames=32017 hz=3300.000838227142 relative_error=2.540082248980724E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.25 frames=25614 hz=3299.9974289030224 relative_error=7.791202962792454E-7 tolerance=0.01
+.TEMPO harmonic=200.0 speed=0.75 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=0.75 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=0.75 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.0 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.0 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.0 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.25 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.25 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.25 peak=1000.0 tolerance=1%
+..
+Time: 36,169
+
+OK (110 tests)
+
+
+BUILD SUCCESSFUL in 46s
+8 actionable tasks: 1 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

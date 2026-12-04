@@ -1,0 +1,19 @@
+standard-jvm.log
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [124fc6cb-468d-4bc1-853b-5360d1ac17a0 port:60654, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [8f45d9c5-3156-43a4-be1a-e2347760632a port:60656, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [df79f6e3-24ff-438f-9276-bddd3795ab78 port:60658, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [fc78de3c-8352-42cd-a099-2d8bbbed8eb5 port:60660, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [dbe48c91-db73-4d96-82f5-f22a9949d89c port:60662, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [d40bbf5c-f4e2-4679-a7bc-dda8d6c6fe57 port:60664, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+
+android-build.log
+> Task :androidApp:compileDebugAndroidTestJavaWithJavac FAILED
+org.gradle.internal.remote.internal.ConnectException: Could not connect to server [649183f8-b2c1-4a6a-8aed-1e74a4bb16f2 port:60630, addresses:[/127.0.0.1]]. Tried addresses: [/127.0.0.1].
+Caused by: java.net.SocketException: Permission denied: getsockopt
+BUILD FAILED in 39s

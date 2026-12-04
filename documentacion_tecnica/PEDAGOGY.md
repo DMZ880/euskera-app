@@ -1,5 +1,9 @@
 # Diseño pedagógico
 
+## Repaso B15 vigente (04/12/2026)
+
+Se implementa FSRS 5.0 con parámetros generales fijos y retención inicial **0,90**, sin optimización personal ni inferir dominio de destrezas. El alumno intenta recordar antes de revelar y elige Otra vez (olvido), Difícil, Bien o Fácil; es autorreporte de memoria, no juicio lingüístico. La modalidad oficial de largo plazo no introduce pasos intradía. Puede reducir carga de sesión, pausar y aplazar sin generar un olvido ni alterar el historial de recuerdo. Zona civil Europe/Madrid y fechas UTC conservadas. [Contrato, licencia, vectores y resultados](B15_REPASO_FSRS.md). Se amplía B14; quedan pendientes adaptación B17, errores confirmados y validación de eficacia/transferencia. Pilotos A1 permanecen en cuarentena.
+
 ## Límite B14
 
 Una tarjeta pide recordar antes de revelar la acepción y el contexto declarado. No califica recuerdo, dominio o corrección lingüística, ni decide fecha de repaso. Ningún texto del piloto A1 en cuarentena se convierte en vocabulario aprobado; acepciones y ejemplos proceden exclusivamente de paquetes admitidos. [Implementación B14](B14_VOCABULARIO.md).

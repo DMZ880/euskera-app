@@ -1,5 +1,9 @@
 # B14: vocabulario y tarjetas locales
 
+## Extensión posterior B15 - 04/12/2026
+
+[B15](B15_REPASO_FSRS.md) añade historial y programación FSRS a estas mismas tarjetas, sin cambiar su identidad, origen, frase/nota, tabla o deduplicación. Cuatro valoraciones tras revelar, fecha visible tras reapertura, carga limitada, pausa/aplazamiento separados. Se conserva admisión editorial y cuarentena. El perfil Windows real de prueba ahora verifica también fecha exacta tras una nueva JVM; los resultados B14 originales de debajo son históricos y no se reescriben.
+
 ## Base y alcance
 
 Rama `p1/b14-vocabulario-tarjetas`, creada desde `origin/main` `f63bfe44bbbe828866ca58c216e0f73ae0effe5d` (04/12/2026). Árbol limpio antes de cambiar de rama; B10 y B12 comprobados en código. Sin push, PR ni merge.

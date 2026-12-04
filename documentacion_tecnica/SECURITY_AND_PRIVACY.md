@@ -1,5 +1,11 @@
 # Seguridad y privacidad
 
+## Datos B15 (04/12/2026)
+
+Valoraciones autorreportadas, horas reales UTC, referencias de tarjetas, configuración FSRS y políticas de pausa/aplazamiento permanecen en el log SQLite local B10. Sin telemetría, IA, red, voces nuevas ni identificador de hardware; productor derivado de la instalación. La próxima fecha se reconstruye sin consultar servicios. Los fixtures y logs de evidencia son sintéticos y usan directorios temporales, sin abrir la BD personal. Se renueva admisión editorial antes de mostrar/valorar fuente.
+
+Copias de SQLite contienen texto/historial sin cifrar; continúan las restricciones del ZIP técnico v1 y los pendientes de borrado/retención y formato portátil B16. Pausar o aplazar no elimina historial ni lo convierte en olvido. El recurso MIT del código portado se incorpora al empaquetado de ambas plataformas. [Alcance y evidencia B15](B15_REPASO_FSRS.md). No se declara desconexión física, aceptación Moto ni protección frente a escritores externos.
+
 ## Datos B14
 
 Frase y nota personales permanecen en la SQLite local; no hay red ni telemetría añadida. El texto fuente solo aparece en tarjetas si el paquete sigue admitido y la huella coincide. La copia SQLite local contiene estos datos sin cifrar; el ZIP técnico v1 rechaza exportar si omitiría tarjetas. Borrado de tarjetas y exportación portátil quedan pendientes de diseño B16; no afirmar borrado o respaldo completo mediante el ZIP anterior. [Contrato B14](B14_VOCABULARIO.md).
