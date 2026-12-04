@@ -1,5 +1,9 @@
 # Integración continua
 
+## Regresión de interfaz Windows (04/12/2026)
+
+El job independiente **`Euskera UI Smoke (Windows)`** ejecuta `:desktop:uiSmoke` sobre la ventana real del prototipo, en los PR hacia `main`, push a `main` y ejecución manual. Conserva el job `Euskera CI`. [Recorrido, aislamiento, fallo controlado, comandos y resultados](UI_SMOKE_WINDOWS.md). Requiere escritorio Windows; un fallo de UI no se sustituye por compilación. No se han modificado reglas de protección ni se ha ejecutado Actions desde esta sesión.
+
 El workflow [ci.yml](../.github/workflows/ci.yml) añade el check **`Euskera CI`**. Complementa las revisiones de Copilot y humana. Se ejecuta al abrir, actualizar, reabrir o pasar a listo un PR, con cualquier nombre de rama y sin filtros de rutas; también con cada push a `main` y mediante ejecución manual. En PR se comprueba el commit de integración que obtiene `actions/checkout` por defecto. Una ejecución más reciente cancela la anterior de la misma referencia.
 
 ## Comprobaciones y procedencia

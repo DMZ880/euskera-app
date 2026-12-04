@@ -1,0 +1,204 @@
+package eu.euskera.prototype
+
+import java.awt.GraphicsEnvironment
+import java.awt.Window
+import java.awt.event.WindowEvent
+import java.io.File
+import java.nio.file.Files
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
+import javax.accessibility.*
+import javax.swing.SwingUtilities
+import javax.swing.Timer
+import kotlin.concurrent.thread
+import kotlin.system.exitProcess
+
+/** Real Compose window + Java accessibility actions; no Robot, screenshots or repository assertions. */
+object WindowsUiSmoke {
+    @JvmStatic fun main(args: Array<String>) {
+        check(System.getProperty("os.name").startsWith("Windows")) { "UI_ENVIRONMENT: Windows required" }
+        check(!GraphicsEnvironment.isHeadless()) { "UI_ENVIRONMENT: a graphical desktop is required; compilation is not a UI PASS" }
+        if (args.isNotEmpty()) { session(args[0], File(args[1])); return }
+        val root = Files.createTempDirectory("euskera-ui-smoke-").toFile().canonicalFile
+        val output = File(System.getProperty("ui.smoke.output", "build/ui-smoke")).absoluteFile.apply { mkdirs() }
+        listOf("result.txt", "create.log", "reopen.log", "controlled-failure.log").forEach { File(output, it).delete() }
+        try {
+            check(root.listFiles()!!.isEmpty()) { "PROFILE: expected an empty temporary directory" }
+            check(runSession("create", root, File(output, "create.log")) == 0) { "CREATE: learning journey failed; see create.log" }
+            check(runSession("reopen", root, File(output, "reopen.log")) == 0) { "REOPEN: progress/card did not survive; see reopen.log" }
+            println("PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored")
+            // Deliberate DATA fault, only after the positive run and only in this throwaway profile.
+            // The very same UI verifier must fail specifically at the missing-card assertion.
+            Store(File(root, "profile")).use { it.exec("DELETE FROM vocabulary_cards") }
+            val log = File(output, "controlled-failure.log")
+            val code = runSession("reopen", root, log)
+            val missingCardFailure = log.readText(Charsets.UTF_8).lineSequence().any {
+                it.startsWith("java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]:")
+            }
+            check(code == 1 && missingCardFailure) {
+                "FAULT_DETECTION: expected missing-card UI failure, got exit=$code; see controlled-failure.log"
+            }
+            println("PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)")
+            File(output, "result.txt").writeText("PASS real Windows UI journey\nPASS controlled missing-card detection\n", Charsets.UTF_8)
+        } finally {
+            // Resolve and validate the absolute deletion target: never accept a user-supplied profile.
+            check(root.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
+            root.deleteRecursively()
+        }
+    }
+
+    private fun runSession(mode: String, root: File, log: File): Int {
+        val java = File(System.getProperty("java.home"), "bin/java.exe").absolutePath
+        // Java argfile avoids the Windows command line length limit; contains no secrets.
+        val argfile = File(root, "launch.args")
+        val runtimeHome = File(root, "runtime-home").apply { mkdirs() }
+        // Keep the native DLL and its ICU data adjacent, without Skiko's extra hash directory.
+        // Long sandbox TEMP paths otherwise exceed the native Windows loader's path buffer.
+        // Both resources come unchanged from the already locked/verified runtime JAR.
+        val native = File(root, "native").apply { mkdirs() }
+        for (name in listOf("skiko-windows-x64.dll", "icudtl.dat")) {
+            val target = File(native, name)
+            if (!target.exists()) requireNotNull(javaClass.getResourceAsStream("/$name")) { "UI_ENVIRONMENT: missing runtime resource $name" }
+                .use { input -> target.outputStream().use { input.copyTo(it) } }
+        }
+        fun quote(value: String) = "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
+        argfile.writeText(listOf("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=false",
+            "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8",
+            quote("-Duser.home=${runtimeHome.path}"),
+            quote("-Dskiko.library.path=${native.path}"),
+            "-cp", quote(System.getProperty("java.class.path")), WindowsUiSmoke::class.java.name, mode, quote(root.path)).joinToString("\n"), Charsets.UTF_8)
+        val process = ProcessBuilder(java, "@${argfile.path}").redirectErrorStream(true).redirectOutput(log).start()
+        try {
+            check(process.waitFor(150, TimeUnit.SECONDS)) { "UI_TIMEOUT[$mode]: process did not finish in 150s" }
+            val text = log.readText(Charsets.UTF_8)
+            print(text)
+            return process.exitValue()
+        } finally { if (process.isAlive) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS) } }
+    }
+
+    private fun session(mode: String, root: File) {
+        require(mode in setOf("create", "reopen"))
+        require(root.canonicalFile.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
+        val repo = UiSmokeFixture.repository(root, install = mode == "create")
+        val home = File(root, "profile") // Explicit host injection: never reads EUSKERA_DATA_HOME or the default DB.
+        if (mode == "create") check(!home.exists())
+        thread(name = "UI-accessibility-driver", isDaemon = true) {
+            try {
+                val ui = AccessibleUi()
+                ui.click("Actualizar lecciones")
+                ui.click("Abrir lección: ${UiSmokeFixture.title}")
+                if (mode == "create") {
+                    ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "OPEN_LESSON")
+                    ui.click("Continuar lección")
+                    ui.text("Paso actual de la lección", "Modelo exclusivo de prueba UI.", "INPUT")
+                    ui.click("Continuar lección")
+                    ui.text("Paso actual de la lección", UiSmokeFixture.practice, "PRACTICE")
+                    ui.enter("Respuesta 1 de la lección", "incorrecta")
+                    ui.click("Enviar respuesta")
+                    ui.text("Estado de la lección", "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo.", "REJECTED_FEEDBACK")
+                    ui.enter("Respuesta 1 de la lección", "kaixo")
+                    ui.click("Enviar respuesta")
+                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "ACCEPTED_FEEDBACK")
+                    ui.click("Seleccionar palabra: kaixo")
+                    ui.click("Elegir acepción: ${UiSmokeFixture.meaning}")
+                    ui.enter("Frase personal de la tarjeta", UiSmokeFixture.sentence)
+                    ui.click("Añadir acepción al vocabulario")
+                    ui.text("Forma de la tarjeta", "Recuerda: kaixo", "SAVE_CARD")
+                    ui.click("Continuar lección")
+                }
+                ui.text("Paso actual de la lección", UiSmokeFixture.checkpoint, "REOPEN_PROGRESS")
+                ui.text("Forma de la tarjeta", "Recuerda: kaixo", "REOPEN_CARD")
+                ui.click("Revelar u ocultar tarjeta: kaixo")
+                ui.text("Acepción de la tarjeta", UiSmokeFixture.meaning, "REOPEN_SENSE")
+                ui.click("Editar tarjeta: kaixo")
+                ui.text("Frase guardada de la tarjeta", UiSmokeFixture.sentence, "REOPEN_SENTENCE")
+                println("PASS session $mode: all assertions through real window accessibility")
+                ui.close()
+            } catch (e: Throwable) {
+                e.printStackTrace()
+                // A failed assertion must not leave the window/Gradle worker alive.
+                exitProcess(1)
+            }
+        }
+        // Same launcher, window, lifecycle, PrototypeApp and LessonPanel as the shipping desktop entry point.
+        runDesktop(home, repo)
+    }
+}
+
+private class AccessibleUi {
+    private fun nodes(): List<AccessibleContext> {
+        val result = mutableListOf<AccessibleContext>()
+        fun visit(context: AccessibleContext) {
+            result += context
+            for (i in 0 until context.accessibleChildrenCount) context.getAccessibleChild(i)?.accessibleContext?.let(::visit)
+        }
+        Window.getWindows().filter { it.isShowing }.forEach { it.accessibleContext?.let(::visit) }
+        return result
+    }
+
+    // Poll readiness on the EDT with a deadline. The 50ms timer is a polling cadence, never a fixed wait
+    // before an action; success is determined solely by the live accessibility state.
+    private fun await(code: String, selector: String, operation: (AccessibleContext) -> Boolean) {
+        val done = CountDownLatch(1)
+        val failure = AtomicReference<Throwable?>()
+        val last = AtomicReference("")
+        lateinit var timer: Timer
+        SwingUtilities.invokeAndWait {
+            timer = Timer(50) {
+                try {
+                    val matching = nodes().filter {
+                        it.accessibleDescription == selector || it.accessibleDescription?.startsWith("$selector: ") == true
+                    }
+                    check(matching.size <= 1) { "Ambiguous accessibility selector: $selector" }
+                    // Do not initialize Compose's lazy AccessibleText while a field is disabled:
+                    // this runtime caches the read-only adapter for that node's lifetime.
+                    last.set(matching.singleOrNull()?.accessibleName ?: "control absent")
+                    if (matching.singleOrNull()?.let(operation) == true) { timer.stop(); done.countDown() }
+                } catch (e: Throwable) {
+                    nodes().forEach { println("A11Y role=${it.accessibleRole} label=${it.accessibleDescription} name=${it.accessibleName} states=${it.accessibleStateSet}") }
+                    failure.set(e); timer.stop(); done.countDown()
+                }
+            }
+            timer.start()
+        }
+        val ready = done.await(20, TimeUnit.SECONDS)
+        SwingUtilities.invokeAndWait { timer.stop() }
+        failure.get()?.let { throw AssertionError("UI_ASSERT[$code]: $selector", it) }
+        check(ready) { "UI_ASSERT[$code]: $selector; last observed: ${last.get()}" }
+        println("PASS UI_ASSERT[$code]")
+    }
+
+    fun click(selector: String) = await("ACTION:$selector", selector) { node ->
+        if (!node.accessibleStateSet.contains(AccessibleState.ENABLED)) false else {
+            val action = node.accessibleAction ?: error("No accessible action for $selector")
+            val click = (0 until action.accessibleActionCount).single { action.getAccessibleActionDescription(it) == AccessibleAction.CLICK }
+            check(action.doAccessibleAction(click)) { "Click was rejected: $selector" }; true
+        }
+    }
+
+    fun enter(selector: String, value: String) {
+        await("EDIT:$selector", selector) { node ->
+            if (!node.accessibleStateSet.contains(AccessibleState.ENABLED)) false else {
+                editable(node).setTextContents(value); true
+            }
+        }
+        text(selector, value, "ENTERED:$selector")
+    }
+    fun text(selector: String, expected: String, code: String) = await(code, selector) { renderedText(it) == expected }
+    private fun descendants(node: AccessibleContext): List<AccessibleContext> = buildList {
+        add(node)
+        for (i in 0 until node.accessibleChildrenCount) node.getAccessibleChild(i)?.accessibleContext?.let { addAll(descendants(it)) }
+    }
+    private fun editable(node: AccessibleContext): AccessibleEditableText = descendants(node)
+        .mapNotNull { it.accessibleEditableText }.singleOrNull() ?: error("Expected one editable descendant of ${node.accessibleDescription}")
+    private fun renderedText(node: AccessibleContext): String {
+        // Material's decoration container owns the label, while BasicTextField owns editing/text.
+        val text = descendants(node).mapNotNull { it.accessibleEditableText }.singleOrNull()
+            ?: node.accessibleText ?: return node.accessibleName.orEmpty()
+        return (0 until text.charCount).joinToString("") { text.getAtIndex(AccessibleText.CHARACTER, it).orEmpty() }
+    }
+    fun close() = SwingUtilities.invokeAndWait {
+        Window.getWindows().filter { it.isShowing }.forEach { it.dispatchEvent(WindowEvent(it, WindowEvent.WINDOW_CLOSING)) }
+    }
+}

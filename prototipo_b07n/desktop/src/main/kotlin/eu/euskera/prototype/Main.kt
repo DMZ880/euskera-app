@@ -14,6 +14,11 @@ import javax.swing.SwingUtilities
 fun main(args: Array<String>) {
     if(args.firstOrNull()=="--probe") { Probe.run(args.drop(1)); return }
     val home=(System.getProperty("euskera.data") ?: System.getenv("EUSKERA_DATA_HOME"))?.let(::File) ?: File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"),"EuskeraB07N")
+    runDesktop(home)
+}
+
+/** Host seam for an isolated, admitted test catalog; the normal launcher supplies no authority. */
+internal fun runDesktop(home: File, content: eu.euskera.prototype.content.ContentRepository? = null) {
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
     val audioSession = AudioSession(audio, File(home, "ephemeral"))
     val files=object: FilePort {
@@ -45,7 +50,7 @@ fun main(args: Array<String>) {
                 window.addWindowListener(listener)
                 onDispose { window.removeWindowListener(listener) }
             }
-            PrototypeApp(store,audio,files,"Windows x64", audioSession = audioSession)
+            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession)
         }
     }
 }

@@ -1,5 +1,9 @@
 # Validación técnica, lingüística y pedagógica
 
+## Smoke de interfaz Windows
+
+Desde `prototipo_b07n`: `.\gradlew.bat :desktop:uiSmoke --rerun-tasks --console=plain`. Abre la app real con fixture admitido y perfil temporal, acciona respuesta/corrección y tarjeta mediante accesibilidad, cierra y reabre en otra JVM y verifica progreso y datos desde UI. Incluye fallo controlado de tarjeta ausente; no altera el piloto. [Contrato, resultados y límites](UI_SMOKE_WINDOWS.md). Check separado: **`Euskera UI Smoke (Windows)`**; no sustituye la regresión JVM/Python/Android ni acredita G8 completo.
+
 ## B14 (04/12/2026)
 
 La batería JVM directa compila fuentes actuales del dominio, importador y adaptadores con dependencias locales y ejecuta casos de duplicado, edición conservada, acepciones/formas, Unicode, reapertura offline, migración v2→v3 con rollback y copia SQLite. [Comandos, resultados y pasos manuales pendientes](B14_VOCABULARIO.md). Gradle/Compose y Android se informan por separado; ninguna compilación sustituye el flujo visual Windows o Moto.

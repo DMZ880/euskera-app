@@ -24,3 +24,15 @@ tasks.test {
     systemProperty("evidence.dir", rootProject.file("evidencias/automaticas").absolutePath)
     testLogging { events("passed", "failed", "skipped"); showStandardStreams = true }
 }
+
+// Dedicated real-window regression. Test sources/fixtures never enter the packaged app.
+tasks.register<JavaExec>("uiSmoke") {
+    group = "verification"
+    description = "Windows UI journey in separate JVMs and an isolated temporary profile, including a controlled failure"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.WindowsUiSmoke")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("ui.smoke.output", layout.buildDirectory.dir("reports/ui-smoke").get().asFile.absolutePath)
+}
