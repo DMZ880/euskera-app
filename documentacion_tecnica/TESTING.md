@@ -57,6 +57,10 @@ PASS JVM Windows: respuesta vacía, fecha de ocurrencia null, payload de tipos e
 
 Compilación JVM Windows y Android debug **PASS**; ejecución JVM Windows **PASS**. Ejecución B11 Android/Moto/emulador **NOT_RUN**, sin extrapolar paridad de tablas NFC, instalación limpia o desconexión física. UI/accesibilidad educativas, G7/G8 completos y evaluación pedagógica sin acreditar. Sin importador/cuerpos B09 ejecutables ni revisión real: integración de contenido bloqueada, no simulada. No se ejecutó lint ni se resuelve su FAIL histórico API23–25. Entorno, comandos, incidencia del daemon y corrección del init script registrados en el informe.
 
+## Comprobación posterior B11
+
+Comprobación del 03/12/2026, con la implementación ya presente en `e57998b`: `.\evidencias\b11\verificar-jvm.ps1` desde `prototipo_b07n` recompila dominio/puente y dependencias B10 desde fuentes actuales, sin clases precompiladas de aplicación, usando exclusivamente JAR locales existentes. **PASS 39/39 JVM** (28 B11, 9 B10 y 2 AudioSignal); **PASS 28/28 Python B09**, piloto `quarantined` y salida 2. El script no ejecuta CoreTests ni compila/empaqueta Compose/Android. Gradle completo falló antes de sus tareas por conexión al daemon, también con `--no-daemon`: nueva compilación de aplicaciones BLOCKED, ejecución Android NOT_RUN. Se conserva el PASS histórico 45/45 y compilación Android sin atribuirlos a este script. [Comandos, incidencia del fixture y límites](B11_EVALUACION_DETERMINISTA.md#comprobación-posterior-del-encargo--03122026), [evidencia independiente](../prototipo_b07n/evidencias/b11/REVALIDACION_B11.json).
+
 ## Diseño reproducible general
 Guardar test_id, fecha, corpus/version/hash, consentimiento/licencia, split, modelo/revisión/hash, cuantización, runtime/commit, configuración, seed, prompt, hardware, micrófono, sample rate y normalización. No es necesario almacenar identidad de hablantes.
 
