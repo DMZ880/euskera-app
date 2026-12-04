@@ -1,3 +1,19 @@
+# B13 - Estado vigente tras cierre técnico, 04/12/2026
+
+Rama `fix/b13-cierre-audio`, creada desde B13 local `135de65`, árbol inicialmente limpio. `git fetch origin` vuelve a fallar con `getaddrinfo() thread failed to start`; no se afirma remoto actualizado ni merge.
+
+**FAIL técnico Windows resuelto para el perfil WAV admitido; aceptación B13 física e instrumentación Android BLOCKED.** Windows reproduce 0,75×/1×/1,25× mediante WSOLA en memoria, conservando 16 kHz, sin dependencias ni archivos temporales nuevos. Fixtures verifican duración por muestras (redondeo ≤0,5 muestra), tono con tolerancia explícita del 1 %, armónicos, silencio, límites y rechazo de formatos. Mayor error observado en los 15 tonos: 0,075233 %. Pausa/reanudación y posición usan la duración real de salida; 30 s de entrada a 0,75× producen 40 s de reproducción. La aceptación acústica no se deduce de esos datos digitales.
+
+**Resultados actuales:** 100/100 métodos JVM PASS por el lanzador JUnit existente, task JVM estándar BLOCKED por loopback. Python B09 28/28 PASS y pilotos B09/B12 `quarantined` con salida 2. Kotlin Android principal compilado y APK de aplicación generado; Kotlin de instrumentación verificado UP-TO-DATE. Unitarios Android NO-SOURCE (NOT_RUN, cero pruebas). APK de instrumentación y ejecución conectada BLOCKED en worker localhost `Permission denied: getsockopt`; ADB no inicia servidor. No hay tests Android ejecutados ni pruebas físicas acreditadas en este cierre.
+
+Informe y comandos detallados: [cierre/RESULTADOS.md](../prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md). Salidas exactas, hashes y estados: [JSON de cierre](../prototipo_b07n/evidencias/b13/cierre/COMPROBACIONES_CIERRE_B13.json). [Matriz física e instrucciones](../prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md): 57 celdas NOT_RUN; faltan auriculares/Moto, captura y permisos reales, escucha/tiempos/tono, suspensión/cierre/cancelación y limpieza/respaldo. La aceptación permanece BLOCKED hasta evidencia observada.
+
+Se conservan consentimiento en contexto, grabación efímera, liberación del micro, comparación secuencial, validación de medios y exclusión de capturas de respaldos. Sin cambio del piloto A1 `draft`/cuarentena ni de sus gates editoriales; sin B14, ASR/TTS, evaluación fonética, sincronización o tutor IA. R04 completo/G7/G8 no se cierran. No se ha hecho merge.
+
+## Informe histórico original de B13 en 135de65
+
+El bloque siguiente se conserva byte por byte como historia (incluidos sus literales de formato originales). Sus referencias a Windows solo 1×, 93 pruebas y pendientes de implementación corresponden a aquella entrega y quedan sustituidas para el estado actual por el resumen y evidencia de cierre anteriores. No se modifican los resultados históricos ni se convierten sus FAIL/NOT_RUN en PASS retrospectivos.
+
 # B13 — Reproductor y grabadora de audio local\r
 \r
 04/12/2026, Europe/Madrid. Rama `p1/b13-audio-reproductor-grabadora`; base local limpia `a55986b` (B12), sobre `3a0460f` (CI y B09/B10/B11). `git fetch origin` quedó BLOCKED: `getaddrinfo() thread failed to start`. No se acredita que el remoto esté actualizado ni que B12 esté mergeado allí. Se continúa desde la rama local con las dependencias presentes, sin copiar otras ramas. No se hace merge.\r

@@ -1,0 +1,402 @@
+{
+  "recorded_at_utc": "2026-12-04T17:54:10.395832+00:00",
+  "user_timezone": "Europe/Madrid",
+  "branch": "fix/b13-cierre-audio",
+  "base_commit": "135de651ba891eb2dfa8cb23dceecf38e75ba615",
+  "initial_tree": "clean",
+  "remote_fetch": {
+    "status": "BLOCKED",
+    "exact_error": "fatal: unable to access 'https://github.com/DMZ880/euskera.git/': getaddrinfo() thread failed to start",
+    "remote_up_to_date_verified": false
+  },
+  "merge_performed": false,
+  "checks": [
+    {
+      "id": "windows-three-speeds-digital",
+      "status": "PASS",
+      "speeds": [
+        0.75,
+        1,
+        1.25
+      ],
+      "method": "WSOLA; same 16000 Hz PCM; no resampling",
+      "max_duration_rounding_samples": 0.5,
+      "pitch_relative_tolerance": 0.01,
+      "max_observed_tone_relative_error": 0.0007523292197335607,
+      "log": "jvm-final.txt",
+      "physical_acceptance": "NOT_RUN"
+    },
+    {
+      "id": "jvm-restricted-regression",
+      "status": "PASS",
+      "tests": 100,
+      "executed": 100,
+      "log": "jvm-final.txt"
+    },
+    {
+      "id": "jvm-standard-task",
+      "status": "BLOCKED",
+      "executed": 0,
+      "log": "jvm-standard.txt",
+      "reason": "Gradle Test Executor loopback: Permission denied: getsockopt"
+    },
+    {
+      "id": "android-main-kotlin",
+      "status": "PASS",
+      "task": "compileDebugKotlin",
+      "task_state": "EXECUTED",
+      "log": "android-compile-unit.txt"
+    },
+    {
+      "id": "android-application-apk",
+      "status": "PASS",
+      "generated": true,
+      "installed": false,
+      "executed": false,
+      "log": "android-compile-unit.txt"
+    },
+    {
+      "id": "android-instrumentation-kotlin",
+      "status": "PASS",
+      "task_state": "UP-TO-DATE",
+      "tests_executed": 0,
+      "log": "android-compile-unit.txt"
+    },
+    {
+      "id": "android-unit-tests",
+      "status": "NOT_RUN",
+      "task_state": "NO-SOURCE",
+      "tests_executed": 0,
+      "log": "android-compile-unit.txt"
+    },
+    {
+      "id": "android-instrumentation-apk",
+      "status": "BLOCKED",
+      "current_apk_generated": false,
+      "reason": "compileDebugAndroidTestJavaWithJavac worker loopback: Permission denied: getsockopt",
+      "log": "android-package.txt"
+    },
+    {
+      "id": "android-connected-b13",
+      "status": "BLOCKED",
+      "tests_executed": 0,
+      "runner_reached": false,
+      "reason": "Instrumentation packaging blocked before runner",
+      "log": "android-connected.txt"
+    },
+    {
+      "id": "adb-inventory",
+      "status": "BLOCKED",
+      "reason": "ADB server cannot start; device presence unknown",
+      "log": "adb-devices.txt"
+    },
+    {
+      "id": "python-b09",
+      "status": "PASS",
+      "tests": 28,
+      "log": "python-b09.txt"
+    },
+    {
+      "id": "pilots-quarantined",
+      "status": "PASS",
+      "expected_exit": 2,
+      "statuses": [
+        "quarantined",
+        "quarantined"
+      ],
+      "logs": [
+        "piloto-b09.json",
+        "piloto-b12.json",
+        "python-exit-codes.json"
+      ]
+    },
+    {
+      "id": "manual-physical-matrix",
+      "status": "NOT_RUN",
+      "scenarios": 19,
+      "targets": 3,
+      "cells": 57,
+      "all_cells": "NOT_RUN",
+      "screenshots_taken": false,
+      "physical_capture_or_listening_performed": false,
+      "matrix": "../MATRIZ_MANUAL.md"
+    },
+    {
+      "id": "historical-evidence-preserved",
+      "status": "PASS",
+      "protected_paths": [
+        "contenido_b09",
+        "contenido_b12",
+        "prototipo_b07n/evidencias/automaticas",
+        "prototipo_b07n/evidencias/b10",
+        "prototipo_b07n/evidencias/b11",
+        "prototipo_b07n/evidencias/b12",
+        "prototipo_b07n/evidencias/b13/COMPROBACIONES_B13.json",
+        "prototipo_b07n/evidencias/b13/adb-devices.txt",
+        "prototipo_b07n/evidencias/b13/android-build.txt",
+        "prototipo_b07n/evidencias/b13/android-connected.txt",
+        "prototipo_b07n/evidencias/b13/compilacion-inicial.txt",
+        "prototipo_b07n/evidencias/b13/final-tests.txt",
+        "prototipo_b07n/evidencias/b13/jvm-inicial.txt",
+        "prototipo_b07n/evidencias/b13/jvm-standard.txt",
+        "prototipo_b07n/evidencias/b13/pilotos.json",
+        "prototipo_b07n/evidencias/b13/python-b09.txt",
+        "prototipo_b07n/evidencias/b13/run-checks.ps1"
+      ],
+      "b13_report_original_body_preserved": true
+    },
+    {
+      "id": "b13-physical-acceptance",
+      "status": "BLOCKED",
+      "reason": "No physical matrix evidence; Android runner blocked"
+    },
+    {
+      "id": "final-source-hash-verification",
+      "status": "PASS",
+      "source_files": 39,
+      "meaning": "Production and test Kotlin sources unchanged since final 100-test execution"
+    },
+    {
+      "id": "git-diff-check",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "id": "documentation-local-link-targets",
+      "status": "PASS",
+      "targets": 107
+    }
+  ],
+  "tone_measurements": [
+    {
+      "fixture_hz": 110.0,
+      "speed": 0.75,
+      "frames": 42689,
+      "measured_hz": 110.05902295675962,
+      "relative_error": 0.0005365723341783646,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 110.0,
+      "speed": 1.0,
+      "frames": 32017,
+      "measured_hz": 110.0,
+      "relative_error": 0.0,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 110.0,
+      "speed": 1.25,
+      "frames": 25614,
+      "measured_hz": 109.94248818314382,
+      "relative_error": 0.0005228346986925203,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 220.0,
+      "speed": 0.75,
+      "frames": 42689,
+      "measured_hz": 219.8768801733706,
+      "relative_error": 0.0005596355755881355,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 220.0,
+      "speed": 1.0,
+      "frames": 32017,
+      "measured_hz": 220.0,
+      "relative_error": 0.0,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 220.0,
+      "speed": 1.25,
+      "frames": 25614,
+      "measured_hz": 220.12604751439395,
+      "relative_error": 0.0005729432472452167,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 440.0,
+      "speed": 0.75,
+      "frames": 42689,
+      "measured_hz": 440.0000615771812,
+      "relative_error": 1.399481390773616e-07,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 440.0,
+      "speed": 1.0,
+      "frames": 32017,
+      "measured_hz": 440.0,
+      "relative_error": 0.0,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 440.0,
+      "speed": 1.25,
+      "frames": 25614,
+      "measured_hz": 440.0,
+      "relative_error": 0.0,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 997.0,
+      "speed": 0.75,
+      "frames": 42689,
+      "measured_hz": 997.7500722320744,
+      "relative_error": 0.0007523292197335607,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 997.0,
+      "speed": 1.0,
+      "frames": 32017,
+      "measured_hz": 996.9999036764094,
+      "relative_error": 9.661343092215446e-08,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 997.0,
+      "speed": 1.25,
+      "frames": 25614,
+      "measured_hz": 996.2499326747932,
+      "relative_error": 0.0007523242981011258,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 3300.0,
+      "speed": 0.75,
+      "frames": 42689,
+      "measured_hz": 3300.0026485622425,
+      "relative_error": 8.025946189871291e-07,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 3300.0,
+      "speed": 1.0,
+      "frames": 32017,
+      "measured_hz": 3300.000838227142,
+      "relative_error": 2.540082248980724e-07,
+      "relative_tolerance": 0.01
+    },
+    {
+      "fixture_hz": 3300.0,
+      "speed": 1.25,
+      "frames": 25614,
+      "measured_hz": 3299.9974289030224,
+      "relative_error": 7.791202962792454e-07,
+      "relative_tolerance": 0.01
+    }
+  ],
+  "source_sha256": {
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt": "cd9708647b51ce904f68b48c5c05e7d389c7714920c3e3026d73e48acaa637f8",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/B13AudioRegression.kt": "696887cf27b59483c17cfdf720048937818fbd43589d9061c3c8ec31065ce25f",
+    "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/LearningRegression.kt": "a61378ede27ea587c1fd5cd09379d71882e74076fec2807ea44a15b96fb4ce63",
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt": "48c75b41fcf92f89eea376fd59f4b153aeb65d7a2abffa46d9476c77e2c1c262",
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/MainActivity.kt": "a91dcf8b50ad2eb63cd849de4ff3659ef1e0793a25de3a385ee9bfdba9580019",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt": "414610f1ab7d07561aeaa1ddcd880a143b4e3f5f0872f25c818ab9345e54045b",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": "f2d10c4bcb618bdfef4d940cc90da55777b3dfd878cb8414d942cb38f481b549",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/PitchPreservingTempo.kt": "7511fafd52c8a9590b9a135336209164e65c23bbc2f349ac6ca4403a67f8298a",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Probe.kt": "4ef2e7ca884db6319bf2e9c663acfc7fb0284e3d4c1d19fca4d77d7021fc4f91",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSessionTests.kt": "5065dc7ab2ca7b3cfd985996562e1ea0cf1f93671464f89eef2f2e82e3044003",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AudioSignalTests.kt": "20b010054bc607f9b32b4633193ff64b1c76173c9a4358dde84b0a161a41e506",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ContentTests.kt": "4f6cb8e96ebbd75f0ec83381dfa602a45380603d78a1aa73f00b313cb7bee650",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/CoreTests.kt": "f7101455732d6c0b0058430e3d633664b021fd5764b49723979106902b1c986a",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/DesktopAudioTests.kt": "9bc561e778b225279093694061b56f18bb0d9f9527ed61cc9433916242765d1f",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationFixtures.kt": "e4411633733a2ceb8776b63719c434c693e426d728c6e9f6657688817f0eba0c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EvaluationTests.kt": "d95ee212b0c50d2061a5627e5fc559e7baaeaa55fd61600dc9e1f46265a8fb05",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PitchPreservingTempoTests.kt": "d89b457c05c77149a4073d027c340c33b9e721b50362f5e93c13121342c4c950",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt": "22eed1004f85ced179dd4bcb2a06b28903c9c23b82a426b96955cb6e5e9c7c85",
+    "prototipo_b07n/evidencias/b13/restricted.init.gradle": "59de797addbef73e7bf75b92b44f5ee344a4ebe3614e6e929c2e2d93d6fa26b3",
+    "prototipo_b07n/evidencias/b13/run-checks.ps1": "0e03f85723d4b45046f956cbcfbde5ddff07d2152b35275e1b1bdc5566728676",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "c9fbb052d449a8f7363408dc02f77b57b20700a5cfe0da8dcaf39047700f1bd2",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt": "3d67dcba3cf16cb0acdcfb31aa9a3cfd82bd0567ba44a648850a191d61c86f49",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioPanel.kt": "ac49ce87f8f2862dc1bdeddafc4f54be338ee365b1739f9d38d1a41b7fd62e12",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt": "e8fbd2dc50de820468fe6829f80f79ba74265519be2746aa59f33ff2352a907a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt": "2c3e8a4be99c9263883b68d20d6c45e9da9afc3dfef7764abaa1b58f63bcc200",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentFiles.kt": "006803c991be8272811a7535a0f7d0b3cee9ab200327ecf5b31d6ec276a7202f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentJson.kt": "c9a07a33e1c5fbb3c3f46fdd32b045616f4f4bb6cfb2c0530eabb01854df65b4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "3e31e9ea563ad6993d790e31d47092fc237306f710c90c69b5f8ab1b0aa6b02c",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonContent.kt": "b74908982094ce439bf76ff4d5fd144558f84b2fff18571cb5637cbedb9b348f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonJourney.kt": "eec1dbe4c5bcfd78290529b68f880fa2f2a06d3af0123303d10664d36e942780",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ManifestSchema.kt": "a8e6cdcb1d9f6748caa71d9f660954d89b01fd47e81aa899b6a87a1bc03ec838",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt": "c171534cf6a237cf827aea22956ad3c42bfa8193664871c9e7f532516a4e64b6",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EvaluationAttemptPayload.kt": "d752a168e1924eb91f1f3d92381d3ace5d2d4bae8043eb3084f94049342f658c",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "5ca4a8af664ebc1d4370501226021f2f1cdea8e79fb06c3c897102c4a6dd001a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt": "de12e926788d38fc45ff6eee8bd364adf2bdb389e086677e9c1d4e1ec7886c00",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "7444e3a8d902ee197061724135d5cebbe9b1c57688b3e886639d3f2595b881d1",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": "5401fd1a146a9628c61ceb3312f2523d82c4c2b3023aa3252dea74eac5e278fe",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/AudioScenarios.kt": "db670d1288638a0c0f32ce1d50981d53dc7be5f4cee9e8b1145e35e1451aeaa3",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/content/ContentScenarios.kt": "0211347fcea2709f86667dc8e7930683ba1715db86f924a42a1b2180c6b32778"
+  },
+  "apk": {
+    "path": "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+    "sha256": "9e3bd8d01cdf43cb6d41da5d0195cd2b1290aed36ca2c1d2c0100a03c8c3b1ec",
+    "bytes": 17127307,
+    "installed": false
+  },
+  "logs": {
+    "adb-devices.txt": {
+      "sha256": "ee3823cbd4248dad20fa8e16cc8cb4f1af488e4d96fbf4c2f97d55117e5b2d82",
+      "bytes": 176
+    },
+    "android-compile-unit.txt": {
+      "sha256": "31ac33fc8cc1c1d9655f067165c77c379706baf64e7bda3518963df2b0eb4833",
+      "bytes": 3907
+    },
+    "android-connected.txt": {
+      "sha256": "c76c0c5cdc12e36c1418d5f05f21f4edc009b715b83fd5ae9a679b6fbd93e45c",
+      "bytes": 4400
+    },
+    "android-package.txt": {
+      "sha256": "b713896db7e100fa8989893245e631608b4c865a76d8976599e0555f32a98709",
+      "bytes": 4345
+    },
+    "exit-codes.json": {
+      "sha256": "d4a423c309a073223490474e3b789aab70f95a5ab14dbbc82414ee1d59c34a45",
+      "bytes": 146
+    },
+    "jvm-final.txt": {
+      "sha256": "2195cbe3160e1b4464ea4b80f5b7d04ab6438395f7056b3573658281a7f50f16",
+      "bytes": 3888
+    },
+    "jvm-inicial-98.txt": {
+      "sha256": "a7322de8a2c3256fdfd020da3ef9f20c65d633bf60c0af521f21bd6c2b2ca863",
+      "bytes": 6002
+    },
+    "jvm-standard.txt": {
+      "sha256": "43d07df9441aefd1ab1d2653570ce216ac54b758b429653e22f081696c4cee75",
+      "bytes": 32736
+    },
+    "piloto-b09.json": {
+      "sha256": "e1b70d9bf08b9a140b1806f56d9ab30ecd47a913dd9ce181472f51aa65da0ae9",
+      "bytes": 1833
+    },
+    "piloto-b12.json": {
+      "sha256": "553948679a49501ba5f54ad4b54ae8829ea6909ab6c1de3cf19ac736d5df49f8",
+      "bytes": 6761
+    },
+    "python-b09.txt": {
+      "sha256": "d43ce4cb28a0b4654aea2ddf671685ceae803802498d21948993c813f49f3abf",
+      "bytes": 3414
+    },
+    "python-exit-codes.json": {
+      "sha256": "7ece723c211b8034b0cc35143f7a68bbe0ceab05b6b74b60d59e4a4ec89bf46e",
+      "bytes": 61
+    }
+  },
+  "manual_matrix_sha256": "da8e2e7f9bb754579b22339f3950e5c9596e0e9015e146d5aef21b28d354125a",
+  "system_settings_drivers_permissions_changed": false,
+  "dependencies_added": false,
+  "pilot_approved": false,
+  "limitations": [
+    "Digital fixtures do not establish acoustic pitch or human voice intelligibility",
+    "WSOLA can alter transients and very short clips lack measurable periodic pitch",
+    "Android units NO-SOURCE; no Android tests executed",
+    "No physical capture, permission or lifecycle acceptance",
+    "No forensic deletion or cleanup while a process is not running",
+    "No ASR/TTS/phonetic assessment/sync/AI tutor; no B14",
+    "Historical export lint API23-25 remains outside this closure"
+  ]
+}

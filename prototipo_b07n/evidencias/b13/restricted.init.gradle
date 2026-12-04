@@ -15,6 +15,6 @@ gradle.projectsEvaluated {
         systemProperty 'probe.classpath', desktop.sourceSets.main.runtimeClasspath.asPath
         systemProperty 'evidence.dir', rootProject.file('build/evidencias-b13-regresion').absolutePath
         args 'eu.euskera.prototype.CoreTests', 'eu.euskera.prototype.AudioSignalTests',
-            'eu.euskera.prototype.ProgressTests', 'eu.euskera.prototype.EvaluationTests', 'eu.euskera.prototype.ContentTests', 'eu.euskera.prototype.AudioSessionTests', 'eu.euskera.prototype.DesktopAudioTests'
+            'eu.euskera.prototype.ProgressTests', 'eu.euskera.prototype.EvaluationTests', 'eu.euskera.prototype.ContentTests', 'eu.euskera.prototype.AudioSessionTests', 'eu.euskera.prototype.DesktopAudioTests', 'eu.euskera.prototype.PitchPreservingTempoTests'
     }
 }

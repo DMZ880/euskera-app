@@ -25,8 +25,7 @@ import kotlinx.coroutines.delay
     Text("WAV PCM16 mono · 16 kHz. Grabaciones temporales de 10 s, sin guardado ni envío. Usa un volumen moderado.")
     Text(state.message)
     state.playback.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    if (session.speeds == setOf(1f)) Text("Windows: solo 1×. 0,75× y 1,25× con altura tonal fija no están implementadas.")
-    else Text("Android solicita altura tonal fija. Las velocidades requieren validación mediante escucha real en tu dispositivo.")
+    Text("Velocidades con altura tonal fija. La escucha real en tu dispositivo sigue pendiente de validación.")
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(.75f, 1f, 1.25f).forEach { speed ->
             OutlinedButton(onClick = { session.selectSpeed(speed); state = session.state() }, enabled = !capturing && speed in session.speeds) {

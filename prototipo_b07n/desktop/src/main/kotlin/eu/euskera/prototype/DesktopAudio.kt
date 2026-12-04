@@ -11,6 +11,7 @@ class DesktopAudio internal constructor(
     private val inputFactory: (AudioFormat) -> TargetDataLine = { AudioSystem.getTargetDataLine(it) },
     private val clipFactory: () -> Clip = { AudioSystem.getClip() }
 ) : AudioPort {
+    override val speeds: Set<Float> get() = PitchPreservingTempo.speeds
     private val generation = AtomicLong()
     @Volatile private var clip: Clip? = null
     @Volatile private var line: TargetDataLine? = null
@@ -44,8 +45,8 @@ class DesktopAudio internal constructor(
     @Synchronized override fun close() { stop(); closed = true }
     @Synchronized override fun play(file: File, speed: Float) {
         check(!closed && completion == null) { "Espera a que termine la grabación." }
-        require(speed in speeds) { "Windows solo admite 1×; conservación tonal a otras velocidades no implementada." }
-        val bytes = LocalWav.read(file)
+        require(speed in speeds) { "Velocidad no admitida; usa 0,75×, 1× o 1,25×." }
+        val bytes = PitchPreservingTempo.process(LocalWav.read(file), speed)
         stop(); val c = clipFactory()
         try {
             AudioSystem.getAudioInputStream(bytes.inputStream()).use { c.open(it) }

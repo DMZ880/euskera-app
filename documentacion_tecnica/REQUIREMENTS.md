@@ -72,3 +72,10 @@ Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devo
 - R04: sin audio educativo nuevo ni validación de pronunciación; input escrito solo, requisito completo pendiente de materiales autorizados/B13.
 - R07/NF02/NF08/NF09: B10 conservado, eventos de recorrido versionados, importación idempotente, inmutabilidad y progreso histórico con contenido ausente/nueva versión comprobados con fixtures. Sin formato portatil nuevo ni cierre global de requisitos.
 - R01/R09/NF05: código compartido y panel offline; compilación no sustituye ejecución Android, prueba manual de UI o accesibilidad. [Evidencia y límites](B12_LECCION_A1.md).
+
+
+## Trazabilidad de cierre técnico B13 - 04/12/2026
+
+- R04: FAIL técnico de tres velocidades Windows resuelto para WAV PCM16 mono16k mediante WSOLA y medición digital de duración/tono (tolerancia del 1 %). Aceptación de reproducción/captura física y Android/Moto pendiente; no se cierra R04 completo ni se acredita pronunciación.
+- NF03/NF08: se mantiene validación estricta del medio, fuente intacta, procesamiento en memoria y grabación efímera excluida de respaldos. Regresión JVM 100/100 y Python 28/28 PASS, pilotos en cuarentena. No se confunde compilación/APK con ejecución Android ni fixtures con permisos reales.
+- Evidencia actual y limitaciones: [cierre B13](../prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md), [matriz física](../prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md). Estado previo preservado en B13_AUDIO y COMPROBACIONES_B13 originales.

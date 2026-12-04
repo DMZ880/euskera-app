@@ -1,0 +1,8 @@
+{
+  "jvm_standard": 1,
+  "android_compile_unit": 0,
+  "android_package": 1,
+  "android_connected": 1,
+  "adb": 1,
+  "jvm_restricted": 0
+}

@@ -36,9 +36,16 @@ class DesktopAudioTests {
         var listener: LineListener? = null
         var released = false
         var starts = 0
+        var rendered = byteArrayOf()
+        var rate = 0f
         val clip = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(Clip::class.java)) { _, method, args ->
             when (method.name) {
-                "open" -> { check(!failOpen) { "synthetic output unavailable" }; null }
+                "open" -> {
+                    check(!failOpen) { "synthetic output unavailable" }
+                    val stream = args!![0] as AudioInputStream
+                    length = stream.frameLength.toInt(); rate = stream.format.sampleRate
+                    rendered = stream.readBytes(); null
+                }
                 "close" -> { released = true; null }
                 "start" -> { starts++; null }
                 "stop" -> null
@@ -69,10 +76,41 @@ class DesktopAudioTests {
         val output = Output(failOpen = true); val audio = DesktopAudio(clipFactory = { output.clip })
         val file = File(root, "tone.wav").apply { writeBytes(Wav.tone(1)) }
         try {
-            assertFailsWith<IllegalArgumentException> { audio.play(file, .75f) }
+            assertFailsWith<IllegalArgumentException> { audio.play(file, .5f) }
             assertFalse(output.released)
             assertFails { audio.play(file, 1f) }; assertTrue(output.released)
             assertEquals(PlaybackState.ERROR, audio.playback().state)
+        } finally { audio.close() }
+    }
+    @Test fun threeSpeedsRenderPcmAtOriginalRateAndReportOutputTimeline() = temp { root ->
+        val file = File(root, "tone.wav").apply { writeBytes(Wav.tone(5)) }
+        for (speed in listOf(.75f, 1f, 1.25f)) {
+            val output = Output(); val audio = DesktopAudio(clipFactory = { output.clip })
+            try {
+                assertEquals(setOf(.75f, 1f, 1.25f), audio.speeds)
+                audio.play(file, speed)
+                val frames = kotlin.math.round(80000 / speed.toDouble()).toInt()
+                assertEquals(frames, output.length); assertEquals(frames * 2, output.rendered.size)
+                assertEquals(16000f, output.rate)
+                assertEquals(frames * 1000 / 16000, audio.playback().durationMs)
+                assertEquals(speed, audio.playback().speed)
+                output.position = frames / 2; audio.pause()
+                val paused = audio.playback(); assertEquals(PlaybackState.PAUSED, paused.state)
+                assertEquals(output.position * 1000 / 16000, paused.positionMs)
+                audio.resume(); assertEquals(paused.positionMs, audio.playback().positionMs)
+                audio.stop(); assertTrue(output.released); assertEquals(PlaybackState.STOPPED, audio.playback().state)
+                assertEquals(160044, file.length().toInt()) // Source untouched, no processed file written.
+                assertEquals(listOf("tone.wav"), root.list()!!.toList())
+            } finally { audio.close() }
+        }
+    }
+    @Test fun malformedMediaFailsBeforeOpeningOutputAtEverySpeed() = temp { root ->
+        var opened = 0
+        val audio = DesktopAudio(clipFactory = { opened++; error("Must not open") })
+        try {
+            val file = File(root, "bad.wav").apply { writeBytes(ByteArray(100)) }
+            for (speed in audio.speeds) assertFailsWith<IllegalArgumentException> { audio.play(file, speed) }
+            assertEquals(0, opened)
         } finally { audio.close() }
     }
     private fun capture(signal: ByteArray, expectedFile: Boolean, denied: Boolean = false) = temp { root ->
