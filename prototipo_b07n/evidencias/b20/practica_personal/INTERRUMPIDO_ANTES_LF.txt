@@ -1,0 +1,30 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.PersonalPracticeTests eu.euskera.prototype.ProgressDashboardTests eu.euskera.prototype.AssessmentTests eu.euskera.prototype.AdaptivePlanTests eu.euskera.prototype.BackupTests eu.euskera.prototype.CardReviewTests eu.euskera.prototype.VocabularyTests eu.euskera.prototype.ProgressTests eu.euskera.prototype.EvaluationTests eu.euskera.prototype.ContentTests eu.euskera.prototype.CoreTests eu.euskera.prototype.AudioSignalTests eu.euskera.prototype.AudioSessionTests eu.euskera.prototype.DesktopAudioTests eu.euskera.prototype.PitchPreservingTempoTests :desktop:uiSmoke :desktop:personalPracticeWindows :androidApp:assembleDebug :androidApp:compileDebugAndroidTestKotlin :androidApp:lintDebug --continue
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:compileTestKotlin UP-TO-DATE
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2

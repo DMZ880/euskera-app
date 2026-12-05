@@ -1,0 +1,417 @@
+{
+  "task": "B20",
+  "date": "2026-12-05",
+  "timezone": "Europe/Madrid",
+  "repository": "C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX",
+  "branch": "p2/b20-piloto-cuatro-semanas",
+  "head": "ae4bd4f1ccf2db9f92e554d7d581979578f4f856",
+  "authorized_base": "ae4bd4f1ccf2db9f92e554d7d581979578f4f856",
+  "ancestor_exit": 0,
+  "initial_tree": "clean (git status --short empty before writes)",
+  "fetch_executed": false,
+  "decision": "BLOCKED",
+  "pilot_started": false,
+  "participants_observed": 0,
+  "weeks_observed": 0,
+  "approved_practice_units": 0,
+  "approved_reserved_samples": 0,
+  "scope": "Tracked repository and source defaults only; no personal database or external private registers inspected",
+  "authority": "Default EvidenceSnapshot empty; no real authority record found in tracked inventory",
+  "tracked_manifest_count": 2,
+  "packages": [
+    {
+      "path": "contenido_b09/piloto/manifest.json",
+      "package_id": "euskera.demo.saludo",
+      "version": "1.0.0",
+      "manifest_sha256": "7b742a04eb5e6883b3e0a4ee70bed8a32b0532561d014afd10491f9d820744ba",
+      "audience": "practice",
+      "release_state": "draft",
+      "level_status": "proposed",
+      "objectives": [
+        {
+          "id": "euskera.demo.objective.saludo",
+          "description": "Reproducir un saludo breve a partir de un modelo; objetivo propuesto, sin acreditación MCER.",
+          "skills": [
+            "reading",
+            "writing"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "euskera.demo.unit.saludo",
+          "kind": "unit",
+          "version": "1.0.0",
+          "sha256": "41798e7de8cdbcabedaa0d54da4e0254d2f38b8643f551c0785ea1155036c5f0",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "euskera.demo.exercise.saludo",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "90bc43a58d346607daf2cacf5a9b98a951d350aa1536efeb334edbb3a1851320",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "euskera.demo.solution.saludo",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "ef8bea8c599272d478ed848e903a322c9fef39c1db4297f5f0f5ee57cd571900",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "euskera.demo.variant.saludo",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "bcbf16cc7335032ae85c0772ef8f76eb0c0bced4d28076c718bd034b3d9f9efe",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "euskera.demo.rubric.saludo",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "ca525a95992859c96663ebe9664652a38c3d439d81ed6a4b045eb9f2b5c493a4",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        }
+      ],
+      "validator_exit": 2,
+      "status": "quarantined"
+    },
+    {
+      "path": "contenido_b12/piloto/manifest.json",
+      "package_id": "euskera.demo.presentarse",
+      "version": "1.0.0",
+      "manifest_sha256": "8f201d8d249ef8585da21067c2a904fcf0417becbeb15d682cec789f0ff7d132",
+      "audience": "practice",
+      "release_state": "draft",
+      "level_status": "proposed",
+      "objectives": [
+        {
+          "id": "b12.objective.presentarse",
+          "description": "Propuesta: comprender un intercambio escrito breve y saludar y presentarse por escrito en una situación nueva.",
+          "skills": [
+            "reading",
+            "writing",
+            "interaction"
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "b12.demo.gap",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "df39cc13c3347377203413aaf5458acb784467914a0bd3eb0feaf2a940b9b065",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.gap-solution",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "495873b98ae5482324e0faea18a362ab879557ee0388135801e39d0d7bc6569a",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.gap-variant",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.gap-rubric",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.order",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "45c73852e8fe8fa3f9f0620e898c9fdf6db6f69a67f3cccce9b604bc4a3ee3b5",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.order-solution",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "18dd5c9e54969199db6989924bed3be81b75cbd089a29b29715a014ba607b946",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.order-variant",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.order-rubric",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.translation",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "48cfbe05c309509b4b2911836407f27128fc56a40bb1220bb8e871d4fe8878d2",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.translation-solution",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "263c4dc13e557929b7921d32f8ef02bf87d5b187c42620e2c89048bd75ea025c",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.translation-variant",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.translation-rubric",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.production",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "87b8d211cab13f4aaa57fc7433e90fdf6d3506c9c07f88a5f08af37a9b6d7122",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.production-solution",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "6243a774ce1a621d2247e5f0d97daf3759f294b2603f9a0c50aa12daed3d5e7c",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.production-variant",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.production-rubric",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.transfer",
+          "kind": "exercise",
+          "version": "1.0.0",
+          "sha256": "1bf92d2ad8fff4a4f7938ebe74cb90973b6c66d317128876212d46c455dc6e84",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.transfer-solution",
+          "kind": "solution",
+          "version": "1.0.0",
+          "sha256": "41ef031a9f48195a78cf8ca719d7c64077cd9637b3d680b11f65ad467f2a6590",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.transfer-variant",
+          "kind": "variant",
+          "version": "1.0.0",
+          "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.transfer-rubric",
+          "kind": "rubric",
+          "version": "1.0.0",
+          "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        },
+        {
+          "id": "b12.demo.unit",
+          "kind": "unit",
+          "version": "1.0.0",
+          "sha256": "e06982d49fb94c600039733e1ef384e07da4aff190a1df48f0ac2d45ba49fd5b",
+          "integrity_ok": true,
+          "source_kind": "generated_ai",
+          "rights_status": "pending",
+          "allowed_actions": [],
+          "review_status": "pending",
+          "reviewer_id": null
+        }
+      ],
+      "validator_exit": 2,
+      "status": "quarantined"
+    }
+  ],
+  "protected_diff_from_base_exit": 0,
+  "windows_smoke": {
+    "status": "HISTORICAL_PASS_B19_NOT_RERUN",
+    "evidence": "../b19/UI_RESULT.txt",
+    "sha256": "f68c45ccad9252b5474871b02a4b12234365f0271dd5ad0c6cf9950f9b28b900"
+  },
+  "code_changed": false,
+  "backup_native_restore_rehearsal": "NOT_RUN; pre-start gate; no personal profile accessed",
+  "limitations": [
+    "Python CLI checks B09 manifest, not Kotlin bodies",
+    "No learning outcome measurements",
+    "Android execution and 57 B13 physical cases remain NOT_RUN"
+  ],
+  "documentation_validation": {
+    "local_links_checked": 114,
+    "missing_links": 0,
+    "report_first_line": "Bloqueado",
+    "diff_check_exit": 0,
+    "source_tests_workflows_b13_b19_unchanged": true,
+    "fresh_learning_measurements": 0
+  },
+  "documentation_artifacts": {
+    "INFORME.md": {
+      "sha256": "01b4869701036bfda785c9290f2a8862462ccd71f9ec82873280072580896522"
+    },
+    "PROTOCOLO.md": {
+      "sha256": "f5cc88596847fd0ca2fd0c830af8f94e583b39f4fb705176fb27408ae524a0cc"
+    },
+    "REGISTRO.md": {
+      "sha256": "2f07db258b87fc6bc625f5017793f7b1ec7454aef7062020c6fc3c5c12d53ded"
+    },
+    "RESPALDO.md": {
+      "sha256": "539ead1b2b7040f89b656462161ff2ed3b36fad4b7281aae05069856eddb3380"
+    }
+  }
+}

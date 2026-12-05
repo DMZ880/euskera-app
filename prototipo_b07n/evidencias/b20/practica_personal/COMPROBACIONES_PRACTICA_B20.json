@@ -1,0 +1,165 @@
+{
+  "task": "B20 personal reading continuation",
+  "date": "2026-12-05",
+  "timezone": "Europe/Madrid",
+  "branch": "p2/b20-piloto-cuatro-semanas",
+  "head": "ae4bd4f1ccf2db9f92e554d7d581979578f4f856",
+  "initial_tree": "Existing B20 preparation: four tracked documentation changes and evidencias/b20; preserved",
+  "fetch_executed": false,
+  "commit_push_pr_merge_executed": false,
+  "previous_reports_unchanged": true,
+  "personal_database_accessed": false,
+  "pilot_started": false,
+  "learning_efficacy_measured": false,
+  "professional_review": false,
+  "personal_practice": {
+    "status": "source_checked_personal",
+    "package_id": "euskera.personal.identidad",
+    "package_version": "1.0.0",
+    "level": "A1 proposed for content only; no learner level assigned",
+    "steps": 12,
+    "exercises": 9,
+    "artifacts": 37,
+    "manifest_sha256": "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4",
+    "dossier_sha256": "9d8bd19534ab13ba7b739b29574bbf15e754a7d99e1a9a7efb81afe39727a1e8",
+    "source_ids": [
+      "HABE-A1E01",
+      "ETXEPARE-IZAN",
+      "EUSKALTZAINDIA-NI-ZU",
+      "EUSKALTZAINDIA-NOR"
+    ],
+    "professional_review_records_created": 0,
+    "unrecognized_answers": "needs_review",
+    "negative_grading": "Only enumerated, source-checked responses",
+    "normal_windows_main": true,
+    "shipped_in_main_jar": true,
+    "main_jar_sha256": "c0b7c396a23b542c960ff2006530cb33df423713136840fdf7ebf818d34fd1cd"
+  },
+  "jvm": {
+    "status": "PASS",
+    "tests": 190,
+    "new_personal_tests": 10,
+    "previous_regression_tests": 180,
+    "runner": "Existing JavaExec/JUnitCore over current compiled test classes; not a claimed desktop:test worker execution",
+    "log": "FINAL.txt"
+  },
+  "windows_personal": {
+    "status": "PASS",
+    "real_unit": true,
+    "normal_main": true,
+    "sessions": [
+      "first",
+      "resume",
+      "completed"
+    ],
+    "new_jvms": 3,
+    "window": "Real Compose + Java accessibility actions; no content/authority injection",
+    "log": "WINDOWS_result.txt"
+  },
+  "windows_original_smoke": {
+    "status": "PASS",
+    "positive_sessions": 9,
+    "expected_negative": "UI_ASSERT[REOPEN_CARD]",
+    "log": "SMOKE_result.txt",
+    "assertions_weakened": false
+  },
+  "android": {
+    "assembleDebug": "PASS_COMPILE_ONLY",
+    "compileDebugAndroidTestKotlin": "PASS_COMPILE_ONLY",
+    "lint": "PASS",
+    "lint_issues": {
+      "Hint": 3,
+      "Warning": 5
+    },
+    "device_execution": "NOT_RUN",
+    "personal_unit_enabled_by_default": false
+  },
+  "python_b09": {
+    "status": "PASS",
+    "tests": 28,
+    "pilots_b09_b12": "quarantined, exit 2",
+    "new_personal_unit_strict_cli": "quarantined, exit 2; only explicit personal capability admits it"
+  },
+  "b13_physical": {
+    "status": "NOT_RUN",
+    "cells": 57,
+    "unchanged": true
+  },
+  "reserved_assessment_gate": "unchanged; no source-checked practice admitted as reserved",
+  "code_and_resources_sha256": {
+    "prototipo_b07n/desktop/build.gradle.kts": "001335470bbbaffd3c8eb5c04faa10c124859a08d525159a4a0a6b1613c94e39",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": "b48d5f42996da7340eadc5f52f91655159359e0b1fe65ac3aed5efe41802fb9b",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/PersonalPracticeCatalog.kt": "778a68b90940151a14758fdcfb1773ce5dd468112c3b427039f6206242711d4f",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/checks.json": "9d8bd19534ab13ba7b739b29574bbf15e754a7d99e1a9a7efb81afe39727a1e8",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-solution.json": "606a2c82d082cef2a311f113bd429fc082926471eccfc64a23d4e8eaba1952f0",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni.json": "6b6601ab4bbcc1541ea69367a6cd83f153bebc831b64282fcd4def3a4fb25607",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-solution.json": "1ef61b173c03613a2323c213cb879862d83eea046795734b05911cd7177f2b7d",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third.json": "2b95ffe4c11393fd9b42005ee02ccad2122ce4fe45bd900da562ef0cda89fa57",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-solution.json": "1d82dccab6df6154b142808b08e260b1cc69d3f96a00968b7a21fdd5b495dc68",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu.json": "ee39d7da085ecacbebeace4c25315743c04363d1186a1aa75d27b793825c7233",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-solution.json": "ab97c2bf1f5c134b3bc55aa36bf68e3f1089a31b2182125bd697eca1a629f038",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-variant.json": "13d0da013b368e5962c79a404a150b66ad9de561f83b8c8d9f583f1d68aac18b",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce.json": "9551eee1c73ddfabdbb21da7d38575ba47a56219892c478b5d86eb1c64ab26b2",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/manifest.json": "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-solution.json": "08c495a4230fe2040fb02f15fbf67bd22ffc836199a5c8e1e59d075af82192e0",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning.json": "d639f2627f228369d16b13a0c011851757ac9d397da53012c0113fabefdcc656",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-solution.json": "de49c28541f384a2eeb0246fe7a9860d172c73175f14bfd25efcc75dfe33f236",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading.json": "cc9c4d6af6f5e0962724c10b11a8c0480429e854d259a7bde7f8cf23cacfef3f",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-solution.json": "e7fa7c29d5a03094a4462b40814ce8009ced4e38bbab6e0c07c1829aaae6bd07",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order.json": "e091e6385d3f927031ed67c8ceffd00f420de429a3b1d8e93e3658554d86863a",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-rubric.json": "ca11a7f1d86bb498aed448ae94ef41f687e38a5e66784c0990c8525e6a7b5db8",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-solution.json": "a8c414d2695b27e492760a1f0f98619c10cd11fd427ab04a41663ff5568bde31",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading.json": "e03ed375cca919eb63b7e27343cb0533a622ee90ab61f17273e892ad02865610",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-rubric.json": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-solution.json": "5f607e0fb6cd150df76073c032eacdd1e3450b523e1ebd26c5e6afa4ebdf1801",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-variant.json": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name.json": "5874093d571360e27810ce767780db224a7f4811e62d1aad2bf912227accad7a",
+    "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/unit.json": "83cd79a5ac706b8686e854c22e7b30349af3149c547cd0f6d6a35e11b6da8a9c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalPracticeTests.kt": "1f7456906a6ec3d95fddfc7eb24fcae25abdfca7c85881927eb3273e18afaff9",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalPracticeWindowsCheck.kt": "65fcae7a4dba02f3362da827cea36af749bde490a9dfccb0b76036c867532da1",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": "172a498456aa0b0be9740fc03a0eb1282583f56787834859977bf32016942d90",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "bdc2ca52f4b72df40066e3db6b7862c200c4817dcdfccfc351d501b593fd0600",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "723a4d54bad5f09a650811c5ff06de138b1c448ce17be1995a78f34c54107561",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/evaluation/DeterministicEvaluator.kt": "6cafd30003a4316a400b4ff6b4c0830e7850e685f7cce0fd2c407a1c65752693"
+  },
+  "documentation_validation": {
+    "local_links_checked": 239,
+    "new_missing_links": 0,
+    "historical_agents_aliases": [
+      [
+        "AGENTS.md",
+        "HANDOFF_CODEX.md"
+      ],
+      [
+        "AGENTS.md",
+        "../INFORME_VIABILIDAD.md"
+      ],
+      [
+        "AGENTS.md",
+        "PEDAGOGY.md"
+      ],
+      [
+        "AGENTS.md",
+        "TESTING.md"
+      ]
+    ],
+    "previous_reports_unchanged": true,
+    "diff_check_exit": 0,
+    "resource_encoding": "UTF-8/NFC/LF",
+    "git_filters_preserve_resource_bytes": true
+  }
+}

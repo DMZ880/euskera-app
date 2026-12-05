@@ -1,5 +1,13 @@
 # Requisitos y trazabilidad
 
+## Continuación B20 — práctica personal contrastada, 05/12/2026
+
+El usuario sustituye la exigencia de revisión profesional para su primera práctica de lectura Windows por contraste explícito con fuentes. R02/R03 disponen de una unidad original acotada con correcciones documentadas y recorrido normal; no se declara completado un curso A1 o su aceptación pedagógica integral. Estado `source_checked_personal`, permiso privado por artefacto, integridad y procedencia/limitaciones conservados. No se inventan revisores ni se promueven los pilotos antiguos. Banco reservado y R15 integral mantienen sus condiciones; las cuatro semanas no se inician. [Unidad y referencias](../contenido_personal_b20/README.md), [evidencia del recorrido](../prototipo_b07n/evidencias/b20/practica_personal/RESULTADOS.md). El diagnóstico B20 que sigue se conserva como histórico anterior a esta reducción de alcance.
+
+## B20 — preparación, 05/12/2026
+
+R15/F37–F40 siguen **BLOQUEADOS** para aceptación educativa: el inventario real no aporta unidad autorizada/revisada ni banco reservado aprobado. B20 deja [decisión y evidencia](../prototipo_b07n/evidencias/b20/INFORME.md), protocolo personal Windows/lectura con muestra inicial, cuatro semanas y retención/transferencia nuevas diferidas, y registro vacío. Es reducción de alcance explícita, no itinerario A1–B2, medición de cinco destrezas ni eficacia demostrada. Faltan también puesta en marcha con autoridad real y recuperación nativa ensayada ante capacidad B16 insuficientemente garantizada. No empezó el calendario ni se modificó código; B18/B19 y smoke histórico conservados. No se cierran R04/B13/G7/G8 ni ejecución Android.
+
 ## Actualización B16 — 05/12/2026
 
 R07/NF02 implementan copia personal portátil ZIP v2, independiente de SQLite 3, con eventos B10/B12, tarjetas B14 y repaso B15/fechas originales, medios técnicos registrados, validación completa, previsualización, conflictos, doble importación sin escrituras y rollback SQL/archivos. Conserva lector v1 como subconjunto, sin inventar datos. Windows tiene evidencia de motor y ciclo UI con perfil vacío/reapertura; Android compila y lint no presenta NewApi con minSdk23. Ejecución Android/SAF y Moto permanecen pendientes/bloqueadas según la [evidencia B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md); no se cierra paridad ni R07/NF02/G7/G8 globalmente. [Contrato y exclusiones](B16_EXPORTACION_IMPORTACION.md). Esta actualización prevalece sobre los pendientes B16 históricos de debajo. Pilotos A1 en cuarentena; 57 casos físicos B13 NOT_RUN.

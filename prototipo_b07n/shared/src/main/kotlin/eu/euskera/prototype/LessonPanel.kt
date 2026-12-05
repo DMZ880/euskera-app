@@ -40,7 +40,8 @@ import java.util.UUID
     var attemptId by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<Pair<String, EventStamp>?>(null) }
     var recovery by remember { mutableStateOf<String?>(null) }
-    var status by remember { mutableStateOf("El piloto A1 está pendiente de permisos y revisión competente. No está habilitado para estudio.") }
+    var status by remember { mutableStateOf("Carga las lecciones disponibles. Cada unidad indica su estado de validación.") }
+    var explanation by remember { mutableStateOf<CorrectionExplanation?>(null) }
     var busy by remember { mutableStateOf(false) }
     var planRevision by remember { mutableStateOf(0) }
     var independent by remember { mutableStateOf(false) }
@@ -66,6 +67,7 @@ import java.util.UUID
         }
     }
     fun refresh(selected: Lesson, repeat: LessonStep? = null) {
+        explanation = null
         val current = journey.state(selected)
         state = current
         repeatedStep = repeat
@@ -90,13 +92,14 @@ import java.util.UUID
     } }
     Text(status, Modifier.semantics { contentDescription = "Estado de la lección: $status" })
     recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
-    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones verificadas para consulta offline." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
+    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
     lessons.forEach { available ->
         TextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
     }
     val selected = lesson
     val step = repeatedStep ?: state?.nextStep
     selected?.let { l ->
+        content.sourcePracticeNotice(l)?.let { notice -> Text(notice, Modifier.semantics { contentDescription = "Estado de validación de la unidad: $notice" }) }
         l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
             TextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
         }
@@ -133,7 +136,8 @@ import java.util.UUID
                 Text(if (independent) "Sin ayudas externas ni consulta del modelo (declarado)" else "Con ayudas / consulta del modelo; pulsa para declarar intento independiente")
             }
             if (e.content.shape is ResponseShape.Ordering) {
-                e.tokens.forEach { (id, label) -> TextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null }, enabled = !busy && id !in tokenOrder) { Text(label) } }
+                e.tokens.forEach { (id, label) -> TextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null },
+                    modifier = Modifier.semantics { contentDescription = "Ordenar ficha: $id" }, enabled = !busy && id !in tokenOrder) { Text(label) } }
                 Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
                 TextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
             } else parts.forEachIndexed { index, value ->
@@ -148,18 +152,32 @@ import java.util.UUID
                 }
                 val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
                 val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
+                explanation = content.correctionExplanation(selected, step.exercise!!)
                 attemptId = submission.second.entityId; pending = null; recovery = null
                 status = when (result.outcome.wire) {
-                    "accepted" -> "Coincide con una respuesta declarada para esta tarea."
-                    "rejected" -> "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
+                    "accepted" -> if (explanation != null) "Respuesta respaldada por las fuentes de esta práctica personal." else "Coincide con una respuesta declarada para esta tarea."
+                    "rejected" -> if (explanation != null) "Esta alternativa concreta no corresponde al texto o a la regla indicada. Consulta la explicación y vuelve a intentarlo." else "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
                     else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
                 }
             } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy) { Text("Enviar respuesta") }
+            explanation?.let { correction ->
+                androidx.compose.foundation.text.selection.SelectionContainer {
+                    Column {
+                        Text(correction.textEs, Modifier.semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
+                        correction.references.forEachIndexed { index, reference ->
+                            Text(reference, Modifier.semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
+                        }
+                    }
+                }
+            }
         }
         Button(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
             modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
-    if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")
+    if (state?.submitted == true) {
+        val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1."
+        Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
+    }
     ReviewPanel(store, content, cards)
     Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
     cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {

@@ -1,0 +1,370 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.identidad",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Textos y ejercicios originales generados por Codex por encargo explícito del usuario; revisión exacta del despliegue desconocida y declarada. Fuentes consultadas como soporte de reglas, no incorporadas ni licenciadas como material del paquete. Sin revisión humana profesional.",
+  "rights_basis_es": "El usuario encargó expresamente crear textos y ejercicios originales y hacerlos utilizables en su práctica personal. Este permiso se limita a ese contenido original y uso; no otorga derechos sobre textos o medios de terceros ni autoriza distribución del curso. No se han incorporado PDFs, audios, imágenes, ejercicios ni párrafos de fuentes externas.",
+  "sources": [
+    {
+      "id": "HABE-A1E01",
+      "url": "https://www.ikasbil.eus/documents/20928/15578709/A1E01i.pdf/0502112b-830e-4207-b1af-ea4a53bfd4bb#page=2",
+      "title": "HABE · Bagoaz A1E01, Nor zara zu? · Irakaslearen gida",
+      "locator": "página PDF 2, apartado 3.1 (preguntar el nombre y formas de respuesta) y 3.2 (modelo de intercambio)",
+      "checked_on": "2026-12-05",
+      "finding_es": "La guía propone preguntar la identidad con nor/zein y presenta respuestas con nombre solo, nombre seguido de naiz y ni antepuesto. Sustituir el nombre es aplicación de ese patrón, no una cita del ejercicio."
+    },
+    {
+      "id": "ETXEPARE-IZAN",
+      "url": "https://www.euskadi.eus/web01-a2aznscp/es/k75aWebPublicacionesWar/k75aObtenerPublicacionDigitalServlet?C_IDIOM=es&FORMATO=.pdf&N_EDIC=0001&N_LIBR=051143&R01HNoPortal=true#page=21",
+      "title": "Iván Igartua y Xabier Zabaltza · Instituto Vasco Etxepare · Breve historia de la lengua vasca (2012)",
+      "locator": "página PDF 21, tabla española Conjugación de izan y *edun, presente, tres primeras filas",
+      "checked_on": "2026-12-05",
+      "finding_es": "En presente, izan tiene naiz en primera persona singular, zara en segunda y da en tercera. Se usan exclusivamente esas correspondencias en huecos con persona explícita."
+    },
+    {
+      "id": "EUSKALTZAINDIA-NI-ZU",
+      "url": "https://www.euskaltzaindia.eus/index.php?Itemid=&kodea=1303&lang=eu-ES&option=com_liburuak&task=gramatika",
+      "title": "Euskaltzaindia · Euskararen Gramatika · 13.3 Pertsona izenordain arruntak",
+      "locator": "13.3.1a (ni) y 13.3.3a (zu)",
+      "checked_on": "2026-12-05",
+      "finding_es": "Ni refiere al hablante; zu es el pronombre habitual de segunda persona singular en uso no marcado. No se generaliza esta unidad a hika, variedades ni otros tratamientos."
+    },
+    {
+      "id": "EUSKALTZAINDIA-NOR",
+      "url": "https://www.euskaltzaindia.eus/index.php?Itemid=1765&kodea=131003&lang=eu-ES&option=com_liburuak&task=gramatika",
+      "title": "Euskaltzaindia · Euskararen Gramatika · 13.10.3 Nor izenordaina",
+      "locator": "13.10.3a, primer párrafo",
+      "checked_on": "2026-12-05",
+      "finding_es": "Nor como interrogativo pregunta por personas. En el contexto explícito de presentación se pregunta por la identidad, no por lugar o edad."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "b20.personal.identity.read-name",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "32d86915832723ec85b97b3164ef2082e8a1aaf42321d160999759dd12664433",
+      "explanation_es": "Nahia es quien responde primero: se presenta con ni y su nombre. Después Iker responde a la pregunta de vuelta. La atribución procede de este diálogo original; HABE documenta el modelo de presentación y Euskaltzaindia explica que ni señala a quien habla. Solo Iker se rechaza como confusión explícita; otras respuestas no reconocidas quedan pendientes.",
+      "source_ids": [
+        "HABE-A1E01",
+        "EUSKALTZAINDIA-NI-ZU"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Nahia"
+          ],
+          "source_ids": [
+            "HABE-A1E01",
+            "EUSKALTZAINDIA-NI-ZU"
+          ],
+          "basis_es": "Nahia es quien responde primero: se presenta con ni y su nombre. Después Iker responde a la pregunta de vuelta. La atribución procede de este diálogo original; HABE documenta el modelo de presentación y Euskaltzaindia explica que ni señala a quien habla. Solo Iker se rechaza como confusión explícita; otras respuestas no reconocidas quedan pendientes."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Iker"
+        ]
+      ],
+      "negative_basis_es": "Nahia es quien responde primero: se presenta con ni y su nombre. Después Iker responde a la pregunta de vuelta. La atribución procede de este diálogo original; HABE documenta el modelo de presentación y Euskaltzaindia explica que ni señala a quien habla. Solo Iker se rechaza como confusión explícita; otras respuestas no reconocidas quedan pendientes.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.gap-ni",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1c2dc88c67e50d883f58a07c4b0f7d0697bf6c256a26e964cbc98ff301a52a79",
+      "explanation_es": "Ni Oier naiz significa que quien habla se presenta como Oier. Ni es primera persona singular y le corresponde naiz. Zara y da corresponden a otras personas en este presente neutro; por eso esas dos opciones concretas no completan este hueco. Una forma no prevista queda pendiente, sin condenar variantes dialectales.",
+      "source_ids": [
+        "ETXEPARE-IZAN",
+        "EUSKALTZAINDIA-NI-ZU"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "naiz"
+          ],
+          "source_ids": [
+            "ETXEPARE-IZAN",
+            "EUSKALTZAINDIA-NI-ZU"
+          ],
+          "basis_es": "Ni Oier naiz significa que quien habla se presenta como Oier. Ni es primera persona singular y le corresponde naiz. Zara y da corresponden a otras personas en este presente neutro; por eso esas dos opciones concretas no completan este hueco. Una forma no prevista queda pendiente, sin condenar variantes dialectales."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "zara"
+        ],
+        [
+          "da"
+        ]
+      ],
+      "negative_basis_es": "Ni Oier naiz significa que quien habla se presenta como Oier. Ni es primera persona singular y le corresponde naiz. Zara y da corresponden a otras personas en este presente neutro; por eso esas dos opciones concretas no completan este hueco. Una forma no prevista queda pendiente, sin condenar variantes dialectales.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.gap-zu",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e2074c237cb886e0ec09d27f3ad981aba9008a99b4d97917e95ea9dba2470612",
+      "explanation_es": "Zu Nerea zara se dirige a Nerea: tú eres Nerea. Zu señala a la persona a quien hablas y el presente de izan para esa persona es zara. Las opciones naiz y da son las otras personas singulares de la tabla, no la solicitada aquí. No se decide sobre formas ajenas al pequeño repertorio contrastado.",
+      "source_ids": [
+        "ETXEPARE-IZAN",
+        "EUSKALTZAINDIA-NI-ZU"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "zara"
+          ],
+          "source_ids": [
+            "ETXEPARE-IZAN",
+            "EUSKALTZAINDIA-NI-ZU"
+          ],
+          "basis_es": "Zu Nerea zara se dirige a Nerea: tú eres Nerea. Zu señala a la persona a quien hablas y el presente de izan para esa persona es zara. Las opciones naiz y da son las otras personas singulares de la tabla, no la solicitada aquí. No se decide sobre formas ajenas al pequeño repertorio contrastado."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "naiz"
+        ],
+        [
+          "da"
+        ]
+      ],
+      "negative_basis_es": "Zu Nerea zara se dirige a Nerea: tú eres Nerea. Zu señala a la persona a quien hablas y el presente de izan para esa persona es zara. Las opciones naiz y da son las otras personas singulares de la tabla, no la solicitada aquí. No se decide sobre formas ajenas al pequeño repertorio contrastado.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.meaning",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "cdc53dbaf7477b776a05dbe4128c291016906326a70a14b89c87ffa0f0a846ea",
+      "explanation_es": "La opción A corresponde al contexto de presentación. HABE incluye esta pregunta para averiguar quién es la otra persona; distingue otras preguntas para residencia y edad. Euskaltzaindia describe nor como interrogativo referido a personas. B y C no expresan la intención de esta pregunta en este diálogo.",
+      "source_ids": [
+        "HABE-A1E01",
+        "EUSKALTZAINDIA-NOR"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "HABE-A1E01",
+            "EUSKALTZAINDIA-NOR"
+          ],
+          "basis_es": "La opción A corresponde al contexto de presentación. HABE incluye esta pregunta para averiguar quién es la otra persona; distingue otras preguntas para residencia y edad. Euskaltzaindia describe nor como interrogativo referido a personas. B y C no expresan la intención de esta pregunta en este diálogo."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "negative_basis_es": "La opción A corresponde al contexto de presentación. HABE incluye esta pregunta para averiguar quién es la otra persona; distingue otras preguntas para residencia y edad. Euskaltzaindia describe nor como interrogativo referido a personas. B y C no expresan la intención de esta pregunta en este diálogo.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.order",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "dc3225272fbc37aa3a3694ee7c8a41704e851159bb9025675ea18cf377ba2540",
+      "explanation_es": "El modelo de HABE coloca nor, zara y el pronombre opcional zu en ese orden. Aquí se practica la reconstrucción de ese modelo, no una regla de orden único del euskera. Otros órdenes quedan pendientes en lugar de recibir un juicio lingüístico negativo.",
+      "source_ids": [
+        "HABE-A1E01",
+        "EUSKALTZAINDIA-NOR"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "question",
+            "verb",
+            "person"
+          ],
+          "source_ids": [
+            "HABE-A1E01",
+            "EUSKALTZAINDIA-NOR"
+          ],
+          "basis_es": "El modelo de HABE coloca nor, zara y el pronombre opcional zu en ese orden. Aquí se practica la reconstrucción de ese modelo, no una regla de orden único del euskera. Otros órdenes quedan pendientes en lugar de recibir un juicio lingüístico negativo."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin rechazo automático de otras respuestas.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.gap-third",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c657a0353baf916a2086a80c091ab5f570645e28b83dff75713e1d820c5d5f98",
+      "explanation_es": "June da identifica a una tercera persona: es June. La tabla de izan distingue da de naiz (quien habla) y zara (a quien hablas). Solo esas dos alternativas explícitas se rechazan para esta consigna; no se intenta corregir cualquier frase posible.",
+      "source_ids": [
+        "ETXEPARE-IZAN"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "da"
+          ],
+          "source_ids": [
+            "ETXEPARE-IZAN"
+          ],
+          "basis_es": "June da identifica a una tercera persona: es June. La tabla de izan distingue da de naiz (quien habla) y zara (a quien hablas). Solo esas dos alternativas explícitas se rechazan para esta consigna; no se intenta corregir cualquier frase posible."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "naiz"
+        ],
+        [
+          "zara"
+        ]
+      ],
+      "negative_basis_es": "June da identifica a una tercera persona: es June. La tabla de izan distingue da de naiz (quien habla) y zara (a quien hablas). Solo esas dos alternativas explícitas se rechazan para esta consigna; no se intenta corregir cualquier frase posible.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.introduce",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "b190b6b518d3d7ba844dd4f63bed488497a0e9a3092e96c95c0e93bccb902885",
+      "explanation_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas.",
+      "source_ids": [
+        "HABE-A1E01"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Ni Xabi naiz."
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        },
+        {
+          "parts": [
+            "Xabi naiz."
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        },
+        {
+          "parts": [
+            "Xabi"
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        },
+        {
+          "parts": [
+            "Ni Xabi naiz"
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        },
+        {
+          "parts": [
+            "Xabi naiz"
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        },
+        {
+          "parts": [
+            "Xabi."
+          ],
+          "source_ids": [
+            "HABE-A1E01"
+          ],
+          "basis_es": "Se aceptan Ni Xabi naiz, Xabi naiz y Xabi: son los tres patrones de respuesta de la guía HABE aplicados al nombre inventado para esta actividad. No es obligatorio escribir ni. Se declaran explícitamente las formas con y sin punto final; se permite mayúscula/minúscula ASCII y espacios exteriores. Los puntos internos u otras formulaciones quedan pendientes, no se califican como erróneas."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin rechazo automático de otras respuestas.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.own-reading",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ac198b5c8709f88c0b31958ccd425970cb8e6730ba26410f33a1019604c0cbc0",
+      "explanation_es": "La tarjeta es una presentación de Uxue. Ni corresponde a quien habla y el nombre identifica a esa persona. Esta explicación sirve para comparar tu interpretación, pero no se puntúa ninguna redacción libre como correcta o incorrecta. Tu original se conserva y puedes continuar.",
+      "source_ids": [
+        "HABE-A1E01",
+        "EUSKALTZAINDIA-NI-ZU"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Habla Uxue y dice su nombre."
+          ],
+          "source_ids": [
+            "HABE-A1E01",
+            "EUSKALTZAINDIA-NI-ZU"
+          ],
+          "basis_es": "La tarjeta es una presentación de Uxue. Ni corresponde a quien habla y el nombre identifica a esa persona. Esta explicación sirve para comparar tu interpretación, pero no se puntúa ninguna redacción libre como correcta o incorrecta. Tu original se conserva y puedes continuar."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin rechazo automático de otras respuestas.",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "b20.personal.identity.new-reading",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "3a124fb9998c96e71d36dd26732c9ace68376405e8fcaff8a940482f34db2400",
+      "explanation_es": "Peru da su nombre al responder; Saioa es quien pregunta. La respuesta omite ni y sigue el patrón nombre seguido de naiz que recoge HABE. Es otra práctica visible, no una muestra reservada ni una prueba diferida de retención. Cualquier respuesta no prevista queda pendiente.",
+      "source_ids": [
+        "HABE-A1E01",
+        "EUSKALTZAINDIA-NOR"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Peru"
+          ],
+          "source_ids": [
+            "HABE-A1E01",
+            "EUSKALTZAINDIA-NOR"
+          ],
+          "basis_es": "Peru da su nombre al responder; Saioa es quien pregunta. La respuesta omite ni y sigue el patrón nombre seguido de naiz que recoge HABE. Es otra práctica visible, no una muestra reservada ni una prueba diferida de retención. Cualquier respuesta no prevista queda pendiente."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Saioa"
+        ]
+      ],
+      "negative_basis_es": "Peru da su nombre al responder; Saioa es quien pregunta. La respuesta omite ni y sigue el patrón nombre seguido de naiz que recoge HABE. Es otra práctica visible, no una muestra reservada ni una prueba diferida de retención. Cualquier respuesta no prevista queda pendiente.",
+      "automatic": true
+    }
+  ]
+}

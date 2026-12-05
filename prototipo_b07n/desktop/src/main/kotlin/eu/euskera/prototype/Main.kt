@@ -14,10 +14,10 @@ import javax.swing.SwingUtilities
 fun main(args: Array<String>) {
     if(args.firstOrNull()=="--probe") { Probe.run(args.drop(1)); return }
     val home=(System.getProperty("euskera.data") ?: System.getenv("EUSKERA_DATA_HOME"))?.let(::File) ?: File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"),"EuskeraB07N")
-    runDesktop(home)
+    runDesktop(home, content = PersonalPracticeCatalog.open(home))
 }
 
-/** Host seam for an isolated, admitted test catalog; the normal launcher supplies no authority. */
+/** Host seam for admitted catalogs. Normal main supplies the pinned personal practice catalog. */
 internal fun runDesktop(home: File, content: eu.euskera.prototype.content.ContentRepository? = null,
     assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null,
     selectBackup: ((Int) -> File?)? = null) {

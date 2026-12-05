@@ -264,7 +264,7 @@ object WindowsUiSmoke {
     }
 }
 
-private class AccessibleUi {
+internal class AccessibleUi {
     private fun nodes(): List<AccessibleContext> {
         val result = mutableListOf<AccessibleContext>()
         fun visit(context: AccessibleContext) {

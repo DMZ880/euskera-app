@@ -1,5 +1,11 @@
 # Arquitectura propuesta
 
+## Práctica personal B20 en Windows — 05/12/2026
+
+El `main` normal entrega a `runDesktop` un `ContentRepository` instalado idempotentemente por `PersonalPracticeCatalog`. Los originales y el dossier residen en recursos desktop, con hashes de manifiesto/dossier fijados en código. Se reutiliza importación por directorio, controles B12, almacenamiento B10 y recorrido existente. La autoridad de práctica personal es explícita, sin revisores simulados; el banco de evaluación conserva su autoridad vacía/contrato estricto. Android no incorpora esta unidad ni habilita el perfil por defecto.
+
+`PersonalPracticeGrant` y `SourcePracticeEvidence` son distintos de `DefinitionReview`/`EvaluationEvidence`. La comparación reutiliza las reglas B11 mediante un punto de entrada separado; no altera los resultados/trazas profesionales previos. La traza personal guarda fuentes y hash de dossier, `evidence=null`; los verificadores estrictos B17/B19 no la confunden con evidencia competente. `LessonPanel` presenta estado, explicación y fuentes seleccionables; no rediseña el recorrido. SQLite 3/ZIP B16 v2 sin cambio, historial y continuidad reconstruibles. [Contenido y resultados](../contenido_personal_b20/README.md).
+
 ## Respaldo B16 — 05/12/2026
 
 `ProductBackup` serializa un snapshot lógico personal ZIP v2 bajo el bloqueo/transacción Store. `Backup.preview` es el lector público versionado v1/v2 con límites/allowlist/manifiesto/hash/referencias; `Backup.restore` aplica datos al Store abierto en una sola transacción, sin sustituir SQLite. Preflight de solo lectura y comprobación repetida al confirmar. Nuevos medios con staging/renombrado y journal local de recuperación ligado a la confirmación SQLite; archivos existentes no se reemplazan. `Store` recoge restos pendientes al abrir. FilePort Windows/SAF Android reutilizan selección explícita; UI refresca sus paneles tras éxito. Sin sincronización ni red. [Contrato, aislamiento, límites y evidencia](B16_EXPORTACION_IMPORTACION.md). Prevalece sobre las restricciones históricas de formato portátil de B10/B14/B15.

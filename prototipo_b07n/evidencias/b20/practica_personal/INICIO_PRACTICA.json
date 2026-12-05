@@ -1,0 +1,16 @@
+{
+  "branch": "p2/b20-piloto-cuatro-semanas",
+  "head": "ae4bd4f1ccf2db9f92e554d7d581979578f4f856",
+  "previous_b20_files_sha256": {
+    "B09_QUARANTINE.json": "b143ffb140f70487d0dc039925921e3d221aa241798b843dad4045cd55a199ce",
+    "B12_QUARANTINE.json": "20cea7343b29805b72b2dc3c5e3a07f7dff9293306a4b513e02ea7ac21367859",
+    "COMPROBACIONES_B20.json": "a18548cd087cbc4b30ebe0d9436c42a23208e169b4cae191f76bd12612f80daa",
+    "INFORME.md": "01b4869701036bfda785c9290f2a8862462ccd71f9ec82873280072580896522",
+    "PROTOCOLO.md": "f5cc88596847fd0ca2fd0c830af8f94e583b39f4fb705176fb27408ae524a0cc",
+    "REGISTRO.md": "2f07db258b87fc6bc625f5017793f7b1ec7454aef7062020c6fc3c5c12d53ded",
+    "RESPALDO.md": "539ead1b2b7040f89b656462161ff2ed3b36fad4b7281aae05069856eddb3380"
+  },
+  "pilot_started": false,
+  "normal_windows_personal_practice_requested": true,
+  "professional_review": false
+}

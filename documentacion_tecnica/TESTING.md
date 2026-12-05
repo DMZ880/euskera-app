@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## Práctica personal B20 — 05/12/2026
+
+`PersonalPracticeTests` añade 10 métodos sobre la unidad real incorporada a `main`: estado personal sin revisor, respuestas/variantes y negativas específicas, desconocidos y puntuación interna pendientes, límites estrictos/reservados, pilotos antiguos, bytes/rehash no concedidos, retirada, derechos/fuentes/definición ausentes y recorrido/ZIP/reapertura sin fabricar evidencia competente. `:desktop:personalPracticeWindows` abre el `main` normal en tres JVMs, con originales/dossier de producto y perfil aislado: lectura/huecos/intención/fichas/variante/interpretación pendiente, explicaciones/URLs y continuación tras cierre. No inyecta autoridad ni contenido de test. Se conserva `:desktop:uiSmoke` con todas sus aserciones y fallo controlado.
+
+Resultado final: **190/190 JVM PASS**, ambos recorridos Windows PASS, Python B09 28/28 y tres cuarentenas estrictas; compilación Android/instrumentación Kotlin y lint PASS, sin ejecución Android. [Comandos, logs, hashes y límites](../prototipo_b07n/evidencias/b20/practica_personal/RESULTADOS.md). No acredita aprendizaje, revisión profesional ni piloto de cuatro semanas.
+
 ## B16 — 05/12/2026
 
 `BackupTests`/`BackupScenarios` añaden 16 escenarios propios a la regresión: roundtrip/reapertura, doble importación sin escrituras, v1, corrupto/futuro/límites/rutas, referencias/medios, conflictos de UUID/identidad/ediciones/historial, rollback SQL y posterior a publicación WAV, recuperación simulada antes/después de commit y publicación sin sobrescribir copia previa. Mismos escenarios disponibles en instrumentación Android modo `b16`; compilación no es ejecución. El smoke Windows existente exporta desde UI, restaura dos veces en un perfil temporal vacío y reabre en otra JVM para comprobar progreso/tarjeta/frase y fecha B15 exacta, conservando el fallo controlado original. El selector de test elige un archivo temporal determinista; codecs/FilePort/confirmación/paneles son reales. [Comandos, resultados, bloqueo de workers/ADB y pendientes](../prototipo_b07n/evidencias/b16/RESULTADOS.md). Lint Android sin NewApi, minSdk23; check añadido al CI sin supresiones ni fallback. Pilotos en cuarentena y 57 pruebas físicas B13 NOT_RUN.

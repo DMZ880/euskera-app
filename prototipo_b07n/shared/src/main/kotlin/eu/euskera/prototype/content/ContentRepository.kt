@@ -9,7 +9,9 @@ import java.io.FileOutputStream
 import java.util.UUID
 
 enum class AdmissionStatus { ACCEPTED, REJECTED, QUARANTINED }
-data class Admission(val status: AdmissionStatus, val reasons: List<String>, val packageRef: PackageRef? = null)
+enum class AdmissionBasis { PROFESSIONAL_REVIEW, SOURCE_CHECKED_PERSONAL }
+data class Admission(val status: AdmissionStatus, val reasons: List<String>, val packageRef: PackageRef? = null,
+    val basis: AdmissionBasis? = null)
 data class DefinitionReview(val packageRef: PackageRef, val exercise: ContentRef, val definitionSha256: String,
     val reviewerId: String, val competenceEvidenceRef: String, val reviewEvidenceRef: String)
 
@@ -19,8 +21,15 @@ data class DefinitionReview(val packageRef: PackageRef, val exercise: ContentRef
  */
 data class MediaConsent(val packageRef: PackageRef, val artifact: ContentRef, val sha256: String, val evidenceRef: String)
 
+data class SourceCorrection(val evidence: SourcePracticeEvidence, val explanationEs: String)
+/** Exact host-supplied grant for a source-checked personal package; not a professional approval. */
+data class PersonalPracticeGrant(val packageRef: PackageRef, val manifestSha256: String,
+    val provenanceNote: String, val corrections: Map<ContentRef, SourceCorrection>)
+data class CorrectionExplanation(val textEs: String, val references: List<String>)
+
 data class EvidenceSnapshot(val rights: List<JsonObject> = emptyList(), val reviews: List<JsonObject> = emptyList(),
-    val definitions: List<DefinitionReview> = emptyList(), val revokedPackages: Set<PackageRef> = emptySet(), val mediaConsents: Set<MediaConsent> = emptySet())
+    val definitions: List<DefinitionReview> = emptyList(), val revokedPackages: Set<PackageRef> = emptySet(), val mediaConsents: Set<MediaConsent> = emptySet(),
+    val personalPractice: List<PersonalPracticeGrant> = emptyList())
 fun interface ContentAuthority { fun current(): EvidenceSnapshot }
 
 interface ContentRepository {
@@ -32,11 +41,13 @@ interface ContentRepository {
     fun vocabulary(lesson: Lesson, stepId: String): List<VocabularyEntry> = emptyList()
     fun audio(lesson: Lesson): List<ContentRef> = emptyList()
     fun audioBytes(lesson: Lesson, media: ContentRef): ByteArray = error("UNSUPPORTED_MEDIA_PROFILE")
+    fun sourcePracticeNotice(lesson: Lesson): String? = null
+    fun correctionExplanation(lesson: Lesson, exercise: ContentRef): CorrectionExplanation? = null
     fun evaluate(lesson: Lesson, exercise: ContentRef, original: String?, origin: ResponseOrigin): EvaluationResult
 }
 
 internal data class PackageSnapshot(val manifest: JsonObject, val files: Map<String, ByteArray>, val manifestHash: String,
-    val bodies: ParsedBodies, val evidence: Map<ContentRef, EvaluationEvidence>) {
+    val bodies: ParsedBodies, val evidence: Map<ContentRef, EvaluationEvidence>, val personalPractice: PersonalPracticeGrant? = null) {
     val ref get() = PackageRef(manifest.text("package_id"), manifest.text("package_version"))
 }
 private class AdmissionFailure(val code: String) : IllegalArgumentException(code)
@@ -46,10 +57,13 @@ private class AdmissionFailure(val code: String) : IllegalArgumentException(code
  * never enter it. Same-process writers serialize; multiple host processes are unsupported.
  */
 class DirectoryContentRepository private constructor(private val catalog: File, private val authority: ContentAuthority,
-    private val reserved: Boolean, private val otherCatalog: File) : ContentRepository {
+    private val reserved: Boolean, private val otherCatalog: File, private val allowPersonalPractice: Boolean = false) : ContentRepository {
     constructor(catalog: File, authority: ContentAuthority = ContentAuthority { EvidenceSnapshot() },
         reservedCatalog: File = File(catalog.parentFile, "reserved-assessments")) : this(catalog, authority, false, reservedCatalog)
     companion object {
+        fun personalPractice(catalog: File, authority: ContentAuthority,
+            reservedCatalog: File = File(catalog.parentFile, "reserved-assessments")) =
+            DirectoryContentRepository(catalog, authority, false, reservedCatalog, true)
         internal fun reserved(catalog: File, practiceCatalog: File, authority: ContentAuthority) = DirectoryContentRepository(catalog, authority, true, practiceCatalog)
         private val writerLock = Any()
         const val MANIFEST_LIMIT = 256 * 1024
@@ -118,9 +132,13 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
         val blocked = linkedSetOf<String>()
         val rejected = linkedSetOf<String>()
         val trust = authority.current()
+        val personal = if (allowPersonalPractice && !reserved && m.text("audience") == "practice")
+            trust.personalPractice.singleOrNull { it.packageRef == ref && it.manifestSha256 == manifestHash && it.provenanceNote.isNotBlank() } else null
+        if (personal != null) require(m.list("objectives").all { it.jsonObject.strings("skills") == listOf("reading") } &&
+            artifacts.none { it.text("kind") in setOf("media", "transcript") }) { "PERSONAL_READING_ONLY" }
         if (ref in trust.revokedPackages || m.text("release_state") == "withdrawn") rejected.add("WITHDRAWN")
         if (m.text("release_state") != "candidate") blocked.add("DRAFT")
-        if (m.text("level_status") != "reviewed") blocked.add("LEVEL")
+        if (m.text("level_status") != "reviewed" && personal == null) blocked.add("LEVEL")
         // Purpose is enforced by separate capabilities; neither profile offers indexing/distribution.
         if (m.text("audience") != if (reserved) "reserved_assessment" else "practice") blocked.add("AUDIENCE")
         if (reserved) require(m.text("level") == "A1") { "ASSESSMENT_LEVEL" }
@@ -152,14 +170,16 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
             require(source.text("kind") != "generated_ai" || source["generation"] != JsonNull) { "GENERATION_MISSING" }
             if (source["generation"] != JsonNull) {
                 val g = source.getValue("generation").jsonObject
-                if (g["revision"] == JsonNull || g.list("missing_evidence").isNotEmpty()) blocked.add("GENERATION:$id")
+                if ((g["revision"] == JsonNull || g.list("missing_evidence").isNotEmpty()) && personal == null) blocked.add("GENERATION:$id")
             }
             if (rights.text("status") == "denied" || review.text("status") == "rejected") rejected.add("DENIED:$id")
             if (rights.text("status") != "verified" || source["rights_holder"] == JsonNull || rights["license_or_permission"] == JsonNull ||
                 rights["evidence_ref"] == JsonNull || rights.list("missing_evidence").isNotEmpty() || rightsRecord(m, a) !in trust.rights) blocked.add("RIGHTS:$id")
             if ("consult" !in rights.strings("allowed_actions")) blocked.add("ACTION:$id")
             if (review["reviewed_at"] != JsonNull) exactDate(review.text("reviewed_at"))
-            if (review.text("status") != "validated" || listOf("reviewer_id", "reviewed_at", "evidence_ref").any { review[it] == JsonNull } ||
+            if (personal != null) {
+                require(review.text("status") == "pending" && review["reviewer_id"] == JsonNull && review["reviewed_at"] == JsonNull) { "PERSONAL_NOT_PROFESSIONAL" }
+            } else if (review.text("status") != "validated" || listOf("reviewer_id", "reviewed_at", "evidence_ref").any { review[it] == JsonNull } ||
                 review.list("missing_evidence").isNotEmpty() || reviewRecord(m, a) !in trust.reviews) blocked.add("REVIEW:$id")
         }
         val visited = mutableSetOf<String>(); val active = mutableSetOf<String>()
@@ -176,7 +196,16 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
         val bodies = parseBodies(m, files)
         val evidence = linkedMapOf<ContentRef, EvaluationEvidence>()
         bodies.exercises.forEach { (exerciseRef, exercise) ->
-            if (!exercise.humanReview) {
+            if (personal != null) {
+                val correction = personal.corrections[exerciseRef]
+                if (correction == null || correction.evidence.definitionSha256 != DeterministicEvaluator.fingerprint(exercise.content) ||
+                    correction.explanationEs.isBlank() || correction.evidence.references.isEmpty() ||
+                    exercise.content.closedAnswerSet) blocked.add("SOURCE_CHECK:${exerciseRef.id}")
+                else if (!exercise.humanReview) {
+                    val diagnostic = DeterministicEvaluator.evaluateSourcePractice(exercise.content, null, ResponseOrigin.USER, correction.evidence)
+                    if (diagnostic.reason != "missing_response") blocked.add("SOURCE_CHECK:${exerciseRef.id}")
+                }
+            } else if (!exercise.humanReview) {
                 val review = byId.getValue(exerciseRef.id).getValue("review").jsonObject
                 val fingerprint = DeterministicEvaluator.fingerprint(exercise.content)
                 val record = trust.definitions.singleOrNull { it.packageRef == ref && it.exercise == exerciseRef && it.definitionSha256 == fingerprint &&
@@ -187,7 +216,9 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
         }
         if (reserved) validateAssessmentBodies(m, bodies)
         val status = if (rejected.isNotEmpty()) AdmissionStatus.REJECTED else if (blocked.isNotEmpty()) AdmissionStatus.QUARANTINED else AdmissionStatus.ACCEPTED
-        return Admission(status, rejected.toList() + blocked, ref) to PackageSnapshot(m, files, manifestHash, bodies, evidence)
+        return Admission(status, rejected.toList() + blocked, ref, if (status != AdmissionStatus.ACCEPTED) null else
+            if (personal != null) AdmissionBasis.SOURCE_CHECKED_PERSONAL else AdmissionBasis.PROFESSIONAL_REVIEW) to
+            PackageSnapshot(m, files, manifestHash, bodies, evidence, personal)
     }
     private fun checked(directory: File): Pair<Admission, PackageSnapshot?> = try { validate(read(directory)) }
         catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "INVALID_RESERVED_PACKAGE" else "INVALID:${e.message?.take(160) ?: e.javaClass.simpleName}")) to null }
@@ -316,8 +347,15 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
         val p = forLesson(lesson)
         require(p.bodies.units.getValue(lesson.unit).second.any { it.exercise == exercise })
         val e = p.bodies.exercises.getValue(exercise)
+        if (p.personalPractice != null && !e.humanReview)
+            return DeterministicEvaluator.evaluateSourcePractice(e.content, original, origin, p.personalPractice.corrections.getValue(exercise).evidence)
         return DeterministicEvaluator.evaluate(e.content, original, origin, if (e.humanReview) null else p.evidence.getValue(exercise))
     }
+    override fun sourcePracticeNotice(lesson: Lesson): String? = forLesson(lesson).personalPractice?.let {
+        "Práctica personal contrastada con fuentes · sin revisión profesional · nivel editorial A1 propuesto. No es una evaluación reservada."
+    }
+    override fun correctionExplanation(lesson: Lesson, exercise: ContentRef): CorrectionExplanation? =
+        forLesson(lesson).personalPractice?.corrections?.get(exercise)?.let { CorrectionExplanation(it.explanationEs, it.evidence.references) }
     internal fun reservedSnapshots(): List<PackageSnapshot> {
         check(reserved)
         return partitionDirectories(catalog).mapNotNull { dir ->
