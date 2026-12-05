@@ -117,3 +117,7 @@ Eventos de intentos y revisiones se conservan; duplicados por UUID se ignoran. P
 ## B17 — Plan adaptativo local (05/12/2026)
 
 `AdaptivePlanner` contiene reglas puras con fecha explícita; `AdaptivePlanService` enlaza catálogo admitido, historial B10/contexto B12 y traza B11. `PlanPanel` presenta motivo, alternativas, foco por destreza y complemento FSRS; `LessonPanel` conserva ayudas declaradas y permite repetir tareas visitadas. No hay nuevo DDL, red, tutor, banco de evaluación o persistencia del plan. [Contrato y límites B17](B17_PLAN_ADAPTATIVO.md).
+
+## B18 — 05/12/2026
+
+ReservedAssessmentRepository no implementa ContentRepository. El importador común mantiene perfiles internos separados y catálogos emparejados. AssessmentService entrega solo pregunta actual y resumen; AssessmentPanel expone una sesión independiente. B17 consume un resumen admisible por destreza sin mezclar ocasiones ni inferir nivel. Eventos mínimos versionados sobre B10, sin DDL. Contrato de futuros consumidores: búsqueda/RAG/indexación/entrenamiento solo sobre práctica, nunca recorriendo directorios de perfil o bancos. [Detalle y fronteras](B18_EVALUACIONES_RESERVADAS.md).

@@ -238,6 +238,8 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B18. Banco A1 y evaluaciones reservadas
 
+- **Estado al 05/12/2026:** Implementación técnica acotada validada en Windows (164/164 JVM y smoke real); APK/lint Android PASS, ejecución Android pendiente. Aceptación pedagógica/editorial BLOQUEADA por ausencia de banco real autorizado/revisado. Perfil de lectura cerrada y escritura pendiente; no hay formato de evaluación oral. Catálogos separados, novedad, resumen por destreza y backup mínimo B16; sin nivel/certificado. [Contrato](B18_EVALUACIONES_RESERVADAS.md) y [resultados](../prototipo_b07n/evidencias/b18/RESULTADOS.md). Pilotos en cuarentena; 57 físicos B13 NOT_RUN.
+
 - **Fase / prioridad:** P2 / P2.
 - **Descripción y objetivo:** Separar práctica de medición.
 - **Dependencias:** B12,B17.

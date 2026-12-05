@@ -78,3 +78,7 @@ S47 y S48 apoyan espaciamiento y recuperación en aprendizaje, sin probar esta s
 ## B17 vigente — 05/12/2026
 
 [Regla provisional implementada](B17_PLAN_ADAPTATIVO.md): dos últimas ocasiones evaluables con ≥80 % de primeros intentos independientes, separadas al menos 24 h, más transferencia posterior en tarea/contexto nuevos confirmada. La evidencia pierde la mitad de peso cada 30 días; el umbral requiere muestras de hasta 30 días. Ayudas/desconocidos, pendientes y autorreportes FSRS no acreditan dominio. No se asigna nivel sin evaluación nueva admisible; mientras no exista banco se ofrece práctica. Prerrequisitos orientativos, alternativas y foco de sesión elegibles; no bloquea por incertidumbre. No valida eficacia, nivel MCER ni autoría/revisión del piloto A1, que sigue en cuarentena. Prevalece sobre las referencias históricas a B17 todavía no implementado.
+
+## B18 — evaluación interna parcial
+
+Se muestra evidencia por destreza, fecha, muestras y pendientes; sin nota global/certificado ni inferencia de nivel. Lectura cerrada exige revisión B11; escritura abierta permanece needs_review incluso coincidente. Escucha/oral carecen de perfil de evaluación aquí. Repetición, ayudas, práctica/FSRS y pendientes no sustituyen tareas nuevas admisibles. Falta un banco A1 real con derechos y revisión pedagógica/editorial por destreza; B18 no queda aceptado en su totalidad. [Contrato](B18_EVALUACIONES_RESERVADAS.md).

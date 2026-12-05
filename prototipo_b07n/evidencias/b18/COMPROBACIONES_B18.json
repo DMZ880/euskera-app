@@ -1,0 +1,89 @@
+{
+  "recorded_at_utc": "2026-12-05T11:54:37.198340+00:00",
+  "branch": "p2/b18-banco-a1-evaluaciones-reservadas",
+  "base_and_head": "1cc2882efdae32fcf80b344ea2c0753bbed223e1",
+  "initial_tree": "clean",
+  "fetch": false,
+  "commit_push_pr_merge": false,
+  "final_command": "./evidencias/b18/run-checks.ps1",
+  "final_exit": 0,
+  "jvm_windows": {
+    "status": "PASS",
+    "methods": 164,
+    "b18_methods": 22,
+    "regression_methods": 142,
+    "runner": "same JUnit classes via existing JavaExec"
+  },
+  "windows_ui": {
+    "status": "PASS",
+    "positive_sessions": 8,
+    "expected_negative_sessions": 1,
+    "sql_used_for_positive_assertions": false
+  },
+  "android": {
+    "app_apk": "PASS",
+    "instrumented_kotlin": "PASS/UP-TO-DATE",
+    "lint": "PASS",
+    "lint_errors": 0,
+    "warnings": 5,
+    "hints": 3,
+    "instrumented_apk": "BLOCKED_WORKER_LOOPBACK",
+    "execution_emulator_moto": "NOT_RUN_ADB_BLOCKED"
+  },
+  "standard_test_worker": "BLOCKED_SOCKET_GETSOCKOPT",
+  "python_b09": {
+    "tests": 28,
+    "status": "PASS"
+  },
+  "pilot_exit_codes": [
+    2,
+    2
+  ],
+  "reserved_sentinel_evidence_matches": 0,
+  "bank_real_authorized_reviewed": "ABSENT",
+  "b18_full_acceptance": "BLOCKED_EDITORIAL_PEDAGOGICAL",
+  "physical_b13": {
+    "NOT_RUN": 57,
+    "closed": false
+  },
+  "sqlite_schema": 3,
+  "b16_zip_format": 2,
+  "sources_sha256": {
+    "MATRIZ_VIABILIDAD.md": "6dabc812c832a1cdff072867e71fb8d7f1d89c93b1fe5bb371729a12a8d1d6b1",
+    "documentacion_tecnica/ARCHITECTURE.md": "7992aecdea440310a142657e9a503dcee94a78c10223af9190cd286b6d88277b",
+    "documentacion_tecnica/B16_EXPORTACION_IMPORTACION.md": "b36e07b9f535f6a1bda78b62cca1dad854b45994a82e5f321531533eca5df4c3",
+    "documentacion_tecnica/B17_PLAN_ADAPTATIVO.md": "02774242206456209135c8681c006a20dfbbc11bd43b58df73ae44fe515f598f",
+    "documentacion_tecnica/B18_EVALUACIONES_RESERVADAS.md": "30b3fc2c096e1ab7ce2f0a9302047a10863f5ade6e75448fb0d9eae6939e27ec",
+    "documentacion_tecnica/BACKLOG.md": "2242348dd4ffa4c7db74e030d1c6ae7b5458334401f3e6b3b4ace65f3a650638",
+    "documentacion_tecnica/CONTENT_MANIFEST.md": "7feac0ca7e4db1c28e1312f7284c0e0ce9d55ecc9757d01a4e0a950d121fb24e",
+    "documentacion_tecnica/DATA_MODEL.md": "ad0042be2245118fa1558454e7bf870345e5caeaa907279c6c0bf4e9ccaf157f",
+    "documentacion_tecnica/DECISIONS.md": "8d7923976e3f266e28c6fe92521e1251e900d48fe870e39554daea407d80cb1e",
+    "documentacion_tecnica/EDUCATIONAL_RESOURCES.md": "08867b7c3294a05de96875487803b9d238f2873270b0509b88a7c49e230c6039",
+    "documentacion_tecnica/PEDAGOGY.md": "fd7cb5ebb0e01e9d0ef5ce618fc31673dd5e185b44164a4a3120568742f3a410",
+    "documentacion_tecnica/REQUIREMENTS.md": "58f258bbe8ea079419f10de8b65e6e656385d49f2cdf12de218018dd6dc57d04",
+    "documentacion_tecnica/RISKS.md": "89a0b90be2647134f4868cf4b518a0125f1e7bd7138d15063bce8efeb152b263",
+    "documentacion_tecnica/SECURITY_AND_PRIVACY.md": "46feae56a2c4d2521e4c93442ae120543d774f3862e4661f248261c9d377faa9",
+    "documentacion_tecnica/TESTING.md": "e1b2c8a9663b005f1e9cf51c6911cec0c54f23f7fa7caaf2c8e13ddb28c4650e",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": "dde5295752f977293bd3748abb0f96baa630c6afec79e9b1578c581f99e042f1",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AssessmentFixture.kt": "86aa656576749a1eed01909450fb1ffdf5690d821ddd5cc5089deec654de4aa9",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AssessmentTests.kt": "39f47cf460632a7237681a0598cf43976f9eeebf79ea20eefa0a0d4352c6c34c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": "39c71dcbf7a8433df3ecd5afab8ccae8eaa888d34f25d068dc327de11f0171c4",
+    "prototipo_b07n/evidencias/b18/RESULTADOS.md": "c536ad9abc09b23e085da640add84f34d70ecb044e7fcbcd510304cb05fa80b6",
+    "prototipo_b07n/evidencias/b18/run-checks.ps1": "0a7856b8aca15b95103fd39acc68bda5ad757af0b53b1f00066c9e9e12bc121d",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AdaptivePlanService.kt": "8f774d928809969ba6a8f65aec992caa7a900d84a90c62dddbdd5ce98ee02e41",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "37572eab7c04b146f2f62921bdbee4d55c0e51e34e9c298cd04d7ae68e97be2a",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AssessmentPanel.kt": "cf00cc7a74d28c11a6a9e3272643c0b3f3117699291057544745324cae74df4d",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AssessmentService.kt": "95dc869c133003ae06da26bf7f86d4b71b02974ea4040f639c546eb82eb6a8f6",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "f6345e893eca9f6fb896da2713a25944dec3a42e45dbff3389414676cb230df8",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PlanPanel.kt": "11ec08c91d1179a62cdc01bc79ebfa781c5521a95f1e25fdba6f19fb6a919fff",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProductBackup.kt": "acbac4381cf004af1a9ae04f94abb212ef70576779bf49f42d8a1e059eebd576",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "23b6d6cc6bbedfca1308d689263792ada7db49646fa37d81b385697694202461",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "d05ba2c606e0e8e263bf6faeb0deed5f3f9b076ba68ca51914e3b384102c844c",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonContent.kt": "95f2c835e9dbec9e05ac9f1c4a39403f9a1ef4db36a8e64ceec06658f6c47aca",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ReservedAssessments.kt": "cdc0c2e2989e7467efa14087605ac171f1187da1b01c2051b9493e4144b37610"
+  },
+  "apk": {
+    "path": "prototipo_b07n/androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+    "sha256": "471187e0d3958003f6a7509f1106254a2b35663a1e55f9bf190eb7bd62fbe392"
+  }
+}

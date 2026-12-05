@@ -167,3 +167,7 @@ y Android/SAF/Moto se informan por separado. Sin validación lingüística/efica
 sin auditoría de accesibilidad completa, medidas de volumen, instalación limpia o
 desconexión física. No cierra R06/F29/F39/F41 completos, G7/G8 ni aceptación multiplataforma.
 Sin tutor IA, sync, cambios de audio, optimización FSRS ni implementación de B18+.
+
+## Conexión B18
+
+El mensaje de evaluación recibe evidencia nueva admisible separada por destreza/actualidad/independencia, sin mezclarla con práctica/FSRS/prerrequisitos. Sin dictamen vigente, banco, novedad o cobertura suficiente, conserva práctica y no infiere nivel. No existe aún una política calibrada para recomendar nivel aun con banco técnico. [Contrato B18](B18_EVALUACIONES_RESERVADAS.md).

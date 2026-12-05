@@ -17,8 +17,13 @@ interface FilePort {
     fun importPreview(done: (BackupPreview?, String) -> Unit)
 }
 @Composable fun PrototypeApp(store: Store, audio: AudioPort, files: FilePort, platform: String,
-    content: eu.euskera.prototype.content.ContentRepository? = null, audioSession: AudioSession? = null) {
+    content: eu.euskera.prototype.content.ContentRepository? = null, audioSession: AudioSession? = null,
+    assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null) {
     val lessonContent = remember(store, content) { content ?: eu.euskera.prototype.content.DirectoryContentRepository(File(store.directory, "content-catalog")) }
+    val bank = remember(store, assessments) { assessments ?: eu.euskera.prototype.content.ReservedAssessmentRepository(
+        File(store.directory, "reserved-assessments"), File(store.directory, "content-catalog")) }
+    val assessment = remember(store, bank) { AssessmentService(bank, SqliteProgressRepository(store)) }
+    var assessmentRevision by remember { mutableIntStateOf(0) }
     var text by remember { mutableStateOf("Kaixo! Zer moduz? Ñ ñ · Etxea · agur\u0301") }
     var items by remember { mutableStateOf(store.attempts()) }
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
@@ -45,7 +50,8 @@ interface FilePort {
                 Text("$platform · fixtures propios · sin evaluación lingüística")
                 Text(status,Modifier.semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)
                 key(restored) {
-                    LessonPanel(store, lessonContent) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
+                    LessonPanel(store, lessonContent, assessment, assessmentRevision) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
+                    AssessmentPanel(assessment) { assessmentRevision++ }
                 }
                 HorizontalDivider()
                 Text("1. Texto y SQLite",style=MaterialTheme.typography.titleLarge)

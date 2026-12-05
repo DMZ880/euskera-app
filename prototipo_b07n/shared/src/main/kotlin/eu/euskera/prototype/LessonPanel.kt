@@ -16,7 +16,8 @@ import java.time.Instant
 import java.util.UUID
 
 /** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
-@Composable fun LessonPanel(store: Store, content: ContentRepository, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
+@Composable fun LessonPanel(store: Store, content: ContentRepository, assessment: AssessmentService? = null,
+    assessmentRevision: Int = 0, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
     val vocabulary = remember(store, content) { VocabularyService(content, SqliteVocabularyRepository(store)) }
@@ -76,7 +77,7 @@ import java.util.UUID
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
     Text("Lecciones", style = MaterialTheme.typography.titleLarge)
-    PlanPanel(store, content, planRevision, busy) { available -> work {
+    PlanPanel(store, content, planRevision + assessmentRevision, busy, assessment) { available -> work {
         refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
         lesson = available
     } }

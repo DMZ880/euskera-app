@@ -175,3 +175,7 @@ Compilación Kotlin y APK principal Android PASS; Kotlin de instrumentación ver
 ## B17 — 05/12/2026
 
 `AdaptivePlanTests` añade fixtures propios de prerrequisitos, ayudas/desconocidos, pendientes, umbral y separación de ocasiones, primer intento, transferencia/novedad/contexto, decadencia/futuro, conflictos/deduplicación/orden, foco y FSRS independiente. Integración real con admisión/contexto/traza B10/B11/B12, rúbrica humana, backup B16 y reapertura. El smoke Windows conserva todas sus aserciones/fallo controlado y añade cambio efectivo de actividad recomendada tras evidencia válida y continuación tras pendiente. No se rebajan tests anteriores. [Comandos, resultados e incidencias](../prototipo_b07n/evidencias/b17/RESULTADOS.md). Android compilado no equivale a ejecución Android/SAF/Moto; piloto A1 en cuarentena y 57 pruebas físicas B13 NOT_RUN.
+
+## B18 — 05/12/2026
+
+AssessmentTests cubre admisión reservada, integridad/autoridad, mezcla, separación bidireccional, versiones/renombrado, exposición conocida, cobertura desigual, abiertos pendientes, antigüedad/ayudas, ausencia de banco, B17, restauración B16 e inyección de claves/campos prohibidos. WindowsUiSmoke conserva las aserciones/fallo controlado y añade sesión reservada, cobertura por destreza, reapertura offline y ausencia de banco sin bloquear práctica. Fixtures sintéticos sin aprobaciones reales. [Comandos, resultados y bloqueos](../prototipo_b07n/evidencias/b18/RESULTADOS.md).

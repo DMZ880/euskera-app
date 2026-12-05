@@ -135,3 +135,7 @@ El manifiesto B09 1.0.0 admite ahora en el lector un perfil `kind=media` WAV PCM
 ## B17 — Proyección de evidencia, sin esquema nuevo (05/12/2026)
 
 SQLite 3/eventos B10 v1/ZIP B16 v2 conservados. `assistance` existente registra `b17:independent` o `b17:assisted`; ausencia histórica queda desconocida. `PlanEvidence`, `SkillEvidence` y `AdaptivePlan` son valores derivados, sin tablas. El cuerpo de unidad admite `planning` opcional versionado (prerrequisitos de unidades, identidad/contexto de tareas y declaración de transferencia), ligado a hash/revisión editorial; destrezas proceden de objetivos del ejercicio. Foco de sesión transitorio, visible como tal. B16 conserva eventos completos y reconstruye igual plan con mismo catálogo/fecha; sin catálogo no fabrica admisión. [Reglas, formato y respaldo](B17_PLAN_ADAPTATIVO.md).
+
+## B18 — eventos personales mínimos
+
+SQLite 3, sobre/proyección B10 1 y ZIP B16 2 permanecen. assessment_exposed/assessment_result llevan version=b18-1 y allowlist estricta. Guardan huellas/destreza/independencia, referencia de exposición y estado; no respuesta original reservada ni traza B11, para no transportar claves. B10 los preserva opacos; B18 reconstruye evidencia/primer contacto, y B16 restaura historia sin importar el banco ni autoridad. Sin DDL nuevo; rollback/migraciones previos se conservan como regresión. [Campos, compromiso de retención y compatibilidad](B18_EVALUACIONES_RESERVADAS.md).

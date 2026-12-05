@@ -61,3 +61,7 @@ El [piloto B09](../contenido_b09/piloto/manifest.json) contiene cinco textos nue
 ## Material propio B12 — 04/12/2026
 
 Se añade [piloto textual de demostración](../contenido_b12/README.md), generado de nuevo y con origen IA declarado. No se incorporan libros, audios, voces ni recursos externos del inventario. Derechos/titularidad y revisión competente siguen pendientes por artefacto; no se autoriza estudio ni distribución. El importador admite solo texto JSON para consulta/práctica con evidencia externa completa; medios/transcripciones requieren perfil futuro. [Procedencia y condiciones faltantes](../contenido_b12/ORIGEN_PILOTO.md), [contrato técnico](B12_LECCION_A1.md).
+
+## B18 — banco real ausente
+
+No se admite un recurso por estar en el repositorio. No hay banco reserved_assessment A1 con autoridad real; pilotos B09/B12 en cuarentena y originales sin reutilización nueva. Los fixtures reservados son únicamente mecánicos en fuentes de test. [Revisión por destreza, licencias y requisitos previos a publicar](B18_EVALUACIONES_RESERVADAS.md).

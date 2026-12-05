@@ -146,3 +146,7 @@ Las etiquetas no son permisos para implementar inmediatamente: [HANDOFF_CODEX](d
 ## Seguimiento B17 — 05/12/2026
 
 F29: implementación técnica de recomendaciones offline con razones/alternativas, prerrequisitos revisados y umbral provisional; validación pedagógica pendiente. F39: no asigna nivel sin evaluación nueva admisible; banco reservado B18 no implementado. F41: evidencia por destreza y fecha, sin inventar tiempo activo ni cerrar todas las estadísticas. [Contrato](documentacion_tecnica/B17_PLAN_ADAPTATIVO.md) y [evidencia por plataforma](prototipo_b07n/evidencias/b17/RESULTADOS.md). Se mantienen las condiciones editoriales y de eficacia de las filas originales.
+
+## Actualización B18 — 05/12/2026
+
+F39/R06/R15: capacidad técnica de evaluación reservada con cobertura explícita por destreza. Sin banco A1 real admitido/revisado, F39 de producto y B18 pedagógico siguen bloqueados. F40 (nivel integral fiable) no se implementa ni se acredita por aciertos internos. F29/F41 conservan reglas B17; sin panel B19. [Contrato y evidencia](documentacion_tecnica/B18_EVALUACIONES_RESERVADAS.md).

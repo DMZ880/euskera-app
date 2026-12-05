@@ -10,7 +10,8 @@ data class AvailablePlan(val plan: AdaptivePlan, val lessons: Map<String, Lesson
 /** Adapter only: renew content admission, join B12 context to B10 history, verify B11 trace.
  * Unknown help in historical attempts stays unknown. No retroactive reinterpretation or writes.
  */
-class AdaptivePlanService(private val content: ContentRepository, private val progress: ProgressRepository) {
+class AdaptivePlanService(private val content: ContentRepository, private val progress: ProgressRepository,
+    private val assessment: AssessmentService? = null) {
     companion object {
         fun key(lesson: Lesson) = "${lesson.packageRef.id}@${lesson.packageRef.version}/${lesson.manifestSha256}/unit/${lesson.unit.id}@${lesson.unit.version}"
     }
@@ -54,6 +55,10 @@ class AdaptivePlanService(private val content: ContentRepository, private val pr
                 event.payload["assistance"] == JsonPrimitive("b17:independent"), task?.transfer == true, trusted,
                 event.logicalTime, event.deviceId, event.id, mapped = task != null)
         }.getOrNull() }
-        return AvailablePlan(AdaptivePlanner.calculate(activities, evidence, at, dueCards, focus), lessons)
+        val plan = AdaptivePlanner.calculate(activities, evidence, at, dueCards, focus)
+        // Reserved measurement stays separate from practice occasions, prerequisites and FSRS.
+        // No validated level policy exists: report admissible coverage without inferring a level.
+        val report = runCatching { assessment?.report(at) }.getOrNull()
+        return AvailablePlan(if (report == null) plan else plan.copy(levelMessage = report.planMessage()), lessons)
     }
 }
