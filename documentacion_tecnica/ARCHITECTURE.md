@@ -1,5 +1,11 @@
 # Arquitectura propuesta
 
+## B21 — gateway opcional localhost (05/12/2026)
+
+Proceso Windows separado `prototipo_b07n/gateway_b21`, Python 3.14.3/biblioteca estándar existente, sin dependencias nuevas. HTTP v1 acotado y `SimulatedService` (temporizador/metadatos, sin inferencia). `Authority` controla código efímero, confirmación local, hashes de credenciales, rotación/revocación; `SecureFile` aplica DPAPI de usuario, reemplazo atómico y exclusión de instancia. `serve.py` requiere consola local, sin administración HTTP; `client.py` es referencia Windows con credencial DPAPI. No accede a catálogo/Store, banco, respuestas ni rutas arbitrarias.
+
+`Gateway` solo acepta bind `127.0.0.1`; LAN no tiene opción habilitable. [Contrato implementado](../prototipo_b07n/gateway_b21/README.md), sin habilitar tutor/voz/sync ni B08.IA. El arranque Kotlin no inicia ni consulta el gateway y muestra qué sigue disponible offline. Smoke y unidad personal B20 preservan lecciones/vocabulario/repaso/reapertura sin servicio. [Evidencia por bloques](../prototipo_b07n/evidencias/b21/RESULTADOS.md). Android/Keystore y canal TLS con identidad/pinning quedan sin implementar/validar.
+
 ## Práctica personal B20 en Windows — 05/12/2026
 
 El `main` normal entrega a `runDesktop` un `ContentRepository` instalado idempotentemente por `PersonalPracticeCatalog`. Los originales y el dossier residen en recursos desktop, con hashes de manifiesto/dossier fijados en código. Se reutiliza importación por directorio, controles B12, almacenamiento B10 y recorrido existente. La autoridad de práctica personal es explícita, sin revisores simulados; el banco de evaluación conserva su autoridad vacía/contrato estricto. Android no incorpora esta unidad ni habilita el perfil por defecto.

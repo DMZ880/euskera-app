@@ -5,6 +5,9 @@
 local.properties
 *.jks
 *.keystore
+*.dpapi
+*.dpapi.lock
+.b21-*
 
 # IDE and operating system files
 .idea/

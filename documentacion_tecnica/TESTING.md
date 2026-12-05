@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## B21 — Windows localhost y autenticación (05/12/2026)
+
+Desde `prototipo_b07n`: `./evidencias/b21/run-checks.ps1 -Block All`; bloques independientes Gateway/Regression/Windows/Android. **20/20 Python gateway PASS** (HTTP localhost real, DPAPI nativo y subprocess), **190/190 JUnit PASS** por lanzador directo existente, smoke Windows conservado con fallo controlado y unidad B20 por `main` normal/tres JVMs PASS. Aviso offline comprobado en ambos recorridos. Compilación APK/Kotlin de instrumentación/lint Android PASS, **cero ejecución Android/Moto atribuida**. Check B21 añadido a CI, sin ejecución hospedada observada.
+
+Bloque 1 completado antes de autenticación: deny-all/loopback/simulador/límites y recorridos Windows con gateway apagado, punto de reanudación conservado. Bloque 2 verifica código caducado/reutilizado/agotado/concurrente, pendiente sin confirmación y recogida única/ticket incorrecto, acceso sin credencial/token anterior/revocado/caducado, revocación tras arrancar servidor en otro proceso con otro dispositivo aún válido, DPAPI/corrupción/bloqueo, fallos de persistencia/replace, cliente real de referencia, límites WAV/HTTP/plazos/cancelación/aislamiento y ausencia de secretos en salida/estado. Audio y acción del operador son fixtures sintéticos; no modelos, micro, canal LAN o interacción humana real. [Comandos exactos, incidencias y matriz](../prototipo_b07n/evidencias/b21/RESULTADOS.md).
+
 ## Práctica personal B20 — 05/12/2026
 
 `PersonalPracticeTests` añade 10 métodos sobre la unidad real incorporada a `main`: estado personal sin revisor, respuestas/variantes y negativas específicas, desconocidos y puntuación interna pendientes, límites estrictos/reservados, pilotos antiguos, bytes/rehash no concedidos, retirada, derechos/fuentes/definición ausentes y recorrido/ZIP/reapertura sin fabricar evidencia competente. `:desktop:personalPracticeWindows` abre el `main` normal en tres JVMs, con originales/dossier de producto y perfil aislado: lectura/huecos/intención/fichas/variante/interpretación pendiente, explicaciones/URLs y continuación tras cierre. No inyecta autoridad ni contenido de test. Se conserva `:desktop:uiSmoke` con todas sus aserciones y fallo controlado.

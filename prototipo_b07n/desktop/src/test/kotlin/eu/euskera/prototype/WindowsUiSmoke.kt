@@ -102,6 +102,7 @@ object WindowsUiSmoke {
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE") { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
                 if (mode == "progress-empty") {
                     ui.click("Abrir progreso")
                     ui.text("Tiempo activo de progreso", "Sin medición de tiempo activo", "B19_NO_MEASUREMENT")

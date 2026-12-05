@@ -1,0 +1,505 @@
+test_atomic_write_failure_and_corrupt_state_fail_closed (test_auth.AuthTests.test_atomic_write_failure_and_corrupt_state_fail_closed) ... ok
+test_audio_http_limit_format_and_simulated_completion (test_auth.AuthTests.test_audio_http_limit_format_and_simulated_completion) ... ok
+test_concurrent_reuse_only_one_pending (test_auth.AuthTests.test_concurrent_reuse_only_one_pending) ... ok
+test_expired_code_pending_and_wrong_ticket_rejected (test_auth.AuthTests.test_expired_code_pending_and_wrong_ticket_rejected) ... ok
+test_failed_persistence_never_reports_rotation_or_revoke_success (test_auth.AuthTests.test_failed_persistence_never_reports_rotation_or_revoke_success) ... ok
+test_five_attempts_and_global_local_cooldown (test_auth.AuthTests.test_five_attempts_and_global_local_cooldown) ... ok
+test_http_cancel_timeout_owner_isolation_and_revoke_cancels (test_auth.AuthTests.test_http_cancel_timeout_owner_isolation_and_revoke_cancels) ... ok
+test_native_dpapi_client_vault_tamper_and_exclusive_instance (test_auth.AuthTests.test_native_dpapi_client_vault_tamper_and_exclusive_instance) ... ok
+test_pair_requires_explicit_local_confirmation_and_one_claim (test_auth.AuthTests.test_pair_requires_explicit_local_confirmation_and_one_claim) ... ok
+test_private_values_absent_from_output_and_persistent_files (test_auth.AuthTests.test_private_values_absent_from_output_and_persistent_files) ... ok
+test_rotation_revocation_and_actual_process_restart (test_auth.AuthTests.test_rotation_revocation_and_actual_process_restart) ... ok
+test_slow_truncated_duplicate_length_and_chunked_input (test_auth.AuthTests.test_slow_truncated_duplicate_length_and_chunked_input) ... ok
+test_token_expiry_and_no_revival_by_rotation (test_auth.AuthTests.test_token_expiry_and_no_revival_by_rotation) ... ok
+test_audio_exact_limits_and_strict_profile (test_transport.TransportTests.test_audio_exact_limits_and_strict_profile) ... ok
+test_browser_and_dns_rebinding_rejected (test_transport.TransportTests.test_browser_and_dns_rebinding_rejected) ... ok
+test_default_deny_and_no_secret_logging (test_transport.TransportTests.test_default_deny_and_no_secret_logging) ... ok
+test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused) ... ok
+test_loopback_and_lan_refused (test_transport.TransportTests.test_loopback_and_lan_refused) ... ok
+test_simulation_cancel_timeout_quota_and_owner (test_transport.TransportTests.test_simulation_cancel_timeout_quota_and_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.120s
+
+OK
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.PersonalPracticeTests eu.euskera.prototype.ProgressDashboardTests eu.euskera.prototype.AssessmentTests eu.euskera.prototype.AdaptivePlanTests eu.euskera.prototype.BackupTests eu.euskera.prototype.CardReviewTests eu.euskera.prototype.VocabularyTests eu.euskera.prototype.ProgressTests eu.euskera.prototype.EvaluationTests eu.euskera.prototype.ContentTests eu.euskera.prototype.CoreTests eu.euskera.prototype.AudioSignalTests eu.euskera.prototype.AudioSessionTests eu.euskera.prototype.DesktopAudioTests eu.euskera.prototype.PitchPreservingTempoTests :desktop:uiSmoke :desktop:personalPracticeWindows :androidApp:assembleDebug :androidApp:compileDebugAndroidTestKotlin :androidApp:lintDebug
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :androidApp:compileDebugKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac UP-TO-DATE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets UP-TO-DATE
+> Task :androidApp:compressDebugAssets UP-TO-DATE
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :androidApp:l8DexDesugarLibDebug UP-TO-DATE
+> Task :androidApp:processDebugJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :androidApp:extractDeepLinksDebug UP-TO-DATE
+> Task :androidApp:processDebugMainManifest UP-TO-DATE
+> Task :androidApp:processDebugManifest UP-TO-DATE
+> Task :androidApp:processDebugManifestForPackage UP-TO-DATE
+> Task :androidApp:processDebugResources UP-TO-DATE
+> Task :desktop:compileTestKotlin
+> Task :androidApp:dexBuilderDebug
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+...........................................................................................................................................................................................TEMPO tone=110.0 speed=0.75 frames=42689 hz=110.05902295675962 relative_error=5.365723341783646E-4 tolerance=0.01
+TEMPO tone=110.0 speed=1.0 frames=32017 hz=110.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=110.0 speed=1.25 frames=25614 hz=109.94248818314382 relative_error=5.228346986925203E-4 tolerance=0.01
+TEMPO tone=220.0 speed=0.75 frames=42689 hz=219.8768801733706 relative_error=5.596355755881355E-4 tolerance=0.01
+TEMPO tone=220.0 speed=1.0 frames=32017 hz=220.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=220.0 speed=1.25 frames=25614 hz=220.12604751439395 relative_error=5.729432472452167E-4 tolerance=0.01
+TEMPO tone=440.0 speed=0.75 frames=42689 hz=440.0000615771812 relative_error=1.399481390773616E-7 tolerance=0.01
+TEMPO tone=440.0 speed=1.0 frames=32017 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=440.0 speed=1.25 frames=25614 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=997.0 speed=0.75 frames=42689 hz=997.7500722320744 relative_error=7.523292197335607E-4 tolerance=0.01
+TEMPO tone=997.0 speed=1.0 frames=32017 hz=996.9999036764094 relative_error=9.661343092215446E-8 tolerance=0.01
+TEMPO tone=997.0 speed=1.25 frames=25614 hz=996.2499326747932 relative_error=7.523242981011258E-4 tolerance=0.01
+TEMPO tone=3300.0 speed=0.75 frames=42689 hz=3300.0026485622425 relative_error=8.025946189871291E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.0 frames=32017 hz=3300.000838227142 relative_error=2.540082248980724E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.25 frames=25614 hz=3299.9974289030224 relative_error=7.791202962792454E-7 tolerance=0.01
+.TEMPO harmonic=200.0 speed=0.75 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=0.75 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=0.75 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.0 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.0 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.0 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.25 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.25 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.25 peak=1000.0 tolerance=1%
+..
+Time: 36,434
+
+OK (190 tests)
+
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-08T22:31:51.0175327+01:00 / UTC 2026-12-08T21:31:51.017532700Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_OBSERVED_PRACTICE]
+PASS UI_ASSERT[B19_MEASURED_ACTIVE]
+PASS UI_ASSERT[B19_FIRST_REVIEW_NOT_RETENTION]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS session reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+Exception in thread "AWT-EventQueue-0" androidx.sqlite.SQLiteException: Error code: 21, message: connection is closed
+	at androidx.sqlite.SQLite__SQLiteKt.throwSQLiteException(SQLite.kt:64)
+	at androidx.sqlite.SQLite.throwSQLiteException(Unknown Source)
+	at androidx.sqlite.driver.bundled.BundledSQLiteConnection.prepare(BundledSQLiteConnection.jvmAndAndroid.kt:43)
+	at eu.euskera.prototype.Store.exec(Store.kt:109)
+	at eu.euskera.prototype.Store.transaction(Store.kt:116)
+	at eu.euskera.prototype.SqliteVocabularyRepository.cards(Vocabulary.kt:91)
+	at eu.euskera.prototype.CardReviewService.session(CardReview.kt:74)
+	at eu.euskera.prototype.CardReviewService.session$default(CardReview.kt:71)
+	at eu.euskera.prototype.ReviewPanelKt.ReviewPanel$refresh(ReviewPanel.kt:44)
+	at eu.euskera.prototype.ReviewPanelKt.access$ReviewPanel$refresh(ReviewPanel.kt:1)
+	at eu.euskera.prototype.ReviewPanelKt$ReviewPanel$1$1$1.invokeSuspend(ReviewPanel.kt:54)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [kotlinx.coroutines.UndispatchedMarker@56278c01, androidx.compose.runtime.BroadcastFrameClock@7276cb8f, androidx.compose.runtime.LaunchedEffectImpl@3aedda02, StandaloneCoroutine{Cancelling}@55f6eb3, FlushCoroutineDispatcher@6136366c]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[ACTION:Evaluación sin ayudas]
+PASS UI_ASSERT[ACTION:Iniciar evaluación 1]
+PASS UI_ASSERT[B18_QUESTION_1]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_2]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_3]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_COMPLETED]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_NO_BANK]
+PASS UI_ASSERT[B18_HISTORY_WITHOUT_BANK]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B18_PRACTICE_WITHOUT_BANK]
+PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen
+PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:307)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:327)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:199)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+> Task :desktop:personalPracticeWindows
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[SITUATION]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[OBSERVE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Leer quién habla]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[EXPLANATION:Iker]
+PASS UI_ASSERT[PUBLIC_SOURCE:Iker]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[EXPLANATION:Nahia]
+PASS UI_ASSERT[PUBLIC_SOURCE:Nahia]
+PASS UI_ASSERT[HABE_EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[EXPLANATION:naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:3 · Leer a quién te diriges]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zera]
+PASS UI_ASSERT[EXPLANATION:zera]
+PASS UI_ASSERT[PUBLIC_SOURCE:zera]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS personal practice session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[EXPLANATION:B]
+PASS UI_ASSERT[PUBLIC_SOURCE:B]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[EXPLANATION:A]
+PASS UI_ASSERT[PUBLIC_SOURCE:A]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:5 · Reconstruir un modelo]
+PASS UI_ASSERT[ACTION:Ordenar ficha: question]
+PASS UI_ASSERT[ACTION:Ordenar ficha: verb]
+PASS UI_ASSERT[ACTION:Ordenar ficha: person]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ORDER_ACCEPTED]
+PASS UI_ASSERT[ORDER_NOT_UNIQUE_RULE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:6 · Identificar a otra persona]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:da]
+PASS UI_ASSERT[EXPLANATION:da]
+PASS UI_ASSERT[PUBLIC_SOURCE:da]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:7 · Elegir una respuesta válida]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Xabi naiz]
+PASS UI_ASSERT[EXPLANATION:Xabi naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:Xabi naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:8 · Explicar lo que has leído]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[EXPLANATION:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[PUBLIC_SOURCE:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:9 · Leer otro encuentro]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Peru]
+PASS UI_ASSERT[EXPLANATION:Peru]
+PASS UI_ASSERT[PUBLIC_SOURCE:Peru]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[COMPLETED]
+PASS personal practice session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[COMPLETION_SURVIVES_NEW_JVM]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[NOT_COMPETENT_EVIDENCE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED_PROMOTION]
+PASS personal practice session completed through normal Windows main and real accessible UI
+
+> Task :androidApp:mergeDebugJniLibFolders UP-TO-DATE
+> Task :androidApp:mergeDebugNativeLibs UP-TO-DATE
+> Task :androidApp:stripDebugDebugSymbols UP-TO-DATE
+> Task :androidApp:validateSigningDebug UP-TO-DATE
+> Task :androidApp:writeDebugAppMetadata UP-TO-DATE
+> Task :androidApp:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :androidApp:bundleDebugClassesToCompileJar
+> Task :androidApp:preDebugAndroidTestBuild SKIPPED
+> Task :androidApp:mergeDebugAndroidTestManifest UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestManifest UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:packageDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugAndroidTestLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestRFile UP-TO-DATE
+> Task :androidApp:mergeProjectDexDebug
+> Task :androidApp:compileDebugAndroidTestKotlin
+> Task :androidApp:generateDebugAndroidTestLintModel
+> Task :androidApp:extractProguardFiles UP-TO-DATE
+> Task :androidApp:generateDebugLintReportModel
+> Task :androidApp:preDebugUnitTestBuild UP-TO-DATE
+> Task :androidApp:generateDebugUnitTestLintModel
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :androidApp:assembleDebug
+> Task :androidApp:lintAnalyzeDebugAndroidTest
+> Task :androidApp:lintAnalyzeDebugUnitTest
+> Task :androidApp:lintAnalyzeDebug
+
+> Task :androidApp:lintReportDebug
+Wrote HTML report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.sarif
+
+> Task :androidApp:lintDebug
+
+BUILD SUCCESSFUL in 3m 34s
+68 actionable tasks: 20 executed, 48 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

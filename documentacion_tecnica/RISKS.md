@@ -1,5 +1,11 @@
 # Registro de riesgos
 
+## B21 — riesgos residuales (05/12/2026)
+
+Infraestructura Windows/localhost probada con servicio simulado, sin modelos aprobados por B08.IA. LAN bloqueada: faltan TLS, identidad/pinning y rechazo de certificados incorrectos; no trasladar HTTP/`http.server` de loopback a una red. Android/Keystore, ejecución Moto/PC↔móvil, aprobación manual humana, volumen/DoS y aceptación completa pendientes. Pruebas con audio sintético y operador invocado desde test no acreditan micro ni interacción humana.
+
+DPAPI protege frente a lectura fuera del usuario/SO, no frente a malware de la misma sesión, administrador, reloj alterado o rollback/borrado por el propietario. No exportar ni restaurar estados antiguos de autenticación. Pérdida de respuesta o guardado cliente tras rotar exige revocar y emparejar otro ID; no rehabilitar el token viejo. Límite 32 IDs incluidos revocados; aprobaciones sin recogida pueden dejar IDs huérfanos. Códigos/pending no sobreviven reinicio; revocaciones sí, con escritura atómica verificada, sin prometer durabilidad ante fallo físico del disco ni borrado forense de RAM. Sin dependencias nuevas/pesos/firewall ni datos personales de pruebas. R14 completo y piloto B20 siguen abiertos. [Contrato](../prototipo_b07n/gateway_b21/README.md), [evidencia](../prototipo_b07n/evidencias/b21/RESULTADOS.md).
+
 ## Continuación personal B20 — 05/12/2026
 
 - K07/K15: el contraste documental no equivale a revisión profesional ni elimina errores de diseño/interpretación. Unidad pequeña original, fuentes por respuesta, estado y límites visibles; negativos restringidos y formulaciones desconocidas pendientes. No se infiere dominio/nivel ni se presenta eficacia por pasar una prueba UI.

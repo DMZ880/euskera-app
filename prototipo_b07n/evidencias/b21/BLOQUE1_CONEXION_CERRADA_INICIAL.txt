@@ -1,0 +1,25 @@
+test_audio_exact_limits_and_strict_profile (test_transport.TransportTests.test_audio_exact_limits_and_strict_profile) ... ok
+test_browser_and_dns_rebinding_rejected (test_transport.TransportTests.test_browser_and_dns_rebinding_rejected) ... ok
+test_default_deny_and_no_secret_logging (test_transport.TransportTests.test_default_deny_and_no_secret_logging) ... ok
+test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused) ... ERROR
+test_loopback_and_lan_refused (test_transport.TransportTests.test_loopback_and_lan_refused) ... ok
+test_simulation_cancel_timeout_quota_and_owner (test_transport.TransportTests.test_simulation_cancel_timeout_quota_and_owner) ... ok
+
+======================================================================
+ERROR: test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\gateway_b21\test_transport.py", line 81, in test_gateway_stopped_connection_refused
+    socket.create_connection(address, timeout=1)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\msys64\ucrt64\lib\python3.14\socket.py", line 870, in create_connection
+    raise exceptions[0]
+  File "C:\msys64\ucrt64\lib\python3.14\socket.py", line 855, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+TimeoutError: timed out
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.320s
+
+FAILED (errors=1)

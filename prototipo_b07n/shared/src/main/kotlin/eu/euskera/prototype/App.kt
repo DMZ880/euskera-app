@@ -51,6 +51,8 @@ interface FilePort {
             Column(Modifier.padding(24.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text("Euskera · prototipo B07.N",style=MaterialTheme.typography.headlineMedium)
                 Text("$platform · fixtures propios · sin evaluación lingüística")
+                Text("Lecciones, vocabulario y repaso funcionan sin gateway. La IA del PC es opcional; no hay modelos conectados.",
+                    Modifier.semantics { contentDescription="Disponibilidad del estudio" })
                 Text(status,Modifier.semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)
                 CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
                     LessonPanel(store, lessonContent, assessment, assessmentRevision) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }

@@ -279,9 +279,12 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B21. Gateway personal y autenticación
 
+- **Estado 05/12/2026:** IMPLEMENTADO y probado en alcance **Windows/localhost, servicio SIMULADO**, por autorización expresa posterior a B20. No aprueba B08.IA ni cierra aceptación multiplataforma. Copia/rama verificadas, HEAD inicial `227f34a95d506193fef2f9b98fee9d3020a04677`, árbol limpio, sin fetch ni cambio de copia. [Contrato y uso](../prototipo_b07n/gateway_b21/README.md), [comandos/resultados](../prototipo_b07n/evidencias/b21/RESULTADOS.md), [reanudación](../prototipo_b07n/evidencias/b21/REANUDAR.md).
+- **Orden y resultado:** bloque 1 cerrado antes de autenticación: loopback estricto, deny-all, límites/simulador 6/6 PASS; smoke Windows y unidad B20 real con gateway apagado PASS. Bloque 2: código de 8 cifras/120 s/5 intentos, confirmación solo local, token por dispositivo, DPAPI Windows nativo, rotación y revocación persistidas antes de confirmar éxito. **20/20 gateway PASS**, con HTTP localhost y reapertura de servidor/estado en otro proceso; **190/190 JVM PASS**, ambos recorridos Windows conservados y aviso offline visible. APK/Kotlin de instrumentación y lint Android PASS; ejecución Android/Moto **NOT_RUN**.
+- **Dependencias y abiertos:** B08.N favorable con alcance reducido y B10 disponibles; **B08.IA sin modelos aprobados**. Sin tutor/conversación/ASR/TTS/sync. R14 solo recibe base de autenticación, no sincronización. **LAN desactivada/rechazada y no validada**; requiere TLS/identidad/pinning y pruebas de canal seguro antes de habilitar. Cliente Android/Keystore, PC↔Moto, confirmación manual humana y aceptación de red/volumen pendientes. Las pruebas simulan la acción del operador local y usan audio sintético, sin micro. No se inicia el piloto B20 ni se cierran gates anteriores. Sin commit, push, PR ni merge.
 - **Fase / prioridad:** P3 / P2.
 - **Descripción y objetivo:** Aislar modelos y proteger acceso.
-- **Dependencias:** B08,B10.
+- **Dependencias:** B08,B10; distinguir B08.N (núcleo) de B08.IA (integración futura de modelos aprobados).
 - **Requisitos:** R09,R14,NF03; consultar REQUIREMENTS y matriz funcional.
 - **Criterios de aceptación:** Loopback default, pairing, token y revocación.
 - **Pruebas necesarias:** Sin credencial, token viejo, límite de audio.

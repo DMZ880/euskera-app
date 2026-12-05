@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## D33 — B21, localhost independiente de modelos (05/12/2026)
+
+El encargo expreso autoriza B21 después de B20 sin aprobar B08.IA. Proceso opcional Python 3.14.3/biblioteca estándar existente para limitar dependencias y no acoplar red/modelos al dominio Kotlin/B10; servicio de prueba identificado. Primero se cierra localhost/deny-all/degradación B20, después emparejamiento/rotación/revocación. Consola administrativa local en lugar de administración HTTP; código 8 cifras/120 s/5 intentos y confirmación de UUIDs, ticket de recogida único y tokens por dispositivo. DPAPI de usuario Windows, hashes de tokens en servidor, reemplazo atómico y exclusión de instancia. Sin fallback inseguro para otros sistemas.
+
+Toda dirección distinta de `127.0.0.1` se rechaza; HTTP loopback no autoriza LAN. Canal TLS/identidad/pinning, Android/Keystore y PC↔Moto pendientes. `http.server` limitado a infraestructura personal localhost; exposición futura exige revisar transporte/amenazas y validarlo, sin heredar aceptación. Sin sync, inferencia ni piloto B20 iniciado. [Contrato y recuperación](../prototipo_b07n/gateway_b21/README.md), [evidencia](../prototipo_b07n/evidencias/b21/RESULTADOS.md).
+
 ## D26 - B15, FSRS 5.0 y memoria separada de políticas
 
 04/12/2026. Se porta `LongTermScheduler` de ts-fsrs 4.1.0, FSRS 5.0, MIT, con fuentes fijadas por tag/árbol/blobs y cinco vectores oficiales (45 transiciones). Perfil oficial sin pasos intradía ni fuzz; no es la versión más reciente. Pesos generales, retención 0,90, sin optimización por usuario. El cálculo puro no depende de UI/SQLite. Configuración íntegra en cada `review_recorded` B10; fecha real UTC y orden de empates explícito permiten replay sin reloj actual. SQLite permanece en 3, sin DDL nuevo ni cambio del historial previo.
