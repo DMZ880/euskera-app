@@ -1,0 +1,14 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "question",
+        "verb",
+        "person"
+      ],
+      "required_context": {}
+    }
+  ]
+}

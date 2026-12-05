@@ -1,0 +1,117 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Quién es quién en el taller · lectura inicial",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Quién es quién en el taller. Objetivo de lectura: entender quién se presenta, a quién se habla y cómo se pregunta un nombre. Material original de práctica personal, A1 propuesto; sin revisión profesional ni acreditación. Duración orientativa: 20–30 minutos.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Lee este primer encuentro inventado. Leire se presenta; Markel responde a la pregunta de vuelta. Ni significa yo; eta zu? devuelve la pregunta: ¿y tú? Observa cómo el nombre aparece antes de naiz.",
+      "text_eu": "Leire: Ni Leire naiz. Eta zu?\nMarkel: Markel naiz.",
+      "exercise": null
+    },
+    {
+      "id": "observe",
+      "phase": "INPUT",
+      "text_es": "Para estas identificaciones, ni se refiere a quien habla y zu a quien escucha. En presente: ni → naiz; zu → zara; tercera persona → da. Nor pregunta quién; puedes responder con nombre solo, nombre + naiz o ni + nombre + naiz. No son las únicas frases posibles del idioma. La app muestra fuentes y explicación después de cada envío.",
+      "text_eu": "Ni Leire naiz.\nZu Markel zara.\nAne da.",
+      "exercise": null
+    },
+    {
+      "id": "read-name",
+      "phase": "PRACTICE",
+      "text_es": "1 · Leer quién habla",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.read-name",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-ni",
+      "phase": "PRACTICE",
+      "text_es": "2 · Completar mi presentación",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.gap-ni",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-zu",
+      "phase": "PRACTICE",
+      "text_es": "3 · Leer a quién te diriges",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.gap-zu",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "meaning",
+      "phase": "PRACTICE",
+      "text_es": "4 · Entender la pregunta",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.meaning",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "order",
+      "phase": "PRACTICE",
+      "text_es": "5 · Reconstruir un modelo",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.order",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-third",
+      "phase": "PRACTICE",
+      "text_es": "6 · Identificar a otra persona",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.gap-third",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "introduce",
+      "phase": "PRACTICE",
+      "text_es": "7 · Elegir una respuesta válida",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.introduce",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "own-reading",
+      "phase": "PRODUCTION",
+      "text_es": "8 · Explicar lo que has leído",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.own-reading",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "new-reading",
+      "phase": "REVIEW",
+      "text_es": "9 · Leer otro encuentro",
+      "text_eu": null,
+      "exercise": {
+        "id": "b20.personal.identity.new-reading",
+        "version": "1.0.0"
+      }
+    }
+  ]
+}

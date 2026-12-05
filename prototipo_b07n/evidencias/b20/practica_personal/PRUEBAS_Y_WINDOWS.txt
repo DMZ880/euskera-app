@@ -1,0 +1,171 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.PersonalPracticeTests :desktop:personalPracticeWindows
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Configure project :desktop
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:9:36: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:10:28: 'val material3: String' is deprecated. Specify dependency directly.
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+........
+Time: 21,131
+
+OK (8 tests)
+
+
+> Task :desktop:personalPracticeWindows
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Qui├®n es qui├®n en el taller ┬À lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[SITUATION]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[OBSERVE]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:1 ┬À Leer qui├®n habla]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[EXPLANATION:Iker]
+PASS UI_ASSERT[PUBLIC_SOURCE:Iker]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[EXPLANATION:Nahia]
+PASS UI_ASSERT[PUBLIC_SOURCE:Nahia]
+PASS UI_ASSERT[HABE_EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:2 ┬À Completar mi presentaci├│n]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[EXPLANATION:naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:naiz]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:3 ┬À Leer a qui├®n te diriges]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zera]
+PASS UI_ASSERT[EXPLANATION:zera]
+PASS UI_ASSERT[PUBLIC_SOURCE:zera]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:4 ┬À Entender la pregunta]
+PASS personal practice session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Qui├®n es qui├®n en el taller ┬À lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[STEP:4 ┬À Entender la pregunta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[EXPLANATION:B]
+PASS UI_ASSERT[PUBLIC_SOURCE:B]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[EXPLANATION:A]
+PASS UI_ASSERT[PUBLIC_SOURCE:A]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:5 ┬À Reconstruir un modelo]
+PASS UI_ASSERT[ACTION:Ordenar ficha: question]
+PASS UI_ASSERT[ACTION:Ordenar ficha: verb]
+PASS UI_ASSERT[ACTION:Ordenar ficha: person]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ORDER_ACCEPTED]
+PASS UI_ASSERT[ORDER_NOT_UNIQUE_RULE]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:6 ┬À Identificar a otra persona]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:da]
+PASS UI_ASSERT[EXPLANATION:da]
+PASS UI_ASSERT[PUBLIC_SOURCE:da]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:7 ┬À Elegir una respuesta v├ílida]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Xabi naiz]
+PASS UI_ASSERT[EXPLANATION:Xabi naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:Xabi naiz]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:8 ┬À Explicar lo que has le├¡do]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[EXPLANATION:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[PUBLIC_SOURCE:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[STEP:9 ┬À Leer otro encuentro]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Peru]
+PASS UI_ASSERT[EXPLANATION:Peru]
+PASS UI_ASSERT[PUBLIC_SOURCE:Peru]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[COMPLETED]
+PASS personal practice session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Qui├®n es qui├®n en el taller ┬À lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[COMPLETION_SURVIVES_NEW_JVM]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[NOT_COMPETENT_EVIDENCE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED_PROMOTION]
+PASS personal practice session completed through normal Windows main and real accessible UI
+
+BUILD SUCCESSFUL in 2m 34s
+9 actionable tasks: 5 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

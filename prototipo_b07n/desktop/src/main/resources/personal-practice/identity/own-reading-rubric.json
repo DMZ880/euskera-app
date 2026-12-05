@@ -1,0 +1,9 @@
+{
+  "body_version": "1.0.0",
+  "mode": "human_review",
+  "criteria_es": [
+    "Práctica personal contrastada con fuentes; sin revisión profesional.",
+    "Solo se corrigen las respuestas y alternativas documentadas. Si no está prevista, queda pendiente."
+  ],
+  "uncertain_outcome": "needs_review"
+}

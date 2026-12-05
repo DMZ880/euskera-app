@@ -1,0 +1,49 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Reconstruye el modelo de pregunta que acabas de leer: Nor zara zu? Esta actividad practica ese modelo; un orden distinto no se considera automáticamente incorrecto en euskera.",
+  "shape": {
+    "type": "ordering",
+    "tokens": [
+      {
+        "id": "verb",
+        "text": "zara"
+      },
+      {
+        "id": "person",
+        "text": "zu?"
+      },
+      {
+        "id": "question",
+        "text": "Nor"
+      }
+    ]
+  },
+  "solutions": [
+    {
+      "id": "b20.personal.identity.order-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b20.personal.identity.order-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b20.personal.identity.order-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "EXACT",
+    "case": "EXACT",
+    "spaces": "EXACT",
+    "ignored_punctuation": []
+  }
+}

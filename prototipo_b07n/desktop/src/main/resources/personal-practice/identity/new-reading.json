@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Vuelve a aplicar lo aprendido a este encuentro original:\nSaioa: Nor zara zu?\nPeru: Peru naiz.\n¿Quién está dando su nombre? Escribe solo el nombre.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b20.personal.identity.new-reading-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b20.personal.identity.new-reading-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b20.personal.identity.new-reading-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

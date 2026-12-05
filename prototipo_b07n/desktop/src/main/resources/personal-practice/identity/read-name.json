@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Lee el intercambio original:\nIker: Nor zara zu?\nNahia: Ni Nahia naiz.\nNahia: Eta zu?\nIker: Iker naiz.\n¿Quién responde primero a la pregunta por el nombre? Escribe solo el nombre.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b20.personal.identity.read-name-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b20.personal.identity.read-name-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b20.personal.identity.read-name-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

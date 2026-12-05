@@ -39,3 +39,14 @@ tasks.register<JavaExec>("uiSmoke") {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("ui.smoke.output", layout.buildDirectory.dir("reports/ui-smoke").get().asFile.absolutePath)
 }
+
+tasks.register<JavaExec>("personalPracticeWindows") {
+    group = "verification"
+    description = "Real personal reading unit through normal Windows main, explanations and progress reopen"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.PersonalPracticeWindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("personal.ui.output", layout.buildDirectory.dir("reports/personal-practice-windows").get().asFile.absolutePath)
+}

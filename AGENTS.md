@@ -22,6 +22,10 @@ Antes de editar: revisar instrucciones aplicables, estado del repositorio y docu
 
 No generar automáticamente un curso completo para producción. Todo ejercicio publicado debe tener procedencia, revisor, nivel, soluciones/variantes y estado de validación. Separar material privado del distribuible. La salida IA es borrador con versión de modelo y evidencia.
 
+## Práctica personal contrastada con fuentes (B20)
+
+El encargo expreso del usuario del 05/12/2026 autoriza una primera unidad original de lectura en Windows sin profesional externo. Admitirla solo por la capacidad separada `source_checked_personal`, con procedencia/generación y sus incertidumbres declaradas, permiso de uso personal por artefacto, hashes e integridad, dossier de fuentes públicas exactas que cubra cada respuesta y variante y explicaciones visibles. Sin inventar revisor, competencia ni dictamen profesional. Una respuesta fuera del repertorio contrastado queda pendiente; solo alternativas negativas expresamente justificadas pueden rechazarse. No publicar como curso revisado, no inferir nivel ni evidencia competente de dominio. El banco reservado mantiene sus requisitos profesionales; B09/B12 históricos siguen en cuarentena. Esta excepción no autoriza aprobar otros paquetes, iniciar las cuatro semanas ni funciones B21.
+
 ## Pruebas y definición de terminado
 Seguir [TESTING](TESTING.md). Probar lógica de progreso, respuestas alternativas, FSRS, migraciones, importación idempotente y conflictos. Cambios de audio exigen dispositivos reales. Cambios de modelo, prompt, cuantización o frontend requieren revalidar el banco eu afectado.
 

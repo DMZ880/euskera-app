@@ -1,5 +1,11 @@
 # Registro de riesgos
 
+## Continuación personal B20 — 05/12/2026
+
+- K07/K15: el contraste documental no equivale a revisión profesional ni elimina errores de diseño/interpretación. Unidad pequeña original, fuentes por respuesta, estado y límites visibles; negativos restringidos y formulaciones desconocidas pendientes. No se infiere dominio/nivel ni se presenta eficacia por pasar una prueba UI.
+- K03/K20: permiso privado para originales creados por encargo, sin incorporar obras externas; URLs públicas no dan permiso de redistribución. Recursos y concesión fijados por hash en el anfitrión; no bastan declaraciones del paquete. El banco reservado mantiene su gate, sin preguntas públicas recicladas ni promoción del contenido personal.
+- Integridad/NF02: código y catálogo locales no protegen contra quien controla el equipo/ejecutable; modificar originales exige nueva versión/concesión. Progreso local y B16 preservan la traza personal, no credenciales profesionales. Las copias del alumno no pueden habilitar contenido. El límite B16 de 1.000 eventos y el piloto no iniciado siguen como en los informes conservados.
+
 ## Seguimiento B15 - 04/12/2026
 
 - Memoria no equivale a dominio: autorreporte FSRS, retención propuesta 0,90 y pesos generales sin personalizar; eficacia/transferencia en euskera sin medir. Modo largo plazo sin reaprendizaje de minutos; cambio futuro exige versionar y revalidar.
@@ -98,3 +104,9 @@ Banco real/derechos/revisión por destreza pendientes; similitud semántica/medi
 ## Seguimiento B19 — 05/12/2026
 
 Tiempo medido es interacción verificable y puede omitir estudio pasivo/fuera de la app; el margen de inactividad es 60 s. Muerte abrupta puede perder aproximadamente un minuto no confirmado en SQLite, nunca genera minutos nuevos. Reloj incorrecto, copias antiguas y ausencia de vínculo editorial limitan actualidad/novedad; el mínimo de cinco observaciones no acredita precisión estadística. Medición por minuto consume el límite B16 de 1.000 eventos: copia fuera de límites se rechaza, no se trunca. Sin cifrado/firma/garantía contra propietario que altera datos locales. Banco A1 real y validación de eficacia pendientes; Android ejecutado/accesibilidad completa/volumen permanecen sin acreditar. [Reglas B19](B19_PANEL_PROGRESO.md).
+
+## Seguimiento B20 — 05/12/2026
+
+- K03/K07/K15/K20: no existe material admitido para medir aprendizaje; demos/preguntas públicas/repeticiones no son banco reservado. Autoría, revisión competente y auditoría humana de contaminación siguen pendientes. Se acota la propuesta a lectura; escritura pendiente y oral sin perfil no reciben puntuaciones. N=1 sin control y formas pequeñas no permiten causalidad, nivel ni generalización. [Decisión y lote mínimo](../prototipo_b07n/evidencias/b20/INFORME.md).
+- K10/NF02: presupuesto orientativo de 1.130 eventos educativos al ritmo propuesto, con fragmentación e historia previa adicionales posibles. Exportaciones B16 frecuentes no segmentan el historial. Alternativa documentada: copia completa del perfil cerrado y expediente/autoridad externos con recuperación aislada verificada; ensayo **NOT_RUN**, condición previa de inicio. No se cambia formato ni se descartan eventos.
+- K11/K13: copias nativas incluyen datos y material reservado privados, con custodia separada del participante. Lanzador con autoridad vacía por defecto: instalar archivos no habilita estudio; puesta en marcha con autoridad real, persistencia tras reapertura y conservación del smoke son condiciones pendientes. Sin nuevo código ni acceso al perfil personal, piloto no iniciado; 57 físicos B13 y Android ejecutado siguen NOT_RUN.

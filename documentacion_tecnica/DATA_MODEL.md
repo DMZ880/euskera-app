@@ -1,5 +1,11 @@
 # Modelo de datos
 
+## Traza de práctica personal B20 — 05/12/2026
+
+Sin cambios de SQLite 3, sobre/eventos B10 v1, wrapper B12 ni ZIP B16 v2. Los intentos de la unidad personal reutilizan `attempt_recorded`, originales, ayuda y checkpoints existentes. Su evaluación automática puede devolver accepted/rejected para coincidencias/negativas explícitas documentadas; no es dictamen profesional. La traza B11 conserva `evidence=null` y añade `source_practice` con estado `source_checked_personal`, fingerprint de definición, hash del dossier y referencias. El wrapper B12 mantiene la identidad/versión/hash del paquete. Producción libre sigue needs_review incluso coincidente.
+
+B16 conserva esa traza sin cambios de formato y sin exportar la concesión/catálogo. B17/B19 exigen evidencia competente no nula y no convierten estos resultados personales en dominio o muestras reservadas. Los datos pueden conservarse/reabrirse aunque una app anterior no admita el contenido; no se fabrican revisores o autorizaciones al restaurar. [Contrato y evidencia](../prototipo_b07n/evidencias/b20/practica_personal/RESULTADOS.md).
+
 ## Contrato de respaldo B16 — 05/12/2026
 
 ZIP producto 2 y SQLite fuente 3 son versiones distintas. Sin DDL nuevo. [Contrato de archivos, inventarios, referencias, conflictos y compatibilidad v1](B16_EXPORTACION_IMPORTACION.md). Guarda los sobres/payloads/digests B10/B12/B15 y todos los campos B14 sin transformar originales. La proyección exportada de progreso/memoria/fecha/pausa/aplazamiento debe coincidir con replay histórico; no se consulta la hora actual durante restauración. Medios locales registrados bajo hash y tamaño, catálogo curricular/autoridad y voz efímera excluidos. IDs contradictorios, identidad B14 distinta o historia de repaso local divergente rechazan la operación. ZIP v1 importa únicamente sus datos técnicos. [Resultados B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md); no elimina restricciones editoriales o Android físico.

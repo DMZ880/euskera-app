@@ -67,6 +67,14 @@ data class EvaluationEvidence(
     val reviewEvidenceRef: String
 )
 
+/** Personal practice only. These references are source checks, never human review credentials. */
+data class SourcePracticeEvidence(
+    val definitionSha256: String,
+    val dossierSha256: String,
+    val references: List<String>,
+    val rejectedResponses: List<List<String>> = emptyList()
+)
+
 enum class ResponseOrigin { USER, HUMAN_CONFIRMED, ASR, AI, UNKNOWN }
 enum class EvaluationOutcome(val wire: String) {
     ACCEPTED("accepted"), REJECTED("rejected"), NEEDS_REVIEW("needs_review")
@@ -174,6 +182,18 @@ object DeterministicEvaluator {
         original: String?,
         origin: ResponseOrigin,
         evidence: EvaluationEvidence?
+    ): EvaluationResult = evaluateInternal(content, original, origin, evidence, null)
+
+    /** A separate entry point; reserved assessments continue to require EvaluationEvidence. */
+    internal fun evaluateSourcePractice(content: EvaluationContent, original: String?, origin: ResponseOrigin,
+        evidence: SourcePracticeEvidence): EvaluationResult = evaluateInternal(content, original, origin, null, evidence)
+
+    private fun evaluateInternal(
+        content: EvaluationContent,
+        original: String?,
+        origin: ResponseOrigin,
+        evidence: EvaluationEvidence?,
+        sourcePractice: SourcePracticeEvidence?
     ): EvaluationResult {
         val digest = fingerprint(content)
         val supportedRule = content.rule.id == RULE_ID && content.rule.version == RULE_VERSION
@@ -190,6 +210,10 @@ object DeterministicEvaluator {
                     put("definition_sha256", e.definitionSha256); put("admission_ref", e.admissionEvidenceRef)
                     put("reviewer_id", e.reviewerId); put("competence_ref", e.competenceEvidenceRef); put("review_ref", e.reviewEvidenceRef)
                 } } ?: JsonNull)
+                if (sourcePractice != null) put("source_practice", buildJsonObject {
+                    put("status", "source_checked_personal"); put("definition_sha256", sourcePractice.definitionSha256)
+                    put("dossier_sha256", sourcePractice.dossierSha256); put("references", strings(sourcePractice.references))
+                })
             })
             return EvaluationResult(original, content.exercise, outcome, reason, match, trace, origin)
         }
@@ -223,7 +247,12 @@ object DeterministicEvaluator {
             }
         }
         if (answers.any { !validAnswer(it) }) return pending("invalid_answer_data")
-        if (evidence == null || listOf(evidence.admissionEvidenceRef, evidence.reviewerId,
+        if (sourcePractice != null) {
+            if (sourcePractice.definitionSha256 != digest || !Regex("[a-f0-9]{64}").matches(sourcePractice.dossierSha256) ||
+                sourcePractice.references.isEmpty() || sourcePractice.references.any { !it.startsWith("https://") || !validUnicode(it) } ||
+                content.closedAnswerSet || sourcePractice.rejectedResponses.any { !validAnswer(DeclaredAnswer(ContentRef("source:negative", "1.0.0"), it)) })
+                return pending("missing_or_stale_source_check")
+        } else if (evidence == null || listOf(evidence.admissionEvidenceRef, evidence.reviewerId,
                 evidence.competenceEvidenceRef, evidence.reviewEvidenceRef).any { it.isBlank() || !validUnicode(it) } || evidence.definitionSha256 != digest)
             return pending("missing_or_stale_evidence")
         val applicable = answers.filter { a -> a.requiredContext.all { content.context[it.key] == it.value } }
@@ -249,6 +278,8 @@ object DeterministicEvaluator {
         val match = applicable.firstOrNull { comparable(it.parts) == comparable(parts) }
         return when {
             match != null -> result(EvaluationOutcome.ACCEPTED, "declared_answer_match", match.ref)
+            sourcePractice != null && sourcePractice.rejectedResponses.any { comparable(it) == comparable(parts) } ->
+                result(EvaluationOutcome.REJECTED, "source_checked_explicit_non_match")
             content.closedAnswerSet -> result(EvaluationOutcome.REJECTED, "closed_set_non_match")
             else -> pending("open_set_non_match")
         }

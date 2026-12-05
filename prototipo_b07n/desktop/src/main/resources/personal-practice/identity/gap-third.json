@@ -1,0 +1,38 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Otra persona te señala a June y dice «Es June». En esta identificación de una tercera persona: June ___. Opciones: naiz / zara / da.",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "verb"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "b20.personal.identity.gap-third-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b20.personal.identity.gap-third-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b20.personal.identity.gap-third-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

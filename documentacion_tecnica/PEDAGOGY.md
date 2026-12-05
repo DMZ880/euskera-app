@@ -1,5 +1,11 @@
 # Diseño pedagógico
 
+## Primera lectura personal B20 — 05/12/2026
+
+Por encargo explícito, se habilita [una unidad original de identificación en un primer encuentro](../contenido_personal_b20/README.md) sin profesional externo. Es práctica personal **contrastada con fuentes**, no revisión profesional ni cumplimiento integral de la lección audiovisual descrita abajo. Objetivo de lectura y nivel A1 propuesto; explicaciones y datos originales se contrastan con HABE, Euskaltzaindia y Etxepare, con apartado exacto por respuesta/variante. Ejercicios distintos de lectura, huecos, intención, ordenación de modelo y respuestas breves; interpretación libre sin nota automática.
+
+Una respuesta no prevista queda pendiente. Solo se rechazan confusiones enumeradas y justificadas por las fuentes/diálogo; la ordenación no impone un orden único. No se eliminan puntos internos ni tildes para fabricar coincidencias. Feedback muestra fundamento y fuentes después del intento. El progreso guarda envíos y continuidad; esta evidencia personal no se convierte en dictamen competente de dominio, evaluación reservada, nivel ni eficacia. Los requisitos del banco reservado se mantienen y no se inician las cuatro semanas. El resto del documento conserva el diseño integral y sus resultados históricos.
+
 ## Repaso B15 vigente (04/12/2026)
 
 Se implementa FSRS 5.0 con parámetros generales fijos y retención inicial **0,90**, sin optimización personal ni inferir dominio de destrezas. El alumno intenta recordar antes de revelar y elige Otra vez (olvido), Difícil, Bien o Fácil; es autorreporte de memoria, no juicio lingüístico. La modalidad oficial de largo plazo no introduce pasos intradía. Puede reducir carga de sesión, pausar y aplazar sin generar un olvido ni alterar el historial de recuerdo. Zona civil Europe/Madrid y fechas UTC conservadas. [Contrato, licencia, vectores y resultados](B15_REPASO_FSRS.md). Se amplía B14; quedan pendientes adaptación B17, errores confirmados y validación de eficacia/transferencia. Pilotos A1 permanecen en cuarentena.
