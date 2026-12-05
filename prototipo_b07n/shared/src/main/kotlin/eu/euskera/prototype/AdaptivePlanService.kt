@@ -5,7 +5,7 @@ import eu.euskera.prototype.evaluation.DeterministicEvaluator
 import kotlinx.serialization.json.*
 import java.time.Instant
 
-data class AvailablePlan(val plan: AdaptivePlan, val lessons: Map<String, Lesson>)
+data class AvailablePlan(val plan: AdaptivePlan, val lessons: Map<String, Lesson>, val observations: List<PlanEvidence> = emptyList())
 
 /** Adapter only: renew content admission, join B12 context to B10 history, verify B11 trace.
  * Unknown help in historical attempts stays unknown. No retroactive reinterpretation or writes.
@@ -15,11 +15,11 @@ class AdaptivePlanService(private val content: ContentRepository, private val pr
     companion object {
         fun key(lesson: Lesson) = "${lesson.packageRef.id}@${lesson.packageRef.version}/${lesson.manifestSha256}/unit/${lesson.unit.id}@${lesson.unit.version}"
     }
-    fun calculate(at: Instant, dueCards: Int = 0, focus: String? = null): AvailablePlan {
+    fun calculate(at: Instant, dueCards: Int = 0, focus: String? = null, history: List<LearningEvent>? = null): AvailablePlan {
         val lessons = content.lessons().associateBy(::key).toSortedMap()
         val activities = lessons.map { (id, l) -> PlanActivity(id, l.titleEs, l.skillsByStep.values.flatten().toSet(),
             l.planning?.prerequisites?.map { ref -> key(l.copy(unit = ref)) }?.toSet() ?: emptySet(), l.planning != null) }
-        val events = progress.events()
+        val events = history ?: progress.events()
         val state = LearningReplay.rebuild(events)
         val byEvent = events.associateBy { it.id }
         val evidence = state.attempts.mapNotNull { attempt -> runCatching {
@@ -55,10 +55,12 @@ class AdaptivePlanService(private val content: ContentRepository, private val pr
                 event.payload["assistance"] == JsonPrimitive("b17:independent"), task?.transfer == true, trusted,
                 event.logicalTime, event.deviceId, event.id, mapped = task != null)
         }.getOrNull() }
-        val plan = AdaptivePlanner.calculate(activities, evidence, at, dueCards, focus)
+        val withdrawn = ProgressPanelEvents.retracted(events.distinctBy { it.id }, at)
+        val effective = evidence.map { if (it.eventId in withdrawn) it.copy(outcome = "needs_review", confirmed = false, retracted = true) else it }
+        val plan = AdaptivePlanner.calculate(activities, effective, at, dueCards, focus)
         // Reserved measurement stays separate from practice occasions, prerequisites and FSRS.
         // No validated level policy exists: report admissible coverage without inferring a level.
-        val report = runCatching { assessment?.report(at) }.getOrNull()
-        return AvailablePlan(if (report == null) plan else plan.copy(levelMessage = report.planMessage()), lessons)
+        val report = runCatching { assessment?.report(at, events) }.getOrNull()
+        return AvailablePlan(if (report == null) plan else plan.copy(levelMessage = report.planMessage()), lessons, effective)
     }
 }

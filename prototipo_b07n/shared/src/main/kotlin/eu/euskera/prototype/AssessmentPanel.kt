@@ -23,12 +23,14 @@ import java.time.Instant
     var report by remember { mutableStateOf<AssessmentReport?>(null) }
     var message by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
+    val tracker = LocalStudyActivity.current
     fun setQuestion(q: AssessmentQuestion?) {
         question = q
         parts = List((q?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         order = emptyList()
     }
     fun work(action: () -> Unit) {
+        tracker?.signal()
         busy = true
         scope.launch {
             try { withContext(Dispatchers.IO) { action() } }

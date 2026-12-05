@@ -25,6 +25,7 @@ class SqliteProgressRepository(private val store: Store) : ProgressRepository {
     override fun append(event: LearningEvent): Boolean = store.transaction {
         event.validateEnvelope()
         if (event.kind in AssessmentEvents.kinds) AssessmentEvents.validate(event)
+        if (event.kind in ProgressPanelEvents.kinds) ProgressPanelEvents.validate(event)
         val body = canonicalJson(event.json()); val digest = sha(body.toByteArray(Charsets.UTF_8))
         val previous = store.rows("SELECT body,digest FROM learning_events WHERE profile_id=? AND id=?", PROFILE, event.id)
         if (previous.isNotEmpty()) {

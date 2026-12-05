@@ -139,3 +139,7 @@ SQLite 3/eventos B10 v1/ZIP B16 v2 conservados. `assistance` existente registra 
 ## B18 — eventos personales mínimos
 
 SQLite 3, sobre/proyección B10 1 y ZIP B16 2 permanecen. assessment_exposed/assessment_result llevan version=b18-1 y allowlist estricta. Guardan huellas/destreza/independencia, referencia de exposición y estado; no respuesta original reservada ni traza B11, para no transportar claves. B10 los preserva opacos; B18 reconstruye evidencia/primer contacto, y B16 restaura historia sin importar el banco ni autoridad. Sin DDL nuevo; rollback/migraciones previos se conservan como regresión. [Campos, compromiso de retención y compatibilidad](B18_EVALUACIONES_RESERVADAS.md).
+
+## B19 — intervalos y evidencia retirada (05/12/2026)
+
+SQLite 3, sobre/proyección B10 v1 y ZIP B16 v2 sin DDL nuevo. `study_active_interval` y `attempt_evaluation_retracted` usan payload `version=b19-1` con allowlist estricta en append/backup. B10 los preserva opacos; proyecciones B19/B17 aplican intervalos UTC unidos y retirada personal de evidencia sin alterar originales. Historia sin protocolo de foco/intervalos no produce minutos, tampoco mediante `duration_active_ms`. [Campos, versiones, tiempo, retractación y compatibilidad](B19_PANEL_PROGRESO.md).

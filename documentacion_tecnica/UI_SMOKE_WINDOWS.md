@@ -97,3 +97,7 @@ Incidencias resueltas del arnés: escritura inicial de Skiko fuera del espacio p
 ## Ampliación B17 — 05/12/2026
 
 El mismo task/check incorpora sesión `adaptive` con dos unidades hipotéticas: una respuesta independiente válida cambia la actividad propuesta, una producción pendiente permite continuar y se abre la alternativa por el botón real. Se comprueba también motivo reconstruido tras B16. Se conservan las aserciones positivas y el fallo controlado original de tarjeta ausente, sin SQL como verificación positiva. [Evidencia B17](../prototipo_b07n/evidencias/b17/RESULTADOS.md).
+
+## Ampliación B19 — 05/12/2026
+
+Se conserva el smoke anterior y su fallo controlado exacto UI_ASSERT[REOPEN_CARD]. Añade proceso `progress-empty` con perfil vacío y acceso a práctica desde el panel, y comprobaciones en create/reopen/restore/restored-reopen sobre intentos/tiempo medido conservado, primer repaso sin falsa retención y resumen reservado por destreza en sesiones B18. Aserciones positivas exclusivamente desde ventana/accesibilidad; no SQL ni métricas inyectadas. [Evidencia B19](../prototipo_b07n/evidencias/b19/RESULTADOS.md).

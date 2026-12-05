@@ -18,6 +18,7 @@ import java.util.UUID
 /** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
 @Composable fun LessonPanel(store: Store, content: ContentRepository, assessment: AssessmentService? = null,
     assessmentRevision: Int = 0, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
+    val tracker = LocalStudyActivity.current
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
     val vocabulary = remember(store, content) { VocabularyService(content, SqliteVocabularyRepository(store)) }
@@ -52,6 +53,7 @@ import java.util.UUID
         return EventStamp(uuid(), uuid(), device, (progress.events().maxOfOrNull { it.logicalTime } ?: -1) + 1, now, now)
     }
     fun work(action: () -> Unit) {
+        tracker?.signal()
         busy = true
         scope.launch {
             try { withContext(Dispatchers.IO) { action() } }
@@ -76,6 +78,11 @@ import java.util.UUID
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
+    ProgressPanel(store, content, assessment, planRevision + assessmentRevision, { planRevision++ }) { available -> work {
+        refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
+        lesson = available
+    } }
+    Column(Modifier.studyActivity(tracker), verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Text("Lecciones", style = MaterialTheme.typography.titleLarge)
     PlanPanel(store, content, planRevision + assessmentRevision, busy, assessment) { available -> work {
         refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
@@ -181,4 +188,5 @@ import java.util.UUID
             } }, enabled = !busy) { Text("Guardar edición") }
         }
     } } }
+}
 }

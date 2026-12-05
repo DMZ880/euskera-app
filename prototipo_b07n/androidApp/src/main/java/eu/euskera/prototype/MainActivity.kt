@@ -16,6 +16,7 @@ import java.util.concurrent.Executors
 
 class MainActivity : ComponentActivity() {
     private lateinit var store: Store
+    private lateinit var studyActivity: StudyActivityTracker
     private lateinit var audio: AndroidAudio
     private lateinit var audioSession: AudioSession
     private val noisy = object : BroadcastReceiver() {
@@ -55,6 +56,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         store=Store(File(filesDir,"EuskeraB07N"))
+        studyActivity = StudyActivityTracker(SqliteProgressRepository(store))
         audio=AndroidAudio(this, { permission.launch(Manifest.permission.RECORD_AUDIO) })
         removeAudioTemporaries(File(store.directory, "ephemeral"))
         audioSession = AudioSession(audio, File(cacheDir, "b13-audio"))
@@ -70,8 +72,11 @@ class MainActivity : ComponentActivity() {
             }
             override fun importPreview(done: (BackupPreview?,String)->Unit) { importPending=done; openBackup.launch(arrayOf("application/zip","application/octet-stream")) }
         }
-        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}", audioSession = audioSession) }
+        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}", audioSession = audioSession, studyActivity = studyActivity) }
     }
+    override fun onResume() { super.onResume(); if (::studyActivity.isInitialized) studyActivity.foreground(true) }
+    override fun onPause() { studyActivity.foreground(false); super.onPause() }
+    override fun onWindowFocusChanged(hasFocus: Boolean) { super.onWindowFocusChanged(hasFocus); if (::studyActivity.isInitialized) studyActivity.foreground(hasFocus) }
     override fun onStop() { audioSession.cancel(suspended = true); super.onStop() }
-    override fun onDestroy() { unregisterReceiver(noisy); audioSession.close(); worker.shutdown(); store.close(); super.onDestroy() }
+    override fun onDestroy() { studyActivity.pause(); unregisterReceiver(noisy); audioSession.close(); worker.shutdown(); store.close(); super.onDestroy() }
 }

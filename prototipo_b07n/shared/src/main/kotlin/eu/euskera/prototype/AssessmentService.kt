@@ -107,9 +107,9 @@ class AssessmentService(private val bank: ReservedAssessmentRepository, private 
     }
     @Synchronized fun abandon(session: String) { sessions.remove(session) }
 
-    fun report(at: Instant): AssessmentReport {
-        val history = progress.events().filter { it.kind in AssessmentEvents.kinds }
-        val valid = history.filter { runCatching { AssessmentEvents.validate(it) }.isSuccess }
+    fun report(at: Instant, history: List<LearningEvent> = progress.events()): AssessmentReport {
+        val reservedHistory = history.filter { it.kind in AssessmentEvents.kinds }
+        val valid = reservedHistory.filter { runCatching { AssessmentEvents.validate(it) }.isSuccess }
         val events = valid.groupBy { it.id }.values.filter { g -> g.distinct().size == 1 }.map { it.first() }
             .sortedWith(compareBy({ it.logicalTime }, { it.deviceId }, { it.id }))
         val seen = mutableSetOf<String>()

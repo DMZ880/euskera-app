@@ -35,6 +35,7 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     var message by remember { mutableStateOf("Intenta recordar antes de revelar. FSRS programa memoria de tarjetas; no mide dominio lingüístico.") }
     var retry by remember { mutableStateOf<Pair<String,EventStamp>?>(null) }
     val scope = rememberCoroutineScope()
+    val tracker = LocalStudyActivity.current
     fun stamp(key: String): EventStamp = retry?.takeIf { it.first == key }?.second ?: run {
         val now = Instant.now().toString()
         EventStamp(uuid(),uuid(),device,(progress.events().maxOfOrNull { it.logicalTime } ?: -1)+1,now,now)
@@ -42,6 +43,7 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     }
     fun refresh() { projection = review.projection(); pendingCount = review.session(Instant.now(),1).pending }
     fun work(action: () -> Unit) {
+        tracker?.signal()
         busy = true
         scope.launch {
             try { withContext(Dispatchers.IO) { action(); refresh() } }
