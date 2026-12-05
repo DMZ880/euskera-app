@@ -1,5 +1,12 @@
 # Requisitos y trazabilidad
 
+## B21 — infraestructura independiente de IA, 05/12/2026
+
+- R09: proceso opcional sin dependencia del arranque/estudio local; aviso visible y comprobación Windows de unidad personal B20/smoke/vocabulario/repaso/reapertura con gateway apagado PASS.
+- R14: base de emparejamiento/autenticación Windows local implementada y probada; **sin sincronización** ni aceptación móvil/LAN. R14 completo permanece abierto.
+- NF03: sin logs ni persistencia de códigos/audio/respuestas del servicio; credenciales/estado con DPAPI de usuario, rotación/revocación y límites de cuerpo/formato/plazos. Pruebas HTTP/DPAPI reales sobre datos sintéticos; no acreditan red segura ni borrado forense.
+- 20/20 gateway, 190/190 JVM y recorridos Windows PASS; APK/Kotlin de instrumentación/lint Android compilan, **ejecución Android/Moto NOT_RUN**. B08.N no habilita modelos: B08.IA abierto y servicio explícitamente simulado. [Evidencia y límites](../prototipo_b07n/evidencias/b21/RESULTADOS.md).
+
 ## Continuación B20 — práctica personal contrastada, 05/12/2026
 
 El usuario sustituye la exigencia de revisión profesional para su primera práctica de lectura Windows por contraste explícito con fuentes. R02/R03 disponen de una unidad original acotada con correcciones documentadas y recorrido normal; no se declara completado un curso A1 o su aceptación pedagógica integral. Estado `source_checked_personal`, permiso privado por artefacto, integridad y procedencia/limitaciones conservados. No se inventan revisores ni se promueven los pilotos antiguos. Banco reservado y R15 integral mantienen sus condiciones; las cuatro semanas no se inician. [Unidad y referencias](../contenido_personal_b20/README.md), [evidencia del recorrido](../prototipo_b07n/evidencias/b20/practica_personal/RESULTADOS.md). El diagnóstico B20 que sigue se conserva como histórico anterior a esta reducción de alcance.

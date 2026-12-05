@@ -1,6 +1,8 @@
 # Especificación de IA y voz
 Estado: candidatos documentados, ninguno aprobado experimentalmente. Consultar [informe](../INFORME_VIABILIDAD.md), [fuentes](../SOURCES.md) y [TESTING](TESTING.md).
 
+**B21, 05/12/2026:** solo infraestructura localhost/autenticación Windows con `SimulatedService`, temporizador que devuelve `simulated=true`, `model=null`. No carga pesos, transcribe, sintetiza, conversa ni evalúa. El merge B20 y B08.N no conceden aprobación B08.IA. [Contrato](../prototipo_b07n/gateway_b21/README.md), [evidencia](../prototipo_b07n/evidencias/b21/RESULTADOS.md). Mantener este simulador hasta decisión específica y evidencia/licencia por componente; ningún runtime/modelo real seleccionable por petición.
+
 ## Tutor
 Roles separados: tutor explica y fundamenta; conversador mantiene interacción. Un mismo runtime puede atenderlos, con políticas distintas. Latxa 8B y Salamandra 7B se comparan sobre euskera, explicación española, concordancia, casos, verbos, alternativas válidas y abstención.
 

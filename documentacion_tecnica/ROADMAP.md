@@ -1,4 +1,7 @@
 # Hoja de ruta con gates
+
+**B21 · 05/12/2026:** por encargo explícito se verifica infraestructura independiente Windows/localhost con servicio simulado, sin pasar el gate B08.IA ni conectar modelos. Autenticación/DPAPI/revocación tras reinicio y estudio B20 sin servicio probados; LAN/Android/Keystore y canal seguro siguen pendientes. [Alcance y evidencia](../prototipo_b07n/evidencias/b21/RESULTADOS.md). No inicia el piloto B20 ni autoriza tutor/voz/sync.
+
 Reorganiza las fases sugeridas en el prompt para validar incertidumbres temprano. Horas de trabajo propias estimadas, sin garantía de productividad Codex. [Backlog](BACKLOG.md), [pruebas](TESTING.md).
 
 | Fase | Objetivo, funciones y resultado | Tecnología/conocimientos | Dependencias | Dificultad / riesgo | Esfuerzo | Criterio de salida |

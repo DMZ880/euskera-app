@@ -1,0 +1,25 @@
+test_atomic_write_failure_and_corrupt_state_fail_closed (test_auth.AuthTests.test_atomic_write_failure_and_corrupt_state_fail_closed) ... ok
+test_audio_http_limit_format_and_simulated_completion (test_auth.AuthTests.test_audio_http_limit_format_and_simulated_completion) ... ok
+test_concurrent_reuse_only_one_pending (test_auth.AuthTests.test_concurrent_reuse_only_one_pending) ... ok
+test_expired_code_pending_and_wrong_ticket_rejected (test_auth.AuthTests.test_expired_code_pending_and_wrong_ticket_rejected) ... ok
+test_failed_persistence_never_reports_rotation_or_revoke_success (test_auth.AuthTests.test_failed_persistence_never_reports_rotation_or_revoke_success) ... ok
+test_five_attempts_and_global_local_cooldown (test_auth.AuthTests.test_five_attempts_and_global_local_cooldown) ... ok
+test_http_cancel_timeout_owner_isolation_and_revoke_cancels (test_auth.AuthTests.test_http_cancel_timeout_owner_isolation_and_revoke_cancels) ... ok
+test_native_dpapi_client_vault_tamper_and_exclusive_instance (test_auth.AuthTests.test_native_dpapi_client_vault_tamper_and_exclusive_instance) ... ok
+test_pair_requires_explicit_local_confirmation_and_one_claim (test_auth.AuthTests.test_pair_requires_explicit_local_confirmation_and_one_claim) ... ok
+test_private_values_absent_from_output_and_persistent_files (test_auth.AuthTests.test_private_values_absent_from_output_and_persistent_files) ... ok
+test_reference_client_access_rotation_and_console_redirection_refused (test_auth.AuthTests.test_reference_client_access_rotation_and_console_redirection_refused) ... ok
+test_rotation_revocation_and_actual_process_restart (test_auth.AuthTests.test_rotation_revocation_and_actual_process_restart) ... ok
+test_slow_truncated_duplicate_length_and_chunked_input (test_auth.AuthTests.test_slow_truncated_duplicate_length_and_chunked_input) ... ok
+test_token_expiry_and_no_revival_by_rotation (test_auth.AuthTests.test_token_expiry_and_no_revival_by_rotation) ... ok
+test_audio_exact_limits_and_strict_profile (test_transport.TransportTests.test_audio_exact_limits_and_strict_profile) ... ok
+test_browser_and_dns_rebinding_rejected (test_transport.TransportTests.test_browser_and_dns_rebinding_rejected) ... ok
+test_default_deny_and_no_secret_logging (test_transport.TransportTests.test_default_deny_and_no_secret_logging) ... ok
+test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused) ... ok
+test_loopback_and_lan_refused (test_transport.TransportTests.test_loopback_and_lan_refused) ... ok
+test_simulation_cancel_timeout_quota_and_owner (test_transport.TransportTests.test_simulation_cancel_timeout_quota_and_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.779s
+
+OK

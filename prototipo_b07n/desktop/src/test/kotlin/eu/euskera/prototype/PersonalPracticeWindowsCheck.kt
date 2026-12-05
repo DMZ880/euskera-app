@@ -48,6 +48,7 @@ object PersonalPracticeWindowsCheck {
         thread(name = "personal-practice-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE") { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 ui.read("Estado de validación de la unidad", "PERSONAL_NOTICE") { it.contains("sin revisión profesional") }

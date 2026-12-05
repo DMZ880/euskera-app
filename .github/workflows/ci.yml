@@ -41,6 +41,9 @@ jobs:
       - name: Probar el contrato de contenido B09
         run: python -m unittest discover -s contenido_b09 -v
 
+      - name: Gateway B21 simulado en localhost y DPAPI Windows
+        run: python -W error::ResourceWarning -m unittest discover -s prototipo_b07n/gateway_b21 -v
+
       - name: Verificar cuarentena del piloto (estado y salida 2)
         shell: python
         run: |

@@ -1,0 +1,58 @@
+test_audio_http_limit_format_and_simulated_completion (test_auth.AuthTests.test_audio_http_limit_format_and_simulated_completion) ... ok
+test_concurrent_reuse_only_one_pending (test_auth.AuthTests.test_concurrent_reuse_only_one_pending) ... ok
+test_expired_code_pending_and_wrong_ticket_rejected (test_auth.AuthTests.test_expired_code_pending_and_wrong_ticket_rejected) ... ok
+test_failed_persistence_never_reports_rotation_or_revoke_success (test_auth.AuthTests.test_failed_persistence_never_reports_rotation_or_revoke_success) ... ERROR
+test_five_attempts_and_global_local_cooldown (test_auth.AuthTests.test_five_attempts_and_global_local_cooldown) ... ok
+test_http_cancel_timeout_owner_isolation_and_revoke_cancels (test_auth.AuthTests.test_http_cancel_timeout_owner_isolation_and_revoke_cancels) ... ok
+test_native_dpapi_client_vault_tamper_and_exclusive_instance (test_auth.AuthTests.test_native_dpapi_client_vault_tamper_and_exclusive_instance) ... C:\msys64\ucrt64\lib\python3.14\traceback.py:271: ResourceWarning: unclosed file <_io.BufferedRandom name='C:\\Users\\USUARIO\\AppData\\Local\\Temp\\euskera-b21-6md_4qtq\\client.dpapi.lock'>
+  tb.tb_frame.clear()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ERROR
+test_pair_requires_explicit_local_confirmation_and_one_claim (test_auth.AuthTests.test_pair_requires_explicit_local_confirmation_and_one_claim) ... ok
+test_private_values_absent_from_output_and_persistent_files (test_auth.AuthTests.test_private_values_absent_from_output_and_persistent_files) ... ok
+test_rotation_revocation_and_actual_process_restart (test_auth.AuthTests.test_rotation_revocation_and_actual_process_restart) ... ok
+test_slow_truncated_duplicate_length_and_chunked_input (test_auth.AuthTests.test_slow_truncated_duplicate_length_and_chunked_input) ... ok
+test_token_expiry_and_no_revival_by_rotation (test_auth.AuthTests.test_token_expiry_and_no_revival_by_rotation) ... ok
+test_audio_exact_limits_and_strict_profile (test_transport.TransportTests.test_audio_exact_limits_and_strict_profile) ... ok
+test_browser_and_dns_rebinding_rejected (test_transport.TransportTests.test_browser_and_dns_rebinding_rejected) ... ok
+test_default_deny_and_no_secret_logging (test_transport.TransportTests.test_default_deny_and_no_secret_logging) ... ok
+test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused) ... ok
+test_loopback_and_lan_refused (test_transport.TransportTests.test_loopback_and_lan_refused) ... ok
+test_simulation_cancel_timeout_quota_and_owner (test_transport.TransportTests.test_simulation_cancel_timeout_quota_and_owner) ... ok
+
+======================================================================
+ERROR: test_failed_persistence_never_reports_rotation_or_revoke_success (test_auth.AuthTests.test_failed_persistence_never_reports_rotation_or_revoke_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\gateway_b21\test_auth.py", line 166, in test_failed_persistence_never_reports_rotation_or_revoke_success
+    self.assertEqual(503, call(server, "POST", "/v1/credentials/rotate", token=credential["token"])[0])
+                          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\gateway_b21\test_transport.py", line 44, in call
+    response = connection.getresponse()
+  File "C:\msys64\ucrt64\lib\python3.14\http\client.py", line 1450, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\msys64\ucrt64\lib\python3.14\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\msys64\ucrt64\lib\python3.14\http\client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+======================================================================
+ERROR: test_native_dpapi_client_vault_tamper_and_exclusive_instance (test_auth.AuthTests.test_native_dpapi_client_vault_tamper_and_exclusive_instance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\gateway_b21\test_auth.py", line 150, in test_native_dpapi_client_vault_tamper_and_exclusive_instance
+    SecureFile(client_path)
+    ~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\gateway_b21\secure_store.py", line 59, in __init__
+    if self.lock_file.read(1) == b"":
+       ~~~~~~~~~~~~~~~~~~~^^^
+PermissionError: [Errno 13] Permission denied
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.126s
+
+FAILED (errors=2)

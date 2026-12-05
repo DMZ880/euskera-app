@@ -1,0 +1,11 @@
+test_audio_exact_limits_and_strict_profile (test_transport.TransportTests.test_audio_exact_limits_and_strict_profile) ... ok
+test_browser_and_dns_rebinding_rejected (test_transport.TransportTests.test_browser_and_dns_rebinding_rejected) ... ok
+test_default_deny_and_no_secret_logging (test_transport.TransportTests.test_default_deny_and_no_secret_logging) ... ok
+test_gateway_stopped_connection_refused (test_transport.TransportTests.test_gateway_stopped_connection_refused) ... ok
+test_loopback_and_lan_refused (test_transport.TransportTests.test_loopback_and_lan_refused) ... ok
+test_simulation_cancel_timeout_quota_and_owner (test_transport.TransportTests.test_simulation_cancel_timeout_quota_and_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.324s
+
+OK
