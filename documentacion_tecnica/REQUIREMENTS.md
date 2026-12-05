@@ -91,3 +91,7 @@ Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devo
 ## Seguimiento R06/F29/F39/F41 — B17 (05/12/2026)
 
 Implementación técnica local del plan explicable y modificable por destreza, con prerrequisitos admitidos, incertidumbre/ayudas/antigüedad y alternativa sin bloqueo. Umbral provisional de producto, sin acreditación. No existe aún evaluación nueva admisible en el catálogo de práctica: no se asigna nivel ni se implementa banco B18. FSRS sigue separado del dominio. Perfil de evidencia por destreza, sin tiempo activo inventado; no cierra F41 completo ni eficacia/aceptación multiplataforma. [Contrato B17](B17_PLAN_ADAPTATIVO.md), [resultados observados](../prototipo_b07n/evidencias/b17/RESULTADOS.md).
+
+## B18 vigente — 05/12/2026
+
+R06/R15/F39 tienen una vía técnica reservada y resultados mínimos por destreza, separados de práctica y de B17/FSRS. No se asigna nivel ni nota global (R10). No hay banco A1 real autorizado/revisado: aceptación editorial/pedagógica B18 y R15 completo BLOQUEADOS; producto sin evaluaciones disponibles. Solo lectura cerrada revisada y escritura pendiente en el perfil técnico; escucha/oral sin formato admitido. SQLite 3/ZIP B16 v2 sin cambio, restauración de resúmenes sin banco/autoridad. [Contrato y evidencia B18](B18_EVALUACIONES_RESERVADAS.md). Android compilado no acredita ejecución; 57 físicos B13 NOT_RUN.

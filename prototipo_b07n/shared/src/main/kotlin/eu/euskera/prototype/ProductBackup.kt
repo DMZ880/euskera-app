@@ -70,6 +70,7 @@ object ProductBackup {
         }
         s.learning.forEach { e ->
             e.validateEnvelope()
+            if (e.kind in AssessmentEvents.kinds) AssessmentEvents.validate(e)
             val fsrs=e.kind=="fsrs_policy_changed" || (e.kind=="review_recorded" &&
                 (e.payload["algorithm_version"] as? JsonPrimitive)?.content?.startsWith("FSRS-")==true)
             if(fsrs) require((e.payload["card_id"] as? JsonPrimitive)?.content in ids) { "Falta tarjeta referenciada por B15" }

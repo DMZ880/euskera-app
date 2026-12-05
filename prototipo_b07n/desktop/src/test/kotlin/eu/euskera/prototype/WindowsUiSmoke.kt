@@ -30,6 +30,10 @@ object WindowsUiSmoke {
             check(runSession("restore", root, File(output, "restore.log")) == 0) { "RESTORE: import into empty profile failed; see restore.log" }
             check(runSession("restored-reopen", root, File(output, "restored-reopen.log")) == 0) { "RESTORED_REOPEN: restored data did not survive; see restored-reopen.log" }
             check(runSession("adaptive", root, File(output, "adaptive.log")) == 0) { "ADAPTIVE: evidence did not change recommendation or pending blocked continuation; see adaptive.log" }
+            check(runSession("assessment", root, File(output, "assessment.log")) == 0) { "ASSESSMENT: reserved journey failed" }
+            check(runSession("assessment-reopen", root, File(output, "assessment-reopen.log")) == 0) { "ASSESSMENT_REOPEN: evidence did not survive offline" }
+            check(runSession("assessment-empty", root, File(output, "assessment-empty.log")) == 0) { "ASSESSMENT_EMPTY: missing bank blocked practice" }
+            println("PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank")
             println("PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity")
             println("PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card")
             println("PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored")
@@ -83,15 +87,44 @@ object WindowsUiSmoke {
     }
 
     private fun session(mode: String, root: File) {
-        require(mode in setOf("create", "reopen", "restore", "restored-reopen", "adaptive"))
+        require(mode in setOf("create", "reopen", "restore", "restored-reopen", "adaptive", "assessment", "assessment-reopen", "assessment-empty"))
         require(root.canonicalFile.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
+        val assessmentMode = mode.startsWith("assessment")
+        val assessmentFixture = if (assessmentMode && mode != "assessment-empty") AssessmentFixture(File(root,"assessment-fixture").apply { mkdirs() }).also {
+            if (mode == "assessment") it.install()
+        } else null
         val fixtureRoot = if (mode == "adaptive") File(root, "adaptive-fixture").apply { check(mkdir()) } else root
         val repo = UiSmokeFixture.repository(fixtureRoot, install = mode in setOf("create", "adaptive"), alternative = mode == "adaptive")
-        val home = File(root, if(mode == "adaptive") "adaptive-profile" else if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
+        val home = File(root, if (assessmentMode) "assessment-profile" else if(mode == "adaptive") "adaptive-profile" else if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
         if (mode in setOf("create","restore")) check(!home.exists())
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                if (assessmentMode) {
+                    ui.click("Abrir evaluaciones")
+                    if (mode == "assessment-empty") {
+                        ui.text("Estado de evaluación", "No hay evaluaciones disponibles", "B18_NO_BANK")
+                        ui.read("Evidencia de evaluación reading", "B18_HISTORY_WITHOUT_BANK") { it.startsWith("Lectura: 2 muestras;") && it.contains("0 nuevas admisibles") }
+                        ui.click("Practicar recomendación")
+                        ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "B18_PRACTICE_WITHOUT_BANK")
+                        ui.close(); return@thread
+                    }
+                    if (mode == "assessment") {
+                        ui.click("Evaluación sin ayudas")
+                        ui.click("Iniciar evaluación 1")
+                        for (i in 1..3) {
+                            ui.read("Tarea de evaluación", "B18_QUESTION_$i") { it.isNotBlank() }
+                            ui.enter("Respuesta de evaluación 1", "reserved-secret-$i")
+                            ui.click("Enviar tarea de evaluación")
+                        }
+                        ui.text("Estado de evaluación", "Evaluación terminada. Evidencia por destreza.", "B18_COMPLETED")
+                    }
+                    ui.read("Evidencia de evaluación reading", "B18_READING") { it.startsWith("Lectura: 2 muestras; 2 aceptadas, 0 rechazadas, 0 pendientes; 2 nuevas admisibles") }
+                    ui.read("Evidencia de evaluación writing", "B18_WRITING_PENDING") { it.startsWith("Escritura: 1 muestras; 0 aceptadas, 0 rechazadas, 1 pendientes; 0 nuevas admisibles") }
+                    val labels = mapOf("listening" to "Comprensión oral", "speaking" to "Expresión oral", "interaction" to "Interacción oral")
+                    for ((skill,label) in labels) ui.text("Evidencia de evaluación $skill", "$label: Sin evidencia", "B18_ABSENT_$skill")
+                    ui.close(); return@thread
+                }
                 if (mode == "adaptive") {
                     ui.text("Actividad del plan", UiSmokeFixture.title, "B17_INITIAL_ACTIVITY")
                     ui.click("Practicar recomendación")
@@ -194,7 +227,7 @@ object WindowsUiSmoke {
             }
         }
         // Same launcher, window, lifecycle, PrototypeApp and LessonPanel as the shipping desktop entry point.
-        runDesktop(home, repo) { selection ->
+        runDesktop(home, repo, assessments = assessmentFixture?.bank) { selection ->
             check(selection==java.awt.FileDialog.SAVE || selection==java.awt.FileDialog.LOAD)
             // Only the native file chooser is deterministic in tests. Real FilePort, codecs, IO,
             // preview/preflight dialog and transaction are the shipping implementations.

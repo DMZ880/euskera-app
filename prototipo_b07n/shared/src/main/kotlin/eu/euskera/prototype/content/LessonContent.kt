@@ -41,6 +41,22 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
         val b = bodies.getValue(ref)
         when (a.text("kind")) {
             "unit" -> {
+                if (manifest.text("audience") == "reserved_assessment") {
+                    b.fields("body_version", "title_es", "items")
+                    val items = b.list("items").map { it.jsonObject }
+                    require(items.isNotEmpty() && items.size <= 32) { "ASSESSMENT_ITEMS" }
+                    items.forEach { it.fields("exercise", "task_id", "context_id") }
+                    val steps = items.mapIndexed { i, item -> LessonStep("item-$i", LessonPhase.REVIEW, "", null, reference(item.getValue("exercise"))) }
+                    require(steps.mapNotNull { it.exercise }.distinct().size == steps.size &&
+                        steps.mapNotNull { it.exercise }.toSet() == targets(a, "exercise").toSet()) { "ASSESSMENT_LINKS" }
+                    require(a.list("relations").all { it.jsonObject.text("role") == "exercise" }) { "ASSESSMENT_UNIT_ROLES" }
+                    units[ref] = b.text("title_es") to steps
+                    planning[ref] = PlanningMetadata(emptyList(), items.mapIndexed { i, item ->
+                        PlanningTask("item-$i", item.text("task_id"), item.text("context_id"), true)
+                    })
+                    vocabulary[ref] = emptyList()
+                    return@forEach
+                }
                 require(b.keys.containsAll(setOf("body_version", "title_es", "steps")) && b.keys.all { it in setOf("body_version", "title_es", "steps", "vocabulary", "planning") }) { "BODY_FIELDS" }
                 val steps = b.list("steps").map { raw -> raw.jsonObject.let { s ->
                     s.fields("id", "phase", "text_es", "text_eu", "exercise")

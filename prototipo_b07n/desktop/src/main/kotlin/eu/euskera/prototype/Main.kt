@@ -19,6 +19,7 @@ fun main(args: Array<String>) {
 
 /** Host seam for an isolated, admitted test catalog; the normal launcher supplies no authority. */
 internal fun runDesktop(home: File, content: eu.euskera.prototype.content.ContentRepository? = null,
+    assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null,
     selectBackup: ((Int) -> File?)? = null) {
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
     val audioSession = AudioSession(audio, File(home, "ephemeral"))
@@ -52,7 +53,7 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
                 window.addWindowListener(listener)
                 onDispose { window.removeWindowListener(listener) }
             }
-            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession)
+            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession, assessments = assessments)
         }
     }
 }

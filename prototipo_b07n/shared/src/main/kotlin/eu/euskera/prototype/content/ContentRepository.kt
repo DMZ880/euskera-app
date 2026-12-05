@@ -45,8 +45,12 @@ private class AdmissionFailure(val code: String) : IllegalArgumentException(code
  * Accepted snapshots are copied atomically to a private catalog; rejected/quarantined inputs
  * never enter it. Same-process writers serialize; multiple host processes are unsupported.
  */
-class DirectoryContentRepository(private val catalog: File, private val authority: ContentAuthority = ContentAuthority { EvidenceSnapshot() }) : ContentRepository {
+class DirectoryContentRepository private constructor(private val catalog: File, private val authority: ContentAuthority,
+    private val reserved: Boolean, private val otherCatalog: File) : ContentRepository {
+    constructor(catalog: File, authority: ContentAuthority = ContentAuthority { EvidenceSnapshot() },
+        reservedCatalog: File = File(catalog.parentFile, "reserved-assessments")) : this(catalog, authority, false, reservedCatalog)
     companion object {
+        internal fun reserved(catalog: File, practiceCatalog: File, authority: ContentAuthority) = DirectoryContentRepository(catalog, authority, true, practiceCatalog)
         private val writerLock = Any()
         const val MANIFEST_LIMIT = 256 * 1024
         const val ARTIFACT_LIMIT = 4 * 1024 * 1024
@@ -117,8 +121,9 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         if (ref in trust.revokedPackages || m.text("release_state") == "withdrawn") rejected.add("WITHDRAWN")
         if (m.text("release_state") != "candidate") blocked.add("DRAFT")
         if (m.text("level_status") != "reviewed") blocked.add("LEVEL")
-        // This profile implements consult/practice only, never assessment, indexing or distribution.
-        if (m.text("audience") != "practice") blocked.add("RESERVED")
+        // Purpose is enforced by separate capabilities; neither profile offers indexing/distribution.
+        if (m.text("audience") != if (reserved) "reserved_assessment" else "practice") blocked.add("AUDIENCE")
+        if (reserved) require(m.text("level") == "A1") { "ASSESSMENT_LEVEL" }
         artifacts.forEach { a ->
             val id = a.text("id")
             require(a.text("version").substringBefore('.') == "1") { "ARTIFACT_VERSION" }
@@ -164,6 +169,10 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
             active.add(id); graph.getValue(id).forEach(::visit); active.remove(id)
         }
         roots.forEach { visit(it.id) }; require(visited == byId.keys) { "REFERENCE_ORPHAN" }
+        if (m.text("audience") != if (reserved) "reserved_assessment" else "practice") {
+            return Admission(if (rejected.isNotEmpty()) AdmissionStatus.REJECTED else AdmissionStatus.QUARANTINED,
+                listOf("AUDIENCE"), ref) to null
+        }
         val bodies = parseBodies(m, files)
         val evidence = linkedMapOf<ContentRef, EvaluationEvidence>()
         bodies.exercises.forEach { (exerciseRef, exercise) ->
@@ -173,14 +182,15 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
                 val record = trust.definitions.singleOrNull { it.packageRef == ref && it.exercise == exerciseRef && it.definitionSha256 == fingerprint &&
                     it.reviewerId == (review["reviewer_id"] as? JsonPrimitive)?.content && it.reviewEvidenceRef == (review["evidence_ref"] as? JsonPrimitive)?.content && it.competenceEvidenceRef.isNotBlank() }
                 if (record == null) blocked.add("DEFINITION_REVIEW:${exerciseRef.id}") else evidence[exerciseRef] = EvaluationEvidence(fingerprint,
-                    "b12:consult:practice:${ref.id}:${ref.version}:$manifestHash", record.reviewerId, record.competenceEvidenceRef, record.reviewEvidenceRef)
+                    "${if (reserved) "b18:reserved_assessment" else "b12:consult:practice"}:${ref.id}:${ref.version}:$manifestHash", record.reviewerId, record.competenceEvidenceRef, record.reviewEvidenceRef)
             }
         }
+        if (reserved) validateAssessmentBodies(m, bodies)
         val status = if (rejected.isNotEmpty()) AdmissionStatus.REJECTED else if (blocked.isNotEmpty()) AdmissionStatus.QUARANTINED else AdmissionStatus.ACCEPTED
         return Admission(status, rejected.toList() + blocked, ref) to PackageSnapshot(m, files, manifestHash, bodies, evidence)
     }
     private fun checked(directory: File): Pair<Admission, PackageSnapshot?> = try { validate(read(directory)) }
-        catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf("INVALID:${e.message?.take(160) ?: e.javaClass.simpleName}")) to null }
+        catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "INVALID_RESERVED_PACKAGE" else "INVALID:${e.message?.take(160) ?: e.javaClass.simpleName}")) to null }
     override fun inspect(directory: File): Admission = checked(directory).first
     private fun slot(ref: PackageRef) = File(catalog, digest((ref.id + "\n" + ref.version).toByteArray(Charsets.UTF_8)))
     private fun checkCatalog() {
@@ -194,6 +204,21 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         try {
             checkCatalog()
             val installed = catalog.listFiles()?.filter { Regex("[a-f0-9]{64}").matches(it.name) } ?: error("CATALOG_READ")
+            // Both partition writers use the same lock. Compare even revoked historical snapshots:
+            // changing audience, IDs or package version must not launder a known item.
+            val incoming = isolationSignatures(snapshot.manifest, snapshot.files, snapshot.bodies)
+            partitionDirectories(otherCatalog).forEach { old ->
+                val oldFiles = read(old); val oldManifest = contentJson(oldFiles.getValue("manifest.json"))
+                val signatures = isolationSignatures(oldManifest, oldFiles, parseBodies(oldManifest, oldFiles))
+                require(incoming.values.flatten().toSet().intersect(signatures.values.flatten().toSet()).isEmpty()) { "PARTITION_OVERLAP" }
+            }
+            if (reserved) installed.forEach { old ->
+                val oldFiles = read(old); val oldManifest = contentJson(oldFiles.getValue("manifest.json"))
+                val previous = isolationSignatures(oldManifest, oldFiles, parseBodies(oldManifest, oldFiles))
+                incoming.forEach { (id, hashes) -> previous.forEach { (oldId, oldHashes) ->
+                    require(id == oldId || hashes.intersect(oldHashes).isEmpty()) { "RENAMED_ASSESSMENT_ITEM" }
+                } }
+            }
             require(installed.size < 100 || slot(snapshot.ref).exists()) { "CATALOG_LIMIT" }
             // Version identity survives process restart and applies across package revisions.
             installed.forEach { previous ->
@@ -227,14 +252,15 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
                 }
             }
             admission
-        } catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf("CATALOG:${e.message?.take(160)}"), snapshot.ref) }
+        } catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "RESERVED_CATALOG_REJECTED" else "CATALOG:${e.message?.take(160)}"), snapshot.ref) }
     }
-    private fun admitted(ref: PackageRef): PackageSnapshot {
+    internal fun admitted(ref: PackageRef): PackageSnapshot {
         val (admission, snapshot) = checked(slot(ref))
         if (admission.status != AdmissionStatus.ACCEPTED || snapshot?.ref != ref) throw AdmissionFailure("CONTENT_UNAVAILABLE:${admission.status}")
         return snapshot
     }
     override fun open(packageRef: PackageRef, unit: ContentRef): Lesson {
+        check(!reserved) { "ASSESSMENT_ONLY" }
         return lesson(admitted(packageRef), unit)
     }
     private fun lesson(p: PackageSnapshot, unit: ContentRef): Lesson {
@@ -247,6 +273,7 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         return Lesson(p.ref, p.manifestHash, unit, title, steps, p.bodies.planning[unit], skills)
     }
     override fun lessons(): List<Lesson> {
+        check(!reserved) { "ASSESSMENT_ONLY" }
         if (!catalog.exists()) return emptyList()
         ContentFiles.verify(catalog)
         require(catalog.absoluteFile == catalog.canonicalFile) { "CATALOG_LINK" }
@@ -259,6 +286,7 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         }
     }
     private fun forLesson(lesson: Lesson): PackageSnapshot = admitted(lesson.packageRef).also {
+        check(!reserved) { "ASSESSMENT_ONLY" }
         require(it.manifestHash == lesson.manifestSha256 && lesson.unit in it.bodies.units) { "LESSON_IDENTITY" }
     }
     override fun exercise(lesson: Lesson, exercise: ContentRef): LessonExercise {
@@ -290,6 +318,20 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         val e = p.bodies.exercises.getValue(exercise)
         return DeterministicEvaluator.evaluate(e.content, original, origin, if (e.humanReview) null else p.evidence.getValue(exercise))
     }
+    internal fun reservedSnapshots(): List<PackageSnapshot> {
+        check(reserved)
+        return partitionDirectories(catalog).mapNotNull { dir ->
+            val (a, p) = checked(dir)
+            p?.takeIf { a.status == AdmissionStatus.ACCEPTED && slot(it.ref) == dir }
+        }
+    }
+}
+
+private fun partitionDirectories(root: File): List<File> {
+    if (!root.exists()) return emptyList()
+    ContentFiles.verify(root)
+    val entries = requireNotNull(root.listFiles()); require(entries.size <= 256)
+    return entries.filter { Regex("[a-f0-9]{64}").matches(it.name) }.sortedBy { it.name }
 }
 
 /** B09 exact record shapes, including all reviewed context, not just the artifact hash. */

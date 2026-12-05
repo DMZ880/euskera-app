@@ -154,3 +154,7 @@ se informan por separado; compilar y lint no acreditan ejecutarlos.
 ## Compatibilidad B17 — 05/12/2026
 
 B17 no modifica el formato ni las tablas. El campo opcional B10 `assistance` viaja en el payload íntegro de `learning.jsonl`; no hay proyección persistente nueva que pueda omitirse. Foco/vista del plan son de sesión, indicado en UI. Prueba B17 compara eventos y plan a fecha fija después de dos importaciones y reapertura; sin contenido admitido preserva historia y no habilita pilotos. Smoke Windows conserva restauración previa y comprueba la recomendación reconstruida. [Evidencia B17](../prototipo_b07n/evidencias/b17/RESULTADOS.md).
+
+## Compatibilidad B18
+
+El ZIP v2 preserva eventos mínimos assessment_exposed/assessment_result con version=b18-1; no transporta preguntas, respuestas reservadas, claves, rúbricas, traceJson ni audios del banco. Allowlist estricta en lector/escritor; datos extra B18 se rechazan incluso con hashes actualizados. La autoridad/banco se reinstalan por separado; sin ellos historia visible pero no admisible. [Contrato B18](B18_EVALUACIONES_RESERVADAS.md).

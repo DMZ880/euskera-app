@@ -10,9 +10,9 @@ import kotlinx.coroutines.*
 import java.time.Instant
 
 /** View only. The session focus is deliberately transient and never resets learning history. */
-@Composable fun PlanPanel(store: Store, content: ContentRepository, revision: Int, busy: Boolean, onChoose: (Lesson) -> Unit) {
+@Composable fun PlanPanel(store: Store, content: ContentRepository, revision: Int, busy: Boolean, assessment: AssessmentService? = null, onChoose: (Lesson) -> Unit) {
     val progress = remember(store) { SqliteProgressRepository(store) }
-    val service = remember(content, progress) { AdaptivePlanService(content, progress) }
+    val service = remember(content, progress, assessment) { AdaptivePlanService(content, progress, assessment) }
     var available by remember { mutableStateOf<AvailablePlan?>(null) }
     var message by remember { mutableStateOf("Calculando el plan local…") }
     var focus by remember { mutableStateOf<String?>(null) }
