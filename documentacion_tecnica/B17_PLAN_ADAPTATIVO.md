@@ -171,3 +171,7 @@ Sin tutor IA, sync, cambios de audio, optimización FSRS ni implementación de B
 ## Conexión B18
 
 El mensaje de evaluación recibe evidencia nueva admisible separada por destreza/actualidad/independencia, sin mezclarla con práctica/FSRS/prerrequisitos. Sin dictamen vigente, banco, novedad o cobertura suficiente, conserva práctica y no infiere nivel. No existe aún una política calibrada para recomendar nivel aun con banco técnico. [Contrato B18](B18_EVALUACIONES_RESERVADAS.md).
+
+## Evidencia efectiva B19 — 05/12/2026
+
+AvailablePlan expone las observaciones verificadas para el panel. El servicio puede recibir una instantánea explícita del log; aplica retiradas personales b19-1 solo desde su fecha real. No cambia la traza/resultado original: evidencia retirada se trata como pendiente/no confirmada y deja de contar para errores, dominio, transferencia o refuerzo B17. No crea dictámenes nuevos. FSRS sigue separado. [Contrato B19](B19_PANEL_PROGRESO.md).

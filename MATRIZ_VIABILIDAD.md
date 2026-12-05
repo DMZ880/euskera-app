@@ -150,3 +150,7 @@ F29: implementación técnica de recomendaciones offline con razones/alternativa
 ## Actualización B18 — 05/12/2026
 
 F39/R06/R15: capacidad técnica de evaluación reservada con cobertura explícita por destreza. Sin banco A1 real admitido/revisado, F39 de producto y B18 pedagógico siguen bloqueados. F40 (nivel integral fiable) no se implementa ni se acredita por aciertos internos. F29/F41 conservan reglas B17; sin panel B19. [Contrato y evidencia](documentacion_tecnica/B18_EVALUACIONES_RESERVADAS.md).
+
+## Actualización B19 — 05/12/2026
+
+F41/R06/R10: panel local implementado con tiempo de interacción verificable, recuerdo diferido autorreportado, predicción FSRS y evidencia B17 separados, cobertura por destreza con muestras y refuerzo explicable. Historial sin medición no recibe minutos inventados; corrección retirada deja de contar. No representa todo A1 ni concede nivel/certificado. Resumen B18 sin banco real autorizado/revisado, sin bloquear estudio. Validación técnica por plataforma, aceptación de eficacia y límites B16 en [contrato B19](documentacion_tecnica/B19_PANEL_PROGRESO.md) y [resultados reales](prototipo_b07n/evidencias/b19/RESULTADOS.md). No cierre global F41/G7/G8 ni B13/R04; 57 físicos B13 NOT_RUN.

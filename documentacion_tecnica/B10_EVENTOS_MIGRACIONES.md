@@ -65,3 +65,7 @@ El backlog registra **implementación con validación parcial**, sin dar por com
 ## Productor B12 — 04/12/2026
 
 [B12](B12_LECCION_A1.md) integra contenido admitido/evaluación B11 con `ProgressRepository`, sin modificar SQLite 2, sobres v1 ni replay/proyección B10. Añade el tipo de evento `lesson_step_completed`, preservado opacamente por B10 en `pendingEvents` y proyectado por B12. Intentos siguen `attempt_recorded`, originales exactos y traza/contexto en `evaluation_ref`. La copia SQLite completa incluye estos registros; no incluye catálogo de contenido. La nueva evidencia ejecuta regresión y conservación/reapertura/copia con fixtures propios. No sustituye ni reescribe los resultados históricos B10, ni acredita prueba física/migración real en Moto.
+
+## Consumidor/productor B19 — 05/12/2026
+
+Se conserva sobre/proyección B10 y SQLite 3 actual. Dos tipos opacos `study_active_interval` y `attempt_evaluation_retracted`, payload b19-1, son proyectados por B19/B17 fuera de LearningReplay. Sin DDL; append/transacción/deduplicación/rollback B10 intactos. Duraciones antiguas no se reinterpretan como medición verificable. [Contrato B19](B19_PANEL_PROGRESO.md).

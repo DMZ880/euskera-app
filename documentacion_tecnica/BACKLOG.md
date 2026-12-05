@@ -251,6 +251,8 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B19. Panel de progreso
 
+- **Estado al 05/12/2026:** Implementado en alcance técnico local: panel, medición verificable sin minutos históricos inventados, recuerdo diferido separado de FSRS/dominio, cobertura/muestras por destreza, retractación de evidencia y refuerzo B17 navegable. SQLite/ZIP sin DDL nuevo, copias previas B16/doble restore/reapertura y resumen mínimo B18. [Contrato](B19_PANEL_PROGRESO.md), [comandos/resultados y pendientes por plataforma](../prototipo_b07n/evidencias/b19/RESULTADOS.md). Banco A1 real autorizado/revisado ausente; eficacia/aceptación multiplataforma pendientes. Sin B20 ni cierre R04/B13: 57 físicos NOT_RUN.
+
 - **Fase / prioridad:** P2 / P2.
 - **Descripción y objetivo:** Mostrar decisiones útiles.
 - **Dependencias:** B10,B17.

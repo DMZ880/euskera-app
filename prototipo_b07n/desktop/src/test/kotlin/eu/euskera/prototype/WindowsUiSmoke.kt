@@ -25,6 +25,7 @@ object WindowsUiSmoke {
         listOf("result.txt", "create.log", "reopen.log", "controlled-failure.log").forEach { File(output, it).delete() }
         try {
             check(root.listFiles()!!.isEmpty()) { "PROFILE: expected an empty temporary directory" }
+            check(runSession("progress-empty", root, File(output, "progress-empty.log")) == 0) { "PROGRESS_EMPTY: no-data panel failed" }
             check(runSession("create", root, File(output, "create.log")) == 0) { "CREATE: learning journey failed; see create.log" }
             check(runSession("reopen", root, File(output, "reopen.log")) == 0) { "REOPEN: progress/card did not survive; see reopen.log" }
             check(runSession("restore", root, File(output, "restore.log")) == 0) { "RESTORE: import into empty profile failed; see restore.log" }
@@ -33,6 +34,7 @@ object WindowsUiSmoke {
             check(runSession("assessment", root, File(output, "assessment.log")) == 0) { "ASSESSMENT: reserved journey failed" }
             check(runSession("assessment-reopen", root, File(output, "assessment-reopen.log")) == 0) { "ASSESSMENT_REOPEN: evidence did not survive offline" }
             check(runSession("assessment-empty", root, File(output, "assessment-empty.log")) == 0) { "ASSESSMENT_EMPTY: missing bank blocked practice" }
+            println("PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen")
             println("PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank")
             println("PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity")
             println("PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card")
@@ -87,19 +89,29 @@ object WindowsUiSmoke {
     }
 
     private fun session(mode: String, root: File) {
-        require(mode in setOf("create", "reopen", "restore", "restored-reopen", "adaptive", "assessment", "assessment-reopen", "assessment-empty"))
+        require(mode in setOf("create", "reopen", "restore", "restored-reopen", "adaptive", "assessment", "assessment-reopen", "assessment-empty", "progress-empty"))
         require(root.canonicalFile.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
         val assessmentMode = mode.startsWith("assessment")
         val assessmentFixture = if (assessmentMode && mode != "assessment-empty") AssessmentFixture(File(root,"assessment-fixture").apply { mkdirs() }).also {
             if (mode == "assessment") it.install()
         } else null
-        val fixtureRoot = if (mode == "adaptive") File(root, "adaptive-fixture").apply { check(mkdir()) } else root
-        val repo = UiSmokeFixture.repository(fixtureRoot, install = mode in setOf("create", "adaptive"), alternative = mode == "adaptive")
-        val home = File(root, if (assessmentMode) "assessment-profile" else if(mode == "adaptive") "adaptive-profile" else if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
+        val fixtureRoot = if (mode == "progress-empty") File(root, "progress-empty-fixture").apply { mkdirs() } else if (mode == "adaptive") File(root, "adaptive-fixture").apply { check(mkdir()) } else root
+        val repo = UiSmokeFixture.repository(fixtureRoot, install = mode in setOf("create", "adaptive", "progress-empty"), alternative = mode == "adaptive")
+        val home = File(root, if (mode == "progress-empty") "progress-empty-profile" else if (assessmentMode) "assessment-profile" else if(mode == "adaptive") "adaptive-profile" else if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
         if (mode in setOf("create","restore")) check(!home.exists())
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                if (mode == "progress-empty") {
+                    ui.click("Abrir progreso")
+                    ui.text("Tiempo activo de progreso", "Sin medición de tiempo activo", "B19_NO_MEASUREMENT")
+                    ui.read("Retención observada", "B19_INSUFFICIENT_RECALL") { it.contains("Datos insuficientes (0/0") }
+                    ui.read("Progreso reading", "B19_NO_SAMPLES") { it.startsWith("Lectura: 0 intentos") && it.contains("0 rechazos confirmados") }
+                    ui.read("Progreso reservado reading", "B19_NO_RESERVED_BANK") { it.contains("0 muestras nuevas admisibles") }
+                    ui.click("Practicar desde progreso")
+                    ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "B19_NO_DATA_PRACTICE")
+                    ui.close(); return@thread
+                }
                 if (assessmentMode) {
                     ui.click("Abrir evaluaciones")
                     if (mode == "assessment-empty") {
@@ -123,6 +135,8 @@ object WindowsUiSmoke {
                     ui.read("Evidencia de evaluación writing", "B18_WRITING_PENDING") { it.startsWith("Escritura: 1 muestras; 0 aceptadas, 0 rechazadas, 1 pendientes; 0 nuevas admisibles") }
                     val labels = mapOf("listening" to "Comprensión oral", "speaking" to "Expresión oral", "interaction" to "Interacción oral")
                     for ((skill,label) in labels) ui.text("Evidencia de evaluación $skill", "$label: Sin evidencia", "B18_ABSENT_$skill")
+                    ui.click("Abrir progreso")
+                    ui.read("Progreso reservado reading", "B19_RESERVED_SUMMARY_ONLY") { it.startsWith("Lectura reservada: 2 muestras nuevas admisibles; 2 enviadas históricas") }
                     ui.close(); return@thread
                 }
                 if (mode == "adaptive") {
@@ -162,6 +176,7 @@ object WindowsUiSmoke {
                     ui.text("Paso actual de la lección", "Modelo exclusivo de prueba UI.", "INPUT")
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", UiSmokeFixture.practice, "PRACTICE")
+                    ui.click("Medición de estudio")
                     ui.read("Motivo del plan", "B17_NO_EVIDENCE") { it.startsWith("Evidencia insuficiente") }
                     ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "incorrecta")
@@ -202,11 +217,23 @@ object WindowsUiSmoke {
                     File(root,"review-next.txt").writeText(next,Charsets.UTF_8)
                     println("PASS FSRS UI next date: $next")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_NO_LONGER_DUE")
+                    ui.click("Abrir progreso")
+                    ui.read("Progreso reading", "B19_OBSERVED_PRACTICE") { it.startsWith("Lectura: 2 intentos") && it.contains("2 independientes confirmados") && it.contains("1 rechazos confirmados") }
+                    val measured = ui.read("Tiempo activo de progreso", "B19_MEASURED_ACTIVE") { it.startsWith("Tiempo activo medido:") && it.substringAfter(": ").substringBefore(" s").toLongOrNull()?.let { seconds -> seconds > 0 } == true }
+                    File(root, "progress-active.txt").writeText(measured, Charsets.UTF_8)
+                    ui.read("Retención observada", "B19_FIRST_REVIEW_NOT_RETENTION") { it.contains("Datos insuficientes (0/0") }
+                    ui.click("Abrir progreso")
                     ui.click("Exportar copia local")
                     ui.read("Estado de la copia","B16_EXPORT_COMPLETE") { it.startsWith("Copia v2 exportada sin cifrar") }
                 } else {
                     ui.text("Próxima fecha de tarjeta",File(root,"review-next.txt").readText(Charsets.UTF_8),"FSRS_REOPEN_EXACT_DATE")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_REOPEN_NO_LONGER_DUE")
+                }
+                if (mode != "create") {
+                    ui.click("Abrir progreso")
+                    ui.text("Tiempo activo de progreso", File(root, "progress-active.txt").readText(Charsets.UTF_8), "B19_REOPEN_RESTORED_ACTIVE")
+                    ui.read("Progreso reading", "B19_REOPEN_RESTORED_SAMPLES") { it.startsWith("Lectura: 2 intentos") }
+                    ui.click("Abrir progreso")
                 }
                 if(mode=="restore") importCopy() // Same selected archive; no duplicated IDs or changed date on next reopen.
                 if(mode=="restored-reopen") {

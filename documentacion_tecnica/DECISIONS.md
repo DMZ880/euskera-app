@@ -92,3 +92,7 @@ Dos ocasiones ≥80 % más transferencia se aplican como umbral provisional, con
 ## B18 — particiones y resultados mínimos (05/12/2026)
 
 Capacidad reservada distinta de ContentRepository y catálogos emparejados; reutilizar validación, no accesores de estudio. Exposición durable antes de mostrar. Resultado personal mínimo sin originales/traceJson para evitar filtración de claves por B16; no hay revisión humana posterior implementada. Perfil textual parcial; rechazar medios/oral en evaluación antes que atribuirles medición inexistente. No inferir nivel ni completar B18 pedagógico sin banco real. [Justificación y límites](B18_EVALUACIONES_RESERVADAS.md).
+
+## D30 — B19: medir interacción, conservar incertidumbre (05/12/2026)
+
+Panel local por eventos existentes; añadir dos tipos opacos versionados en vez de DDL. Tiempo opt-in con actividad/latidos/foco/UTC+monotónico, unión temporal y sin reconstrucción histórica; puede infracontar lectura pasiva. Retención autorreportada ≥24 h separada de predicción FSRS/dominio, mínimo provisional de cinco muestras para porcentaje. Retirada personal convierte evidencia efectiva a pendiente en B19/B17 sin cambiar original ni confirmar alternativas. Banco ausente no bloquea; solo resúmenes B18. Se conserva límite B16 de 1.000 eventos, con rechazo explícito si se excede. [Contrato B19](B19_PANEL_PROGRESO.md).

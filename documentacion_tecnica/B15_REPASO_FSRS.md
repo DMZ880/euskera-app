@@ -90,3 +90,7 @@ $classes = @('CardReviewTests','VocabularyTests','ProgressTests','EvaluationTest
 - Copias locales siguen sin cifrar. El ZIP técnico v1 conserva su rechazo si omitiría tarjetas/eventos; no se implementa B16, política de borrado, restauración portátil ni respaldo completo de catálogo/medios.
 
 R05 se amplía con historial/programación de memoria; errores lingüísticos confirmados siguen pendientes. NF02 tiene evidencia técnica de preservación y transacciones, sin cierre multiplataforma/global ni G7/G8 completos. No se reescriben evidencias históricas ni se acepta B13 físico por esta regresión.
+
+## Lectura B19 — 05/12/2026
+
+Panel distingue recuerdo observado (autorreporte a ≥24 h desde revisión anterior), predicción actual del modelo y retención objetivo configurada. No modifica scheduler, parámetros ni políticas; no convierte valoraciones en dominio B17. [Periodo/muestras/límites B19](B19_PANEL_PROGRESO.md).

@@ -18,7 +18,10 @@ interface FilePort {
 }
 @Composable fun PrototypeApp(store: Store, audio: AudioPort, files: FilePort, platform: String,
     content: eu.euskera.prototype.content.ContentRepository? = null, audioSession: AudioSession? = null,
-    assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null) {
+    assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, studyActivity: StudyActivityTracker? = null) {
+    val tracker = remember(store, studyActivity) { studyActivity ?: StudyActivityTracker(SqliteProgressRepository(store)) }
+    LaunchedEffect(tracker) { while (isActive) { delay(1000); withContext(Dispatchers.IO) { tracker.tick() } } }
+    DisposableEffect(tracker) { onDispose { tracker.pause() } }
     val lessonContent = remember(store, content) { content ?: eu.euskera.prototype.content.DirectoryContentRepository(File(store.directory, "content-catalog")) }
     val bank = remember(store, assessments) { assessments ?: eu.euskera.prototype.content.ReservedAssessmentRepository(
         File(store.directory, "reserved-assessments"), File(store.directory, "content-catalog")) }
@@ -49,10 +52,10 @@ interface FilePort {
                 Text("Euskera · prototipo B07.N",style=MaterialTheme.typography.headlineMedium)
                 Text("$platform · fixtures propios · sin evaluación lingüística")
                 Text(status,Modifier.semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)
-                key(restored) {
+                CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
                     LessonPanel(store, lessonContent, assessment, assessmentRevision) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
-                    AssessmentPanel(assessment) { assessmentRevision++ }
-                }
+                    Column(Modifier.studyActivity(tracker)) { AssessmentPanel(assessment) { assessmentRevision++ } }
+                } }
                 HorizontalDivider()
                 Text("1. Texto y SQLite",style=MaterialTheme.typography.titleLarge)
                 OutlinedTextField(text,{ if(it.length<=4096) text=it },Modifier.fillMaxWidth(),label={ Text("Texto original (se conserva exactamente)") },minLines=2)

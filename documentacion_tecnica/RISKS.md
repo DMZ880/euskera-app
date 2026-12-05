@@ -94,3 +94,7 @@ Recalcular recorre historial/catálogo; volumen y concurrencia multiproceso sin 
 ## B18 — riesgos residuales
 
 Banco real/derechos/revisión por destreza pendientes; similitud semántica/medios recodificados/exposición externa requieren auditoría humana. Emparejar rutas de catálogos en anfitriones personalizados. Resúmenes mínimos no permiten revisión posterior de la producción original; hace falta flujo de captura/consentimiento/dictamen. Historial B16 sin firma y copias anteriores a exposición no prueban autenticidad ni todo el contacto previo. Android ejecutado, eficacia y aceptación integral pendientes. [Detalle](B18_EVALUACIONES_RESERVADAS.md).
+
+## Seguimiento B19 — 05/12/2026
+
+Tiempo medido es interacción verificable y puede omitir estudio pasivo/fuera de la app; el margen de inactividad es 60 s. Muerte abrupta puede perder aproximadamente un minuto no confirmado en SQLite, nunca genera minutos nuevos. Reloj incorrecto, copias antiguas y ausencia de vínculo editorial limitan actualidad/novedad; el mínimo de cinco observaciones no acredita precisión estadística. Medición por minuto consume el límite B16 de 1.000 eventos: copia fuera de límites se rechaza, no se trunca. Sin cifrado/firma/garantía contra propietario que altera datos locales. Banco A1 real y validación de eficacia pendientes; Android ejecutado/accesibilidad completa/volumen permanecen sin acreditar. [Reglas B19](B19_PANEL_PROGRESO.md).

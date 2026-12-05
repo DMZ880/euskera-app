@@ -1,0 +1,12 @@
+Comprobación inicial observada antes de editar, 05/12/2026.
+Comandos: Get-Location; git rev-parse --show-toplevel; git branch --show-current;
+git rev-parse HEAD; git status --short;
+git merge-base --is-ancestor fa1e226423dd19b2a4c02d53fda10f2942d40d01 HEAD
+Ruta: C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX
+Rama: p2/b19-panel-progreso
+HEAD: fa1e226423dd19b2a4c02d53fda10f2942d40d01
+git status --short: vacío (árbol limpio)
+ANCESTOR_EXIT=0
+rg no está disponible; se usaron git ls-files y Select-String/Get-Content.
+AGENTS enlaza algunos documentos con ruta antigua; leídos en documentacion_tecnica.
+No se ejecutó fetch ni se cambió de copia/rama.

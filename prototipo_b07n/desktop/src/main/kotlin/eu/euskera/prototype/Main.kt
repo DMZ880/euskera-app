@@ -22,6 +22,7 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
     assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null,
     selectBackup: ((Int) -> File?)? = null) {
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
+    val studyActivity = StudyActivityTracker(SqliteProgressRepository(store))
     val audioSession = AudioSession(audio, File(home, "ephemeral"))
     val files=object: FilePort {
         fun pick(mode: Int,done: (File?) -> Unit) {
@@ -44,16 +45,19 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
         }
     }
     application {
-        Window(onCloseRequest={ audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
+        Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
             DisposableEffect(Unit) {
                 val listener=object: WindowAdapter() {
-                    override fun windowIconified(e: WindowEvent?) { audioSession.cancel(suspended = true) }
-                    override fun windowDeactivated(e: WindowEvent?) { audioSession.cancel(suspended = true) }
+                    override fun windowIconified(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true) }
+                    override fun windowDeactivated(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true) }
+                    override fun windowGainedFocus(e: WindowEvent?) { studyActivity.foreground(true) }
+                    override fun windowLostFocus(e: WindowEvent?) { studyActivity.foreground(false) }
                 }
+                window.addWindowFocusListener(listener)
                 window.addWindowListener(listener)
-                onDispose { window.removeWindowListener(listener) }
+                onDispose { window.removeWindowListener(listener); window.removeWindowFocusListener(listener) }
             }
-            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession, assessments = assessments)
+            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession, assessments = assessments, studyActivity = studyActivity)
         }
     }
 }

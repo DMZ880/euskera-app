@@ -1,0 +1,27 @@
+{
+  "status": "quarantined",
+  "reasons": [
+    "DRAFT: el paquete sigue siendo borrador",
+    "LEVEL: falta validar la asignaci├│n de nivel y objetivos",
+    "PROVENANCE euskera.demo.unit.saludo: evidencia de generaci├│n incompleta",
+    "RIGHTS euskera.demo.unit.saludo: licencia/permiso no demostrado en registro local",
+    "ACTION euskera.demo.unit.saludo: consult no autorizado",
+    "REVIEW euskera.demo.unit.saludo: falta revisi├│n competente documentada",
+    "PROVENANCE euskera.demo.exercise.saludo: evidencia de generaci├│n incompleta",
+    "RIGHTS euskera.demo.exercise.saludo: licencia/permiso no demostrado en registro local",
+    "ACTION euskera.demo.exercise.saludo: consult no autorizado",
+    "REVIEW euskera.demo.exercise.saludo: falta revisi├│n competente documentada",
+    "PROVENANCE euskera.demo.solution.saludo: evidencia de generaci├│n incompleta",
+    "RIGHTS euskera.demo.solution.saludo: licencia/permiso no demostrado en registro local",
+    "ACTION euskera.demo.solution.saludo: consult no autorizado",
+    "REVIEW euskera.demo.solution.saludo: falta revisi├│n competente documentada",
+    "PROVENANCE euskera.demo.variant.saludo: evidencia de generaci├│n incompleta",
+    "RIGHTS euskera.demo.variant.saludo: licencia/permiso no demostrado en registro local",
+    "ACTION euskera.demo.variant.saludo: consult no autorizado",
+    "REVIEW euskera.demo.variant.saludo: falta revisi├│n competente documentada",
+    "PROVENANCE euskera.demo.rubric.saludo: evidencia de generaci├│n incompleta",
+    "RIGHTS euskera.demo.rubric.saludo: licencia/permiso no demostrado en registro local",
+    "ACTION euskera.demo.rubric.saludo: consult no autorizado",
+    "REVIEW euskera.demo.rubric.saludo: falta revisi├│n competente documentada"
+  ]
+}

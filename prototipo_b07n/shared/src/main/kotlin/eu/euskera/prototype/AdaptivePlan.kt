@@ -8,7 +8,7 @@ data class PlanActivity(val id: String, val title: String, val skills: Set<Strin
 data class PlanEvidence(val id: String, val activityId: String, val taskId: String, val contextId: String,
     val skills: Set<String>, val at: Instant, val outcome: String, val independent: Boolean,
     val transfer: Boolean, val confirmed: Boolean, val logicalTime: Long = 0, val deviceId: String = "", val eventId: String = "",
-    val mapped: Boolean = true)
+    val mapped: Boolean = true, val retracted: Boolean = false)
 data class SkillEvidence(val skill: String, val accepted: Int, val rejected: Int, val pending: Int,
     val assistedOrUnknown: Int, val occasions: Int, val weightedAccuracy: Double?, val ready: Boolean)
 data class PlanChoice(val activityId: String, val title: String, val reason: String)

@@ -158,3 +158,7 @@ B17 no modifica el formato ni las tablas. El campo opcional B10 `assistance` via
 ## Compatibilidad B18
 
 El ZIP v2 preserva eventos mínimos assessment_exposed/assessment_result con version=b18-1; no transporta preguntas, respuestas reservadas, claves, rúbricas, traceJson ni audios del banco. Allowlist estricta en lector/escritor; datos extra B18 se rechazan incluso con hashes actualizados. La autoridad/banco se reinstalan por separado; sin ellos historia visible pero no admisible. [Contrato B18](B18_EVALUACIONES_RESERVADAS.md).
+
+## Compatibilidad B19 — 05/12/2026
+
+ZIP v2 conserva intervalos de actividad y retiradas b19-1 en learning.jsonl, con allowlist estricta, sin nuevos archivos/cachés/DDL ni material reservado. Lectura de copias anteriores sin B19 intacta; medición histórica desconocida. Doble restore/reapertura a fecha fija conserva métricas y retiradas; banco/autoridad siguen fuera. Se mantiene límite de 1.000 eventos educativos por copia, sin truncado silencioso: los intervalos agregados consumen esa capacidad. [Contrato y pruebas B19](B19_PANEL_PROGRESO.md).

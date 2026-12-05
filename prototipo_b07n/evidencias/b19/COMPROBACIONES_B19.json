@@ -1,0 +1,96 @@
+{
+  "task": "B19",
+  "date": "2026-12-05",
+  "timezone": "Europe/Madrid",
+  "repository": "C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX",
+  "branch": "p2/b19-panel-progreso",
+  "head": "fa1e226423dd19b2a4c02d53fda10f2942d40d01",
+  "initial_tree": "clean",
+  "fetch_executed": false,
+  "commit_push_pr_merge_executed": false,
+  "jvm": {
+    "status": "PASS",
+    "tests": 180,
+    "b19_tests": 16,
+    "previous_regressions": 164,
+    "runner": "existing JavaExec/JUnitCore, same compiled classes",
+    "log": "FINAL.txt"
+  },
+  "windows_ui": {
+    "status": "PASS",
+    "positive_sessions": 9,
+    "expected_negative": "UI_ASSERT[REOPEN_CARD]",
+    "log": "UI_RESULT.txt"
+  },
+  "android_apk": {
+    "status": "PASS_COMPILE_ONLY",
+    "sha256": "cd11d4dc9d3e7ea0e0761fed9ea8759a1a83d6f4c7cf5698f0dc2c8b16dfce8c",
+    "bytes": 17573128
+  },
+  "android_test_kotlin": "PASS_COMPILE_UP_TO_DATE",
+  "android_lint": {
+    "status": "PASS",
+    "issues": {
+      "Warning": 5,
+      "Hint": 3
+    }
+  },
+  "standard_gradle_workers": {
+    "status": "BLOCKED",
+    "reason": "Permission denied: getsockopt, 127.0.0.1",
+    "log": "STANDARD_WORKERS.txt"
+  },
+  "android_test_apk": {
+    "status": "BLOCKED",
+    "task": "compileDebugAndroidTestJavaWithJavac",
+    "reason": "Gradle worker loopback"
+  },
+  "android_execution": "NOT_RUN",
+  "adb": {
+    "status": "BLOCKED",
+    "exit": 1,
+    "log": "ADB.txt"
+  },
+  "python_b09": {
+    "status": "PASS",
+    "tests": 28
+  },
+  "pilots_b09_b12": {
+    "status": "quarantined",
+    "expected_exit": 2
+  },
+  "b13_physical": {
+    "status": "NOT_RUN",
+    "cells": 57,
+    "matrix_unchanged_in_git": true,
+    "matrix_sha256_worktree": "da8e2e7f9bb754579b22339f3950e5c9596e0e9015e146d5aef21b28d354125a"
+  },
+  "sql_schema": 3,
+  "b10_envelope": 1,
+  "b10_projection": 1,
+  "b16_zip": 2,
+  "ddl_changed": false,
+  "limitations": [
+    "No real authorized/reviewed A1 bank",
+    "No physical disconnect, clean installer, full accessibility or effectiveness validation",
+    "B16 retains the limit of 1000 educational events per backup; no silent truncation"
+  ],
+  "source_sha256": {
+    "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/MainActivity.kt": "a560ab8e50e1bb52d721ca15ff79ca98ba849f04530e6b0670462db872f862a5",
+    "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt": "e7995f125beea0b1d039170fa39448c39efe3b84df8054eac6bc8bd27014dbd9",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressDashboardTests.kt": "9e4743e93ba9de66e0a8e73357d4ac9c55a18613e5b21028a2043e2a601ae27d",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": "bcaa7ee56d65a098fe65c0b00268cfcdf059d5685f521276d32eb3baea0d36d5",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AdaptivePlan.kt": "bd753cc6430d5aa141d4deefbc2e8e8abd9ebe5de24a8b297b2489c92d2babea",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AdaptivePlanService.kt": "eac976992f1110335fa509a524c7da1ab705c881a5ff046b62fad0b181533db3",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt": "b865fd75f1b0c044a778804d8f210d8ce1024cd4ab4efa3df36a333b46ec8ce5",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AssessmentPanel.kt": "75fa665c4a57580b5e322fe6b868eff5607c19ab95a0262ae017854f9934ad7e",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AssessmentService.kt": "1734c8314029c6c024eedb547ff89b6047b5689a21fdc6f8c844ca9f1f776916",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "e153d3737da7fee21245a9ce01f976e0d78a8a2974ff372cb57e0ccf8b17228b",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProductBackup.kt": "147531d5e56887e8ef4c062b1f052d9bf5ce13024995d92ce44509494b7398a2",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProgressDashboard.kt": "1647da177dd7baa864c041efd7909dd822e2aefa94f66a469360dfec85d2bd83",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProgressPanel.kt": "ffc7a19f3156c7ba3b91c8118aefa27beaf9438dfc6fa497942013cec880d28f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ReviewPanel.kt": "59d02f8dd2c73ba95dd95aab53e0dddbbe168317301819854fc977130f56a9f4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "a51eb89b0a032405374cfe25ce68c8ac315f1d95316010ad4c7e4241ec8aa3f5",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/StudyActivity.kt": "f9396da586d49b87ed474cd0a17eea3d3463bba3d586d9ea12ff278eff6fb086"
+  }
+}

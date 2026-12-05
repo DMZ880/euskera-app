@@ -46,3 +46,6 @@ Fuentes escalables, contraste adecuado, feedback por texto además de color/soni
 ## Métricas que evitar
 No presentar una racha como competencia, porcentaje de unidades como nivel ni WER como pronunciación. Panel por destreza con muestras y fecha. No usar castigos, vidas o paywalls; gamificación opcional y secundaria.
 
+## B19 — Progreso (05/12/2026)
+
+Acceso Progreso junto a lecciones, en el tema y recorrido existentes. Muestra periodo de 30 días/fecha, tiempo medido por fechas, recuerdo con muestras, predicción separada, cinco destrezas con ayudas/pendientes/retiradas, transferencia y resumen reservado mínimo. Actualizar progreso recalcula; Practicar esta recomendación abre la propuesta explicable B17 y mantiene alternativas. Medición opcional desactivada al abrir, Iniciar/Pausar medición de estudio; abrir Progreso pausa. Impugnar corrección de práctica retira evidencia tras confirmación, sin alterar respuesta original ni fabricar confirmación. Sin banco/datos hay estado vacío útil. [Cómo comprobar Windows y límites](B19_PANEL_PROGRESO.md).

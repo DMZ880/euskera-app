@@ -66,3 +66,7 @@ Para un banco A1 real se requiere autoría/licencia por artefacto, permisos de c
 El inventario versionado solo contiene los manifiestos pilotos B09/B12; no aparece un banco reservado revisado ni un registro de autoridad real. No se crean aprobaciones/editoriales persistentes. **B18 no está aceptado en su totalidad** sin ese banco/revisión pedagógica. Ejecución Android/emulador/Moto, instalación limpia, accesibilidad completa, desconexión física, concurrencia multiproceso y eficacia se informan aparte de compilación y fixtures.
 
 [Comandos y resultados reproducibles](../prototipo_b07n/evidencias/b18/RESULTADOS.md). Sin B19/B20, tutor, sincronización, certificado, cambios FSRS ni audio.
+
+## Consumidor B19 — 05/12/2026
+
+Progreso usa report(at, history) sobre la instantánea personal: solo resúmenes por destreza de muestras/pendientes/actualidad admisible. No accede a preguntas, claves, rúbricas, respuestas ni medios; no añade esos datos al ZIP. Sin banco, admisibilidad cero y estudio disponible. La aceptación editorial/pedagógica B18 sigue BLOQUEADA por ausencia de banco real autorizado/revisado. [Contrato B19](B19_PANEL_PROGRESO.md).

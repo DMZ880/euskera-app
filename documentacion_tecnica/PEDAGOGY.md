@@ -82,3 +82,7 @@ S47 y S48 apoyan espaciamiento y recuperación en aprendizaje, sin probar esta s
 ## B18 — evaluación interna parcial
 
 Se muestra evidencia por destreza, fecha, muestras y pendientes; sin nota global/certificado ni inferencia de nivel. Lectura cerrada exige revisión B11; escritura abierta permanece needs_review incluso coincidente. Escucha/oral carecen de perfil de evaluación aquí. Repetición, ayudas, práctica/FSRS y pendientes no sustituyen tareas nuevas admisibles. Falta un banco A1 real con derechos y revisión pedagógica/editorial por destreza; B18 no queda aceptado en su totalidad. [Contrato](B18_EVALUACIONES_RESERVADAS.md).
+
+## B19 — interpretar métricas (05/12/2026)
+
+El panel separa tiempo de interacción verificable, recuerdo diferido autorreportado B15, predicción FSRS, evidencia de práctica/dominio B17 y muestras nuevas reservadas admisibles B18. Con menos de cinco observaciones de recuerdo/transferencia muestra Datos insuficientes; este mínimo de presentación no es calibración estadística. Cobertura restringida al catálogo disponible, sin porcentaje de todo A1, nota global, nivel ni certificado. Ayudas/pendientes visibles; impugnar retira confianza sin fabricar un nuevo dictamen o error. Sigue faltando banco A1 real autorizado/revisado; no bloquea estudio. [Reglas y límites B19](B19_PANEL_PROGRESO.md). No implementa ni acredita el piloto B20.

@@ -121,3 +121,7 @@ Eventos de intentos y revisiones se conservan; duplicados por UUID se ignoran. P
 ## B18 — 05/12/2026
 
 ReservedAssessmentRepository no implementa ContentRepository. El importador común mantiene perfiles internos separados y catálogos emparejados. AssessmentService entrega solo pregunta actual y resumen; AssessmentPanel expone una sesión independiente. B17 consume un resumen admisible por destreza sin mezclar ocasiones ni inferir nivel. Eventos mínimos versionados sobre B10, sin DDL. Contrato de futuros consumidores: búsqueda/RAG/indexación/entrenamiento solo sobre práctica, nunca recorriendo directorios de perfil o bancos. [Detalle y fronteras](B18_EVALUACIONES_RESERVADAS.md).
+
+## B19 — progreso local (05/12/2026)
+
+`ProgressDashboardProjection` calcula métricas deterministas con eventos, evidencia B17, resumen B18, fecha y zona explícitas. `ProgressDashboardService` lee una instantánea del log y reutiliza B17/B18 sobre esa historia; `ProgressPanel` añade Progreso y navegación a práctica en la interfaz actual. `StudyActivityTracker` recibe UTC/monotónico inyectables, ventana de actividad y callbacks de ciclo de vida Windows/Android, sin red ni servicio de fondo. Log B10 existente, sin caché/DDL nuevo. [Contrato B19](B19_PANEL_PROGRESO.md), [resultados](../prototipo_b07n/evidencias/b19/RESULTADOS.md).

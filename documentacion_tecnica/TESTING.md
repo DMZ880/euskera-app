@@ -179,3 +179,7 @@ Compilación Kotlin y APK principal Android PASS; Kotlin de instrumentación ver
 ## B18 — 05/12/2026
 
 AssessmentTests cubre admisión reservada, integridad/autoridad, mezcla, separación bidireccional, versiones/renombrado, exposición conocida, cobertura desigual, abiertos pendientes, antigüedad/ayudas, ausencia de banco, B17, restauración B16 e inyección de claves/campos prohibidos. WindowsUiSmoke conserva las aserciones/fallo controlado y añade sesión reservada, cobertura por destreza, reapertura offline y ausencia de banco sin bloquear práctica. Fixtures sintéticos sin aprobaciones reales. [Comandos, resultados y bloqueos](../prototipo_b07n/evidencias/b18/RESULTADOS.md).
+
+## B19 — panel y medición verificable (05/12/2026)
+
+`ProgressDashboardTests` añade relojes controlados y fixtures para actividad/inactividad, pausa/fondo/cierre/suspensión, saltos UTC, batching, pérdida abrupta/fallo IO, unión/duplicados/conflictos, fechas/DST/periodo, historia sin señales, poco dato, recuerdo FSRS vs dominio, ayudas/pendientes/repetición/transferencia, corrección retirada y B17, rollback, copias anteriores/doble restore/reapertura y no fuga B18. WindowsUiSmoke conserva todas las aserciones anteriores y el fallo controlado, añade Progreso vacío/con datos/tiempo real/resumen reservado, práctica y reapertura/restauración. [Comandos/resultados y pendientes B19](../prototipo_b07n/evidencias/b19/RESULTADOS.md). Android compilado no acredita ejecución en emulador/Moto; 57 físicos B13 NOT_RUN.

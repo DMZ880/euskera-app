@@ -74,3 +74,7 @@ Cancelar/abandonar/cerrar/suspender detiene recursos y elimina archivos conocido
 ## B18 — aislamiento reservado
 
 Banco fuera de práctica, vocabulario, recomendaciones de ítems, fuentes RAG, índices, entrenamiento y exportaciones. Acceso por sesión explícita; claves/rúbricas/traceJson y respuestas reservadas no se guardan en resultados personales ni logs. Resúmenes B18 permiten backup sin reconstruir el banco; allowlist en append/B16 y exposición previa al renderizado. Catálogos emparejados y autoridad externa renovada; sin firma ni protección frente al controlador de la máquina. [Amenazas, novedad y límites](B18_EVALUACIONES_RESERVADAS.md).
+
+## B19 — datos mínimos de actividad y retirada (05/12/2026)
+
+Medición local opcional y visible, sin servicio en segundo plano, red ni permisos nuevos. Guarda intervalos UTC agregados (hasta aproximadamente un minuto), sin pulsaciones, coordenadas, textos o audio adicionales. Inactividad, pausa, fondo, suspensión y cierre cortan la medición; la reapertura no reconstruye sesiones. Retirada guarda solo UUID del intento de práctica y fecha; no crea revisión competente. Panel reservado solo por destreza, sin material del banco. ZIP personal conserva estos datos mínimos sin cifrar/firmar y con límites B16; no exporta autoridad ni banco. Pruebas exclusivamente sintéticas, sin BD personal. [Contrato B19](B19_PANEL_PROGRESO.md).
