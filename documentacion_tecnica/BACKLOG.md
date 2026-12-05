@@ -225,6 +225,8 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B17. Prerrequisitos y plan adaptativo
 
+- **Estado al 05/12/2026:** Implementación técnica local validada en Windows: 142/142 JVM, smoke real y restauración B16 PASS; APK Android y lint PASS, ejecución Android pendiente. Detalle por plataforma y límites en [B17](B17_PLAN_ADAPTATIVO.md) y [evidencia](../prototipo_b07n/evidencias/b17/RESULTADOS.md). Recomendaciones explicables, alternativas/foco de sesión, grafo revisado, ayudas/pendientes/transferencia/antigüedad y reproducción desde historial. Sin nivel asignado ni banco B18; eficacia y ejecución Android/SAF/Moto pendientes. Sin esquema nuevo; compatibilidad B16 comprobada con fixtures. A1 en cuarentena y 57 casos físicos B13 NOT_RUN.
+
 - **Fase / prioridad:** P2 / P2.
 - **Descripción y objetivo:** Ajustar trabajo por evidencia.
 - **Dependencias:** B11,B15.

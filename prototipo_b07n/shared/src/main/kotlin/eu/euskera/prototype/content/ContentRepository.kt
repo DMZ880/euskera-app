@@ -235,8 +235,16 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         return snapshot
     }
     override fun open(packageRef: PackageRef, unit: ContentRef): Lesson {
-        val p = admitted(packageRef); val (title, steps) = p.bodies.units.getValue(unit)
-        return Lesson(packageRef, p.manifestHash, unit, title, steps)
+        return lesson(admitted(packageRef), unit)
+    }
+    private fun lesson(p: PackageSnapshot, unit: ContentRef): Lesson {
+        val (title, steps) = p.bodies.units.getValue(unit)
+        val objectives = p.manifest.list("objectives").associate { it.jsonObject.let { o -> o.text("id") to o.strings("skills") } }
+        val artifacts = p.manifest.list("artifacts").associate { it.jsonObject.let { a -> reference(buildJsonObject { put("id", a.getValue("id")); put("version", a.getValue("version")) }) to a } }
+        val skills = steps.filter { it.exercise != null }.associate { step ->
+            step.id to artifacts.getValue(step.exercise!!).strings("objective_ids").flatMap { objectives.getValue(it) }.toSet()
+        }
+        return Lesson(p.ref, p.manifestHash, unit, title, steps, p.bodies.planning[unit], skills)
     }
     override fun lessons(): List<Lesson> {
         if (!catalog.exists()) return emptyList()
@@ -247,7 +255,7 @@ class DirectoryContentRepository(private val catalog: File, private val authorit
         return entries.filter { Regex("[a-f0-9]{64}").matches(it.name) }.sortedBy { it.name }.flatMap { dir ->
             val (admission, p) = checked(dir)
             if (admission.status != AdmissionStatus.ACCEPTED || p == null || slot(p.ref) != dir) emptyList() else
-                p.bodies.units.map { (unit, pair) -> Lesson(p.ref, p.manifestHash, unit, pair.first, pair.second) }
+                p.bodies.units.keys.map { unit -> lesson(p, unit) }
         }
     }
     private fun forLesson(lesson: Lesson): PackageSnapshot = admitted(lesson.packageRef).also {

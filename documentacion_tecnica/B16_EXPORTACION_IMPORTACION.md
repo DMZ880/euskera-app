@@ -150,3 +150,7 @@ transacción y paneles son los de producto. No se automatiza el diálogo nativo 
 ni se usa una copia SQLite o una aserción SQL para aprobar el recorrido positivo.
 Android/SAF, API23–25 en dispositivo, Moto, desconexión física y lector/foco completo
 se informan por separado; compilar y lint no acreditan ejecutarlos.
+
+## Compatibilidad B17 — 05/12/2026
+
+B17 no modifica el formato ni las tablas. El campo opcional B10 `assistance` viaja en el payload íntegro de `learning.jsonl`; no hay proyección persistente nueva que pueda omitirse. Foco/vista del plan son de sesión, indicado en UI. Prueba B17 compara eventos y plan a fecha fija después de dos importaciones y reapertura; sin contenido admitido preserva historia y no habilita pilotos. Smoke Windows conserva restauración previa y comprueba la recomendación reconstruida. [Evidencia B17](../prototipo_b07n/evidencias/b17/RESULTADOS.md).

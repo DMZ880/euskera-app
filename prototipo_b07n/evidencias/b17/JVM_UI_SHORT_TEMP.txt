@@ -1,0 +1,194 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.AdaptivePlanTests eu.euskera.prototype.BackupTests eu.euskera.prototype.CardReviewTests eu.euskera.prototype.VocabularyTests eu.euskera.prototype.ProgressTests eu.euskera.prototype.EvaluationTests eu.euskera.prototype.ContentTests eu.euskera.prototype.CoreTests eu.euskera.prototype.AudioSignalTests eu.euskera.prototype.AudioSessionTests eu.euskera.prototype.DesktopAudioTests eu.euskera.prototype.PitchPreservingTempoTests :desktop:uiSmoke --continue
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:compileTestKotlin UP-TO-DATE
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+..........................................................................................................................................TEMPO tone=110.0 speed=0.75 frames=42689 hz=110.05902295675962 relative_error=5.365723341783646E-4 tolerance=0.01
+TEMPO tone=110.0 speed=1.0 frames=32017 hz=110.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=110.0 speed=1.25 frames=25614 hz=109.94248818314382 relative_error=5.228346986925203E-4 tolerance=0.01
+TEMPO tone=220.0 speed=0.75 frames=42689 hz=219.8768801733706 relative_error=5.596355755881355E-4 tolerance=0.01
+TEMPO tone=220.0 speed=1.0 frames=32017 hz=220.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=220.0 speed=1.25 frames=25614 hz=220.12604751439395 relative_error=5.729432472452167E-4 tolerance=0.01
+TEMPO tone=440.0 speed=0.75 frames=42689 hz=440.0000615771812 relative_error=1.399481390773616E-7 tolerance=0.01
+TEMPO tone=440.0 speed=1.0 frames=32017 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=440.0 speed=1.25 frames=25614 hz=440.0 relative_error=0.0 tolerance=0.01
+TEMPO tone=997.0 speed=0.75 frames=42689 hz=997.7500722320744 relative_error=7.523292197335607E-4 tolerance=0.01
+TEMPO tone=997.0 speed=1.0 frames=32017 hz=996.9999036764094 relative_error=9.661343092215446E-8 tolerance=0.01
+TEMPO tone=997.0 speed=1.25 frames=25614 hz=996.2499326747932 relative_error=7.523242981011258E-4 tolerance=0.01
+TEMPO tone=3300.0 speed=0.75 frames=42689 hz=3300.0026485622425 relative_error=8.025946189871291E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.0 frames=32017 hz=3300.000838227142 relative_error=2.540082248980724E-7 tolerance=0.01
+TEMPO tone=3300.0 speed=1.25 frames=25614 hz=3299.9974289030224 relative_error=7.791202962792454E-7 tolerance=0.01
+.TEMPO harmonic=200.0 speed=0.75 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=0.75 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=0.75 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.0 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.0 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.0 peak=1000.0 tolerance=1%
+TEMPO harmonic=200.0 speed=1.25 peak=200.0 tolerance=1%
+TEMPO harmonic=600.0 speed=1.25 peak=600.0 tolerance=1%
+TEMPO harmonic=1000.0 speed=1.25 peak=1000.0 tolerance=1%
+..
+Time: 33,015
+
+OK (141 tests)
+
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepci├│n: Acepci├│n sint├®tica de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:A├▒adir acepci├│n al vocabulario]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:L├¡mite de tarjetas por sesi├│n]
+PASS UI_ASSERT[ENTERED:L├¡mite de tarjetas por sesi├│n]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-08T11:55:03.4734358+01:00 / UTC 2026-12-08T10:55:03.473435800Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS session reopen: all assertions through real window accessibility
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importaci├│n local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importaci├│n local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendaci├│n]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci├│n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lecci├│n]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendaci├│n]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lecci├│n: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:246)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:266)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$1(WindowsUiSmoke.kt:150)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+BUILD SUCCESSFUL in 1m 35s
+9 actionable tasks: 2 executed, 7 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

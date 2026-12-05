@@ -56,7 +56,8 @@ class LessonJourney(private val content: ContentRepository, private val progress
         return JourneyProgress(done, current.steps.getOrNull(done.size), done.size == current.steps.size)
     }
 
-    fun submit(lesson: Lesson, stepId: String, original: String?, origin: ResponseOrigin, stamp: EventStamp): EvaluationResult {
+    fun submit(lesson: Lesson, stepId: String, original: String?, origin: ResponseOrigin, stamp: EventStamp, assistance: String? = null): EvaluationResult {
+        require(assistance == null || assistance in setOf("b17:independent", "b17:assisted"))
         val current = fresh(lesson)
         val step = current.steps.single { it.id == stepId }
         // Allows a second attempt at a visited task, but cannot skip unseen phases.
@@ -67,7 +68,8 @@ class LessonJourney(private val content: ContentRepository, private val progress
             put("trace_version", "b12-lesson-attempt-1.0.0"); put("lesson_context", context(current, step))
             put("evaluation", strictJson(result.traceJson))
         }
-        val payload = JsonObject(result.toAttemptPayload() + ("evaluation_ref" to JsonPrimitive(canonicalJson(trace))))
+        val payload = JsonObject(result.toAttemptPayload() + ("evaluation_ref" to JsonPrimitive(canonicalJson(trace))) +
+            ("assistance" to (assistance?.let(::JsonPrimitive) ?: JsonNull)))
         // If append fails, nothing is acknowledged: caller retains original and stamp for retry.
         progress.append(event(stamp, "attempt_recorded", payload))
         return result

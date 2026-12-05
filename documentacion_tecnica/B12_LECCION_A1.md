@@ -95,3 +95,7 @@ Desde raíz: `python -m unittest discover -s contenido_b09 -v`; ambos pilotos co
 ## Seguimiento de audio B13 — 04/12/2026
 
 El rechazo de todos los medios descrito arriba corresponde a la entrega histórica B12. [B13](B13_AUDIO.md) añade al lector únicamente WAV PCM16 mono16k local con rutas/tamaños/hash y autoridad editorial/consentimiento vigentes. No cambia ni aprueba este piloto, sus variantes, permisos o nivel; B12 pedagógico continúa BLOCKED y en cuarentena. La instrumentación se volvió a intentar: continúa BLOCKED por worker localhost; ejecución Android no acreditada. No se reescriben los resultados históricos de esta página.
+
+## Extensión B17 — 05/12/2026
+
+Se añade `planning` opcional al cuerpo de unidad 1.0.0, sujeto al mismo hash/revisión y política de versiones inmutables; unidades históricas siguen admitiéndose sin metadatos de adaptación. `LessonJourney.submit` acepta ayuda declarada opcional en el campo B10 existente, sin cambiar traza B11/wrapper B12 ni checkpoints. UI permite repetir tareas visitadas; las pendientes conservan continuación. [Contrato B17](B17_PLAN_ADAPTATIVO.md). Piloto sin cambios y en cuarentena.

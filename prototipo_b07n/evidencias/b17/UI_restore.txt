@@ -1,0 +1,40 @@
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+Exception in thread "AWT-EventQueue-0" androidx.sqlite.SQLiteException: Error code: 21, message: connection is closed
+	at androidx.sqlite.SQLite__SQLiteKt.throwSQLiteException(SQLite.kt:64)
+	at androidx.sqlite.SQLite.throwSQLiteException(Unknown Source)
+	at androidx.sqlite.driver.bundled.BundledSQLiteConnection.prepare(BundledSQLiteConnection.jvmAndAndroid.kt:43)
+	at eu.euskera.prototype.Store.exec(Store.kt:109)
+	at eu.euskera.prototype.Store.transaction(Store.kt:116)
+	at eu.euskera.prototype.SqliteVocabularyRepository.cards(Vocabulary.kt:91)
+	at eu.euskera.prototype.CardReviewService.session(CardReview.kt:74)
+	at eu.euskera.prototype.CardReviewService.session$default(CardReview.kt:71)
+	at eu.euskera.prototype.ReviewPanelKt.ReviewPanel$refresh(ReviewPanel.kt:43)
+	at eu.euskera.prototype.ReviewPanelKt.access$ReviewPanel$refresh(ReviewPanel.kt:1)
+	at eu.euskera.prototype.ReviewPanelKt$ReviewPanel$1$1$1.invokeSuspend(ReviewPanel.kt:52)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [kotlinx.coroutines.UndispatchedMarker@f134c73, androidx.compose.runtime.BroadcastFrameClock@25f19b68, androidx.compose.runtime.LaunchedEffectImpl@54b6cd12, StandaloneCoroutine{Cancelling}@af4fdae, FlushCoroutineDispatcher@12f193e3]

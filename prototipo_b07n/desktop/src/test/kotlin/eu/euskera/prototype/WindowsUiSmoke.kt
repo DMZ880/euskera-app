@@ -29,6 +29,8 @@ object WindowsUiSmoke {
             check(runSession("reopen", root, File(output, "reopen.log")) == 0) { "REOPEN: progress/card did not survive; see reopen.log" }
             check(runSession("restore", root, File(output, "restore.log")) == 0) { "RESTORE: import into empty profile failed; see restore.log" }
             check(runSession("restored-reopen", root, File(output, "restored-reopen.log")) == 0) { "RESTORED_REOPEN: restored data did not survive; see restored-reopen.log" }
+            check(runSession("adaptive", root, File(output, "adaptive.log")) == 0) { "ADAPTIVE: evidence did not change recommendation or pending blocked continuation; see adaptive.log" }
+            println("PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity")
             println("PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card")
             println("PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored")
             // Deliberate DATA fault, only after the positive run and only in this throwaway profile.
@@ -81,14 +83,38 @@ object WindowsUiSmoke {
     }
 
     private fun session(mode: String, root: File) {
-        require(mode in setOf("create", "reopen", "restore", "restored-reopen"))
+        require(mode in setOf("create", "reopen", "restore", "restored-reopen", "adaptive"))
         require(root.canonicalFile.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("euskera-ui-smoke-"))
-        val repo = UiSmokeFixture.repository(root, install = mode == "create")
-        val home = File(root, if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
+        val fixtureRoot = if (mode == "adaptive") File(root, "adaptive-fixture").apply { check(mkdir()) } else root
+        val repo = UiSmokeFixture.repository(fixtureRoot, install = mode in setOf("create", "adaptive"), alternative = mode == "adaptive")
+        val home = File(root, if(mode == "adaptive") "adaptive-profile" else if(mode in setOf("restore","restored-reopen")) "restored-profile" else "profile")
         if (mode in setOf("create","restore")) check(!home.exists())
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
+                if (mode == "adaptive") {
+                    ui.text("Actividad del plan", UiSmokeFixture.title, "B17_INITIAL_ACTIVITY")
+                    ui.click("Practicar recomendación")
+                    ui.click("Continuar lección")
+                    ui.text("Paso actual de la lección", "Modelo exclusivo de prueba UI.", "B17_INPUT")
+                    ui.click("Continuar lección")
+                    ui.click("Cambiar uso de ayudas")
+                    ui.enter("Respuesta 1 de la lección", "kaixo")
+                    ui.click("Enviar respuesta")
+                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "B17_VALID_EVIDENCE")
+                    ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE")
+                    ui.click("Continuar lección")
+                    ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
+                    ui.click("Enviar respuesta")
+                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_HUMAN_PENDING")
+                    ui.click("Continuar lección")
+                    ui.text("Paso actual de la lección", "Revisión exclusiva de prueba UI.", "B17_NEXT_AFTER_PENDING")
+                    ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_ALTERNATIVE_STILL_AVAILABLE")
+                    ui.click("Practicar recomendación")
+                    ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "B17_CHOSE_ALTERNATIVE")
+                    ui.close()
+                    return@thread
+                }
                 fun importCopy() {
                     ui.click("Importar copia local")
                     ui.click("Confirmar importación local")
@@ -103,12 +129,16 @@ object WindowsUiSmoke {
                     ui.text("Paso actual de la lección", "Modelo exclusivo de prueba UI.", "INPUT")
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", UiSmokeFixture.practice, "PRACTICE")
+                    ui.read("Motivo del plan", "B17_NO_EVIDENCE") { it.startsWith("Evidencia insuficiente") }
+                    ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "incorrecta")
                     ui.click("Enviar respuesta")
                     ui.text("Estado de la lección", "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo.", "REJECTED_FEEDBACK")
+                    ui.read("Motivo del plan", "B17_REJECTED_RECOMMENDATION") { it.startsWith("Reforzar:") }
                     ui.enter("Respuesta 1 de la lección", "kaixo")
                     ui.click("Enviar respuesta")
                     ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "ACCEPTED_FEEDBACK")
+                    ui.read("Motivo del plan", "B17_ACCEPTED_RECOMMENDATION_CHANGED") { it.startsWith("Continuar:") }
                     ui.click("Seleccionar palabra: kaixo")
                     ui.click("Elegir acepción: ${UiSmokeFixture.meaning}")
                     ui.enter("Frase personal de la tarjeta", UiSmokeFixture.sentence)
@@ -146,6 +176,15 @@ object WindowsUiSmoke {
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_REOPEN_NO_LONGER_DUE")
                 }
                 if(mode=="restore") importCopy() // Same selected archive; no duplicated IDs or changed date on next reopen.
+                if(mode=="restored-reopen") {
+                    ui.read("Motivo del plan", "B17_RESTORED_RECOMMENDATION") { it.startsWith("Continuar:") }
+                    ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
+                    ui.click("Enviar respuesta")
+                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_PENDING")
+                    ui.click("Continuar lección")
+                    ui.text("Paso actual de la lección", "Revisión exclusiva de prueba UI.", "B17_PENDING_DID_NOT_BLOCK_NEXT")
+                    ui.read("Motivo del plan", "B17_PENDING_DID_NOT_PENALIZE") { it.startsWith("Continuar:") }
+                }
                 println("PASS session $mode: all assertions through real window accessibility")
                 ui.close()
             } catch (e: Throwable) {

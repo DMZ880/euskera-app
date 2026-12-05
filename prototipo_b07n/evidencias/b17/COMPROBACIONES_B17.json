@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Europe/Madrid",
+  "branch": "p2/b17-plan-adaptativo",
+  "base_head": "93f0675f8d8e725ac6dc90d33c74409c47fe41b1",
+  "working_tree_changes_uncommitted": true,
+  "jvm": {
+    "status": "PASS",
+    "tests": 142,
+    "b17": 16,
+    "regression": 126,
+    "launcher": "existing JavaExec JUnitCore",
+    "log": "FINAL.txt"
+  },
+  "windows_ui": {
+    "status": "PASS",
+    "task": ":desktop:uiSmoke",
+    "b17_activity_changes": true,
+    "pending_continues": true,
+    "b16_restore": true,
+    "controlled_missing_card_detected": true,
+    "hosted_actions_run": false
+  },
+  "android_app": {
+    "status": "COMPILED_PASS",
+    "apk_sha256": "7cec435735c7aa7c21cbc33b4db77096f2224581e06350e7a10a3de6ddd14c4e"
+  },
+  "android_instrumentation_kotlin": "COMPILED_PASS",
+  "android_instrumentation_apk": {
+    "status": "BLOCKED",
+    "reason": "Gradle worker loopback Permission denied: getsockopt",
+    "log": "STANDARD_ANDROID.txt"
+  },
+  "android_execution": "NOT_RUN",
+  "android_saf_moto": "NOT_RUN",
+  "adb": {
+    "status": "BLOCKED",
+    "exit": 1,
+    "log": "ADB.txt"
+  },
+  "lint": {
+    "status": "PASS",
+    "counts": {
+      "Warning": 5,
+      "Hint": 3
+    },
+    "NewApi": 0,
+    "log": "LINT_ANDROID.xml"
+  },
+  "standard_test_worker": {
+    "status": "BLOCKED",
+    "reason": "127.0.0.1 Permission denied: getsockopt",
+    "log": "STANDARD_ANDROID.txt"
+  },
+  "python": {
+    "status": "PASS",
+    "tests": 28,
+    "exit": 0,
+    "log": "PYTHON.txt"
+  },
+  "pilots": {
+    "b09": {
+      "status": "quarantined",
+      "exit": 2
+    },
+    "b12": {
+      "status": "quarantined",
+      "exit": 2
+    }
+  },
+  "b13_physical_not_run": 57,
+  "source_sha256_working_tree": {
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AdaptivePlanTests.kt": "4728018969ee35b3f1f715fe9dd60f4c508eaed854ec7944e0dc919f8f46223c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/UiSmokeFixture.kt": "15a0c2af71ce501a10167edaebcd85809b9e825fdd9b43f94aded18b2dd55ba4",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt": "e185f93b69628009b36b5952c841e3a94e1d95dade7e2bf6ddb5291e7c0c44e3",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AdaptivePlan.kt": "e2180fcf30f1fc2ab7b3319d8063e12f16f38639f956138614f10990f03c1e8e",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AdaptivePlanService.kt": "4d6adedd943b121dab803c774e7cbec76dd07c4e8a940889d5a6c86ca78cea96",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "fec1c31fd3d3ca6562fdea8ee54b0690849ee7e6ad1411d048ef058fde4d54fd",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PlanPanel.kt": "f73791efcecd987a7513f0d77aaca3d5c438ddd1229ca4428882c00f2ca5659d",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/ContentRepository.kt": "ac47b465aa7acbc4a1984e5664d3317058acccb45cde8eeb8a8da8cba0bc7620",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonContent.kt": "391a069c3843e1d7f0b47d8316fe6112b83751f9ee3b979c48f6d4a91c2722a2",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/LessonJourney.kt": "f6f2147a9d94fbe13571d0f7124265cc1eae11d2b201302d70410f17e1e6a7f4",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/content/PlanningContent.kt": "573833e399a2bb4ce318eb0d29dc0f144773923109144d3ddbe12b9ac1bd94e2"
+  },
+  "physical_validation": false,
+  "pedagogical_validation": false,
+  "official_level_assigned": false,
+  "new_database_schema": false,
+  "backup_format_changed": false,
+  "no_fetch_push_pr_merge": true
+}
