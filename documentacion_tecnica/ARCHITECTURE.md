@@ -113,3 +113,7 @@ Eventos de intentos y revisiones se conservan; duplicados por UUID se ignoran. P
 ## Audio local B13 — 04/12/2026
 
 `AudioSession` coordina un `AudioPort` por pantalla; `AudioPanel` consume estados de reproducción/captura. Java Sound y MediaPlayer implementan pausa/reanudación/parada y liberación. Generaciones y cola de callbacks impiden que operaciones antiguas actualicen una captura nueva. Las comprobaciones de señal son de PCM, sin dominio IA ni evaluación educativa. Temporales separados de contenido y progreso; lifecycle cancela sin reinicio automático. El reproductor recibe instantáneas de `ContentRepository.audioBytes` con autoridad vigente, y vuelve a comprobar referencias pausadas antes de reanudar. Las relaciones `media` de unidad/ejercicio enlazan solo el perfil WAV implementado. [Funciones, velocidades por plataforma y pruebas](B13_AUDIO.md). Las pruebas físicas y la instrumentación ejecutada siguen pendientes/bloqueadas; Windows mantiene 1×.
+
+## B17 — Plan adaptativo local (05/12/2026)
+
+`AdaptivePlanner` contiene reglas puras con fecha explícita; `AdaptivePlanService` enlaza catálogo admitido, historial B10/contexto B12 y traza B11. `PlanPanel` presenta motivo, alternativas, foco por destreza y complemento FSRS; `LessonPanel` conserva ayudas declaradas y permite repetir tareas visitadas. No hay nuevo DDL, red, tutor, banco de evaluación o persistencia del plan. [Contrato y límites B17](B17_PLAN_ADAPTATIVO.md).

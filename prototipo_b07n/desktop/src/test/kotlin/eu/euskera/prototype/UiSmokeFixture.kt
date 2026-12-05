@@ -12,13 +12,14 @@ internal object UiSmokeFixture {
     const val checkpoint = "Checkpoint de prueba: práctica enviada; producción pendiente."
     const val meaning = "Acepción sintética de prueba"
     const val sentence = "Mi frase de prueba: kaixo, ñ."
+    const val alternative = "Otra actividad exclusiva de prueba UI"
     private const val pkg = "test.ui.smoke"
     private const val version = "1.0.0"
     private fun json(raw: String) = Json.parseToJsonElement(raw).jsonObject
     private fun ref(id: String) = json("""{"id":"$pkg.$id","version":"$version"}""")
     private fun relation(role: String, id: String) = buildJsonObject { put("role", role); put("target", ref(id)) }
 
-    fun repository(root: File, install: Boolean): DirectoryContentRepository {
+    fun repository(root: File, install: Boolean, planning: Boolean = true, alternative: Boolean = false): DirectoryContentRepository {
         val source = File(root, "fixture-source")
         val files = linkedMapOf<String, JsonObject>()
         fun body(name: String, raw: String) { files[name] = json(raw) }
@@ -30,6 +31,12 @@ internal object UiSmokeFixture {
             {"id":"review","phase":"REVIEW","text_es":"Revisión exclusiva de prueba UI.","text_eu":null,"exercise":${ref("review")}}
         ],"vocabulary":[{"id":"word","step_id":"practice","form":"kaixo","lemma":null,"category":null,
             "senses":[{"id":"sense","meaning_es":"$meaning"}]}]}""")
+        if (planning) files["unit"] = JsonObject(files.getValue("unit") + ("planning" to json("""{
+            "version":"1.0.0","prerequisites":[],"tasks":[
+            {"step_id":"practice","task_id":"known","context_id":"model","transfer":false},
+            {"step_id":"production","task_id":"production","context_id":"personal","transfer":true},
+            {"step_id":"review","task_id":"new","context_id":"novel","transfer":true}]}""")))
+        if (alternative) files["unitz"] = JsonObject(files.getValue("unit") + ("title_es" to JsonPrimitive(UiSmokeFixture.alternative)))
         for (name in listOf("practice", "production", "review")) {
             body(name, """{"body_version":"1.0.0","prompt_es":"Prueba mecánica: escribe kaixo.",
                 "shape":{"type":"translation"},"solutions":[${ref("$name-solution")}],
@@ -43,7 +50,7 @@ internal object UiSmokeFixture {
         }
         val bytes = files.mapKeys { "${it.key}.json" }.mapValues { it.value.toString().toByteArray(Charsets.UTF_8) }
         val artifacts = files.map { (name, _) -> buildJsonObject {
-            val kind = when { name == "unit" -> "unit"; '-' in name -> name.substringAfter('-'); else -> "exercise" }
+            val kind = when { name.startsWith("unit") -> "unit"; '-' in name -> name.substringAfter('-'); else -> "exercise" }
             put("id", "$pkg.$name"); put("version", version); put("kind", kind); put("path", "$name.json")
             put("sha256", digest(bytes.getValue("$name.json"))); put("bytes", bytes.getValue("$name.json").size)
             put("objective_ids", JsonArray(listOf(JsonPrimitive("$pkg.objective"))))
@@ -63,7 +70,7 @@ internal object UiSmokeFixture {
             put("created_at", "2026-12-04T12:00:00Z"); put("title", title); put("language", "eu"); put("variety", "test-only")
             put("level", "A1"); put("level_status", "reviewed"); put("release_state", "candidate"); put("audience", "practice")
             put("objectives", JsonArray(listOf(json("""{"id":"$pkg.objective","description":"Fixture técnico; sin validación educativa.","skills":["reading","writing"]}"""))))
-            put("units", JsonArray(listOf(ref("unit")))); put("artifacts", JsonArray(artifacts))
+            put("units", JsonArray(files.keys.filter { it.startsWith("unit") }.map(::ref))); put("artifacts", JsonArray(artifacts))
         }
         if (install) {
             check(source.mkdir()) { "FIXTURE: expected a new source directory" }

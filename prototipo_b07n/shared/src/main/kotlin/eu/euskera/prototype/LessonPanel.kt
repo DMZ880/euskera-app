@@ -40,6 +40,9 @@ import java.util.UUID
     var recovery by remember { mutableStateOf<String?>(null) }
     var status by remember { mutableStateOf("El piloto A1 está pendiente de permisos y revisión competente. No está habilitado para estudio.") }
     var busy by remember { mutableStateOf(false) }
+    var planRevision by remember { mutableStateOf(0) }
+    var independent by remember { mutableStateOf(false) }
+    var repeatedStep by remember { mutableStateOf<LessonStep?>(null) }
     val scope = rememberCoroutineScope()
     // Installation-local producer identity; no hardware identifier or network service.
     val device = remember(store) { UUID.nameUUIDFromBytes(("b12:" + store.directory.absolutePath).toByteArray(Charsets.UTF_8)).toString() }
@@ -56,20 +59,27 @@ import java.util.UUID
                 lesson = null; state = null; exercise = null; lessons = emptyList()
                 status = "No se completó la operación. La respuesta se conserva en esta sesión; vuelve a cargar la lección. ${e.message}"
             }
-            finally { busy = false }
+            finally { busy = false; planRevision++ }
         }
     }
-    fun refresh(selected: Lesson) {
+    fun refresh(selected: Lesson, repeat: LessonStep? = null) {
         val current = journey.state(selected)
         state = current
+        repeatedStep = repeat
+        independent = false
+        val activeStep = repeat ?: current.nextStep
         audioRefs = content.audio(selected)
-        exercise = current.nextStep?.exercise?.let { content.exercise(selected, it) }
-        entries = current.nextStep?.let { vocabulary.choices(selected, it.id) } ?: emptyList()
+        exercise = activeStep?.exercise?.let { content.exercise(selected, it) }
+        entries = activeStep?.let { vocabulary.choices(selected, it.id) } ?: emptyList()
         chosen = null; chosenSense = null; sentence = ""
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
     Text("Lecciones", style = MaterialTheme.typography.titleLarge)
+    PlanPanel(store, content, planRevision, busy) { available -> work {
+        refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
+        lesson = available
+    } }
     Text(status, Modifier.semantics { contentDescription = "Estado de la lección: $status" })
     recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
     OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones verificadas para consulta offline." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
@@ -77,7 +87,12 @@ import java.util.UUID
         TextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
     }
     val selected = lesson
-    val step = state?.nextStep
+    val step = repeatedStep ?: state?.nextStep
+    selected?.let { l ->
+        l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
+            TextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
+        }
+    }
     if (selected != null && step != null) {
         audioRefs.forEach { media -> TextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
         Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
@@ -105,6 +120,10 @@ import java.util.UUID
         exercise?.let { e ->
             Text(e.promptEs)
             e.criteriaEs.forEach { Text(it) }
+            TextButton(onClick = { independent = !independent; attemptId = null; pending = null }, enabled = !busy,
+                modifier = Modifier.semantics { contentDescription = "Cambiar uso de ayudas" }) {
+                Text(if (independent) "Sin ayudas externas ni consulta del modelo (declarado)" else "Con ayudas / consulta del modelo; pulsa para declarar intento independiente")
+            }
             if (e.content.shape is ResponseShape.Ordering) {
                 e.tokens.forEach { (id, label) -> TextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null }, enabled = !busy && id !in tokenOrder) { Text(label) } }
                 Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
@@ -120,7 +139,7 @@ import java.util.UUID
                     ResponseShape.Translation -> parts.single()
                 }
                 val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
-                val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second)
+                val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
                 attemptId = submission.second.entityId; pending = null; recovery = null
                 status = when (result.outcome.wire) {
                     "accepted" -> "Coincide con una respuesta declarada para esta tarea."
@@ -129,7 +148,7 @@ import java.util.UUID
                 }
             } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy) { Text("Enviar respuesta") }
         }
-        Button(onClick = { work { journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
+        Button(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
             modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) Text("Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1.")

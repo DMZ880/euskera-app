@@ -142,3 +142,7 @@ Fecha: 02/12/2026. Volver al [informe](INFORME_VIABILIDAD.md). Fuentes en [SOURC
 
 Las etiquetas no son permisos para implementar inmediatamente: [HANDOFF_CODEX](documentacion_tecnica/HANDOFF_CODEX.md) ordena validar antes de construir. Las F43–F45 no se desbloquean por transcribir bien, y F39 no autoriza afirmar F40. Las fuentes respaldan componentes/currículo; la clasificación y prioridad son juicio de este estudio.
 
+
+## Seguimiento B17 — 05/12/2026
+
+F29: implementación técnica de recomendaciones offline con razones/alternativas, prerrequisitos revisados y umbral provisional; validación pedagógica pendiente. F39: no asigna nivel sin evaluación nueva admisible; banco reservado B18 no implementado. F41: evidencia por destreza y fecha, sin inventar tiempo activo ni cerrar todas las estadísticas. [Contrato](documentacion_tecnica/B17_PLAN_ADAPTATIVO.md) y [evidencia por plataforma](prototipo_b07n/evidencias/b17/RESULTADOS.md). Se mantienen las condiciones editoriales y de eficacia de las filas originales.

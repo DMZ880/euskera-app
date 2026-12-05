@@ -87,3 +87,7 @@ Un ejercicio cerrado se evalúa con soluciones revisadas; uno abierto puede devo
 - R04: FAIL técnico de tres velocidades Windows resuelto para WAV PCM16 mono16k mediante WSOLA y medición digital de duración/tono (tolerancia del 1 %). Aceptación de reproducción/captura física y Android/Moto pendiente; no se cierra R04 completo ni se acredita pronunciación.
 - NF03/NF08: se mantiene validación estricta del medio, fuente intacta, procesamiento en memoria y grabación efímera excluida de respaldos. Regresión JVM 100/100 y Python 28/28 PASS, pilotos en cuarentena. No se confunde compilación/APK con ejecución Android ni fixtures con permisos reales.
 - Evidencia actual y limitaciones: [cierre B13](../prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md), [matriz física](../prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md). Estado previo preservado en B13_AUDIO y COMPROBACIONES_B13 originales.
+
+## Seguimiento R06/F29/F39/F41 — B17 (05/12/2026)
+
+Implementación técnica local del plan explicable y modificable por destreza, con prerrequisitos admitidos, incertidumbre/ayudas/antigüedad y alternativa sin bloqueo. Umbral provisional de producto, sin acreditación. No existe aún evaluación nueva admisible en el catálogo de práctica: no se asigna nivel ni se implementa banco B18. FSRS sigue separado del dominio. Perfil de evidencia por destreza, sin tiempo activo inventado; no cierra F41 completo ni eficacia/aceptación multiplataforma. [Contrato B17](B17_PLAN_ADAPTATIVO.md), [resultados observados](../prototipo_b07n/evidencias/b17/RESULTADOS.md).

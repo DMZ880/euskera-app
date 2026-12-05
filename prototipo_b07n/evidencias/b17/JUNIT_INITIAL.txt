@@ -1,0 +1,71 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.AdaptivePlanTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+......E...E...
+Time: 4,301
+There were 2 failures:
+1) pendingNearDayBoundaryDoesNotManufactureSeparatedSuccesses(eu.euskera.prototype.AdaptivePlanTests)
+java.lang.AssertionError: Expected value to be false.
+	at org.junit.Assert.fail(Assert.java:89)
+	at kotlin.test.junit.JUnitAsserter.fail(JUnitSupport.kt:56)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1558)
+	at kotlin.test.Asserter.assertTrue(Assertions.kt:1568)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse(Assertions.kt:68)
+	at kotlin.test.AssertionsKt.assertFalse(Unknown Source)
+	at kotlin.test.AssertionsKt__AssertionsKt.assertFalse$default(Assertions.kt:66)
+	at kotlin.test.AssertionsKt.assertFalse$default(Unknown Source)
+	at eu.euskera.prototype.AdaptivePlanTests.pendingNearDayBoundaryDoesNotManufactureSeparatedSuccesses(AdaptivePlanTests.kt:186)
+2) backupRoundtripRebuildsIdenticalPlanWithoutCatalogAndDoesNotInventAdmission(eu.euskera.prototype.AdaptivePlanTests)
+java.lang.IllegalStateException: FIXTURE_ADMISSION: Admission(status=REJECTED, reasons=[CATALOG:CATALOG_COMMIT], packageRef=PackageRef(id=test.ui.smoke, version=1.0.0))
+	at eu.euskera.prototype.UiSmokeFixture.repository(UiSmokeFixture.kt:87)
+	at eu.euskera.prototype.UiSmokeFixture.repository$default(UiSmokeFixture.kt:21)
+	at eu.euskera.prototype.AdaptivePlanTests.fixture(AdaptivePlanTests.kt:103)
+	at eu.euskera.prototype.AdaptivePlanTests.backupRoundtripRebuildsIdenticalPlanWithoutCatalogAndDoesNotInventAdmission(AdaptivePlanTests.kt:166)
+
+FAILURES!!!
+Tests run: 12,  Failures: 2
+
+
+> Task :desktop:b13RestrictedTests FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:b13RestrictedTests' (registered in initialization script 'evidencias\b13\restricted.init.gradle').
+> Process 'command 'C:\Program Files\Android\Android Studio\jbr\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 49s
+8 actionable tasks: 4 executed, 4 up-to-date

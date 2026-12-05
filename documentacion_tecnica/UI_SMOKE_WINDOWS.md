@@ -93,3 +93,7 @@ $classes = @('CoreTests','AudioSignalTests','ProgressTests','EvaluationTests',
 El lanzador JUnit directo no sustituye el test visual: el recorrido se ejecuta por separado mediante `:desktop:uiSmoke`. Tampoco sustituye la primera ejecución del job estándar en Actions. Las evidencias históricas no se reescriben.
 
 Incidencias resueltas del arnés: escritura inicial de Skiko fuera del espacio permitido, y búsqueda fallida de ICU al cargar desde una ruta temporal larga; se usan recursos nativos intactos juntos en el temporal. También se evita inicializar el adaptador de texto accesible mientras un campo esté deshabilitado: esta versión de Compose lo conserva de forma perezosa y podía dejarlo como solo lectura. Se corrigió el arnés; no se simula la edición ni se alteran las reglas de respuesta. Una invocación auxiliar de Python sin `PYTHONUTF8=1` falló al decodificar stdout; la comprobación de ambos pilotos se repitió correctamente con esa variable, como hace CI.
+
+## Ampliación B17 — 05/12/2026
+
+El mismo task/check incorpora sesión `adaptive` con dos unidades hipotéticas: una respuesta independiente válida cambia la actividad propuesta, una producción pendiente permite continuar y se abre la alternativa por el botón real. Se comprueba también motivo reconstruido tras B16. Se conservan las aserciones positivas y el fallo controlado original de tarjeta ausente, sin SQL como verificación positiva. [Evidencia B17](../prototipo_b07n/evidencias/b17/RESULTADOS.md).

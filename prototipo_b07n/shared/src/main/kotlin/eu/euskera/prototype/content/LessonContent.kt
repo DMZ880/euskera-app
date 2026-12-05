@@ -6,7 +6,8 @@ import kotlinx.serialization.json.*
 data class PackageRef(val id: String, val version: String)
 enum class LessonPhase { SITUATION, INPUT, PRACTICE, PRODUCTION, REVIEW }
 data class LessonStep(val id: String, val phase: LessonPhase, val textEs: String, val textEu: String?, val exercise: ContentRef?)
-data class Lesson(val packageRef: PackageRef, val manifestSha256: String, val unit: ContentRef, val titleEs: String, val steps: List<LessonStep>)
+data class Lesson(val packageRef: PackageRef, val manifestSha256: String, val unit: ContentRef, val titleEs: String, val steps: List<LessonStep>,
+    val planning: PlanningMetadata? = null, val skillsByStep: Map<String, Set<String>> = emptyMap())
 data class VocabularySense(val id: String, val meaningEs: String)
 data class VocabularyEntry(val id: String, val stepId: String, val form: String, val lemma: String?, val category: String?, val senses: List<VocabularySense>)
 data class LessonExercise(
@@ -14,7 +15,7 @@ data class LessonExercise(
     val humanReview: Boolean, val criteriaEs: List<String>
 )
 internal data class ParsedBodies(val units: Map<ContentRef, Pair<String, List<LessonStep>>>, val exercises: Map<ContentRef, LessonExercise>,
-    val vocabulary: Map<ContentRef, List<VocabularyEntry>>)
+    val vocabulary: Map<ContentRef, List<VocabularyEntry>>, val planning: Map<ContentRef, PlanningMetadata?>)
 
 internal fun reference(v: JsonElement): ContentRef = v.jsonObject.let {
     it.fields("id", "version"); ContentRef(it.text("id"), it.text("version"))
@@ -33,13 +34,14 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
     val units = linkedMapOf<ContentRef, Pair<String, List<LessonStep>>>()
     val exercises = linkedMapOf<ContentRef, LessonExercise>()
     val vocabulary = linkedMapOf<ContentRef, List<VocabularyEntry>>()
+    val planning = linkedMapOf<ContentRef, PlanningMetadata?>()
     fun targets(a: JsonObject, role: String) = a.list("relations").map { it.jsonObject }.filter { it.text("role") == role }.map { reference(it.getValue("target")) }
     byRef.forEach { (ref, a) ->
         if (a.text("kind") == "media") return@forEach
         val b = bodies.getValue(ref)
         when (a.text("kind")) {
             "unit" -> {
-                require(b.keys == setOf("body_version", "title_es", "steps") || b.keys == setOf("body_version", "title_es", "steps", "vocabulary")) { "BODY_FIELDS" }
+                require(b.keys.containsAll(setOf("body_version", "title_es", "steps")) && b.keys.all { it in setOf("body_version", "title_es", "steps", "vocabulary", "planning") }) { "BODY_FIELDS" }
                 val steps = b.list("steps").map { raw -> raw.jsonObject.let { s ->
                     s.fields("id", "phase", "text_es", "text_eu", "exercise")
                     LessonStep(s.text("id"), LessonPhase.valueOf(s.text("phase")), s.text("text_es"),
@@ -55,6 +57,7 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
                 require(refs.distinct().size == refs.size && refs.toSet() == targets(a, "exercise").toSet()) { "BODY_UNIT_LINKS" }
                 require(a.list("relations").all { it.jsonObject.text("role") in setOf("exercise", "media") }) { "BODY_UNIT_ROLES" }
                 units[ref] = b.text("title_es") to steps
+                planning[ref] = parsePlanning(b, steps)
                 val entries = b["vocabulary"]?.jsonArray?.map { raw -> raw.jsonObject.let { item ->
                     item.fields("id", "step_id", "form", "lemma", "category", "senses")
                     val form = item.text("form"); val stepId = item.text("step_id")
@@ -138,5 +141,5 @@ internal fun parseBodies(manifest: JsonObject, files: Map<String, ByteArray>): P
         val previous = identities.putIfAbsent(key, value)
         require(previous == null || previous == value) { "VOCAB_SENSE_CONFLICT" }
     } }
-    return ParsedBodies(units, exercises, vocabulary)
+    return ParsedBodies(units, exercises, vocabulary, planning)
 }

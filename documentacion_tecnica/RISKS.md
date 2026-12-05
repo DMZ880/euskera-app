@@ -84,3 +84,9 @@ B08.N permite continuar con alcance reducido; ningún riesgo residual implica re
 ## Seguimiento B16 — 05/12/2026
 
 ZIP personal v2 contiene datos privados sin cifrado ni firma; hash no autentica ni concede derechos. Catálogo/autoridad fuera de respaldo; reinstalación separada necesaria para mostrar fuentes/estudiar. Límites explícitos bloquean historiales/medios grandes sin truncarlos. Restauración rechaza divergencias y exige perfil vacío para recuperar otra historia, sin sincronización. Rollback de archivos y recuperación de journal comprobados con fallos/artefactos sintéticos; no acreditan apagón físico ni concurrencia con otro escritor sobre el mismo perfil. Windows tiene prueba UI; Android/SAF y Moto siguen pendientes/bloqueados según [evidencia B16](../prototipo_b07n/evidencias/b16/RESULTADOS.md). DocumentProvider externo puede dejar documento parcial al fallar, rechazado por el lector. Pilotos A1 en cuarentena; 57 casos físicos B13 NOT_RUN.
+
+## Seguimiento B17 — 05/12/2026
+
+Umbral, separación de 24 h y pérdida de peso a 30 días son hipótesis de producto sin calibración euskera. Independencia es declarada por el usuario, no detectada; novedad significa ausencia de intentos registrados, no ausencia de exposición externa. Errores de autoría en destrezas/tareas/prerrequisitos pueden producir sugerencias inadecuadas: se exige revisión y se conservan alternativas sin bloqueo. Rúbricas humanas sin dictamen siguen pendientes; no hay banco nuevo admisible ni nivel asignado.
+
+Recalcular recorre historial/catálogo; volumen y concurrencia multiproceso sin medir. Un reloj local incorrecto afecta antigüedad y separación, sin corrección remota. Catálogo/autoridad se reinstalan aparte de B16; no tenerlos conserva eventos y muestra evidencia insuficiente. Ejecución Android/SAF/Moto y eficacia pendientes; 57 casos físicos B13 NOT_RUN y A1 en cuarentena. [Resultados e incidencias reales](../prototipo_b07n/evidencias/b17/RESULTADOS.md).
