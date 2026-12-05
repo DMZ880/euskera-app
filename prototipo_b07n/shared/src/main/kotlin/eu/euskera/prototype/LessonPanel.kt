@@ -100,6 +100,9 @@ import java.util.UUID
     val step = repeatedStep ?: state?.nextStep
     selected?.let { l ->
         content.sourcePracticeNotice(l)?.let { notice -> Text(notice, Modifier.semantics { contentDescription = "Estado de validación de la unidad: $notice" }) }
+        if (GuidedConsultation.supports(l) && content.sourcePracticeNotice(l) != null) {
+            key(l.packageRef, l.manifestSha256) { GuidedConsultationPanel(onConsulted = { independent = false }) }
+        }
         l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
             TextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
         }

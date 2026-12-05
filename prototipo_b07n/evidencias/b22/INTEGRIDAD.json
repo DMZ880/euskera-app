@@ -1,0 +1,37 @@
+[
+  {
+    "path": "shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt",
+    "sha256": "b594e749a203c18a9fa29505d885093d6eca5ad6a2cd29eb89155cfd0432ce36",
+    "bytes": 9159
+  },
+  {
+    "path": "shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt",
+    "sha256": "19f59f60b0921fc4df03a952f565ac42093221a91c541cc2435c2eea8cdc5b97",
+    "bytes": 5533
+  },
+  {
+    "path": "shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt",
+    "sha256": "960ec264b519ba6aa85129a2a08e6664bb4ce24588096c11ae8a4b41d8e54e93",
+    "bytes": 16074
+  },
+  {
+    "path": "desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationTests.kt",
+    "sha256": "6833c0031f72da590702ab7c8da4a46f04fe0151999d67a4999477841ed80e4d",
+    "bytes": 8573
+  },
+  {
+    "path": "desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationWindowsCheck.kt",
+    "sha256": "a58a4b641be5cd4d66a342b127f70453ee4f9ef6edba3db7732782dc5b72ff75",
+    "bytes": 8537
+  },
+  {
+    "path": "desktop/build.gradle.kts",
+    "sha256": "e0d01e84f5ebe3d61dcb5b0c34f77b67869f405b0f3cfd8c7c23fe797c80e0b3",
+    "bytes": 3694
+  },
+  {
+    "path": "evidencias/b22/FUENTES.md",
+    "sha256": "0a9a5da6afe3497e9284bb738c391c91540915d274be88ab7f99232c431164a6",
+    "bytes": 5954
+  }
+]

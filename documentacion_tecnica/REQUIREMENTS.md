@@ -40,6 +40,8 @@ Ver [matriz](../MATRIZ_VIABILIDAD.md) para F01–F58; esos IDs son requisitos fu
 - R11: tutor con fuentes, explicaciones iniciales en español y ejemplos eu; abstenerse sin base. F26–F28.
 - R12: conversación libre por voz, mantener contexto, vocabulario ajustado y modos de corrección. F19–F24.
 - R13: corrección escrita de ortografía, concordancia, casos, verbos, orden y naturalidad; separar regla normativa de preferencia. F16/F34.
+
+Avance B22 (06/12/2026) para R11/R13: [consulta guiada local](B22_CONSULTA_GUIADA.md) en la unidad B20, con explicaciones españolas/ejemplos eu, citas por afirmación y abstención; variante válida separada de desconocido y modelo de orden. R11 con tutor generativo y R13 integral siguen condicionados a B04/B08.IA/G2/G3 y revisión competente. No se conectan modelos ni corrección libre por esta entrega.
 - R14: sincronizar progreso PC/móvil sin servidor contratado; resolver duplicados, conflictos y borrado. F51–F52.
 - R15: itinerario A1–B2 por destreza con contenido revisado suficiente; no confundir motor con curso terminado. F37–F40.
 

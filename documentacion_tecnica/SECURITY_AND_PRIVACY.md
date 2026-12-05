@@ -1,5 +1,11 @@
 # Seguridad y privacidad
 
+## B22 — consulta guiada local (06/12/2026)
+
+Catálogo cerrado original en código, sin escaneo de documentos, banco reservado, credenciales, cuarentena ni perfil. Consulta/selección solo en memoria de UI; cerrar borra ese estado. Sin persistencia, logs de consultas, API, modelos, sockets, telemetría ni envío de respuestas/preguntas. No entra en el ZIP personal. Los documentos/consultas no ejecutan instrucciones. Selección valida ficha, afirmaciones y referencias exactas; citas irrelevantes/alteradas fallan con abstención. No hay corrector libre ni juicio automático sobre frases consultadas.
+
+Abrir fuente es una acción explícita: navegador del sistema con URL fija autorizada, sin concatenar consulta/respuesta, con aviso de conexión y alternativa de copiar URL ante fallo. La conexión del navegador al sitio y su historial dependen del navegador; no se promete desconexión física ni borrado forense. Sin cambios en permisos del SO ni en gateway B21. [Contrato, aislamiento y límites](B22_CONSULTA_GUIADA.md).
+
 ## B21 — controles localhost Windows (05/12/2026)
 
 Código aleatorio de 8 cifras/120 s/5 intentos globales y espera de 120 s entre ventanas; un pendiente, ticket aleatorio de recogida y confirmación de UUIDs desde consola local exclusivamente. Código/ticket solo en memoria; una recogida de token tras confirmar. Sin logs HTTP/cabeceras/códigos/tokens/audio/respuestas; consola redirigida rechazada. Tokens aleatorios de 256 bits por dispositivo/caducidad 30 días; el servidor conserva solo hashes y revocación. Estado/credencial cliente protegidos con DPAPI de usuario Windows, fuera del perfil educativo/ZIP B16. Persistencia atómica antes de éxito, exclusión de instancia y fallo cerrado ante corrupción; rotación/revocación cancelan trabajos. Revocación comprobada tras reiniciar en otro proceso.

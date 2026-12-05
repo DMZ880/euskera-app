@@ -1,0 +1,3 @@
+Listeners localhost B21: 0
+
+Después del primer recorrido: listeners B21=0

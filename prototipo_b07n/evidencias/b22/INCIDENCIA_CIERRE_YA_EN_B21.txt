@@ -1,0 +1,23 @@
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+Exception in thread "AWT-EventQueue-0" androidx.sqlite.SQLiteException: Error code: 21, message: connection is closed
+	at androidx.sqlite.SQLite__SQLiteKt.throwSQLiteException(SQLite.kt:64)
+	at androidx.sqlite.SQLite.throwSQLiteException(Unknown Source)
+	at androidx.sqlite.driver.bundled.BundledSQLiteConnection.prepare(BundledSQLiteConnection.jvmAndAndroid.kt:43)
+	at eu.euskera.prototype.Store.exec(Store.kt:109)
+	at eu.euskera.prototype.Store.transaction(Store.kt:116)
+	at eu.euskera.prototype.SqliteVocabularyRepository.cards(Vocabulary.kt:91)
+	at eu.euskera.prototype.CardReviewService.session(CardReview.kt:74)
+	at eu.euskera.prototype.CardReviewService.session$default(CardReview.kt:71)
+	at eu.euskera.prototype.ReviewPanelKt.ReviewPanel$refresh(ReviewPanel.kt:44)
+	at eu.euskera.prototype.ReviewPanelKt.access$ReviewPanel$refresh(ReviewPanel.kt:1)
+	at eu.euskera.prototype.ReviewPanelKt$ReviewPanel$1$1$1.invokeSuspend(ReviewPanel.kt:54)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)

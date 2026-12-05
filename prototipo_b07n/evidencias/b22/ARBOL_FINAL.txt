@@ -1,0 +1,17 @@
+ M ../documentacion_tecnica/AI_AND_VOICE.md
+ M ../documentacion_tecnica/BACKLOG.md
+ M ../documentacion_tecnica/CONTENT_MANIFEST.md
+ M ../documentacion_tecnica/DECISIONS.md
+ M ../documentacion_tecnica/HANDOFF_CODEX.md
+ M ../documentacion_tecnica/REQUIREMENTS.md
+ M ../documentacion_tecnica/RISKS.md
+ M ../documentacion_tecnica/SECURITY_AND_PRIVACY.md
+ M ../documentacion_tecnica/TESTING.md
+ M desktop/build.gradle.kts
+ M shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt
+?? ../documentacion_tecnica/B22_CONSULTA_GUIADA.md
+?? desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationTests.kt
+?? desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationWindowsCheck.kt
+?? evidencias/b22/
+?? shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt
+?? shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt

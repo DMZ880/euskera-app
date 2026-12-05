@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-12-05T23:32:37.5278788Z",
+  "path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX",
+  "branch": "p3/b22-tutor-citas-abstencion",
+  "head": "6f9247b6f81b9eb12f722bf37ae0d404ae03164a",
+  "expected_sha_is_ancestor": true,
+  "initial_head": "6f9247b6f81b9eb12f722bf37ae0d404ae03164a",
+  "initial_tree_clean": true,
+  "initial_observation": "Verificado antes de editar en la primera llamada, registrado en el chat",
+  "preserved_paths_diff": [],
+  "listeners_port_8765": 0,
+  "gateway_started_for_b22": false,
+  "no_fetch_or_branch_recreation": true,
+  "no_commit_push_pr_merge": true
+}

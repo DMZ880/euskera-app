@@ -1,5 +1,15 @@
 # Validación técnica, lingüística y pedagógica
 
+## B22 — consulta guiada local (06/12/2026)
+
+`GuidedConsultationTests`: **12 métodos nuevos**, 202/202 JVM totales PASS (190 anteriores + 12), con el lanzador JUnit directo existente y dependencias locales. Comprueba búsqueda es/eu, fichas/citas exactas, abstención sin respaldo, citas existentes pero irrelevantes, cambios/ausencia/duplicado de fuente, material excluido e instrucciones adversarias como datos, variantes válidas, alcance personal y URLs fijas sin texto del alumno. No prueba un tutor generativo ni ejecuta los bancos reservados G2/G3.
+
+`:desktop:guidedConsultationWindows` abre el main Windows normal y el catálogo B20 de producto con perfil temporal: consulta desde la lección, explicación española/ejemplos eu, fuente entregada al navegador real, equivalencia es/eu, variante válida, casos parciales y sin respaldo, cierre y continuidad en B20 con ayudas. Se observó además el PDF HABE en Brave, página 2 y §3.1 correctos. `:desktop:uiSmoke` y `:desktop:personalPracticeWindows` se conservan sin cambios y pasan, incluidos negativo controlado y B20/reapertura en tres JVMs; gateway apagado. El smoke sigue imprimiendo una incidencia de cierre de ReviewPanel ya presente en B21, registrada sin suprimirla ni ampliar alcance.
+
+Desde `prototipo_b07n`: `./evidencias/b22/run-checks.ps1 -Block First/Unit/Regression/Windows/Android/All` (elegir un valor, sin barras). El bloque Windows requiere acceso de escritorio normal para que el handler pueda abrir el navegador; el sandbox muestra el fallback copiable, no un PASS falso. [Resultados por bloque, comandos, incidencias y límites](../prototipo_b07n/evidencias/b22/RESULTADOS.md), [checkpoint tras el primer recorrido útil](../prototipo_b07n/evidencias/b22/REANUDAR.md), [contraste de fuentes y permisos](../prototipo_b07n/evidencias/b22/FUENTES.md). Sin profesional externo ni dictamen; B04/B08.IA/G2/G3 abiertos. Compilación/lint Android y ejecución Android/Moto se informan por separado en el resultado, sin convertir compilación en ejecución ni cerrar G7/G8 completos.
+
+Android final: APK, compilación Kotlin de instrumentación y lint PASS (0 errores, 5 advertencias, 3 hints); ejecución Android/Moto NOT_RUN. Inspección visual adicional inicialmente interrumpida y después reanudada por autorización expresa del usuario: PASS en main normal JDK 25, ficha legible y fuente HABE abierta en la página 2/§3.1; cierre normal de la app de prueba. No añade revisión profesional ni cierre de gates.
+
 ## B21 — Windows localhost y autenticación (05/12/2026)
 
 Desde `prototipo_b07n`: `./evidencias/b21/run-checks.ps1 -Block All`; bloques independientes Gateway/Regression/Windows/Android. **20/20 Python gateway PASS** (HTTP localhost real, DPAPI nativo y subprocess), **190/190 JUnit PASS** por lanzador directo existente, smoke Windows conservado con fallo controlado y unidad B20 por `main` normal/tres JVMs PASS. Aviso offline comprobado en ambos recorridos. Compilación APK/Kotlin de instrumentación/lint Android PASS, **cero ejecución Android/Moto atribuida**. Check B21 añadido a CI, sin ejecución hospedada observada.

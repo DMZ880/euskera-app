@@ -1,0 +1,29 @@
+# Contraste documental B22 · 06/12/2026
+
+Expediente de la consulta guiada `b22-guided-1.0.0`. Se parte de las dudas de la unidad B20 y de sus [referencias trazables](../../../contenido_personal_b20/REFERENCIAS.md). El contraste se realizó leyendo los apartados siguientes en los sitios oficiales; no es un dictamen profesional. No hay revisor externo, banco reservado anotado, evaluación de eficacia ni aprobación de modelo. Las fuentes respaldan hechos delimitados; no han aprobado estas fichas.
+
+## Correspondencia entre afirmación y apartado
+
+| Afirmación original (ID de código) | Fuente exacta comprobada el 06/12/2026 | Correspondencia y límite |
+|---|---|---|
+| `presentation-variants` | [HABE Bagoaz A1E01, guía del profesor, página PDF 2, §3.1](https://www.ikasbil.eus/documents/20928/15578709/A1E01i.pdf/0502112b-830e-4207-b1af-ea4a53bfd4bb#page=2) | §3.1 enumera nombre solo, nombre + naiz y ni + nombre + naiz. §3.2 practica el intercambio. Se sustituye el nombre por Leire; no se copian diálogos/ejercicios. Por tanto omitir ni en estos modelos es válido; no es error ni inferioridad estilística. No se generaliza a cualquier omisión de pronombre. |
+| `singular-izan` | [Igartua y Zabaltza, Instituto Vasco Etxepare, *Breve historia de la lengua vasca*, 2012, página PDF 21](https://www.euskadi.eus/web01-a2aznscp/es/k75aWebPublicacionesWar/k75aObtenerPublicacionDigitalServlet?C_IDIOM=es&FORMATO=.pdf&N_EDIC=0001&N_LIBR=051143&R01HNoPortal=true#page=21), tabla española de izan y *edun, tres primeras filas de izan–presente; [Euskaltzaindia §13.3.1a/§13.3.3a](https://www.euskaltzaindia.eus/index.php?Itemid=&kodea=1303&lang=eu-ES&option=com_liburuak&task=gramatika) | Tabla: primera, segunda y tercera singular corresponden a naiz, zara y da. Euskaltzaindia permite asociar ni/zu con las dos primeras. Los ejemplos propios aplican la correspondencia a identificaciones de B20; no explican elección de auxiliares en otros predicados. |
+| `speaker-listener` | [Euskaltzaindia §13.3.1a y §13.3.3a](https://www.euskaltzaindia.eus/index.php?Itemid=&kodea=1303&lang=eu-ES&option=com_liburuak&task=gramatika); tabla anterior para los ejemplos con izan | §13.3.1a atribuye ni al hablante en primera singular. §13.3.3a define zu como segunda singular habitual neutra. Sin extender a hika, usos alocutivos ni otros tratamientos. |
+| `identity-question` | [Euskaltzaindia §13.10.3a, primer párrafo](https://www.euskaltzaindia.eus/index.php?Itemid=1765&kodea=131003&lang=eu-ES&option=com_liburuak&task=gramatika); HABE página PDF 2 §3.1 | El primer apartado respalda la referencia a personas de nor interrogativo; HABE concreta la pregunta de nombre al conocer a alguien. Ninguna de las dos fuentes por separado respalda toda la explicación contextual. |
+| `question-model` | HABE página PDF 2 §3.1 | Se comprueban los modelos con y sin zu. El apartado no pretende agotar todos los órdenes ni resolver foco/naturalidad de una frase nueva. De ahí `uncertain` para la duda más amplia sobre el orden único. |
+
+No se observaron discrepancias sobre estos hechos acotados. Eso no demuestra que no existan variantes adicionales. La duda `zera` recibe `uncertain`: la tabla positiva de zara no prueba que zera sea incorrecto. No se inventa una descripción dialectal de zera. Las dudas sin ficha adecuada reciben `abstain`, sin citas decorativas.
+
+## Procedencia, versión y permisos por artefacto
+
+Las seis fichas `izan`, `variants`, `nor`, `pronouns`, `order`, `zera` son originales creados para el encargo expreso del usuario del 06/12/2026. Cada `GuidedCard` conserva ID, versión `1.0.0`, origen y permiso privado `encargo-b22-2026-12-06:private/consult,index_private`. Autoría operativa: asistente Codex, familia GPT-6 según contexto; revisión exacta del servicio no expuesta. Revisión profesional pendiente, sin atribuir identidad, competencia, fecha o dictamen. No se crean `DefinitionReview`, correcciones de alumno ni evidencia de dominio. El índice solo contiene metadatos de estas fichas originales.
+
+Permiso documentado: producir, consultar e indexar localmente estos originales para esta práctica personal, por la instrucción B22 del usuario. No se concede redistribución general, entrenamiento ni permiso sobre obras externas. Los originales B20 conservan su propio permiso/autoridad y todos sus bytes. Estas fichas son un catálogo cerrado de la aplicación, separado del formato editorial B09; no son paquetes aprobados por un nuevo campo en el manifiesto.
+
+Las referencias son los cuatro localizadores ya utilizados por B20. Etxepare: edición 2012, ISBN 978-84-614-9752-2. HABE: identificador A1E01i.pdf, fecha editorial no indicada. Euskaltzaindia: versión web observada el 06/12/2026, sin revisión inmutable publicada en la ficha. Fecha de contraste guardada en cada `GuidedSource`; no se presenta una URL mutable como hash de una edición congelada. No se empaquetan PDFs, páginas, imágenes, párrafos, audio, soluciones ni ejercicios externos. Solo metadatos bibliográficos, URLs fijas y síntesis/ejemplos propios. El permiso para copiar/adaptar/redistribuir textos externos no está establecido y no se presume.
+
+## Verificación y límites
+
+`checked` rechaza fichas alteradas, afirmaciones nuevas, fuentes ausentes/duplicadas y sustituciones de URL/localizador/versión. Una cita existente pero ajena a la afirmación produce abstención técnica. Esta protección de correspondencia cerrada no decide por sí sola la verdad lingüística: depende de este contraste documental, que continúa sin revisión profesional.
+
+Los documentos y consultas se tratan como texto; no hay intérprete de instrucciones, lector arbitrario, escaneo de carpetas, LLM, embeddings ni cliente del gateway. El banco reservado, claves, cuarentena y datos del alumno no son entradas del índice. Las regresiones con señuelos e instrucciones adversarias prueban ese límite técnico, no G2/G3 completos.
