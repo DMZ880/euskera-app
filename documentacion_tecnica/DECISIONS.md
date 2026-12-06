@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## D34 — B22: consulta guiada mientras no haya modelo aprobado (06/12/2026)
+
+B04/G2/G3 y B08.IA no respaldan un modelo real; B21 es simulación de infraestructura. Por encargo expreso se implementa una consulta guiada local útil desde B20, con originales preescritos y búsqueda es/eu sobre un catálogo cerrado. Elegir una ficha es explícito: coincidencia léxica no se convierte en respuesta ni juicio sobre una frase libre. Correspondencia afirmación/fuente exacta y abstención técnica ante cambios; respaldo parcial mostrado como uncertain, sin falsa corrección de variantes/órdenes. Sin nuevo índice de documentos, inferencia, red de consultas, BD, modelo descargado o permisos del sistema. [Contrato](B22_CONSULTA_GUIADA.md), [contraste y permisos](../prototipo_b07n/evidencias/b22/FUENTES.md). Sin revisión profesional ni cierre de G2/G3; seis fichas no bastan para declarar tutor general o R13 completo.
+
 ## D33 — B21, localhost independiente de modelos (05/12/2026)
 
 El encargo expreso autoriza B21 después de B20 sin aprobar B08.IA. Proceso opcional Python 3.14.3/biblioteca estándar existente para limitar dependencias y no acoplar red/modelos al dominio Kotlin/B10; servicio de prueba identificado. Primero se cierra localhost/deny-all/degradación B20, después emparejamiento/rotación/revocación. Consola administrativa local en lugar de administración HTTP; código 8 cifras/120 s/5 intentos y confirmación de UUIDs, ticket de recogida único y tokens por dispositivo. DPAPI de usuario Windows, hashes de tokens en servidor, reemplazo atómico y exclusión de instancia. Sin fallback inseguro para otros sistemas.

@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-12-05T23:47:26.3727783Z",
+  "branch": "p3/b22-tutor-citas-abstencion",
+  "head": "6f9247b6f81b9eb12f722bf37ae0d404ae03164a",
+  "fallback": "Consulta guiada local, seis fichas originales, sin modelos",
+  "jvm": {
+    "log": "FINAL.txt",
+    "tests": 202,
+    "aggregate_all_result": "FAIL de espera UI; corregido solo en harness y Windows repetido PASS",
+    "result": "PASS",
+    "new_b22_tests": 12
+  },
+  "windows": {
+    "b20_three_jvms": "PASS",
+    "gateway_started": false,
+    "source_pdf_browser_page2": "observado",
+    "guided": "PASS",
+    "log": "WINDOWS.txt",
+    "smoke": "PASS con incidencia histórica ReviewPanel registrada"
+  },
+  "android": {
+    "assembleDebug": "PASS",
+    "log": "ANDROID.txt",
+    "lint_warnings": 5,
+    "lint_errors": 0,
+    "compileDebugAndroidTestKotlin": "PASS",
+    "lintDebug": "PASS",
+    "execution": "NOT_RUN",
+    "lint_hints": 3
+  },
+  "linguistic_validation": "contraste documental, sin revisión profesional externa",
+  "g2": "OPEN, banco reservado no ejecutado",
+  "g3": "OPEN, banco anotado no ejecutado",
+  "computer_use_additional_visual": "PASS tras autorización expresa de reanudación; ficha legible, HABE página 2/§3.1 y confirmación de fuente; cierre normal",
+  "visual_app_profile": "prototipo_b07n/build/b22-visual-profile aislado; ventana cerrada normalmente",
+  "commits_push_pr_merge": false
+}

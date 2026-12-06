@@ -1,0 +1,1 @@
+PASS 2026-12-05T23:24:48.352026400Z Windows normal main: first; B20 guided cards and source URI handoff, gateway not used. Browser page loading is a separate observation.

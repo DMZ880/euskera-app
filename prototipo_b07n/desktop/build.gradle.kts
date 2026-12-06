@@ -50,3 +50,14 @@ tasks.register<JavaExec>("personalPracticeWindows") {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("personal.ui.output", layout.buildDirectory.dir("reports/personal-practice-windows").get().asFile.absolutePath)
 }
+
+tasks.register<JavaExec>("guidedConsultationWindows") {
+    group = "verification"
+    description = "B22 guided consultation through normal Windows main and real source URI handler"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.GuidedConsultationWindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("guided.ui.output", layout.buildDirectory.dir("reports/guided-consultation-windows").get().asFile.absolutePath)
+}

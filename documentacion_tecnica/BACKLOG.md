@@ -293,6 +293,7 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B22. Tutor con citas y abstención
 
+- **Estado 06/12/2026:** fallback solicitado implementado como **Consulta guiada local** para B20, seis fichas originales, búsqueda es/eu y contrato supported/uncertain/abstain. B04/B08.IA siguen sin aprobar modelos: no se conecta B21 ni un modelo remoto, no se presenta el simulador como tutor. [Contrato y uso](B22_CONSULTA_GUIADA.md), [contraste de fuentes por afirmación](../prototipo_b07n/evidencias/b22/FUENTES.md), [resultados y límites](../prototipo_b07n/evidencias/b22/RESULTADOS.md). Sin revisión profesional externa, corrección libre, voz, conversación, sync ni inicio de las cuatro semanas. G2/G3 y tutor con modelo permanecen abiertos; no se dan por superados por la batería técnica pequeña. Sin commit/push/PR/merge.
 - **Fase / prioridad:** P3 / P2.
 - **Descripción y objetivo:** Integrar solo calidad aprobada.
 - **Dependencias:** B04,B21.

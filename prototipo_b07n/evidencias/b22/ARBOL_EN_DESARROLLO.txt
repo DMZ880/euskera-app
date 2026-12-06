@@ -1,0 +1,7 @@
+ M desktop/build.gradle.kts
+ M shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt
+?? desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationTests.kt
+?? desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationWindowsCheck.kt
+?? evidencias/b22/
+?? shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt
+?? shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt

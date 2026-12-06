@@ -1,0 +1,83 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.GuidedConsultationTests :desktop:guidedConsultationWindows --args=first
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Configure project :desktop
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:9:36: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:10:28: 'val material3: String' is deprecated. Specify dependency directly.
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+............
+Time: 10,056
+
+OK (12 tests)
+
+
+> Task :desktop:guidedConsultationWindows
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[GUIDED_LABEL]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[STATUS:variants]
+PASS UI_ASSERT[VALID_VARIANT]
+PASS UI_ASSERT[EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Abrir fuente guiada: HABE-A1E01]
+java.lang.IllegalStateException: UI_ASSERT[REAL_URI_HANDLER]: Apertura de fuente guiada; last observed: Apertura de fuente guiada
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:307)
+	at eu.euskera.prototype.AccessibleUi.read(WindowsUiSmoke.kt:330)
+	at eu.euskera.prototype.GuidedConsultationWindowsCheck.session$lambda$0(GuidedConsultationWindowsCheck.kt:69)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+
+> Task :desktop:guidedConsultationWindows FAILED
+Exception in thread "main" java.lang.IllegalStateException: GUIDED_UI_FAILED:first; see C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\reports\guided-consultation-windows\first.log
+	at eu.euskera.prototype.GuidedConsultationWindowsCheck.main(GuidedConsultationWindowsCheck.kt:42)
+
+9 actionable tasks: 3 executed, 6 up-to-date
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:guidedConsultationWindows' (registered in build file 'desktop\build.gradle.kts').
+> Process 'command 'C:\Program Files\Android\Android Studio\jbr\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 11s

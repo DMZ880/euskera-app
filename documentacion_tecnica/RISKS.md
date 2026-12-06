@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## B22 — cobertura y fuentes (06/12/2026)
+
+Seis fichas públicas originales sobre identificación B20 no acreditan calidad general ni G2/G3. El contraste documental sin profesional puede omitir matices; supported se limita a las afirmaciones/ejemplos de la ficha, no a una consulta arbitraria. Búsqueda solo propone títulos y pide selección explícita; unknown/partial no implica error. No hay corrector libre, evaluación de dominio ni modelo conectado. Fuentes web mutables pueden cambiar o quedar inaccesibles; se registra edición/localizador/fecha, se conserva URL copiable y no se presupone permiso para empaquetar la obra. El navegador externo necesita conexión y puede conservar su historial; no recibe texto del alumno. [Expediente B22](B22_CONSULTA_GUIADA.md).
+
 ## B21 — riesgos residuales (05/12/2026)
 
 Infraestructura Windows/localhost probada con servicio simulado, sin modelos aprobados por B08.IA. LAN bloqueada: faltan TLS, identidad/pinning y rechazo de certificados incorrectos; no trasladar HTTP/`http.server` de loopback a una red. Android/Keystore, ejecución Moto/PC↔móvil, aprobación manual humana, volumen/DoS y aceptación completa pendientes. Pruebas con audio sintético y operador invocado desde test no acreditan micro ni interacción humana.
