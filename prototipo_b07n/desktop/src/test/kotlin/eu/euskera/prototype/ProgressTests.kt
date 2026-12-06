@@ -143,7 +143,7 @@ class ProgressTests {
         val directory = File(root, "v1"); previousSchema(directory)
         val before = rawSnapshot(directory)
         Store(directory).use { store ->
-            assertEquals("3", store.scalar("PRAGMA user_version"))
+            assertEquals("4", store.scalar("PRAGMA user_version"))
             assertEquals("  Jatorrizko n\u0303 · ñ  ", store.attempts().single()[1])
             assertTrue(SqliteProgressRepository(store).events().isEmpty())
             assertTrue(SqliteProgressRepository(store).state().attempts.isEmpty())
@@ -164,13 +164,13 @@ class ProgressTests {
             val before = rawSnapshot(directory)
             assertFails { Store(directory) { if (it == checkpoint) error("Injected migration failure") } }
             assertEquals(before, rawSnapshot(directory))
-            Store(directory).use { assertEquals("3", it.scalar("PRAGMA user_version")) }
+            Store(directory).use { assertEquals("4", it.scalar("PRAGMA user_version")) }
         }
     }
 
     @Test fun futureDatabaseVersionIsRejectedWithoutMutation() {
         val directory = File(root, "future"); previousSchema(directory)
-        BundledSQLiteDriver().open(File(directory, "euskera.sqlite").absolutePath).use { c -> c.prepare("PRAGMA user_version=4").use { it.step() } }
+        BundledSQLiteDriver().open(File(directory, "euskera.sqlite").absolutePath).use { c -> c.prepare("PRAGMA user_version=5").use { it.step() } }
         val before = rawSnapshot(directory)
         assertFails { Store(directory) }; assertEquals(before, rawSnapshot(directory))
         assertFalse(directory.listFiles()!!.any { it.name.startsWith("pre_migration_") })

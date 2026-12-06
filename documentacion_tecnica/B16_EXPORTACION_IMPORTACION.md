@@ -1,5 +1,9 @@
 # B16: exportación e importación local
 
+## Extensión B26 · 06/12/2026
+
+B16 sigue siendo una copia manual, sin fusión de historiales ni transporte de sincronización. SQLite física actual 4; ZIP2 conserva **schema_version=3 como contrato del snapshot lógico portátil** (las tablas nuevas de identidad/diario/pares/cursores quedan fuera). Sobre B10 v1/proyección v1 sin cambio de versión. Conserva marcador replay_version=b26-1 y tombstones vocabulary_deleted en learning.jsonl. Referencias de repaso a tarjeta terminalmente borrada son históricas válidas; una copia anterior al borrado se rechaza íntegra en un destino que ya conoce el tombstone. Copia posterior conserva esa protección al restaurarse en perfil nuevo. Lector anterior puede rechazar nueva proyección/referencia: usar la versión B26 para interpretar esa semántica. Lector v1 y límites B16 intactos. [Detalle, límites de copia antigua y migración](B26_SYNC_EVENTOS.md), [regresión observada](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 05/12/2026, Europe/Madrid. Rama `p1/b16-exportacion-importacion`, base exacta
 `d5c3e9d17300887bd4992dbaa14e7f2d71f17e8e`, merge B15. Ruta verificada:
 `C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX`. HEAD coincidía,

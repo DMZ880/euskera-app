@@ -29,7 +29,10 @@ class VocabularyService(private val content: ContentRepository, private val repo
         val sense = entry.senses.single { it.id == senseId }
         require(entry.form in requireNotNull(step.textEu)) { "VOCAB_CONTEXT_CHANGED" }
         validatePersonal(sentence)
-        return repository.add(VocabularyCard(UUID.randomUUID().toString(), current.packageRef.id, current.packageRef.version,
+        // Same saved sense on two offline installations has the same ID; existing IDs stay intact.
+        val identity = canonicalJson(kotlinx.serialization.json.JsonArray(listOf(current.packageRef.id,
+            current.packageRef.version,entry.form,sense.id).map(::str)))
+        return repository.add(VocabularyCard(UUID.nameUUIDFromBytes(("b26-card:" + identity).toByteArray(Charsets.UTF_8)).toString(), current.packageRef.id, current.packageRef.version,
             current.manifestSha256, current.unit.id, current.unit.version, stepId, entry.id, entry.form,
             entry.lemma, sense.id, sense.meaningEs, entry.category, step.textEu, sentence, ""))
     }
@@ -69,6 +72,8 @@ class SqliteVocabularyRepository(private val store: Store) : VocabularyRepositor
         .singleOrNull()?.let(::row) ?: error("VOCAB_CARD_MISSING")
     override fun add(card: VocabularyCard): VocabularyCard = store.transaction {
         require(UUID.fromString(card.id).toString() == card.id)
+        val identity = sha(canonicalJson(kotlinx.serialization.json.JsonArray(listOf(card.packageId,card.packageVersion,card.form,card.senseId).map(::str))).toByteArray(Charsets.UTF_8))
+        require(!VocabularyDeletion.deleted(store,card.id,identity)) { "SYNC_DELETED" }
         val previous = store.rows("""SELECT id,meaning_es,lemma,category FROM vocabulary_cards
             WHERE profile_id=? AND package_id=? AND package_version=? AND form=? AND sense_id=?""",
             PROFILE,card.packageId,card.packageVersion,card.form,card.senseId)
@@ -80,12 +85,14 @@ class SqliteVocabularyRepository(private val store: Store) : VocabularyRepositor
             store.exec("INSERT INTO vocabulary_cards VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",PROFILE,card.id,card.packageId,
                 card.packageVersion,card.manifestSha256,card.unitId,card.unitVersion,card.stepId,card.entryId,card.form,
                 card.lemma ?: "",card.senseId,card.meaningEs,card.category ?: "",card.context,card.sentence,card.note)
+            SyncJournal.card(store,card.id)
             find(card.id)
         }
     }
     override fun edit(id: String, sentence: String, note: String): VocabularyCard = store.transaction {
         find(id)
         store.exec("UPDATE vocabulary_cards SET sentence=?,note=? WHERE profile_id=? AND id=?",sentence,note,PROFILE,id)
+        SyncJournal.card(store,id)
         find(id)
     }
     override fun cards(): List<VocabularyCard> = store.transaction {

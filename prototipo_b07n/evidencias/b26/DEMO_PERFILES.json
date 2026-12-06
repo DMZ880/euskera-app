@@ -1,0 +1,28 @@
+{
+  "scope": "local JVM synthetic profiles, no LAN",
+  "hash_definition": "sha256(UTF-8 body strings sorted by event id, joined with LF, no terminal LF)",
+  "profiles": [
+    {
+      "name": "a",
+      "directory": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\desktop\\build\\b26-demo\\4ec54c6d-d654-4e01-a8b9-58a045fb7c2f\\a",
+      "schema": 4,
+      "learning_events": 11,
+      "attempts": 2,
+      "reviews": 2,
+      "active_cards": 0,
+      "tombstones": 1,
+      "learning_bodies_sha256": "939f9bdb24667fb7a1d03932beb49657f11747d71d68a989c13ca34e6fe3348b"
+    },
+    {
+      "name": "b",
+      "directory": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\desktop\\build\\b26-demo\\4ec54c6d-d654-4e01-a8b9-58a045fb7c2f\\b",
+      "schema": 4,
+      "learning_events": 11,
+      "attempts": 2,
+      "reviews": 2,
+      "active_cards": 0,
+      "tombstones": 1,
+      "learning_bodies_sha256": "939f9bdb24667fb7a1d03932beb49657f11747d71d68a989c13ca34e6fe3348b"
+    }
+  ]
+}

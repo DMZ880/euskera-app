@@ -28,6 +28,15 @@ tasks.test {
     testLogging { events("passed", "failed", "skipped"); showStandardStreams = true }
 }
 
+tasks.register<JavaExec>("syncProfiles") {
+    group = "verification"
+    description = "B26: two isolated offline profiles exchanging events locally; LAN stays disabled"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.SyncProfilesDemo")
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8")
+}
+
 // Dedicated real-window regression. Test sources/fixtures never enter the packaged app.
 tasks.register<JavaExec>("uiSmoke") {
     group = "verification"

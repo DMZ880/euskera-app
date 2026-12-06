@@ -138,7 +138,8 @@ object LearningReplay {
             if (algorithm == null || parameters == null) issues.add("missing_algorithm_metadata")
             if (e.occurredAt == null) issues.add("unknown_occurrence_time")
             if (p.text("grade_origin") != "user") issues.add("unconfirmed_grade")
-            if (p.keys.any { it !in setOf("card_id", "attempt_id", "grade", "grade_origin", "algorithm_version", "parameters_version") }) issues.add("unknown_fields")
+            if (p.keys.any { it !in setOf("card_id", "attempt_id", "grade", "grade_origin", "algorithm_version", "parameters_version", "replay_version") }) issues.add("unknown_fields")
+            if (p["replay_version"] != null && p["replay_version"] != str("b26-1")) issues.add("unknown_replay_version")
             reviews[e.entityId] = ReviewRecord(e.entityId, e.id, card, attempt, grade, algorithm, parameters, issues)
         }
         return LearningState(attempts.values.toList(), reviews.values.toList(), pending.distinct().sorted())

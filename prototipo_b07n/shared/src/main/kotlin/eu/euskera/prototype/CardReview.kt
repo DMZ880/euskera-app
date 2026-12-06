@@ -15,8 +15,14 @@ object CardReviewReplay {
     fun rebuild(events: List<LearningEvent>): ReviewProjection {
         val b10 = LearningReplay.rebuild(events) // envelope validation, duplicate conflict and entity identity
         val reviews = b10.reviews.associateBy { it.eventId }
+        val logicalCards = events.filter { it.payload["replay_version"] == str("b26-1") }
+            .mapNotNull { (it.payload["card_id"] as? JsonPrimitive)?.content }.toSet()
         val unique = events.distinctBy { it.id }.sortedWith(
+            if (logicalCards.isEmpty())
             compareBy<LearningEvent>({ it.occurredAt?.let(Instant::parse) ?: Instant.MIN },
+                { it.logicalTime }, { it.deviceId }, { it.id })
+            else compareBy<LearningEvent>({ (it.payload["card_id"] as? JsonPrimitive)?.content ?: "" },
+                { if ((it.payload["card_id"] as? JsonPrimitive)?.content in logicalCards) Instant.MIN else it.occurredAt?.let(Instant::parse) ?: Instant.MIN },
                 { it.logicalTime }, { it.deviceId }, { it.id }))
         val cards = linkedMapOf<String,CardSchedule>(); val blocked = linkedSetOf<String>(); val issues = mutableListOf<String>()
         unique.forEach { e ->
@@ -28,7 +34,9 @@ object CardReviewReplay {
                 require(e.schemaVersion == 1 && cardId != null && e.occurredAt != null) { "unsupported_or_incomplete" }
                 require(java.util.UUID.fromString(cardId).toString() == cardId)
                 val old = cards[cardId] ?: CardSchedule()
-                val at = Instant.parse(e.occurredAt)
+                val occurred = Instant.parse(e.occurredAt)
+                // The original UTC is immutable. A backward clock cannot reverse FSRS or discard a rating.
+                val at = if(cardId in logicalCards) maxOf(occurred,old.memory?.lastReview ?: occurred) else occurred
                 if (isReview) {
                     // Same review entity received twice: B10's stable logical ordering chooses its first event.
                     val r = reviews[e.id] ?: return@forEach
@@ -37,12 +45,14 @@ object CardReviewReplay {
                     cards[cardId] = old.copy(memory = Fsrs5().review(old.memory, requireNotNull(r.grade), at), postponedUntil = null)
                 } else {
                     val p = e.payload
-                    require(p.keys == setOf("card_id","version","operation","until","zone") && p.string("version") == "1" &&
+                    require((p.keys == setOf("card_id","version","operation","until","zone") ||
+                        p.keys == setOf("card_id","version","operation","until","zone","replay_version")) &&
+                        (p["replay_version"] == null || p["replay_version"] == str("b26-1")) && p.string("version") == "1" &&
                         p.string("zone") == ReviewConfiguration.zone) { "unsupported_policy" }
                     cards[cardId] = when(p.string("operation")) {
                         "postpone" -> {
                             val until = Instant.parse(p.string("until"))
-                            require(until.toString() == p.string("until") && until > at)
+                            require(until.toString() == p.string("until") && until > occurred)
                             old.copy(postponedUntil = maxOf(old.due ?: until,until))
                         }
                         "pause" -> { require(p["until"] == JsonNull); old.copy(paused = true) }
@@ -94,10 +104,11 @@ class CardReviewService(private val vocabulary: VocabularyRepository, private va
         require(grade in 1..4 && stamp.occurredAt != null)
         val p = obj("card_id" to str(cardId), "attempt_id" to JsonNull, "grade" to JsonPrimitive(grade),
             "grade_origin" to str("user"), "algorithm_version" to str(ReviewConfiguration.algorithm),
-            "parameters_version" to str(ReviewConfiguration.json))
+            "parameters_version" to str(ReviewConfiguration.json), "replay_version" to str("b26-1"))
         return append(cardId,event(stamp,"review_recorded",p))
     }
     fun policy(cardId: String, operation: String, until: Instant?, stamp: EventStamp): Boolean = append(cardId,
         event(stamp,"fsrs_policy_changed",obj("card_id" to str(cardId),"version" to str("1"),
-            "operation" to str(operation),"until" to (until?.toString()?.let(::str) ?: JsonNull),"zone" to str(ReviewConfiguration.zone))))
+            "operation" to str(operation),"until" to (until?.toString()?.let(::str) ?: JsonNull),"zone" to str(ReviewConfiguration.zone),
+            "replay_version" to str("b26-1"))))
 }

@@ -1,5 +1,11 @@
 # Arquitectura propuesta
 
+## B26 — motor local compartido, sin transporte LAN (06/12/2026)
+
+`EventSync`/`SyncJournal` amplían Store con diario, reloj lógico, identidad de instalación y cursores persistidos; append educativo y edición de vocabulario registran su operación en la misma transacción. Receptor valida lotes limitados, conserva IDs y solo emite acuse después de COMMIT. Proyecciones de lección/FSRS se reconstruyen del log unido; ediciones se desempatan por Lamport/dispositivo/secuencia. Tombstone terminal portable impide resurrección de tarjetas. SQLite 4; B16 mantiene ZIP2/snapshot lógico3 como copia manual, sin metadatos de pareja. [Contrato detallado](B26_SYNC_EVENTOS.md).
+
+No se añade red al arranque ni a estudiar. `LanSync.enabled=false` y conexión rechazada: TLS/pinning/pairing y Android Keystore no implementados/verificados. B21 sigue en loopback sin cambios. Harness de dos perfiles Windows es prueba del motor compartido, sin declarar PC↔Moto ni cerrar G7/G8/57 físicos B13. [Evidencia B26](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 ## B21 — gateway opcional localhost (05/12/2026)
 
 Proceso Windows separado `prototipo_b07n/gateway_b21`, Python 3.14.3/biblioteca estándar existente, sin dependencias nuevas. HTTP v1 acotado y `SimulatedService` (temporizador/metadatos, sin inferencia). `Authority` controla código efímero, confirmación local, hashes de credenciales, rotación/revocación; `SecureFile` aplica DPAPI de usuario, reemplazo atómico y exclusión de instancia. `serve.py` requiere consola local, sin administración HTTP; `client.py` es referencia Windows con credencial DPAPI. No accede a catálogo/Store, banco, respuestas ni rutas arbitrarias.

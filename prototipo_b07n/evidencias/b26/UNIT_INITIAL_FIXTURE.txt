@@ -1,0 +1,60 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.EventSyncTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+..........E......
+Time: 26,873
+There was 1 failure:
+1) duplicateLostReceiptAndReopenAreIdempotent(eu.euskera.prototype.EventSyncTests)
+java.lang.IllegalStateException: FIXTURE: expected a new source directory
+	at eu.euskera.prototype.UiSmokeFixture.repository(UiSmokeFixture.kt:76)
+	at eu.euskera.prototype.UiSmokeFixture.repository$default(UiSmokeFixture.kt:22)
+	at eu.euskera.prototype.SyncProfile.<init>(EventSyncTests.kt:16)
+	at eu.euskera.prototype.EventSyncTests.duplicateLostReceiptAndReopenAreIdempotent(EventSyncTests.kt:80)
+
+FAILURES!!!
+Tests run: 16,  Failures: 1
+
+
+> Task :desktop:b13RestrictedTests FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:b13RestrictedTests' (registered in initialization script 'evidencias\b13\restricted.init.gradle').
+> Process 'command 'C:\Program Files\Android\Android Studio\jbr\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 45s
+8 actionable tasks: 2 executed, 6 up-to-date

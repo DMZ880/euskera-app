@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## D37 — B26: diario transaccional y LAN bloqueada (06/12/2026)
+
+Autorización expresa de desarrollo B26 en rama preparada desde merge B25. Se incorpora diario de operaciones a la misma SQLite (v4), para confirmar progreso/ediciones/cursor reconstruible juntos antes del acuse; no se usa un archivo lateral con otra transacción. IDs estables, reloj Lamport, cursores contiguos por origen y desempate total permiten reenvíos y orden invertido sin depender del reloj de pared. FSRS conserva valoraciones y reconstruye desde historia; marcador versionado b26-1 habilita orden lógico y tiempo efectivo no decreciente, manteniendo el replay histórico sin marca. Nuevas tarjetas usan UUID determinista, tarjetas legadas no se remapean silenciosamente. Tombstones terminales conservados también por B16 manual; no compactación ni borrado forense. [Contrato y tradeoffs](B26_SYNC_EVENTOS.md).
+
+TLS/pinning/identidad/pairing y almacenamiento Android seguro no están implementados/verificados. Se termina el motor con dos perfiles locales y se deja LAN deshabilitada, sin extender HTTP B21 ni tocar ajustes del sistema. Autorización del harness no equivale a transporte autenticado. R14/G7/G8 completos y 57 físicos B13 abiertos; sin PC↔Moto, B27 o IA. [Evidencia](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 ## D36 — B24: confirmación personal con respaldo delimitado (06/12/2026)
 
 Se añade un único vínculo documental de corrección: hueco B20 gap-ni, respuesta user exacta zara, primera persona naiz, definición/paquete/traza/fuentes fijados. No se generaliza rejected/no-match a error. B22 sigue como fichas y B23 sin evaluación/persistencia. Confirmación local es elección de estudio, no revisión profesional; retirada terminal enlaza B19/B17 sin cambiar originales ni tarjetas B14. Cola propia reutiliza Fsrs5/configuración B15 sin ajustes. Eventos estrictos b24-1 sobre log B10; sin DDL o formato ZIP nuevo. B16 preserva prefijos, deduplica y rechaza historias divergentes. Datos mínimos y revalidación antes de cada acción que activa repaso. [Contrato, tradeoffs y límites](B24_ERRORES_CONFIRMADOS.md).

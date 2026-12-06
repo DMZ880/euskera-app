@@ -25,7 +25,7 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
 @Composable fun ReviewPanel(store: Store, content: ContentRepository, cards: List<VocabularyCard>) {
     val progress = remember(store) { SqliteProgressRepository(store) }
     val review = remember(store) { CardReviewService(SqliteVocabularyRepository(store),progress) }
-    val device = remember(store) { UUID.nameUUIDFromBytes(("b15:"+store.directory.absolutePath).toByteArray()).toString() }
+    val device = remember(store) { store.deviceId() }
     var projection by remember { mutableStateOf(ReviewProjection(emptyMap(),emptySet(),emptyList())) }
     var pendingCount by remember { mutableStateOf(0) }
     var limit by remember { mutableStateOf("10") }

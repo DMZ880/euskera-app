@@ -270,7 +270,7 @@ class ProgressDashboardTests {
         val progress = SqliteProgressRepository(store)
         assertFails { progress.append(invalid) }; assertTrue(progress.events().isEmpty())
         progress.append(valid); assertFalse(progress.append(valid))
-        assertEquals("3", store.rows("PRAGMA user_version").single().single())
+        assertEquals("4", store.rows("PRAGMA user_version").single().single())
         store.exec("CREATE TRIGGER b19_injected_failure BEFORE UPDATE ON learning_state BEGIN SELECT RAISE(ABORT,'b19_failure'); END")
         assertFails { progress.append(interval(now.minusSeconds(5), now)) }
         assertEquals(listOf(valid), progress.events())

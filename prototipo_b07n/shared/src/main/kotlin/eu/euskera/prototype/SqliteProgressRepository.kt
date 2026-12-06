@@ -27,6 +27,7 @@ class SqliteProgressRepository(private val store: Store) : ProgressRepository {
         if (event.kind in AssessmentEvents.kinds) AssessmentEvents.validate(event)
         if (event.kind in ProgressPanelEvents.kinds) ProgressPanelEvents.validate(event)
         if (event.kind in ErrorObservationEvents.kinds) ErrorObservationEvents.validate(event)
+        if (event.kind == VocabularyDeletion.kind) VocabularyDeletion.validate(event)
         val body = canonicalJson(event.json()); val digest = sha(body.toByteArray(Charsets.UTF_8))
         val previous = store.rows("SELECT body,digest FROM learning_events WHERE profile_id=? AND id=?", PROFILE, event.id)
         if (previous.isNotEmpty()) {
@@ -37,6 +38,8 @@ class SqliteProgressRepository(private val store: Store) : ProgressRepository {
                 event.deviceId, event.logicalTime.toString(), event.recordedAt, event.occurredAt, event.kind,
                 event.schemaVersion.toString(), body, digest)
             writeState(readState())
+            SyncJournal.learning(store,event)
+            if (event.kind == VocabularyDeletion.kind) SyncJournal.applyDeletion(store,event)
             true
         }
     }

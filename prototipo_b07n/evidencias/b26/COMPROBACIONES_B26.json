@@ -1,0 +1,1244 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Europe/Madrid",
+  "branch": "p4/b26-sync-eventos-lan",
+  "base_head": "cde8cfce77746cc20bbd350998d6542bb6ea59d3",
+  "scope": "local shared event engine, no LAN transport",
+  "jvm": {
+    "status": "PASS",
+    "runner": "Gradle standard :desktop:test --rerun-tasks, offline, outside sandbox",
+    "tests": 243,
+    "new_b26_tests": 18,
+    "baseline_regression_tests": 225,
+    "suites": [
+      {
+        "name": "eu.euskera.prototype.AdaptivePlanTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "pendingHumanTaskDoesNotBlockJourneyOrCountAsTransfer",
+            "status": "PASS"
+          },
+          {
+            "name": "newConfirmedFailureCannotBeHiddenBehindOldPassingOccasions",
+            "status": "PASS"
+          },
+          {
+            "name": "decayFutureUnknownAndStableDeduplication",
+            "status": "PASS"
+          },
+          {
+            "name": "repeatsDoNotCreateOccasionsOrReplaceFirstFailure",
+            "status": "PASS"
+          },
+          {
+            "name": "planningMetadataIsHashBoundAndAbsentMetadataDoesNotDisablePractice",
+            "status": "PASS"
+          },
+          {
+            "name": "fsrsCannotAffectMasteryOrAbsorbPlanAndFocusKeepsAlternatives",
+            "status": "PASS"
+          },
+          {
+            "name": "pendingNearDayBoundaryDoesNotManufactureSeparatedSuccesses",
+            "status": "PASS"
+          },
+          {
+            "name": "thresholdNeedsTwoSeparatedOccasionsAndConfirmedNovelTransfer",
+            "status": "PASS"
+          },
+          {
+            "name": "graphsAreAdvisoryAndStableEvenWithMissingReferencesOrCycles",
+            "status": "PASS"
+          },
+          {
+            "name": "backupRoundtripRebuildsIdenticalPlanWithoutCatalogAndDoesNotInventAdmission",
+            "status": "PASS"
+          },
+          {
+            "name": "realAdapterReadsOnlyAdmittedContextAndKeepsHistoricalHelpUnknown",
+            "status": "PASS"
+          },
+          {
+            "name": "sameInstantUsesLogicalOrderForRepeatsAndChangingEvidenceChangesActivity",
+            "status": "PASS"
+          },
+          {
+            "name": "metadataParserRejectsUnknownVersionDuplicateTasksAndMissingSteps",
+            "status": "PASS"
+          },
+          {
+            "name": "assistedUnknownAndPendingNeverBecomeErrorsOrIndependentSuccess",
+            "status": "PASS"
+          },
+          {
+            "name": "missingMappingKeepsEvaluationOutcomesButCannotEstablishMastery",
+            "status": "PASS"
+          },
+          {
+            "name": "eightyPercentIsProvisionalAndAppliesPerSkill",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.AssessmentTests",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "invalidDefinitionAndRightsCannotSelfApprove",
+            "status": "PASS"
+          },
+          {
+            "name": "proposedLevelCannotPassEditorialGate",
+            "status": "PASS"
+          },
+          {
+            "name": "defaultBankHasNoAuthorityAndNoProductEvaluation",
+            "status": "PASS"
+          },
+          {
+            "name": "reversePartitionImportIsRejectedEvenWithReviewedPracticePackage",
+            "status": "PASS"
+          },
+          {
+            "name": "reservedCapabilityNeverOffersKeysToPracticeOrLearner",
+            "status": "PASS"
+          },
+          {
+            "name": "b16RestoresOnlyPersonalSummariesAndKnownItemHistoryOffline",
+            "status": "PASS"
+          },
+          {
+            "name": "unsubmittedExposureHasDateAndPendingButIsNotAResponseSample",
+            "status": "PASS"
+          },
+          {
+            "name": "closedAndOpenEvidenceIsSeparateAndNoMissingSkillIsInvented",
+            "status": "PASS"
+          },
+          {
+            "name": "tamperingAndRevocationPreserveInstalledCatalog",
+            "status": "PASS"
+          },
+          {
+            "name": "renamedIdenticalItemAcrossVersionsIsRejected",
+            "status": "PASS"
+          },
+          {
+            "name": "resultAllowlistRejectsQuestionLeakAndTransactionDoesNotChangeHistory",
+            "status": "PASS"
+          },
+          {
+            "name": "mixedPracticeUnitAndIncoherentReferencesRejectWholePackage",
+            "status": "PASS"
+          },
+          {
+            "name": "duplicateItemsIncoherentReferencesAndUnsupportedOralSkillsReject",
+            "status": "PASS"
+          },
+          {
+            "name": "authorityRemovedAfterExposurePreventsNewEvaluationAndKeepsExposure",
+            "status": "PASS"
+          },
+          {
+            "name": "bankAbsenceAndPendingDoNotChangeB17PracticeChoicesOrInferLevel",
+            "status": "PASS"
+          },
+          {
+            "name": "b16ReaderRejectsInjectedBankFieldsEvenWhenHashesAreUpdated",
+            "status": "PASS"
+          },
+          {
+            "name": "assistedStaleAndFutureResultsNeverReachPlanEvidence",
+            "status": "PASS"
+          },
+          {
+            "name": "normalizedPromptsDetectPracticeOverlapBeforeCatalogCommit",
+            "status": "PASS"
+          },
+          {
+            "name": "repeatedKnownItemsAndAbandonedExposureNeverRegainNovelty",
+            "status": "PASS"
+          },
+          {
+            "name": "multipleReviewedObjectivesForOneSkillDoNotDuplicateEvidence",
+            "status": "PASS"
+          },
+          {
+            "name": "wrongClosedResponseIsRejectedWhileOpenMatchStaysPending",
+            "status": "PASS"
+          },
+          {
+            "name": "sameItemInNewPackageVersionCannotBeNewAgain",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.AudioSessionTests",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "errorsAndSilence",
+            "status": "PASS"
+          },
+          {
+            "name": "backupExcludesCapture",
+            "status": "PASS"
+          },
+          {
+            "name": "invalidWav",
+            "status": "PASS"
+          },
+          {
+            "name": "lateCallbacks",
+            "status": "PASS"
+          },
+          {
+            "name": "cancelCapturing",
+            "status": "PASS"
+          },
+          {
+            "name": "referenceRevocation",
+            "status": "PASS"
+          },
+          {
+            "name": "close",
+            "status": "PASS"
+          },
+          {
+            "name": "speedSelection",
+            "status": "PASS"
+          },
+          {
+            "name": "cancelPending",
+            "status": "PASS"
+          },
+          {
+            "name": "suspendAndResume",
+            "status": "PASS"
+          },
+          {
+            "name": "playbackErrors",
+            "status": "PASS"
+          },
+          {
+            "name": "startupCleanup",
+            "status": "PASS"
+          },
+          {
+            "name": "statesAndComparison",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.AudioSignalTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "signedPcmAndWavRoundTrip",
+            "status": "PASS"
+          },
+          {
+            "name": "silenceLowLevelAndPartialBuffers",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.BackupTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "rollbackSql",
+            "status": "PASS"
+          },
+          {
+            "name": "future",
+            "status": "PASS"
+          },
+          {
+            "name": "rollbackFiles",
+            "status": "PASS"
+          },
+          {
+            "name": "limits",
+            "status": "PASS"
+          },
+          {
+            "name": "publication",
+            "status": "PASS"
+          },
+          {
+            "name": "recovery",
+            "status": "PASS"
+          },
+          {
+            "name": "cardConflict",
+            "status": "PASS"
+          },
+          {
+            "name": "roundtrip",
+            "status": "PASS"
+          },
+          {
+            "name": "media",
+            "status": "PASS"
+          },
+          {
+            "name": "historyConflict",
+            "status": "PASS"
+          },
+          {
+            "name": "doubleImport",
+            "status": "PASS"
+          },
+          {
+            "name": "corrupt",
+            "status": "PASS"
+          },
+          {
+            "name": "references",
+            "status": "PASS"
+          },
+          {
+            "name": "legacyV1",
+            "status": "PASS"
+          },
+          {
+            "name": "eventConflict",
+            "status": "PASS"
+          },
+          {
+            "name": "identityConflict",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.CardReviewTests",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "allFiveOfficialLongTermVectors",
+            "status": "PASS"
+          },
+          {
+            "name": "firstReviewAllGradesAndLateForgetting",
+            "status": "PASS"
+          },
+          {
+            "name": "dstHasExplicitCivilDaysAndFixedFsrsElapsedTime",
+            "status": "PASS"
+          },
+          {
+            "name": "unsupportedVersionsAndUnknownTimeBlockRatherThanInventDates",
+            "status": "PASS"
+          },
+          {
+            "name": "sqliteOfflineReopenPoliciesLoadLimitAndB10B14Preservation",
+            "status": "PASS"
+          },
+          {
+            "name": "replayDuplicatesTimestampTiesAndArrivalOrder",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.ContentTests",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "definitionReview",
+            "status": "PASS"
+          },
+          {
+            "name": "immutableVersions",
+            "status": "PASS"
+          },
+          {
+            "name": "admissionAndSnapshot",
+            "status": "PASS"
+          },
+          {
+            "name": "inventoryAndPaths",
+            "status": "PASS"
+          },
+          {
+            "name": "missingAuthority",
+            "status": "PASS"
+          },
+          {
+            "name": "revocation",
+            "status": "PASS"
+          },
+          {
+            "name": "schemaAndVersions",
+            "status": "PASS"
+          },
+          {
+            "name": "journeyAndReopen",
+            "status": "PASS"
+          },
+          {
+            "name": "audioConsent",
+            "status": "PASS"
+          },
+          {
+            "name": "bodySyntax",
+            "status": "PASS"
+          },
+          {
+            "name": "pilotQuarantine",
+            "status": "PASS"
+          },
+          {
+            "name": "hashAndSize",
+            "status": "PASS"
+          },
+          {
+            "name": "b10RollbackAndBackup",
+            "status": "PASS"
+          },
+          {
+            "name": "audioAdmission",
+            "status": "PASS"
+          },
+          {
+            "name": "b11Unicode",
+            "status": "PASS"
+          },
+          {
+            "name": "journeyGuards",
+            "status": "PASS"
+          },
+          {
+            "name": "audioIntegrity",
+            "status": "PASS"
+          },
+          {
+            "name": "pendingAndDenied",
+            "status": "PASS"
+          },
+          {
+            "name": "reviewBinding",
+            "status": "PASS"
+          },
+          {
+            "name": "deterministicEvaluation",
+            "status": "PASS"
+          },
+          {
+            "name": "references",
+            "status": "PASS"
+          },
+          {
+            "name": "checkpointReplay",
+            "status": "PASS"
+          },
+          {
+            "name": "audioAuthority",
+            "status": "PASS"
+          },
+          {
+            "name": "historyWithoutContent",
+            "status": "PASS"
+          },
+          {
+            "name": "audioRevocation",
+            "status": "PASS"
+          },
+          {
+            "name": "bodyLinksAndPhases",
+            "status": "PASS"
+          },
+          {
+            "name": "audioFormats",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.CoreTests",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "N04_wavFixturesAndIdleCancellationOnly",
+            "status": "PASS"
+          },
+          {
+            "name": "N03_twentyFourUnicodeStringsRoundTrip",
+            "status": "PASS"
+          },
+          {
+            "name": "N01_threeIndependentProcessCycles",
+            "status": "PASS"
+          },
+          {
+            "name": "N02_eventsDuplicatesInvalidsAndCrashRecovery",
+            "status": "PASS"
+          },
+          {
+            "name": "N02_migrationV0ToV1PreservesOriginals",
+            "status": "PASS"
+          },
+          {
+            "name": "N05_twelveBackupScenarios",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.DesktopAudioTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "unsupportedSpeedAndOutputFailure",
+            "status": "PASS"
+          },
+          {
+            "name": "threeSpeedsRenderPcmAtOriginalRateAndReportOutputTimeline",
+            "status": "PASS"
+          },
+          {
+            "name": "malformedMediaFailsBeforeOpeningOutputAtEverySpeed",
+            "status": "PASS"
+          },
+          {
+            "name": "cancelReadDeletesPartialAndClosesInput",
+            "status": "PASS"
+          },
+          {
+            "name": "digitalSilenceIsRejected",
+            "status": "PASS"
+          },
+          {
+            "name": "pauseResumeCompletionAndRelease",
+            "status": "PASS"
+          },
+          {
+            "name": "nearSilenceIsRejected",
+            "status": "PASS"
+          },
+          {
+            "name": "revokedPermissionIsReportedAndCleaned",
+            "status": "PASS"
+          },
+          {
+            "name": "stalledInputTimesOutAndReleases",
+            "status": "PASS"
+          },
+          {
+            "name": "syntheticCaptureIsExactAndReleased",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.ErrorObservationTests",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "explicitChoiceReviewReopenAndTerminalRetractionPreserveHistoryAndIndependentCard",
+            "status": "PASS"
+          },
+          {
+            "name": "preB24BackupAndAbsentCatalogPreserveDataWithoutInventingAuthority",
+            "status": "PASS"
+          },
+          {
+            "name": "strictVersionsAndPureReplayConserveUnknownEventsWithoutApplyingThem",
+            "status": "PASS"
+          },
+          {
+            "name": "historicalTraceContextAndDossierMustMatchExactCurrentEvidence",
+            "status": "PASS"
+          },
+          {
+            "name": "rejectionIsTerminalAndDoesNotInventConfirmationOrInvalidateAttempt",
+            "status": "PASS"
+          },
+          {
+            "name": "sqlFailureRollsBackProposalConfirmationReviewAndRestore",
+            "status": "PASS"
+          },
+          {
+            "name": "retryAndRepeatedDecisionsDoNotDuplicate",
+            "status": "PASS"
+          },
+          {
+            "name": "incorrectSyntheticTranscriptCannotBeAttributedToLearner",
+            "status": "PASS"
+          },
+          {
+            "name": "validPresentationVariantsAndUnlistedOrderNeverBecomeErrors",
+            "status": "PASS"
+          },
+          {
+            "name": "missingOrAlteredEvidenceCannotBeConfirmed",
+            "status": "PASS"
+          },
+          {
+            "name": "b19WithdrawalImmediatelyRemovesErrorFromReviewAndBlocksConfirmation",
+            "status": "PASS"
+          },
+          {
+            "name": "unsupportedCorrectionUnknownVariantAndOpenResponseAreExcluded",
+            "status": "PASS"
+          },
+          {
+            "name": "divergentRestoredReviewHistoryIsRejectedWithoutChangingLocalHistory",
+            "status": "PASS"
+          },
+          {
+            "name": "backupRoundtripTwiceAndOlderSnapshotCannotResurrectRetraction",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.EvaluationTests",
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "malformedUtf16AndOversizedInputsArePreservedPending",
+            "status": "PASS"
+          },
+          {
+            "name": "unknownRuleIdOrVersionDoesNotFallBack",
+            "status": "PASS"
+          },
+          {
+            "name": "destructivePolicyCannotAcceptAnEmptyNormalizedAnswer",
+            "status": "PASS"
+          },
+          {
+            "name": "noApplicableSolutionIsUndecidableEvenWithMatchingVariant",
+            "status": "PASS"
+          },
+          {
+            "name": "missingSolutionsOrVariantsNeverCreateAnAnswer",
+            "status": "PASS"
+          },
+          {
+            "name": "asrAiAndUnknownOriginsRequireHumanConfirmation",
+            "status": "PASS"
+          },
+          {
+            "name": "nearMissesAreNeverAcceptedBySimilarity",
+            "status": "PASS"
+          },
+          {
+            "name": "spacesTabsNewlinesAndInvisibleCharactersArePreserved",
+            "status": "PASS"
+          },
+          {
+            "name": "invalidShapesReferencesAndAnswerDataNeedReview",
+            "status": "PASS"
+          },
+          {
+            "name": "punctuationIsOnlyIgnoredByExactAsciiWhitelist",
+            "status": "PASS"
+          },
+          {
+            "name": "approvalIsBoundToAllBytesContextConstraintsRulesAndVersions",
+            "status": "PASS"
+          },
+          {
+            "name": "missingCompetenceAdmissionOrReviewEvidenceAlwaysLeavesPending",
+            "status": "PASS"
+          },
+          {
+            "name": "escapedJsonStringsAreDecodedWithoutLosingOriginalRepresentation",
+            "status": "PASS"
+          },
+          {
+            "name": "asciiCaseFoldingRequiresOptInAndNeverFoldsOtherScripts",
+            "status": "PASS"
+          },
+          {
+            "name": "orderingAcceptsExplicitPermutationsWithoutSortingOrDroppingTokens",
+            "status": "PASS"
+          },
+          {
+            "name": "gapPositionsCardinalityAndWholeDeclaredVariantsAreRespected",
+            "status": "PASS"
+          },
+          {
+            "name": "constraintsUseReviewedContextAndCannotBeInferredFromStudentText",
+            "status": "PASS"
+          },
+          {
+            "name": "nullEmptyAndIncompleteResponsesRemainPendingWithExactOriginals",
+            "status": "PASS"
+          },
+          {
+            "name": "normalizationAppliesPerGapNeverAcrossSlotBoundaries",
+            "status": "PASS"
+          },
+          {
+            "name": "repetitionAndLocaleChangesKeepResultAndTraceIdentical",
+            "status": "PASS"
+          },
+          {
+            "name": "b10BridgePersistsOriginalOutcomeRuleVersionAndReplayWithoutReevaluation",
+            "status": "PASS"
+          },
+          {
+            "name": "malformedJsonWrongTypesAndDeepInputsNeverBecomeGrades",
+            "status": "PASS"
+          },
+          {
+            "name": "unicodeExactAndNfcAreSeparateExplicitRules",
+            "status": "PASS"
+          },
+          {
+            "name": "mapInsertionOrderDoesNotChangeFingerprintOrTrace",
+            "status": "PASS"
+          },
+          {
+            "name": "translationsMatchOnlyDeclaredSolutionsAndVariants",
+            "status": "PASS"
+          },
+          {
+            "name": "resultTraceIsAnImmutableSnapshotOfMutableCallerCollections",
+            "status": "PASS"
+          },
+          {
+            "name": "openTranslationListsLeaveNonMatchesPending",
+            "status": "PASS"
+          },
+          {
+            "name": "repeatedWordsUseDistinctOccurrenceIds",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.EventSyncTests",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "unsupportedLocalKindsPrivateDraftsAudioAndReservedDataDoNotEnterBatch",
+            "status": "PASS"
+          },
+          {
+            "name": "migrationV3PreservesDataAndRollbackAtEveryNewBoundary",
+            "status": "PASS"
+          },
+          {
+            "name": "concurrentEditsUseLogicalOrderAndPreserveBothVersionsInJournal",
+            "status": "PASS"
+          },
+          {
+            "name": "twoOfflineProfilesPreserveAttemptsConcurrentRatingsAndContinuation",
+            "status": "PASS"
+          },
+          {
+            "name": "realB20B25LessonEventsTransferWithoutCatalogOrAuthorityInWire",
+            "status": "PASS"
+          },
+          {
+            "name": "batchesAreBoundedAndDrainOverMultipleRoundTrips",
+            "status": "PASS"
+          },
+          {
+            "name": "databaseFailureDoesNotAcknowledgeAndRetryWorks",
+            "status": "PASS"
+          },
+          {
+            "name": "reverseDeliveryGapsAndRepeatedBatchesKeepContiguousCursors",
+            "status": "PASS"
+          },
+          {
+            "name": "malformedFutureOversizedAndForbiddenPayloadsAreRejectedBeforeAnyWrite",
+            "status": "PASS"
+          },
+          {
+            "name": "legacyDifferentIdsForSameSenseRejectAtomicallyInsteadOfLosingReviews",
+            "status": "PASS"
+          },
+          {
+            "name": "wrongLocalPeerRecipientReceiptAndRevocationFailClosed",
+            "status": "PASS"
+          },
+          {
+            "name": "duplicateLostReceiptAndReopenAreIdempotent",
+            "status": "PASS"
+          },
+          {
+            "name": "halfBatchFailureRollsBackJournalProjectionAndCursorBeforeRetry",
+            "status": "PASS"
+          },
+          {
+            "name": "deleteDominatesConcurrentEditAndDelayedOldBatch",
+            "status": "PASS"
+          },
+          {
+            "name": "eventOrOriginForkRejectsWholeBatchWithoutOverwriting",
+            "status": "PASS"
+          },
+          {
+            "name": "oldB16CopyCannotResurrectAndDeletionSurvivesFreshManualRestore",
+            "status": "PASS"
+          },
+          {
+            "name": "staleDatabaseCloneCannotResurrectDeletedSenseOrOverwriteOrigin",
+            "status": "PASS"
+          },
+          {
+            "name": "skewedClocksDoNotChooseEditWinnerOrLoseRatings",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.GuidedConsultationTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "validVariantDoesNotBecomeErrorOrStylisticPreference",
+            "status": "PASS"
+          },
+          {
+            "name": "missingEvidenceAbstainsWithNoDecorativeCitations",
+            "status": "PASS"
+          },
+          {
+            "name": "adversarialQueryIsOnlyTextSearchNeverAnInstructionOrAnswer",
+            "status": "PASS"
+          },
+          {
+            "name": "indexIsIndependentOfLocaleAndSearchDiacritics",
+            "status": "PASS"
+          },
+          {
+            "name": "partialEvidenceDoesNotResolveUnknownOrderOrVariant",
+            "status": "PASS"
+          },
+          {
+            "name": "excludedMaterialCannotEnterClosedIndexOrChangePolicy",
+            "status": "PASS"
+          },
+          {
+            "name": "missingChangedOrDuplicateSourceFailsClosed",
+            "status": "PASS"
+          },
+          {
+            "name": "sourceUrlsAreFixedAndNeverContainLearnerQuery",
+            "status": "PASS"
+          },
+          {
+            "name": "supportedRepliesHaveConcreteClaimBindingsAndLocators",
+            "status": "PASS"
+          },
+          {
+            "name": "scopeAndPermissionsDoNotApproveAnotherPackageOrVersion",
+            "status": "PASS"
+          },
+          {
+            "name": "equivalentSpanishBasqueSearchesFindSameUsefulCard",
+            "status": "PASS"
+          },
+          {
+            "name": "irrelevantExistingCitationFailsClosed",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.GuidedTurnPracticeTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "variedSessionPreservesOriginalContextWithoutEvaluation",
+            "status": "PASS"
+          },
+          {
+            "name": "cancelClearsTextAndRejectsLateActionsAndOldSession",
+            "status": "PASS"
+          },
+          {
+            "name": "noHelpEvenAtSessionEnd",
+            "status": "PASS"
+          },
+          {
+            "name": "helpAtTurnEndDisappearsBeforeNextAnswer",
+            "status": "PASS"
+          },
+          {
+            "name": "duplicateAndStaleActionsCannotAppendOrChangeNextTurn",
+            "status": "PASS"
+          },
+          {
+            "name": "proposalOnlyDependsOnStepAndExplicitChoice",
+            "status": "PASS"
+          },
+          {
+            "name": "boundedInputPreservesUnicodeAndWhitespaceExactly",
+            "status": "PASS"
+          },
+          {
+            "name": "explicitChoiceChangesPromptWithoutInterpretingText",
+            "status": "PASS"
+          },
+          {
+            "name": "reusesB22WithoutClaimingCoverageForMeetingArrangements",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.PersonalPracticeTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "personalGrantRequiresExactDefinitionAndCompleteSources",
+            "status": "PASS"
+          },
+          {
+            "name": "tamperedBytesAndRehashedUnapprovedRevisionAreNotAdmitted",
+            "status": "PASS"
+          },
+          {
+            "name": "oldPilotsKeepTheirOriginalDispositionEvenInPersonalMode",
+            "status": "PASS"
+          },
+          {
+            "name": "personalGrantDoesNotBypassRights",
+            "status": "PASS"
+          },
+          {
+            "name": "strictPracticeAndReservedCapabilitiesDoNotAcceptPersonalAuthority",
+            "status": "PASS"
+          },
+          {
+            "name": "documentedVariantsAndOriginalArePreservedWithoutClosingLanguage",
+            "status": "PASS"
+          },
+          {
+            "name": "removingGrantOrRevokingPackageBlocksFurtherUse",
+            "status": "PASS"
+          },
+          {
+            "name": "correctedOptionsAreSpecificAndUnknownAlternativesRemainPending",
+            "status": "PASS"
+          },
+          {
+            "name": "exactPersonalAdmissionHasNoProfessionalIdentity",
+            "status": "PASS"
+          },
+          {
+            "name": "progressBackupAndReopenDoNotInventCompetentEvidence",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.PitchPreservingTempoTests",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "identitySilenceShortAndMaximumInputs",
+            "status": "PASS"
+          },
+          {
+            "name": "tonesKeepPitchAndChangeActualDuration",
+            "status": "PASS"
+          },
+          {
+            "name": "harmonicFixturePreservesFundamentalAndPartials",
+            "status": "PASS"
+          },
+          {
+            "name": "changingPitchAndSilenceFollowScaledTimeline",
+            "status": "PASS"
+          },
+          {
+            "name": "rejectsUnsupportedSpeedsAndMalformedOrUnsupportedFormats",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.ProgressDashboardTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "coverageKeepsHelpPendingRepetitionNewTransferAndMasterySeparate",
+            "status": "PASS"
+          },
+          {
+            "name": "overlappingDevicesAndDuplicatesCountUnionSplitAtCivilMidnight",
+            "status": "PASS"
+          },
+          {
+            "name": "idleLeaseStopsAtSixtySecondsAndResumesOnlyOnInteraction",
+            "status": "PASS"
+          },
+          {
+            "name": "backupDoubleRestoreReopenOldCopiesAndNoReservedLeak",
+            "status": "PASS"
+          },
+          {
+            "name": "appendAndBackupRejectMalformedNewEventsWithoutSchemaChange",
+            "status": "PASS"
+          },
+          {
+            "name": "continuousInteractionBatchesMinutesAndAbruptCloseDoesNotInventRecovery",
+            "status": "PASS"
+          },
+          {
+            "name": "retractionRemovesConfirmedErrorAndB17ReinforcementWithoutChangingOriginal",
+            "status": "PASS"
+          },
+          {
+            "name": "transferFloorAndUnknownHistoricalExposuresDoNotManufactureNovelty",
+            "status": "PASS"
+          },
+          {
+            "name": "unsupportedFsrsAndUnknownTimesAreNotObservedRecall",
+            "status": "PASS"
+          },
+          {
+            "name": "historicalAttemptsWithDurationsOrUnknownSignalsNeverInventMeasuredMinutes",
+            "status": "PASS"
+          },
+          {
+            "name": "pausesBackgroundCloseAndReopeningNeverBridgeGaps",
+            "status": "PASS"
+          },
+          {
+            "name": "suspensionAndWallClockJumpsDiscardUnverifiedTime",
+            "status": "PASS"
+          },
+          {
+            "name": "failedMeasurementRetriesSameUuidAndStopsCollectingUntilRestarted",
+            "status": "PASS"
+          },
+          {
+            "name": "openAppAndEnablingMeasurementAloneNeverCountAsStudy",
+            "status": "PASS"
+          },
+          {
+            "name": "delayedRecallExcludesFirstIntradayAndFutureReviewsAndIsNotTargetRetention",
+            "status": "PASS"
+          },
+          {
+            "name": "calendarDstAndPeriodClippingUseActualSecondsAndExplicitZone",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.ProgressTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "migrationFailuresPreservePreviousVersionSchemaAndData",
+            "status": "PASS"
+          },
+          {
+            "name": "incompleteInvalidAndUnknownInputsRemainRecoverable",
+            "status": "PASS"
+          },
+          {
+            "name": "deterministicReplayAcrossArrivalOrdersTiesAndMissingLinks",
+            "status": "PASS"
+          },
+          {
+            "name": "retriesCanonicalKeysAndConflictingIds",
+            "status": "PASS"
+          },
+          {
+            "name": "migrationFromFrozenV1PreservesHistoryAndVerifiedBackup",
+            "status": "PASS"
+          },
+          {
+            "name": "hypothesesNeverBecomeConfirmedGrades",
+            "status": "PASS"
+          },
+          {
+            "name": "persistenceReopenAndCompleteSqliteBackup",
+            "status": "PASS"
+          },
+          {
+            "name": "futureDatabaseVersionIsRejectedWithoutMutation",
+            "status": "PASS"
+          },
+          {
+            "name": "projectionWriteFailureRollsBackEventAndCacheCanBeRebuilt",
+            "status": "PASS"
+          }
+        ]
+      },
+      {
+        "name": "eu.euskera.prototype.VocabularyTests",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "cases": [
+          {
+            "name": "sqliteSnapshotIncludesCardsAndLegacyZipRefusesOmission",
+            "status": "PASS"
+          },
+          {
+            "name": "v2MigrationPreservesOldDataAndRollsBackOnFailure",
+            "status": "PASS"
+          },
+          {
+            "name": "duplicatesEditsSensesFormsAndUnicodeSurviveReopenOffline",
+            "status": "PASS"
+          },
+          {
+            "name": "invalidSelectionDoesNotWrite",
+            "status": "PASS"
+          }
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "status": "PASS",
+    "journeys": [
+      "uiSmoke (including controlled expected failure)",
+      "personalPracticeWindows",
+      "errorObservationWindows",
+      "guidedTurnPracticeWindows",
+      "guidedConsultationWindows"
+    ],
+    "final_smoke": "PASS"
+  },
+  "android": {
+    "build": "PASS",
+    "android_test_apk": "PASS (compiled, not executed)",
+    "lint": "PASS",
+    "lint_errors": 0,
+    "new_api": 0,
+    "warnings": 8,
+    "b26_emulator_execution": "NOT_RUN",
+    "moto_execution": "NOT_RUN",
+    "min_sdk": 23
+  },
+  "lan": {
+    "enabled": false,
+    "status": "BLOCKED",
+    "missing": [
+      "verified mutual TLS",
+      "peer identity/pinning",
+      "explicit identity-bound pairing",
+      "incorrect certificate rejection",
+      "transport revocation",
+      "Android client/Keystore and Windows secure-store integration"
+    ],
+    "local_peer_tests_are_not_transport_tests": true
+  },
+  "gates": {
+    "G7": "OPEN (local subset PASS)",
+    "G8": "OPEN",
+    "B13_physical_cases": {
+      "NOT_RUN": 57
+    }
+  },
+  "b09_python": {
+    "status": "PASS",
+    "tests": 28
+  },
+  "manual_backup": "B16 ZIP2 logical snapshot3 retained; physical SQLite4; no journal/identity/peer credentials in backup; deletion tombstones portable",
+  "source_hashes_at_final_verification": {
+    "prototipo_b07n/desktop/build.gradle.kts": "587fdafe1d0de0d75b3863a77ebb5cae18c99b8fe9ecfe65397253e313b61410",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/AssessmentTests.kt": "0f723994b61687b274a077cd01fcba5f830c3d81ce9edd44bfa656a441839822",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/CardReviewTests.kt": "beac00112fcfc3845e63a41a56ff027aace35a6b5c05da8e2654c9b272a341ce",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt": "64854241e9ed424a9382857e7c3523e611e396d3e2eab38c487fa724f6191d30",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/EventSyncTests.kt": "4d178fe60bd6fdcd12e82e4dcec908d90b0c53e7d336e1b74de9419358da6147",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressDashboardTests.kt": "ee3081ab1335e8ea3dff47e11c875d0952493bb187cd302c0ad82ff57addc84c",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ProgressTests.kt": "72044bc49dbb0cc81f3b0c526d1f67651a093f025d6758fbb6e45d5eda3576d2",
+    "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/VocabularyTests.kt": "25f2a582817db5ae32829f5f65d783b8a91138dc86c9a1a9b190f13fc29a2d0e",
+    "prototipo_b07n/evidencias/b26/run-checks.ps1": "4582b1450af5f29fa484d6202c1120618599e05fd1073536bc6bbbb57a7b1670",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/CardReview.kt": "72ed67589aa7157d7a03367cf647c7dbdfc2ade9aae09bf5ca515a973d05c529",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/EventSync.kt": "fcb032b8ccada060a70f143f39d915a91193bddb58241f8d76f3d1d6147b6b9d",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt": "2cc9b3eb6caa1e0e20657ad917a0802c615ec2f76c92069abee4593566605fd7",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProductBackup.kt": "5acdfefbdfc153ce3ffae5dd2474bcdf0d464993733c7c9913da44dde65d68bb",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Progress.kt": "4d0109f75befdfba134e486b4339a1fbed372d962c935b4358bc1ab1c53094e8",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ReviewPanel.kt": "bb248e35974f613ec05d5d1fd973c0c029c05ef35b060f7add930d8d34c9c8c3",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt": "7e5e3db50c5d14a5bf19afb047a9608be04f8a78cdf358058abadd7a5c3abb3e",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt": "5f3da3c4ad88036acd8d84fed9d23ce2642425b3cad0ae1a7b6f6ec72ad7b49f",
+    "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Vocabulary.kt": "16db82786fe2d6b015a94fdafaa8de1d9b7e06d5584f25e8e1676774da6c4c3b",
+    "prototipo_b07n/shared/src/testFixtures/kotlin/eu/euskera/prototype/content/ContentScenarios.kt": "b45a91b9cf36caa06e0a307af353fe0c9520c8851fbfa832f43b42de433a530a"
+  },
+  "log_hashes": {
+    "ANDROID.txt": "e2360eff2b84d5b74a4f6277e01d2cb715cffefc5c8aa435eae603e67329ffe5",
+    "ANDROID_FINAL.txt": "d9c971d96ff532f441ff24d3be5aea0658166ddd0e28a41a4372d96faff2e568",
+    "ANDROID_FIRST_PASS.txt": "3248a683047a2437db5c80d0de6a3694d545b2973cf9d7a69f716741d89bfc41",
+    "B09.txt": "f628c512c603fb4d6276c99f199e83ad08a83685794893d653a84324f43f794c",
+    "DEMO.txt": "3282201f6f7f3f4508e1f9e96d864c4544f5bcbc4c46aef8854d50052ee57f78",
+    "STANDARD.txt": "663e593765124bdb2116df19d0b58e4114c9698eb3f461c1a71e2b0eb3567062",
+    "STANDARD_BEFORE_B16_DELETE_CONFLICT.txt": "9cd3433e0b183eee5e92636cec0a7f872203612424745f4824171fb97566ea86",
+    "STANDARD_BEFORE_LAMPORT_FIX.txt": "fe4bb17e5aa0aaf0678c581a4f7cdc683d1c0c52c3cea88a18bf0bdfe1998c3a",
+    "STANDARD_FIRST_PASS.txt": "c7da15dd3ce27c29f84fe6b22db229e5bf7f8beb28ea9a5a2e155d9dda522933",
+    "STANDARD_UNSANDBOXED.txt": "1b0e57367b2bdf20ce285a95ff7bf8a900042cfa84a4abd28efc4b2eac0a8c93",
+    "UNIT.txt": "4beecf478e756b23bc08969c39cef4cba65c4d4c308f064d97cf1c3bec78323a",
+    "UNIT_INITIAL_COMPILE.txt": "12675df85509fba193ffe9a67cc6d6255c1cba7a0b66cc86017246d68753aa29",
+    "UNIT_INITIAL_FIXTURE.txt": "18383e96e18188ed60174032f1845e166df0e2b157fd7fc01543881511e96dbe",
+    "WINDOWS.txt": "330c021e989e1d1b94d596108b33b44d84fd9d3abf6f02e1d39a1a1e9655be12",
+    "WINDOWS_FINAL_SMOKE.txt": "0f4c9f8ca859618e8be4b33dd0780b990494e1703c6a13bc79d8cf4ecef2c174"
+  }
+}

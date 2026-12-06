@@ -158,7 +158,7 @@ class ErrorObservationTests {
             assertEquals(service.observations(), restored.observations()); assertTrue(restored.active(Instant.MAX).isEmpty())
             Backup.restore(dest, Backup.preview(before))
             assertEquals(original, p.events()); assertEquals(ErrorStatus.RETRACTED, restored.observations().single().status)
-            assertEquals("3", dest.scalar("PRAGMA user_version"))
+            assertEquals("4", dest.scalar("PRAGMA user_version"))
         }
     }
     @Test fun sqlFailureRollsBackProposalConfirmationReviewAndRestore() {
