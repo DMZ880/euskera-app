@@ -1,0 +1,47 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.ErrorObservationTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Configure project :desktop
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:9:36: 'val currentOs: String' is deprecated. currentOs is deprecated and will be removed in a future release. You might need to replace currentOs with these explicit dependencies:
+implementation("org.jetbrains.compose.ui:ui:<composeVersion>")
+implementation("org.jetbrains.compose.foundation:foundation:<composeVersion>")
+implementation("org.jetbrains.compose.material:material:<composeVersion>")
+Compose now publishes an artifact containing binaries for all supported desktop operating systems. During packaging, binaries for non-target operating systems are automatically removed.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build.gradle.kts:10:28: 'val material3: String' is deprecated. Specify dependency directly.
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+...........
+Time: 39,24
+
+OK (11 tests)
+
+
+BUILD SUCCESSFUL in 1m 5s
+8 actionable tasks: 2 executed, 6 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

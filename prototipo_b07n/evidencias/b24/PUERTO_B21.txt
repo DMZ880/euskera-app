@@ -1,0 +1,1 @@
+Sin coincidencias para :8765 en netstat -ano durante las comprobaciones B24. No demuestra desconexión física.

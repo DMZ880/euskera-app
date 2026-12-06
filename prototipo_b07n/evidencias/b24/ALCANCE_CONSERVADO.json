@@ -1,0 +1,381 @@
+{
+  "base": "246fffd36a4653218e4cd9917c9c4afc56b26dc4",
+  "head": "246fffd36a4653218e4cd9917c9c4afc56b26dc4",
+  "branch": "p3/b24-errores-confirmados",
+  "checked": 62,
+  "all_unchanged": true,
+  "files": [
+    {
+      "path": "contenido_personal_b20/ORIGEN_PERSONAL.md",
+      "base_blob": "a05cfe0f082f013070e5684bd481efa839ebc302",
+      "current_blob": "a05cfe0f082f013070e5684bd481efa839ebc302",
+      "unchanged": true
+    },
+    {
+      "path": "contenido_personal_b20/README.md",
+      "base_blob": "6560849465258368041407160cd097330180a748",
+      "current_blob": "6560849465258368041407160cd097330180a748",
+      "unchanged": true
+    },
+    {
+      "path": "contenido_personal_b20/REFERENCIAS.md",
+      "base_blob": "b5c24e792c2a288e47537124a7bc0de83e69a499",
+      "current_blob": "b5c24e792c2a288e47537124a7bc0de83e69a499",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt",
+      "base_blob": "ce949b0d32640e73baf2b083b67802eb1107d099",
+      "current_blob": "ce949b0d32640e73baf2b083b67802eb1107d099",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/PersonalPracticeCatalog.kt",
+      "base_blob": "0d057e0ad0ad01a5e276966f339c38a124925a40",
+      "current_blob": "0d057e0ad0ad01a5e276966f339c38a124925a40",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/PitchPreservingTempo.kt",
+      "base_blob": "75ae6aee2e957fb9e487c58f144c212baad7bbb8",
+      "current_blob": "75ae6aee2e957fb9e487c58f144c212baad7bbb8",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/checks.json",
+      "base_blob": "f4c865ca00b2179af3e3cddd0688076ba5a244db",
+      "current_blob": "f4c865ca00b2179af3e3cddd0688076ba5a244db",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-solution.json",
+      "base_blob": "6558b11b55926adc8bcc087d3957a789f235b6fd",
+      "current_blob": "6558b11b55926adc8bcc087d3957a789f235b6fd",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni.json",
+      "base_blob": "7c561b17a1e8e2f4741f5dd7cee53d8e23a28424",
+      "current_blob": "7c561b17a1e8e2f4741f5dd7cee53d8e23a28424",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-solution.json",
+      "base_blob": "b49cfea2693298e6fc988a5da5f83d73a8825968",
+      "current_blob": "b49cfea2693298e6fc988a5da5f83d73a8825968",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third.json",
+      "base_blob": "d271e6587b1afbd6c2ca49383535f5bd45b0567f",
+      "current_blob": "d271e6587b1afbd6c2ca49383535f5bd45b0567f",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-solution.json",
+      "base_blob": "1d3715c84fa0f019afe00c9bfdb838ba3db26212",
+      "current_blob": "1d3715c84fa0f019afe00c9bfdb838ba3db26212",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu.json",
+      "base_blob": "87325fd879116c799714d7a80312ab1a0ddfb373",
+      "current_blob": "87325fd879116c799714d7a80312ab1a0ddfb373",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-solution.json",
+      "base_blob": "21773191659c9485d80657b244803d2b357169b3",
+      "current_blob": "21773191659c9485d80657b244803d2b357169b3",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-variant.json",
+      "base_blob": "91bf7007640e202e27648752a077e046cbd1b4da",
+      "current_blob": "91bf7007640e202e27648752a077e046cbd1b4da",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce.json",
+      "base_blob": "77dfc22c69ba919426abe42c61d1f1130341ee0e",
+      "current_blob": "77dfc22c69ba919426abe42c61d1f1130341ee0e",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/manifest.json",
+      "base_blob": "0b16556c5b1b09903a967736be45378659c22814",
+      "current_blob": "0b16556c5b1b09903a967736be45378659c22814",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-solution.json",
+      "base_blob": "5ce25e816df0c47fad51eaf62394fb8846d348a2",
+      "current_blob": "5ce25e816df0c47fad51eaf62394fb8846d348a2",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning.json",
+      "base_blob": "2ca2cad2d348a1ecdb0ee29f9fc9dc5ddf144b4d",
+      "current_blob": "2ca2cad2d348a1ecdb0ee29f9fc9dc5ddf144b4d",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-solution.json",
+      "base_blob": "442b0f92d8f6d978dfd736b35c45ef8d7505feab",
+      "current_blob": "442b0f92d8f6d978dfd736b35c45ef8d7505feab",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading.json",
+      "base_blob": "dd974125d110d817064d7107404189b307efebba",
+      "current_blob": "dd974125d110d817064d7107404189b307efebba",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-solution.json",
+      "base_blob": "c3b79bf8ab69a617bc9403916cd2e526595958e5",
+      "current_blob": "c3b79bf8ab69a617bc9403916cd2e526595958e5",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order.json",
+      "base_blob": "a3425f7ff0837aeecb6a91b3ee299de622fee91a",
+      "current_blob": "a3425f7ff0837aeecb6a91b3ee299de622fee91a",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-rubric.json",
+      "base_blob": "c6279487386079ae9b014d04b8371d665b5db59a",
+      "current_blob": "c6279487386079ae9b014d04b8371d665b5db59a",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-solution.json",
+      "base_blob": "8a0cfd677735efb1abb75ac9cf4a491cc85c1ca2",
+      "current_blob": "8a0cfd677735efb1abb75ac9cf4a491cc85c1ca2",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading.json",
+      "base_blob": "f9ed19feac133b7de8846418842863eadb45e32d",
+      "current_blob": "f9ed19feac133b7de8846418842863eadb45e32d",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-rubric.json",
+      "base_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "current_blob": "d6210d00a29bb8ac6de7d130ec2e3143f28ece53",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-solution.json",
+      "base_blob": "4b7e2c7ad5eb7a7db00e0df76fd0a0a8a7a7178d",
+      "current_blob": "4b7e2c7ad5eb7a7db00e0df76fd0a0a8a7a7178d",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-variant.json",
+      "base_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "current_blob": "0ae11e2ca1282ae28824f383e3a3f7b7b1244fd7",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name.json",
+      "base_blob": "0e119700b472cae43831568bbb5908cc5c031e30",
+      "current_blob": "0e119700b472cae43831568bbb5908cc5c031e30",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/unit.json",
+      "base_blob": "cd1f8fcbd193e5b693c0337a1fa5bf9eff20a510",
+      "current_blob": "cd1f8fcbd193e5b693c0337a1fa5bf9eff20a510",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationWindowsCheck.kt",
+      "base_blob": "0a62984a94c3a40d8dfbd6317e861954ba7268d1",
+      "current_blob": "0a62984a94c3a40d8dfbd6317e861954ba7268d1",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/GuidedTurnPracticeWindowsCheck.kt",
+      "base_blob": "f2122395229058f7cc00d8715e3c71f60e5d84c4",
+      "current_blob": "f2122395229058f7cc00d8715e3c71f60e5d84c4",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalPracticeWindowsCheck.kt",
+      "base_blob": "85887c764a0c8b905ffa5a7325de8a165b133921",
+      "current_blob": "85887c764a0c8b905ffa5a7325de8a165b133921",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt",
+      "base_blob": "70e8fb0278dba23ad1a2f613f24b5268afec71cc",
+      "current_blob": "70e8fb0278dba23ad1a2f613f24b5268afec71cc",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md",
+      "base_blob": "26b6cd3b8aca3365faf03b02afd40e4df8ef935c",
+      "current_blob": "26b6cd3b8aca3365faf03b02afd40e4df8ef935c",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Audio.kt",
+      "base_blob": "6d466f61b165ac543bd8c18e87db853bdca1a483",
+      "current_blob": "6d466f61b165ac543bd8c18e87db853bdca1a483",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioPanel.kt",
+      "base_blob": "2892f63a76babbcedc73ebaf8def5ab88f0187b5",
+      "current_blob": "2892f63a76babbcedc73ebaf8def5ab88f0187b5",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt",
+      "base_blob": "57f9645580506bc903d5f9da825cfccee4cd00cb",
+      "current_blob": "57f9645580506bc903d5f9da825cfccee4cd00cb",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/CardReview.kt",
+      "base_blob": "ee31ec44bf1a58e386eca6b9bb9f36847f8191a5",
+      "current_blob": "ee31ec44bf1a58e386eca6b9bb9f36847f8191a5",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Fsrs5.kt",
+      "base_blob": "e8d0438f67b06cbf861d60f8c4414832d2ef35da",
+      "current_blob": "e8d0438f67b06cbf861d60f8c4414832d2ef35da",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt",
+      "base_blob": "fa4080c1b7bde02904a5daf6a203c3e85f56a9bb",
+      "current_blob": "fa4080c1b7bde02904a5daf6a203c3e85f56a9bb",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt",
+      "base_blob": "449c22f597f186cbb16989c9e773ed883b988660",
+      "current_blob": "449c22f597f186cbb16989c9e773ed883b988660",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPractice.kt",
+      "base_blob": "c789f4783fe5523035674e600aa6d9e43792321f",
+      "current_blob": "c789f4783fe5523035674e600aa6d9e43792321f",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPracticePanel.kt",
+      "base_blob": "dca8c83d8e8b376826d90c0e37826bd367d8df85",
+      "current_blob": "dca8c83d8e8b376826d90c0e37826bd367d8df85",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ReviewPanel.kt",
+      "base_blob": "f7b6c0d954d6edd972707fae746a13767ff98ac4",
+      "current_blob": "f7b6c0d954d6edd972707fae746a13767ff98ac4",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Store.kt",
+      "base_blob": "979198e2fbbcc3fe713b5a0b6afb554c0c3fb2fe",
+      "current_blob": "979198e2fbbcc3fe713b5a0b6afb554c0c3fb2fe",
+      "unchanged": true
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Vocabulary.kt",
+      "base_blob": "44337de50ee19801163f08f47de366d98ef9e765",
+      "current_blob": "44337de50ee19801163f08f47de366d98ef9e765",
+      "unchanged": true
+    }
+  ]
+}

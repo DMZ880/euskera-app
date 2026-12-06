@@ -91,5 +91,5 @@ object ProgressPanelEvents {
         it.kind == "attempt_evaluation_retracted" && runCatching { validate(it); Instant.parse(it.occurredAt) <= at }.getOrDefault(false)
     }.mapNotNull { r -> events.singleOrNull { target -> target.id == r.payload.string("attempt_event_id") &&
         target.kind == "attempt_recorded" && target.occurredAt != null && Instant.parse(target.occurredAt) <= Instant.parse(r.occurredAt) }
-        ?.id }.toSet()
+        ?.id }.toSet() + ErrorObservationEvents.retractedAttempts(events, at)
 }

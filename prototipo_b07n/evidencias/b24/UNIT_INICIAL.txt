@@ -1,0 +1,84 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.ErrorObservationTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+
+> Task :desktop:compileTestKotlin
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:50:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:81:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:89:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:96:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:104:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:113:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:126:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:133:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:140:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:156:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt:178:6 Overload resolution ambiguity between candidates:
+annotation class Test : Any, Annotation
+typealias Test = Test
+
+> Task :desktop:compileTestKotlin FAILED
+
+
+[Incubating] Problems report is available at: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:compileTestKotlin' (registered by plugin 'org.jetbrains.kotlin.jvm').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: OVERLOAD_RESOLUTION_AMBIGUITY
+       Kotlin compiler error
+         Overload resolution ambiguity between candidates:
+         annotation class Test : Any, Annotation
+         typealias Test = Test
+         Location: C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt line 50
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 21s
+7 actionable tasks: 3 executed, 4 up-to-date

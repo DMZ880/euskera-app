@@ -1,5 +1,11 @@
 # Seguridad y privacidad
 
+## B24 — decisiones mínimas y retiradas (06/12/2026)
+
+[Registro B24](B24_ERRORES_CONFIRMADOS.md): SQLite local conserva UUID del intento, regla versionada, decisión local y valoraciones/configuración de memoria. El fragmento y respaldo se resuelven desde la traza/contenido B20 existente; no se copian conversaciones B23 ni audio, y los tests usan únicamente perfiles y respuestas sintéticos. Sin red, proveedor, permisos nuevos ni dependencias. Fuentes visibles como metadatos/URL seleccionable, sin solicitud automática.
+
+Confirmación local no autentica revisor ni dictamen profesional. Retirada append-only, terminal, con historial visible; no promete borrado forense ni elimina tarjetas independientes. B16 conserva eventos `b24-1` en su ZIP2 sin cifrar/firmar y sin catálogo/autoridad: referencias/versión se verifican, restaura dos veces sin duplicar, rechaza historias divergentes y no reactiva una retirada desde un prefijo antiguo. Fallo SQL revierte el cambio. Copias de confianza, límite de 1.000 eventos y protección frente a escritores externos conservan límites B16. Sin catálogo/autoridad vigente no se confirma ni repasa.
+
 ## B23 — sesión de texto efímera (06/12/2026)
 
 [Práctica guiada por turnos](B23_PRACTICA_POR_TURNOS.md): borrador y cuatro respuestas (hasta 2.000 caracteres cada una) solo en memoria de UI; sin BD, eventos de evaluación, logs de respuestas, historial, ZIP, red ni micrófono. Cancelar/cerrar descarta estado y consulta B22; las pruebas usan exclusivamente textos sintéticos. No se promete borrado forense de RAM, portapapeles o copias externas. La medición opcional B19 mantiene su contrato de intervalos sin texto. La apertura voluntaria de una fuente B22 usa su URL fija en navegador, con su historial propio, sin concatenar respuestas. Abrir la práctica cancela la sesión de audio B13 existente y retira su referencia; el reproductor y grabadora no cambian. Sin proveedor conectado ni trabajo asíncrono de turnos que pueda llegar tarde; tokens de sesión/paso rechazan acciones duplicadas/antiguas. No se atribuye prueba de reconexión de un proveedor real.

@@ -1,0 +1,3 @@
+2026-12-06T10:40:22.521184200Z PASS primer recorrido útil: propuesta → confirmar → repasar → cierre normal.
+Copia sintética B16: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\reports\errors-windows\first-useful-4697c542-bd1e-462a-8de4-8ac82ec6aba3.zip
+Reanudar por importación en perfil aislado con la app B24; catálogo B20 se instala aparte. Sin commit.

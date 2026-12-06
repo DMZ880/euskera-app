@@ -1,0 +1,96 @@
+Requested Gradle arguments: :desktop:errorObservationWindows :desktop:b13RestrictedTests --args=eu.euskera.prototype.ErrorObservationTests
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin UP-TO-DATE
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:errorObservationWindows
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[B20_SITUATION]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_READING]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[READING_OK]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_CLOSED_GAP]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[DOCUMENTED_NEGATIVE]
+PASS UI_ASSERT[ACTION:Examinar propuesta]
+PASS UI_ASSERT[UNCONFIRMED]
+PASS UI_ASSERT[NO_ACTIVE_ERROR_BEFORE_CHOICE]
+PASS UI_ASSERT[MINIMUM_FRAGMENT]
+PASS UI_ASSERT[DOCUMENTARY_BASIS]
+PASS UI_ASSERT[EXACT_SOURCE]
+PASS UI_ASSERT[ACTION:Confirmar error]
+PASS UI_ASSERT[EXPLICIT_LOCAL_CONFIRMATION]
+PASS UI_ASSERT[ACTION:Repasar error B24]
+PASS UI_ASSERT[ANSWER_HIDDEN_FOR_RECALL]
+PASS UI_ASSERT[ACTION:Revelar repaso B24]
+PASS UI_ASSERT[ACTION:Valorar error B24: 3]
+PASS UI_ASSERT[REVIEW_RECORDED]
+PASS UI_ASSERT[DATE_SAVED]
+CHECKPOINT_FIRST_USEFUL 2026-12-06T10:50:42.010340300Z: B20 documented negative, pending proposal, explicit personal confirmation and review; normal close follows
+PASS B24 Windows main: first
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[REVIEW_SURVIVED_NEW_JVM]
+PASS UI_ASSERT[CONFIRMATION_SURVIVED_CLOSE]
+PASS UI_ASSERT[ACTION:Retirar error]
+PASS UI_ASSERT[RETRACTION_EFFECTIVE]
+PASS UI_ASSERT[ZERO_ACTIVE_AFTER_RETRACTION]
+PASS UI_ASSERT[NO_WITHDRAWN_REVIEW]
+PASS UI_ASSERT[NO_RECONFIRM_WITHDRAWN]
+PASS B24 Windows main: retract
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[REVIEW_SURVIVED_NEW_JVM]
+PASS UI_ASSERT[RETRACTION_EFFECTIVE]
+PASS UI_ASSERT[ZERO_ACTIVE_AFTER_RETRACTION]
+PASS UI_ASSERT[NO_WITHDRAWN_REVIEW]
+PASS UI_ASSERT[NO_RECONFIRM_WITHDRAWN]
+PASS B24 Windows main: final
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+..............
+Time: 39,699
+
+OK (14 tests)
+
+
+BUILD SUCCESSFUL in 1m 34s
+9 actionable tasks: 4 executed, 5 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html
+exit=0

@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## B24 — cobertura delimitada y compatibilidad (06/12/2026)
+
+Un único caso documental B20 y tests sintéticos no validan corrección lingüística general, transcripción/ASR real ni eficacia pedagógica. Confirmación personal no es revisión profesional. App anterior conserva eventos pero ignora la semántica B24; usar versión nueva para interpretar retiradas/repaso. ZIP sin cifrar/firmar y límite de 1.000 eventos siguen vigentes. Sin catálogo/autoridad se preserva historia pero se bloquea repaso. [Contrato](B24_ERRORES_CONFIRMADOS.md), [resultados y límites](../prototipo_b07n/evidencias/b24/RESULTADOS.md). R13/G5/Moto y 57 pruebas físicas B13 permanecen abiertos; no iniciar B25.
+
 ## B23 — límites de la práctica por turnos (06/12/2026)
 
 Cuatro consignas distintas y texto abierto conservado no prueban comprensión ni coherencia de un interlocutor: no existe interlocutor conectado. Las propuestas se etiquetan preescritas y no dependen del significado de las respuestas. B22 solo respalda identificación/presentación; no hay nuevas reglas ni correcciones sobre encuentro/horarios. El texto se pierde al cancelar/cerrar, de forma anunciada; no hay historial ni recuperación tras cerrar proceso. No se infiere dominio/eficacia, no hay errores confirmados. UI y pruebas técnicas no sustituyen B06/G5/B08.IA ni las 57 pruebas físicas B13 NOT_RUN. Reconexión, rendimiento y cancelación audible de una cascada real pendientes. [Contrato](B23_PRACTICA_POR_TURNOS.md).

@@ -190,6 +190,7 @@ import java.util.UUID
         val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1."
         Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
     }
+    ErrorObservationPanel(store, content, planRevision) { planRevision++ }
     ReviewPanel(store, content, cards)
     Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
     cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {

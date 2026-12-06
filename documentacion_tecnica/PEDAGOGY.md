@@ -1,5 +1,11 @@
 # Diseño pedagógico
 
+## Errores confirmados B24 — 06/12/2026
+
+[B24](B24_ERRORES_CONFIRMADOS.md) permite examinar una negativa lingüística concreta de B20 (zara en el hueco Ni Oier ___), ver fragmento, corrección, motivo y fuentes exactas, y elegir explícitamente guardarla para repasar. La propuesta arranca sin confirmar; confirmar significa elección personal de estudio, no revisión profesional. Se puede rechazar o retractar; la retirada terminal conserva historial y elimina efectos activos, sin borrar tarjetas independientes ni recalificar el original. Repaso con recuperación antes de revelar y autorreporte de memoria, FSRS B15 sin ajustes.
+
+No se convierte en error una discrepancia genérica, respuesta de lectura equivocada, variante válida, estilo/orden, duda, texto B23 o transcripción ASR/IA. Solo se admite el vínculo documental exacto y el origen escrito user; no hay corrector general ni verificación ASR. R13/G5 no se cierran y no se inicia el piloto de cuatro semanas.
+
 ## Primera lectura personal B20 — 05/12/2026
 
 Por encargo explícito, se habilita [una unidad original de identificación en un primer encuentro](../contenido_personal_b20/README.md) sin profesional externo. Es práctica personal **contrastada con fuentes**, no revisión profesional ni cumplimiento integral de la lección audiovisual descrita abajo. Objetivo de lectura y nivel A1 propuesto; explicaciones y datos originales se contrastan con HABE, Euskaltzaindia y Etxepare, con apartado exacto por respuesta/variante. Ejercicios distintos de lectura, huecos, intención, ordenación de modelo y respuestas breves; interpretación libre sin nota automática.
