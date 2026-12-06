@@ -55,11 +55,11 @@ class MainActivity : ComponentActivity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        store=Store(File(filesDir,"EuskeraB07N"))
+        store=Store(File(filesDir,"EuskeraB07N").canonicalFile)
         studyActivity = StudyActivityTracker(SqliteProgressRepository(store))
         audio=AndroidAudio(this, { permission.launch(Manifest.permission.RECORD_AUDIO) })
         removeAudioTemporaries(File(store.directory, "ephemeral"))
-        audioSession = AudioSession(audio, File(cacheDir, "b13-audio"))
+        audioSession = AudioSession(audio, File(cacheDir, "b13-audio").canonicalFile)
         val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(noisy, filter)
         val files=object: FilePort {
@@ -72,7 +72,9 @@ class MainActivity : ComponentActivity() {
             }
             override fun importPreview(done: (BackupPreview?,String)->Unit) { importPending=done; openBackup.launch(arrayOf("application/zip","application/octet-stream")) }
         }
-        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}", audioSession = audioSession, studyActivity = studyActivity) }
+        val content = AndroidPersonalPracticeCatalog(this).open(store.directory)
+        setContent { PrototypeApp(store,audio,files,"Android · v${BuildConfig.VERSION_NAME}", content = content,
+            audioSession = audioSession, studyActivity = studyActivity) }
     }
     override fun onResume() { super.onResume(); if (::studyActivity.isInitialized) studyActivity.foreground(true) }
     override fun onPause() { studyActivity.foreground(false); super.onPause() }

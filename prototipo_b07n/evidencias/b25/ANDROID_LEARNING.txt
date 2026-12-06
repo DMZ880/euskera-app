@@ -1,0 +1,30 @@
+
+PASS pilotQuarantine
+PASS admissionAndSnapshot
+PASS missingAuthority
+PASS pendingAndDenied
+PASS schemaAndVersions
+PASS hashAndSize
+PASS references
+PASS inventoryAndPaths
+PASS bodySyntax
+PASS bodyLinksAndPhases
+PASS reviewBinding
+PASS definitionReview
+PASS immutableVersions
+PASS revocation
+PASS deterministicEvaluation
+PASS journeyAndReopen
+PASS journeyGuards
+PASS historyWithoutContent
+PASS checkpointReplay
+PASS b11Unicode
+PASS b10RollbackAndBackup
+PASS audioAdmission
+PASS audioAuthority
+PASS audioConsent
+PASS audioFormats
+PASS audioIntegrity
+PASS audioRevocation
+learning regression failures=0; technical tests only
+
