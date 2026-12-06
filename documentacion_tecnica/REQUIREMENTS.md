@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## B23 — avance acotado, 06/12/2026
+
+R12/F19–F24 **no completados**: [Práctica guiada por turnos](B23_PRACTICA_POR_TURNOS.md) es andamiaje textual local con respuestas abiertas, objetivos variados, contexto propio conservado y ayuda de consulta configurable. No hay conversación generativa, voz, nivel adaptado, corrección automática, streaming, VAD, interrupción natural ni eco. B06/G5 y decisión B08.IA de cascada real pendientes. La ayuda B22 no convierte las respuestas en errores ni evidencia de dominio; sin B24.
+
 ## B21 — infraestructura independiente de IA, 05/12/2026
 
 - R09: proceso opcional sin dependencia del arranque/estudio local; aviso visible y comprobación Windows de unidad personal B20/smoke/vocabulario/repaso/reapertura con gateway apagado PASS.

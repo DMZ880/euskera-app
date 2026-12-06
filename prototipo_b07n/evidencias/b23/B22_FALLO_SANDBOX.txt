@@ -1,0 +1,19 @@
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[GUIDED_LABEL]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[STATUS:variants]
+PASS UI_ASSERT[VALID_VARIANT]
+PASS UI_ASSERT[EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Abrir fuente guiada: HABE-A1E01]
+PASS UI_ASSERT[URI_HANDLER_RESULT]
+Source handler result: No se pudo abrir la fuente. Copia la URL visible y ábrela en tu navegador.
+java.lang.IllegalStateException: SOURCE_NOT_OPENED: No se pudo abrir la fuente. Copia la URL visible y ábrela en tu navegador.
+	at eu.euskera.prototype.GuidedConsultationWindowsCheck.session$lambda$0(GuidedConsultationWindowsCheck.kt:76)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)

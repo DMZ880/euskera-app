@@ -1,0 +1,1 @@
+PASS 2026-12-06T01:34:00.028751500Z Windows normal main: first; B23 guided turns with own text, context and scheduled B22 help; no provider/audio.

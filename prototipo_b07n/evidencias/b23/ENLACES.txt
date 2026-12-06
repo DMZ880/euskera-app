@@ -1,0 +1,1 @@
+PASS: todos los enlaces locales del contrato B23 y documentos Markdown de su expediente tienen destino existente.

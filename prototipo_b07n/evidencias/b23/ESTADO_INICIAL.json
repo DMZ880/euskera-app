@@ -1,0 +1,10 @@
+{
+  "path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX",
+  "branch": "p3/b23-conversacion-por-turnos",
+  "head": "70d13e9a9c893ea0e7841bea54aa1a089bc5ae85",
+  "initial_git_status_short": "",
+  "ancestor_exit": 0,
+  "initial_verification": "Get-Location; git status --short; git branch --show-current; git rev-parse HEAD; git merge-base --is-ancestor 70d13e9a9c893ea0e7841bea54aa1a089bc5ae85 HEAD",
+  "fetch": false,
+  "changed_checkout": false
+}

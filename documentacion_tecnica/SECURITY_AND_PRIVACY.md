@@ -1,5 +1,9 @@
 # Seguridad y privacidad
 
+## B23 — sesión de texto efímera (06/12/2026)
+
+[Práctica guiada por turnos](B23_PRACTICA_POR_TURNOS.md): borrador y cuatro respuestas (hasta 2.000 caracteres cada una) solo en memoria de UI; sin BD, eventos de evaluación, logs de respuestas, historial, ZIP, red ni micrófono. Cancelar/cerrar descarta estado y consulta B22; las pruebas usan exclusivamente textos sintéticos. No se promete borrado forense de RAM, portapapeles o copias externas. La medición opcional B19 mantiene su contrato de intervalos sin texto. La apertura voluntaria de una fuente B22 usa su URL fija en navegador, con su historial propio, sin concatenar respuestas. Abrir la práctica cancela la sesión de audio B13 existente y retira su referencia; el reproductor y grabadora no cambian. Sin proveedor conectado ni trabajo asíncrono de turnos que pueda llegar tarde; tokens de sesión/paso rechazan acciones duplicadas/antiguas. No se atribuye prueba de reconexión de un proveedor real.
+
 ## B22 — consulta guiada local (06/12/2026)
 
 Catálogo cerrado original en código, sin escaneo de documentos, banco reservado, credenciales, cuarentena ni perfil. Consulta/selección solo en memoria de UI; cerrar borra ese estado. Sin persistencia, logs de consultas, API, modelos, sockets, telemetría ni envío de respuestas/preguntas. No entra en el ZIP personal. Los documentos/consultas no ejecutan instrucciones. Selección valida ficha, afirmaciones y referencias exactas; citas irrelevantes/alteradas fallan con abstención. No hay corrector libre ni juicio automático sobre frases consultadas.

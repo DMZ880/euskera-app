@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## B23 — límites de la práctica por turnos (06/12/2026)
+
+Cuatro consignas distintas y texto abierto conservado no prueban comprensión ni coherencia de un interlocutor: no existe interlocutor conectado. Las propuestas se etiquetan preescritas y no dependen del significado de las respuestas. B22 solo respalda identificación/presentación; no hay nuevas reglas ni correcciones sobre encuentro/horarios. El texto se pierde al cancelar/cerrar, de forma anunciada; no hay historial ni recuperación tras cerrar proceso. No se infiere dominio/eficacia, no hay errores confirmados. UI y pruebas técnicas no sustituyen B06/G5/B08.IA ni las 57 pruebas físicas B13 NOT_RUN. Reconexión, rendimiento y cancelación audible de una cascada real pendientes. [Contrato](B23_PRACTICA_POR_TURNOS.md).
+
 ## B22 — cobertura y fuentes (06/12/2026)
 
 Seis fichas públicas originales sobre identificación B20 no acreditan calidad general ni G2/G3. El contraste documental sin profesional puede omitir matices; supported se limita a las afirmaciones/ejemplos de la ficha, no a una consulta arbitraria. Búsqueda solo propone títulos y pide selección explícita; unknown/partial no implica error. No hay corrector libre, evaluación de dominio ni modelo conectado. Fuentes web mutables pueden cambiar o quedar inaccesibles; se registra edición/localizador/fecha, se conserva URL copiable y no se presupone permiso para empaquetar la obra. El navegador externo necesita conexión y puede conservar su historial; no recibe texto del alumno. [Expediente B22](B22_CONSULTA_GUIADA.md).

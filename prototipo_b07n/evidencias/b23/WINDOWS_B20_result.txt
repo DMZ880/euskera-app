@@ -1,0 +1,1 @@
+PASS Windows normal main: original source-checked unit, varied exercises, visible explanations/sources, pending unknown variants, normal close and progress in two new JVMs.

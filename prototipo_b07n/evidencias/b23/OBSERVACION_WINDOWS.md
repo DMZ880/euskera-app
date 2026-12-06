@@ -1,0 +1,11 @@
+# Observación visual adicional B23 · 06/12/2026
+
+Arranque real `:desktop:run` por el launcher existente, JDK25, catálogo B20 de producto, `EUSKERA_DATA_HOME=build/b23-visual-profile` absoluto. Sin perfil personal ni autoridad/proveedor/UI sustitutos. [Comando/salida y cierre normal](VISUAL_WINDOWS.txt).
+
+El primer intento sandbox no llegó a abrir ventana: AccessDeniedException en la caché existente `.skiko/.skiko.lock`. [Salida conservada](VISUAL_FALLO_SANDBOX.txt). Repetición fuera del sandbox con el mismo código y perfil aislado: ventana normal observada y cierre exit 0. No se cambiaron ajustes de seguridad o permisos, ni se borraron cachés o instalaron dependencias para obtener PASS.
+
+Inspección con skill computer-use, ventana real 886×843, sin automatizar otras aplicaciones. Practicar recomendación B20 → Práctica guiada por turnos. Se observaron título, aviso explícito de consignas preescritas/sin IA/sin interpretación, objetivo y situación legibles, memoria local sin historial/micrófono y tres modos de ayuda con final de sesión seleccionado. El desplazamiento interior permite acceder al campo y al botón de envío; el pie de cancelar permanece disponible. Sin truncamiento horizontal observado.
+
+Se enfocó el campo (borde y cursor de edición visibles), se escribió el texto sintético `Kaixo! June naiz.`, se añadió con el botón real y se observó el original junto a «Turno añadido sin evaluar», sin ayuda anticipada. Siguiente turno: conserva ese original y muestra turno 2 con propuestas distintas «Conocer a la otra persona»/«Contar algo de ti», declaradas preescritas. Escape descartó la sesión y devolvió el paso B20 original. Cierre por la X del marco y comprobación posterior de ausencia de ventana; Gradle termina normalmente.
+
+Esto complementa la sesión completa y cancelaciones del harness Windows, no sustituye sus aserciones. No se completó otra sesión manual de cuatro turnos ni se atribuye comprensión lingüística. La UIA nativa observada expone el marco; las pruebas Java/Compose de accesibilidad existentes sí permiten las aserciones de contenido y edición. No se ensayó lector de pantalla ni aceptación móvil/teclado Android. No se activó micrófono, sonido, navegador ni medición opcional B19 en esta observación.

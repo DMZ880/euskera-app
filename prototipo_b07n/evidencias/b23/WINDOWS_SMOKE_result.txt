@@ -1,0 +1,3 @@
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)

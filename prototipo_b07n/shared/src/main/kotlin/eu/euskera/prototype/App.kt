@@ -55,7 +55,8 @@ interface FilePort {
                     Modifier.semantics { contentDescription="Disponibilidad del estudio" })
                 Text(status,Modifier.semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)
                 CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
-                    LessonPanel(store, lessonContent, assessment, assessmentRevision) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
+                    LessonPanel(store, lessonContent, assessment, assessmentRevision,
+                        onTurnPracticeOpen = { session.cancel(); reference = null }) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
                     Column(Modifier.studyActivity(tracker)) { AssessmentPanel(assessment) { assessmentRevision++ } }
                 } }
                 HorizontalDivider()

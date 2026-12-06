@@ -17,7 +17,8 @@ import java.util.UUID
 
 /** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
 @Composable fun LessonPanel(store: Store, content: ContentRepository, assessment: AssessmentService? = null,
-    assessmentRevision: Int = 0, onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
+    assessmentRevision: Int = 0, onTurnPracticeOpen: () -> Unit = {},
+    onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val tracker = LocalStudyActivity.current
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
@@ -46,6 +47,7 @@ import java.util.UUID
     var planRevision by remember { mutableStateOf(0) }
     var independent by remember { mutableStateOf(false) }
     var repeatedStep by remember { mutableStateOf<LessonStep?>(null) }
+    var turnPracticeOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     // Installation-local producer identity; no hardware identifier or network service.
     val device = remember(store) { UUID.nameUUIDFromBytes(("b12:" + store.directory.absolutePath).toByteArray(Charsets.UTF_8)).toString() }
@@ -101,7 +103,14 @@ import java.util.UUID
     selected?.let { l ->
         content.sourcePracticeNotice(l)?.let { notice -> Text(notice, Modifier.semantics { contentDescription = "Estado de validación de la unidad: $notice" }) }
         if (GuidedConsultation.supports(l) && content.sourcePracticeNotice(l) != null) {
-            key(l.packageRef, l.manifestSha256) { GuidedConsultationPanel(onConsulted = { independent = false }) }
+            key(l.packageRef, l.manifestSha256) {
+                if (turnPracticeOpen) GuidedTurnPracticePanel(onClose = { turnPracticeOpen = false })
+                else {
+                    OutlinedButton(onClick = { onTurnPracticeOpen(); independent = false; turnPracticeOpen = true; tracker?.signal() },
+                        modifier = Modifier.semantics { contentDescription = "Abrir práctica por turnos" }) { Text(GuidedTurnPractice.TITLE) }
+                    GuidedConsultationPanel(onConsulted = { independent = false })
+                }
+            }
         }
         l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
             TextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
