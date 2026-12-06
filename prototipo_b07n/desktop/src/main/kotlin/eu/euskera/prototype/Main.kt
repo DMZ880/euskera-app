@@ -12,6 +12,7 @@ import java.util.concurrent.Executors
 import javax.swing.SwingUtilities
 
 fun main(args: Array<String>) {
+    installPrivateFailureHandler()
     if(args.firstOrNull()=="--probe") { Probe.run(args.drop(1)); return }
     val home=(System.getProperty("euskera.data") ?: System.getenv("EUSKERA_DATA_HOME"))?.let(::File) ?: File(System.getenv("LOCALAPPDATA") ?: System.getProperty("user.home"),"EuskeraB07N")
     runDesktop(home, content = PersonalPracticeCatalog.open(home))
@@ -34,13 +35,13 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
         override fun export(includeMedia: Boolean,done: (String) -> Unit) = pick(FileDialog.SAVE) { file ->
             if(file==null) done("Exportación cancelada") else io.submit {
                 try { ProductBackup.export(store,file); done("Copia v2 exportada sin cifrar al archivo elegido") }
-                catch(t: Throwable) { done("Exportación rechazada: ${t.message}") }
+                catch(t: Throwable) { done("Exportación rechazada: operación no disponible") }
             }.let { Unit }
         }
         override fun importPreview(done: (BackupPreview?,String) -> Unit) = pick(FileDialog.LOAD) { file ->
             if(file==null) done(null,"Importación cancelada") else io.submit {
                 try { val p=Backup.preview(file); done(p,p.description) }
-                catch(t: Throwable) { done(null,"Copia rechazada antes del commit: ${t.message}") }
+                catch(t: Throwable) { done(null,"Copia rechazada antes del commit: operación no disponible") }
             }.let { Unit }
         }
     }

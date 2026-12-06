@@ -1,0 +1,135 @@
+Requested Gradle arguments: :desktop:b13RestrictedTests --args=eu.euskera.prototype.PrivacyTests eu.euskera.prototype.AudioSessionTests eu.euskera.prototype.DesktopAudioTests :desktop:uiSmoke :desktop:personalPracticeWindows :desktop:b27WriteLaunch --init-script evidencias/b27/checks.init.gradle :androidApp:assembleDebug :androidApp:compileDebugAndroidTestKotlin :androidApp:assembleDebugAndroidTest :androidApp:lintDebug
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:b13RestrictedTests
+JUnit version 4.13.2
+......
+> Task :androidApp:compileDebugKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt:93:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt:93:23 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt:96:19 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt:187:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidAudio.kt:188:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt:66:34 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:223:31 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:224:46 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:229:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PrivacyData.kt:53:76 Unsafe call on receiver of nullable type 'File?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+
+> Task :desktop:b13RestrictedTests
+...........................
+Time: 12,446
+
+OK (33 tests)
+
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+java.lang.IllegalStateException: UI_ASSERT[ACTION:Valorar repaso: 3]: Valorar repaso: 3; last observed: control absent; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:313)
+	at eu.euskera.prototype.AccessibleUi.await$default(WindowsUiSmoke.kt:281)
+Exception in thread "main" java.lang.IllegalStateException: CREATE: learning journey failed; see create.log
+	at eu.euskera.prototype.WindowsUiSmoke.main(WindowsUiSmoke.kt:29)
+	at eu.euskera.prototype.AccessibleUi.click(WindowsUiSmoke.kt:317)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:210)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+
+> Task :desktop:uiSmoke FAILED
+
+
+[Incubating] Problems report is available at: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/build/reports/problems/problems-report.html
+16 actionable tasks: 6 executed, 10 up-to-date
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:uiSmoke' (registered in build file 'desktop\build.gradle.kts').
+> Process 'command 'C:\Program Files\Android\Android Studio\jbr\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 1m 26s

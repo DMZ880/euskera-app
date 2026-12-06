@@ -64,6 +64,7 @@ internal object VocabularyMigrationV3 {
 
 /** Shares Store's transaction lock and lifecycle; writes only personal columns after insertion. */
 class SqliteVocabularyRepository(private val store: Store) : VocabularyRepository {
+    private val privacyEpoch = store.privacyEpoch
     private val columns = "id,package_id,package_version,manifest_sha256,unit_id,unit_version,step_id,entry_id,form,lemma,sense_id,meaning_es,category,context,sentence,note"
     private fun row(r: List<String>): VocabularyCard = VocabularyCard(r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],
         r[9].ifEmpty { null },r[10],r[11],r[12].ifEmpty { null },r[13],r[14],r[15])
@@ -71,6 +72,7 @@ class SqliteVocabularyRepository(private val store: Store) : VocabularyRepositor
     private fun find(id: String): VocabularyCard = store.rows("SELECT $columns FROM vocabulary_cards WHERE profile_id=? AND id=?",PROFILE,id)
         .singleOrNull()?.let(::row) ?: error("VOCAB_CARD_MISSING")
     override fun add(card: VocabularyCard): VocabularyCard = store.transaction {
+        check(privacyEpoch == store.privacyEpoch) { "PRIVACY_SESSION_RETIRED" }
         require(UUID.fromString(card.id).toString() == card.id)
         val identity = sha(canonicalJson(kotlinx.serialization.json.JsonArray(listOf(card.packageId,card.packageVersion,card.form,card.senseId).map(::str))).toByteArray(Charsets.UTF_8))
         require(!VocabularyDeletion.deleted(store,card.id,identity)) { "SYNC_DELETED" }
@@ -90,6 +92,7 @@ class SqliteVocabularyRepository(private val store: Store) : VocabularyRepositor
         }
     }
     override fun edit(id: String, sentence: String, note: String): VocabularyCard = store.transaction {
+        check(privacyEpoch == store.privacyEpoch) { "PRIVACY_SESSION_RETIRED" }
         find(id)
         store.exec("UPDATE vocabulary_cards SET sentence=?,note=? WHERE profile_id=? AND id=?",sentence,note,PROFILE,id)
         SyncJournal.card(store,id)

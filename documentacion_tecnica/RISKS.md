@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## B27 — límites que permanecen — 06/12/2026
+
+La eliminación controla perfil y archivos internos enumerados, no SSD/RAM/portapapeles/ZIP previos ni backups de SO. Un lector SQLite ocupado o archivo bloqueado impide finalizar; startup mantiene el fallo cerrado hasta limpiar. Un perfil vacío o lector anterior a B27 no conoce/aplica necesariamente las marcas posteriores. Retirar diarios exige renovar origen y pares locales B26. Falta aceptación manual con lector/TalkBack/Moto y uso sostenido; G7/G8 y 57 físicos B13 no se cierran. [Contrato y pruebas](B27_ACCESIBILIDAD_PRIVACIDAD.md).
+
 ## B26 — motor parcial y transporte ausente (06/12/2026)
 
 [Contrato B26](B26_SYNC_EVENTOS.md): LAN deshabilitada por ausencia de TLS mutuo/pinning/pairing unido a identidad y cliente/Keystore Android verificados; B21 loopback no demuestra ese canal. No atribuir aceptación PC↔Moto, emulador o pruebas físicas a perfiles JVM. Historias reservadas B18/B24/actividad B19 y datos no reconocidos siguen locales; no es sincronización de todo el perfil. Dos IDs legados para la misma acepción bloquean el lote, sin migración interactiva de alias. Reloj adelantado puede afectar vencimientos FSRS, aunque no el desempate de conflictos. Diario y tombstones no se compactan; coste de replay/captura crece con historial y no se ha medido volumen de producto.

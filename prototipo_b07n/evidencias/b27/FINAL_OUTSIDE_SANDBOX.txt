@@ -1,0 +1,1056 @@
+Requested Gradle arguments: :desktop:b27WriteLaunch --init-script evidencias/b27/checks.init.gradle :desktop:test :desktop:uiSmoke :desktop:personalPracticeWindows :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :androidApp:lintDebug --continue
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+
+> Task :desktop:compileKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt:39:21 Expression is unused.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt:45:21 Expression is unused.
+
+> Task :androidApp:compileDebugKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PrivacyData.kt:53:76 Unsafe call on receiver of nullable type 'File?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac UP-TO-DATE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets UP-TO-DATE
+> Task :androidApp:compressDebugAssets UP-TO-DATE
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :androidApp:l8DexDesugarLibDebug UP-TO-DATE
+> Task :androidApp:processDebugJavaRes
+> Task :androidApp:mergeDebugJavaResource
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+
+> Task :desktop:compileTestKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:186:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:187:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:188:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:189:34 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+> Task :desktop:b27WriteLaunch
+
+> Task :desktop:test
+
+AdaptivePlanTests > pendingHumanTaskDoesNotBlockJourneyOrCountAsTransfer PASSED
+
+AdaptivePlanTests > newConfirmedFailureCannotBeHiddenBehindOldPassingOccasions PASSED
+
+AdaptivePlanTests > decayFutureUnknownAndStableDeduplication PASSED
+
+AdaptivePlanTests > repeatsDoNotCreateOccasionsOrReplaceFirstFailure PASSED
+
+AdaptivePlanTests > planningMetadataIsHashBoundAndAbsentMetadataDoesNotDisablePractice PASSED
+
+AdaptivePlanTests > fsrsCannotAffectMasteryOrAbsorbPlanAndFocusKeepsAlternatives PASSED
+
+AdaptivePlanTests > pendingNearDayBoundaryDoesNotManufactureSeparatedSuccesses PASSED
+
+AdaptivePlanTests > thresholdNeedsTwoSeparatedOccasionsAndConfirmedNovelTransfer PASSED
+
+AdaptivePlanTests > graphsAreAdvisoryAndStableEvenWithMissingReferencesOrCycles PASSED
+
+AdaptivePlanTests > backupRoundtripRebuildsIdenticalPlanWithoutCatalogAndDoesNotInventAdmission PASSED
+
+AdaptivePlanTests > realAdapterReadsOnlyAdmittedContextAndKeepsHistoricalHelpUnknown PASSED
+
+AdaptivePlanTests > sameInstantUsesLogicalOrderForRepeatsAndChangingEvidenceChangesActivity PASSED
+
+AdaptivePlanTests > metadataParserRejectsUnknownVersionDuplicateTasksAndMissingSteps PASSED
+
+AdaptivePlanTests > assistedUnknownAndPendingNeverBecomeErrorsOrIndependentSuccess PASSED
+
+AdaptivePlanTests > missingMappingKeepsEvaluationOutcomesButCannotEstablishMastery PASSED
+
+AdaptivePlanTests > eightyPercentIsProvisionalAndAppliesPerSkill PASSED
+
+AssessmentTests > invalidDefinitionAndRightsCannotSelfApprove PASSED
+
+AssessmentTests > proposedLevelCannotPassEditorialGate PASSED
+
+AssessmentTests > defaultBankHasNoAuthorityAndNoProductEvaluation PASSED
+
+AssessmentTests > reversePartitionImportIsRejectedEvenWithReviewedPracticePackage PASSED
+
+AssessmentTests > reservedCapabilityNeverOffersKeysToPracticeOrLearner PASSED
+
+AssessmentTests > b16RestoresOnlyPersonalSummariesAndKnownItemHistoryOffline PASSED
+
+AssessmentTests > unsubmittedExposureHasDateAndPendingButIsNotAResponseSample PASSED
+
+AssessmentTests > closedAndOpenEvidenceIsSeparateAndNoMissingSkillIsInvented PASSED
+
+AssessmentTests > tamperingAndRevocationPreserveInstalledCatalog PASSED
+
+AssessmentTests > renamedIdenticalItemAcrossVersionsIsRejected PASSED
+
+AssessmentTests > resultAllowlistRejectsQuestionLeakAndTransactionDoesNotChangeHistory PASSED
+
+AssessmentTests > mixedPracticeUnitAndIncoherentReferencesRejectWholePackage PASSED
+
+AssessmentTests > duplicateItemsIncoherentReferencesAndUnsupportedOralSkillsReject PASSED
+
+AssessmentTests > authorityRemovedAfterExposurePreventsNewEvaluationAndKeepsExposure PASSED
+
+AssessmentTests > bankAbsenceAndPendingDoNotChangeB17PracticeChoicesOrInferLevel PASSED
+
+AssessmentTests > b16ReaderRejectsInjectedBankFieldsEvenWhenHashesAreUpdated PASSED
+
+AssessmentTests > assistedStaleAndFutureResultsNeverReachPlanEvidence PASSED
+
+AssessmentTests > normalizedPromptsDetectPracticeOverlapBeforeCatalogCommit PASSED
+
+AssessmentTests > repeatedKnownItemsAndAbandonedExposureNeverRegainNovelty PASSED
+
+AssessmentTests > multipleReviewedObjectivesForOneSkillDoNotDuplicateEvidence PASSED
+
+AssessmentTests > wrongClosedResponseIsRejectedWhileOpenMatchStaysPending PASSED
+
+AssessmentTests > sameItemInNewPackageVersionCannotBeNewAgain PASSED
+
+AudioSessionTests > errorsAndSilence PASSED
+
+AudioSessionTests > backupExcludesCapture PASSED
+
+AudioSessionTests > invalidWav PASSED
+
+AudioSessionTests > lateCallbacks PASSED
+
+AudioSessionTests > cancelCapturing PASSED
+
+AudioSessionTests > referenceRevocation PASSED
+
+AudioSessionTests > close PASSED
+
+AudioSessionTests > speedSelection PASSED
+
+AudioSessionTests > cancelPending PASSED
+
+AudioSessionTests > suspendAndResume PASSED
+
+AudioSessionTests > playbackErrors PASSED
+
+AudioSessionTests > startupCleanup PASSED
+
+AudioSessionTests > statesAndComparison PASSED
+
+AudioSignalTests > signedPcmAndWavRoundTrip PASSED
+
+AudioSignalTests > silenceLowLevelAndPartialBuffers PASSED
+
+BackupTests > rollbackSql PASSED
+
+BackupTests > future PASSED
+
+BackupTests > rollbackFiles PASSED
+
+BackupTests > limits PASSED
+
+BackupTests > publication PASSED
+
+BackupTests > recovery PASSED
+
+BackupTests > cardConflict PASSED
+
+BackupTests > roundtrip PASSED
+
+BackupTests > media PASSED
+
+BackupTests > historyConflict PASSED
+
+BackupTests > doubleImport PASSED
+
+BackupTests > corrupt PASSED
+
+BackupTests > references PASSED
+
+BackupTests > legacyV1 PASSED
+
+BackupTests > eventConflict PASSED
+
+BackupTests > identityConflict PASSED
+
+CardReviewTests > allFiveOfficialLongTermVectors PASSED
+
+CardReviewTests > firstReviewAllGradesAndLateForgetting PASSED
+
+CardReviewTests > dstHasExplicitCivilDaysAndFixedFsrsElapsedTime PASSED
+
+CardReviewTests > unsupportedVersionsAndUnknownTimeBlockRatherThanInventDates PASSED
+
+CardReviewTests > sqliteOfflineReopenPoliciesLoadLimitAndB10B14Preservation PASSED
+
+CardReviewTests > replayDuplicatesTimestampTiesAndArrivalOrder PASSED
+
+ContentTests > definitionReview PASSED
+
+ContentTests > immutableVersions PASSED
+
+ContentTests > admissionAndSnapshot PASSED
+
+ContentTests > inventoryAndPaths PASSED
+
+ContentTests > missingAuthority PASSED
+
+ContentTests > revocation PASSED
+
+ContentTests > schemaAndVersions PASSED
+
+ContentTests > journeyAndReopen PASSED
+
+ContentTests > audioConsent PASSED
+
+ContentTests > bodySyntax PASSED
+
+ContentTests > pilotQuarantine PASSED
+
+ContentTests > hashAndSize PASSED
+
+ContentTests > b10RollbackAndBackup PASSED
+
+ContentTests > audioAdmission PASSED
+
+ContentTests > b11Unicode PASSED
+
+ContentTests > journeyGuards PASSED
+
+ContentTests > audioIntegrity PASSED
+
+ContentTests > pendingAndDenied PASSED
+
+ContentTests > reviewBinding PASSED
+
+ContentTests > deterministicEvaluation PASSED
+
+ContentTests > references PASSED
+
+ContentTests > checkpointReplay PASSED
+
+ContentTests > audioAuthority PASSED
+
+ContentTests > historyWithoutContent PASSED
+
+ContentTests > audioRevocation PASSED
+
+ContentTests > bodyLinksAndPhases PASSED
+
+ContentTests > audioFormats PASSED
+
+CoreTests > N04_wavFixturesAndIdleCancellationOnly PASSED
+
+CoreTests > N03_twentyFourUnicodeStringsRoundTrip PASSED
+
+CoreTests > N01_threeIndependentProcessCycles PASSED
+
+CoreTests > N02_eventsDuplicatesInvalidsAndCrashRecovery PASSED
+
+CoreTests > N02_migrationV0ToV1PreservesOriginals PASSED
+
+CoreTests > N05_twelveBackupScenarios PASSED
+
+DesktopAudioTests > unsupportedSpeedAndOutputFailure PASSED
+
+DesktopAudioTests > threeSpeedsRenderPcmAtOriginalRateAndReportOutputTimeline PASSED
+
+DesktopAudioTests > malformedMediaFailsBeforeOpeningOutputAtEverySpeed PASSED
+
+DesktopAudioTests > cancelReadDeletesPartialAndClosesInput PASSED
+
+DesktopAudioTests > digitalSilenceIsRejected PASSED
+
+DesktopAudioTests > pauseResumeCompletionAndRelease PASSED
+
+DesktopAudioTests > nearSilenceIsRejected PASSED
+
+DesktopAudioTests > revokedPermissionIsReportedAndCleaned PASSED
+
+DesktopAudioTests > stalledInputTimesOutAndReleases PASSED
+
+DesktopAudioTests > syntheticCaptureIsExactAndReleased PASSED
+
+ErrorObservationTests > explicitChoiceReviewReopenAndTerminalRetractionPreserveHistoryAndIndependentCard PASSED
+
+ErrorObservationTests > preB24BackupAndAbsentCatalogPreserveDataWithoutInventingAuthority PASSED
+
+ErrorObservationTests > strictVersionsAndPureReplayConserveUnknownEventsWithoutApplyingThem PASSED
+
+ErrorObservationTests > historicalTraceContextAndDossierMustMatchExactCurrentEvidence PASSED
+
+ErrorObservationTests > rejectionIsTerminalAndDoesNotInventConfirmationOrInvalidateAttempt PASSED
+
+ErrorObservationTests > sqlFailureRollsBackProposalConfirmationReviewAndRestore PASSED
+
+ErrorObservationTests > retryAndRepeatedDecisionsDoNotDuplicate PASSED
+
+ErrorObservationTests > incorrectSyntheticTranscriptCannotBeAttributedToLearner PASSED
+
+ErrorObservationTests > validPresentationVariantsAndUnlistedOrderNeverBecomeErrors PASSED
+
+ErrorObservationTests > missingOrAlteredEvidenceCannotBeConfirmed PASSED
+
+ErrorObservationTests > b19WithdrawalImmediatelyRemovesErrorFromReviewAndBlocksConfirmation PASSED
+
+ErrorObservationTests > unsupportedCorrectionUnknownVariantAndOpenResponseAreExcluded PASSED
+
+ErrorObservationTests > divergentRestoredReviewHistoryIsRejectedWithoutChangingLocalHistory PASSED
+
+ErrorObservationTests > backupRoundtripTwiceAndOlderSnapshotCannotResurrectRetraction PASSED
+
+EvaluationTests > malformedUtf16AndOversizedInputsArePreservedPending PASSED
+
+EvaluationTests > unknownRuleIdOrVersionDoesNotFallBack PASSED
+
+EvaluationTests > destructivePolicyCannotAcceptAnEmptyNormalizedAnswer PASSED
+
+EvaluationTests > noApplicableSolutionIsUndecidableEvenWithMatchingVariant PASSED
+
+EvaluationTests > missingSolutionsOrVariantsNeverCreateAnAnswer PASSED
+
+EvaluationTests > asrAiAndUnknownOriginsRequireHumanConfirmation PASSED
+
+EvaluationTests > nearMissesAreNeverAcceptedBySimilarity PASSED
+
+EvaluationTests > spacesTabsNewlinesAndInvisibleCharactersArePreserved PASSED
+
+EvaluationTests > invalidShapesReferencesAndAnswerDataNeedReview PASSED
+
+EvaluationTests > punctuationIsOnlyIgnoredByExactAsciiWhitelist PASSED
+
+EvaluationTests > approvalIsBoundToAllBytesContextConstraintsRulesAndVersions PASSED
+
+EvaluationTests > missingCompetenceAdmissionOrReviewEvidenceAlwaysLeavesPending PASSED
+
+EvaluationTests > escapedJsonStringsAreDecodedWithoutLosingOriginalRepresentation PASSED
+
+EvaluationTests > asciiCaseFoldingRequiresOptInAndNeverFoldsOtherScripts PASSED
+
+EvaluationTests > orderingAcceptsExplicitPermutationsWithoutSortingOrDroppingTokens PASSED
+
+EvaluationTests > gapPositionsCardinalityAndWholeDeclaredVariantsAreRespected PASSED
+
+EvaluationTests > constraintsUseReviewedContextAndCannotBeInferredFromStudentText PASSED
+
+EvaluationTests > nullEmptyAndIncompleteResponsesRemainPendingWithExactOriginals PASSED
+
+EvaluationTests > normalizationAppliesPerGapNeverAcrossSlotBoundaries PASSED
+
+EvaluationTests > repetitionAndLocaleChangesKeepResultAndTraceIdentical PASSED
+
+EvaluationTests > b10BridgePersistsOriginalOutcomeRuleVersionAndReplayWithoutReevaluation PASSED
+
+EvaluationTests > malformedJsonWrongTypesAndDeepInputsNeverBecomeGrades PASSED
+
+EvaluationTests > unicodeExactAndNfcAreSeparateExplicitRules PASSED
+
+EvaluationTests > mapInsertionOrderDoesNotChangeFingerprintOrTrace PASSED
+
+EvaluationTests > translationsMatchOnlyDeclaredSolutionsAndVariants PASSED
+
+EvaluationTests > resultTraceIsAnImmutableSnapshotOfMutableCallerCollections PASSED
+
+EvaluationTests > openTranslationListsLeaveNonMatchesPending PASSED
+
+EvaluationTests > repeatedWordsUseDistinctOccurrenceIds PASSED
+
+EventSyncTests > unsupportedLocalKindsPrivateDraftsAudioAndReservedDataDoNotEnterBatch PASSED
+
+EventSyncTests > migrationV3PreservesDataAndRollbackAtEveryNewBoundary PASSED
+
+EventSyncTests > concurrentEditsUseLogicalOrderAndPreserveBothVersionsInJournal PASSED
+
+EventSyncTests > twoOfflineProfilesPreserveAttemptsConcurrentRatingsAndContinuation PASSED
+
+EventSyncTests > realB20B25LessonEventsTransferWithoutCatalogOrAuthorityInWire PASSED
+
+EventSyncTests > batchesAreBoundedAndDrainOverMultipleRoundTrips PASSED
+
+EventSyncTests > databaseFailureDoesNotAcknowledgeAndRetryWorks PASSED
+
+EventSyncTests > reverseDeliveryGapsAndRepeatedBatchesKeepContiguousCursors PASSED
+
+EventSyncTests > malformedFutureOversizedAndForbiddenPayloadsAreRejectedBeforeAnyWrite PASSED
+
+EventSyncTests > legacyDifferentIdsForSameSenseRejectAtomicallyInsteadOfLosingReviews PASSED
+
+EventSyncTests > wrongLocalPeerRecipientReceiptAndRevocationFailClosed PASSED
+
+EventSyncTests > duplicateLostReceiptAndReopenAreIdempotent PASSED
+
+EventSyncTests > halfBatchFailureRollsBackJournalProjectionAndCursorBeforeRetry PASSED
+
+EventSyncTests > deleteDominatesConcurrentEditAndDelayedOldBatch PASSED
+
+EventSyncTests > eventOrOriginForkRejectsWholeBatchWithoutOverwriting PASSED
+
+EventSyncTests > oldB16CopyCannotResurrectAndDeletionSurvivesFreshManualRestore PASSED
+
+EventSyncTests > staleDatabaseCloneCannotResurrectDeletedSenseOrOverwriteOrigin PASSED
+
+EventSyncTests > skewedClocksDoNotChooseEditWinnerOrLoseRatings PASSED
+
+GuidedConsultationTests > validVariantDoesNotBecomeErrorOrStylisticPreference PASSED
+
+GuidedConsultationTests > missingEvidenceAbstainsWithNoDecorativeCitations PASSED
+
+GuidedConsultationTests > adversarialQueryIsOnlyTextSearchNeverAnInstructionOrAnswer PASSED
+
+GuidedConsultationTests > indexIsIndependentOfLocaleAndSearchDiacritics PASSED
+
+GuidedConsultationTests > partialEvidenceDoesNotResolveUnknownOrderOrVariant PASSED
+
+GuidedConsultationTests > excludedMaterialCannotEnterClosedIndexOrChangePolicy PASSED
+
+GuidedConsultationTests > missingChangedOrDuplicateSourceFailsClosed PASSED
+
+GuidedConsultationTests > sourceUrlsAreFixedAndNeverContainLearnerQuery PASSED
+
+GuidedConsultationTests > supportedRepliesHaveConcreteClaimBindingsAndLocators PASSED
+
+GuidedConsultationTests > scopeAndPermissionsDoNotApproveAnotherPackageOrVersion PASSED
+
+GuidedConsultationTests > equivalentSpanishBasqueSearchesFindSameUsefulCard PASSED
+
+GuidedConsultationTests > irrelevantExistingCitationFailsClosed PASSED
+
+GuidedTurnPracticeTests > variedSessionPreservesOriginalContextWithoutEvaluation PASSED
+
+GuidedTurnPracticeTests > cancelClearsTextAndRejectsLateActionsAndOldSession PASSED
+
+GuidedTurnPracticeTests > noHelpEvenAtSessionEnd PASSED
+
+GuidedTurnPracticeTests > helpAtTurnEndDisappearsBeforeNextAnswer PASSED
+
+GuidedTurnPracticeTests > duplicateAndStaleActionsCannotAppendOrChangeNextTurn PASSED
+
+GuidedTurnPracticeTests > proposalOnlyDependsOnStepAndExplicitChoice PASSED
+
+GuidedTurnPracticeTests > boundedInputPreservesUnicodeAndWhitespaceExactly PASSED
+
+GuidedTurnPracticeTests > explicitChoiceChangesPromptWithoutInterpretingText PASSED
+
+GuidedTurnPracticeTests > reusesB22WithoutClaimingCoverageForMeetingArrangements PASSED
+
+PersonalPracticeTests > personalGrantRequiresExactDefinitionAndCompleteSources PASSED
+
+PersonalPracticeTests > tamperedBytesAndRehashedUnapprovedRevisionAreNotAdmitted PASSED
+
+PersonalPracticeTests > oldPilotsKeepTheirOriginalDispositionEvenInPersonalMode PASSED
+
+PersonalPracticeTests > personalGrantDoesNotBypassRights PASSED
+
+PersonalPracticeTests > strictPracticeAndReservedCapabilitiesDoNotAcceptPersonalAuthority PASSED
+
+PersonalPracticeTests > documentedVariantsAndOriginalArePreservedWithoutClosingLanguage PASSED
+
+PersonalPracticeTests > removingGrantOrRevokingPackageBlocksFurtherUse PASSED
+
+PersonalPracticeTests > correctedOptionsAreSpecificAndUnknownAlternativesRemainPending PASSED
+
+PersonalPracticeTests > exactPersonalAdmissionHasNoProfessionalIdentity PASSED
+
+PersonalPracticeTests > progressBackupAndReopenDoNotInventCompetentEvidence PASSED
+
+PitchPreservingTempoTests > identitySilenceShortAndMaximumInputs PASSED
+
+PitchPreservingTempoTests > tonesKeepPitchAndChangeActualDuration STANDARD_OUT
+    TEMPO tone=110.0 speed=0.75 frames=42689 hz=110.05902295675962 relative_error=5.365723341783646E-4 tolerance=0.01
+    TEMPO tone=110.0 speed=1.0 frames=32017 hz=110.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=110.0 speed=1.25 frames=25614 hz=109.94248818314382 relative_error=5.228346986925203E-4 tolerance=0.01
+    TEMPO tone=220.0 speed=0.75 frames=42689 hz=219.8768801733706 relative_error=5.596355755881355E-4 tolerance=0.01
+    TEMPO tone=220.0 speed=1.0 frames=32017 hz=220.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=220.0 speed=1.25 frames=25614 hz=220.12604751439395 relative_error=5.729432472452167E-4 tolerance=0.01
+    TEMPO tone=440.0 speed=0.75 frames=42689 hz=440.0000615771812 relative_error=1.399481390773616E-7 tolerance=0.01
+    TEMPO tone=440.0 speed=1.0 frames=32017 hz=440.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=440.0 speed=1.25 frames=25614 hz=440.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=997.0 speed=0.75 frames=42689 hz=997.7500722320744 relative_error=7.523292197335607E-4 tolerance=0.01
+    TEMPO tone=997.0 speed=1.0 frames=32017 hz=996.9999036764094 relative_error=9.661343092215446E-8 tolerance=0.01
+    TEMPO tone=997.0 speed=1.25 frames=25614 hz=996.2499326747932 relative_error=7.523242981011258E-4 tolerance=0.01
+    TEMPO tone=3300.0 speed=0.75 frames=42689 hz=3300.0026485622425 relative_error=8.025946189871291E-7 tolerance=0.01
+    TEMPO tone=3300.0 speed=1.0 frames=32017 hz=3300.000838227142 relative_error=2.540082248980724E-7 tolerance=0.01
+    TEMPO tone=3300.0 speed=1.25 frames=25614 hz=3299.9974289030224 relative_error=7.791202962792454E-7 tolerance=0.01
+
+PitchPreservingTempoTests > tonesKeepPitchAndChangeActualDuration PASSED
+
+PitchPreservingTempoTests > harmonicFixturePreservesFundamentalAndPartials STANDARD_OUT
+    TEMPO harmonic=200.0 speed=0.75 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=0.75 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=0.75 peak=1000.0 tolerance=1%
+    TEMPO harmonic=200.0 speed=1.0 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=1.0 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=1.0 peak=1000.0 tolerance=1%
+    TEMPO harmonic=200.0 speed=1.25 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=1.25 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=1.25 peak=1000.0 tolerance=1%
+
+PitchPreservingTempoTests > harmonicFixturePreservesFundamentalAndPartials PASSED
+
+PitchPreservingTempoTests > changingPitchAndSilenceFollowScaledTimeline PASSED
+
+PitchPreservingTempoTests > rejectsUnsupportedSpeedsAndMalformedOrUnsupportedFormats PASSED
+
+PrivacyTests > mediaOnlyOldBackupIsRejectedAndDeletionLedgerIsPortable PASSED
+
+PrivacyTests > legacyTechnicalDeleteIsCompactedWithoutDeletingOtherText PASSED
+
+PrivacyTests > audioErrorsAndCapturedLogsDoNotRevealExceptionInput PASSED
+
+PrivacyTests > wholeProfileRemovesFilesDerivativesWalAndInternalCopiesAfterReopen PASSED
+
+PrivacyTests > uncaughtFailureHandlerKeepsPlatformLifecycleWithoutPrivateCauses PASSED
+
+PrivacyTests > committedInterruptionFinishesCleanupAtNextOpen PASSED
+
+PrivacyTests > oldLearningAppendAndOldSyncCannotRetainDeletedText PASSED
+
+PrivacyTests > deletionLedgerChunksWithoutKeepingPayloadsAndStillExportsB16 PASSED
+
+PrivacyTests > disposedRepositoriesCannotWriteAfterProfileEraseButNewSessionCanStudy PASSED
+
+PrivacyTests > cleanupFailureStaysPendingUntilTheFileCanBeRemoved PASSED
+
+PrivacyTests > failuresBeforeCommitRollbackDataFilesAndAppendOnlyGuards PASSED
+
+PrivacyTests > cardErasePreservesUnrelatedAttemptCardReviewAndCurriculum PASSED
+
+ProgressDashboardTests > coverageKeepsHelpPendingRepetitionNewTransferAndMasterySeparate PASSED
+
+ProgressDashboardTests > overlappingDevicesAndDuplicatesCountUnionSplitAtCivilMidnight PASSED
+
+ProgressDashboardTests > idleLeaseStopsAtSixtySecondsAndResumesOnlyOnInteraction PASSED
+
+ProgressDashboardTests > backupDoubleRestoreReopenOldCopiesAndNoReservedLeak PASSED
+
+ProgressDashboardTests > appendAndBackupRejectMalformedNewEventsWithoutSchemaChange PASSED
+
+ProgressDashboardTests > continuousInteractionBatchesMinutesAndAbruptCloseDoesNotInventRecovery PASSED
+
+ProgressDashboardTests > retractionRemovesConfirmedErrorAndB17ReinforcementWithoutChangingOriginal PASSED
+
+ProgressDashboardTests > transferFloorAndUnknownHistoricalExposuresDoNotManufactureNovelty PASSED
+
+ProgressDashboardTests > unsupportedFsrsAndUnknownTimesAreNotObservedRecall PASSED
+
+ProgressDashboardTests > historicalAttemptsWithDurationsOrUnknownSignalsNeverInventMeasuredMinutes PASSED
+
+ProgressDashboardTests > pausesBackgroundCloseAndReopeningNeverBridgeGaps PASSED
+
+ProgressDashboardTests > suspensionAndWallClockJumpsDiscardUnverifiedTime PASSED
+
+ProgressDashboardTests > failedMeasurementRetriesSameUuidAndStopsCollectingUntilRestarted PASSED
+
+ProgressDashboardTests > openAppAndEnablingMeasurementAloneNeverCountAsStudy PASSED
+
+ProgressDashboardTests > delayedRecallExcludesFirstIntradayAndFutureReviewsAndIsNotTargetRetention PASSED
+
+ProgressDashboardTests > calendarDstAndPeriodClippingUseActualSecondsAndExplicitZone PASSED
+
+ProgressTests > migrationFailuresPreservePreviousVersionSchemaAndData PASSED
+
+ProgressTests > incompleteInvalidAndUnknownInputsRemainRecoverable PASSED
+
+ProgressTests > deterministicReplayAcrossArrivalOrdersTiesAndMissingLinks PASSED
+
+ProgressTests > retriesCanonicalKeysAndConflictingIds PASSED
+
+ProgressTests > migrationFromFrozenV1PreservesHistoryAndVerifiedBackup PASSED
+
+ProgressTests > hypothesesNeverBecomeConfirmedGrades PASSED
+
+ProgressTests > persistenceReopenAndCompleteSqliteBackup PASSED
+
+ProgressTests > futureDatabaseVersionIsRejectedWithoutMutation PASSED
+
+ProgressTests > projectionWriteFailureRollsBackEventAndCacheCanBeRebuilt PASSED
+
+VocabularyTests > sqliteSnapshotIncludesCardsAndLegacyZipRefusesOmission PASSED
+
+VocabularyTests > v2MigrationPreservesOldDataAndRollsBackOnFailure PASSED
+
+VocabularyTests > duplicatesEditsSensesFormsAndUnicodeSurviveReopenOffline PASSED
+
+VocabularyTests > invalidSelectionDoesNotWrite PASSED
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-09T22:07:19.1840873+01:00 / UTC 2026-12-09T21:07:19.184087300Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_OBSERVED_PRACTICE]
+PASS UI_ASSERT[B19_MEASURED_ACTIVE]
+PASS UI_ASSERT[B19_FIRST_REVIEW_NOT_RETENTION]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS session reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[ACTION:Evaluación sin ayudas]
+PASS UI_ASSERT[ACTION:Iniciar evaluación 1]
+PASS UI_ASSERT[B18_QUESTION_1]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_2]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_3]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_COMPLETED]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_NO_BANK]
+PASS UI_ASSERT[B18_HISTORY_WITHOUT_BANK]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B18_PRACTICE_WITHOUT_BANK]
+PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen
+PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:313)
+	at eu.euskera.prototype.AccessibleUi.await$default(WindowsUiSmoke.kt:281)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:333)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:199)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+> Task :desktop:personalPracticeWindows
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[SITUATION]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[OBSERVE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Leer quién habla]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[EXPLANATION:Iker]
+PASS UI_ASSERT[PUBLIC_SOURCE:Iker]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[EXPLANATION:Nahia]
+PASS UI_ASSERT[PUBLIC_SOURCE:Nahia]
+PASS UI_ASSERT[HABE_EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[EXPLANATION:naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:3 · Leer a quién te diriges]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zera]
+PASS UI_ASSERT[EXPLANATION:zera]
+PASS UI_ASSERT[PUBLIC_SOURCE:zera]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS personal practice session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[EXPLANATION:B]
+PASS UI_ASSERT[PUBLIC_SOURCE:B]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[EXPLANATION:A]
+PASS UI_ASSERT[PUBLIC_SOURCE:A]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:5 · Reconstruir un modelo]
+PASS UI_ASSERT[ACTION:Ordenar ficha: question]
+PASS UI_ASSERT[ACTION:Ordenar ficha: verb]
+PASS UI_ASSERT[ACTION:Ordenar ficha: person]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ORDER_ACCEPTED]
+PASS UI_ASSERT[ORDER_NOT_UNIQUE_RULE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:6 · Identificar a otra persona]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:da]
+PASS UI_ASSERT[EXPLANATION:da]
+PASS UI_ASSERT[PUBLIC_SOURCE:da]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:7 · Elegir una respuesta válida]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Xabi naiz]
+PASS UI_ASSERT[EXPLANATION:Xabi naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:Xabi naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:8 · Explicar lo que has leído]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[EXPLANATION:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[PUBLIC_SOURCE:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:9 · Leer otro encuentro]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Peru]
+PASS UI_ASSERT[EXPLANATION:Peru]
+PASS UI_ASSERT[PUBLIC_SOURCE:Peru]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[COMPLETED]
+PASS personal practice session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[COMPLETION_SURVIVES_NEW_JVM]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[NOT_COMPETENT_EVIDENCE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED_PROMOTION]
+PASS personal practice session completed through normal Windows main and real accessible UI
+
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :androidApp:extractDeepLinksDebug UP-TO-DATE
+> Task :androidApp:processDebugMainManifest UP-TO-DATE
+> Task :androidApp:processDebugManifest UP-TO-DATE
+> Task :androidApp:processDebugManifestForPackage UP-TO-DATE
+> Task :androidApp:processDebugResources UP-TO-DATE
+> Task :androidApp:dexBuilderDebug
+> Task :androidApp:mergeDebugJniLibFolders UP-TO-DATE
+> Task :androidApp:mergeDebugNativeLibs UP-TO-DATE
+> Task :androidApp:stripDebugDebugSymbols UP-TO-DATE
+> Task :androidApp:validateSigningDebug UP-TO-DATE
+> Task :androidApp:writeDebugAppMetadata UP-TO-DATE
+> Task :androidApp:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :androidApp:bundleDebugClassesToCompileJar
+> Task :androidApp:preDebugAndroidTestBuild SKIPPED
+> Task :androidApp:mergeDebugAndroidTestManifest UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestManifest UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:packageDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugAndroidTestLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestRFile UP-TO-DATE
+> Task :androidApp:mergeProjectDexDebug
+> Task :androidApp:compileDebugAndroidTestKotlin
+> Task :androidApp:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :androidApp:compileDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :androidApp:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :androidApp:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:dexBuilderDebugAndroidTest
+> Task :androidApp:mergeProjectDexDebugAndroidTest UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :androidApp:assembleDebug
+> Task :androidApp:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :androidApp:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :androidApp:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :androidApp:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :androidApp:packageDebugAndroidTest UP-TO-DATE
+> Task :androidApp:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :androidApp:assembleDebugAndroidTest UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestLintModel
+> Task :androidApp:extractProguardFiles UP-TO-DATE
+> Task :androidApp:generateDebugLintReportModel
+> Task :androidApp:preDebugUnitTestBuild UP-TO-DATE
+> Task :androidApp:generateDebugUnitTestLintModel
+> Task :androidApp:lintAnalyzeDebugAndroidTest
+> Task :androidApp:lintAnalyzeDebugUnitTest
+> Task :androidApp:lintAnalyzeDebug
+
+> Task :androidApp:lintReportDebug
+Wrote HTML report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.sarif
+Lint found 7 errors, 5 warnings and 4 hints. First failure:
+C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\shared\src\main\kotlin\eu\euskera\prototype\PrivacyData.kt:53: Error: Call requires API level 26 (current min is 23): java.io.File#toPath [NewApi]
+        require(!Files.isSymbolicLink(f.toPath()) && !Files.isSymbolicLink(f.parentFile.toPath()) && f.canonicalFile.toPath().startsWith(root.toPath())) { "PRIVACY_PATH" }
+                                        ~~~~~~
+
+
+> Task :androidApp:lintDebug FAILED
+Lint found 7 errors, 5 warnings, 4 hints. First failure:
+
+C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\shared\src\main\kotlin\eu\euskera\prototype\PrivacyData.kt:53: Error: Call requires API level 26 (current min is 23): java.io.File#toPath [NewApi]
+        require(!Files.isSymbolicLink(f.toPath()) && !Files.isSymbolicLink(f.parentFile.toPath()) && f.canonicalFile.toPath().startsWith(root.toPath())) { "PRIVACY_PATH" }
+                                        ~~~~~~
+
+The full lint text report is located at:
+  C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\androidApp\build\intermediates\lint_intermediate_text_report\debug\lintReportDebug\lint-results-debug.txt
+w: Detected multiple Kotlin daemon sessions at 
+
+[Incubating] Problems report is available at: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':androidApp:lintDebug' (registered by plugin 'com.android.internal.application').
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 7 errors, 5 warnings, 4 hints. First failure:
+  
+  C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\shared\src\main\kotlin\eu\euskera\prototype\PrivacyData.kt:53: Error: Call requires API level 26 (current min is 23): java.io.File#toPath [NewApi]
+          require(!Files.isSymbolicLink(f.toPath()) && !Files.isSymbolicLink(f.parentFile.toPath()) && f.canonicalFile.toPath().startsWith(root.toPath())) { "PRIVACY_PATH" }
+                                          ~~~~~~
+  
+  The full lint text report is located at:
+    C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\androidApp\build\intermediates\lint_intermediate_text_report\debug\lintReportDebug\lint-results-debug.txt
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+92 actionable tasks: 24 executed, 68 up-to-date
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 4m 18s

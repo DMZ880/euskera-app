@@ -29,6 +29,21 @@ class PersonalPracticeTests {
     private fun catalogSource() = File(home, "content-catalog").listFiles()!!.single { Regex("[a-f0-9]{64}").matches(it.name) }
     private fun exercise(key: String) = ContentRef(prefix + key, "1.0.0")
     private fun evaluate(key: String, raw: String) = repo.evaluate(lesson, exercise(key), raw, ResponseOrigin.USER)
+    @Test fun b27ReadingWordHasTheSamePinnedSourceOnWindowsAndAndroid() {
+        val entry=repo.vocabulary(lesson,"input").single()
+        assertEquals("Ni",entry.form); assertEquals("input",entry.stepId)
+        assertEquals("yo",entry.senses.single().meaningEs)
+        val altered = assertFailsWith<IllegalArgumentException> { repo.vocabulary(lesson.copy(manifestSha256="0".repeat(64)),"input") }
+        assertEquals("LESSON_IDENTITY",altered.message)
+        assertTrue(repo.vocabulary(lesson,"read-name").isEmpty())
+        val outside = assertFailsWith<IllegalArgumentException> { repo.vocabulary(lesson,"practice") }
+        assertEquals("VOCAB_STEP_OUTSIDE_UNIT",outside.message)
+        Store(File(root,"data")).use { s ->
+            val service=VocabularyService(repo,SqliteVocabularyRepository(s))
+            val card=service.add(lesson,"input",entry.id,entry.senses.single().id,"frase de prueba")
+            assertEquals("input",card.stepId); assertEquals("yo",card.meaningEs)
+        }
+    }
 
     @Test fun exactPersonalAdmissionHasNoProfessionalIdentity() {
         val admission = repo.inspect(catalogSource())

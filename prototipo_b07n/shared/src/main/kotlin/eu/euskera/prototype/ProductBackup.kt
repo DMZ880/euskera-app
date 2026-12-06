@@ -62,6 +62,8 @@ object ProductBackup {
         require(s.learning.map { it.id }.distinct().size==s.learning.size) { "Evento duplicado" }
         val ids=mutableSetOf<String>(); val identities=mutableSetOf<List<String>>()
         val deletions=s.learning.filter { it.kind == VocabularyDeletion.kind }.onEach(VocabularyDeletion::validate)
+        s.learning.filter { it.kind == PrivacyData.kind }.forEach(PrivacyData::validate)
+        PrivacyData.checkSnapshot(s.learning,s.learning)
         val deletedIds=deletions.map { it.entityId }.toSet()
         s.cards.forEach { r ->
             require(r.size==16 && r.all { it.length<=4096 && '\u0000' !in it }) { "Tarjeta inválida" }
@@ -143,6 +145,7 @@ object ProductBackup {
     }
     private fun checkDestination(store: Store, s: ProductSnapshot) {
         validate(s)
+        PrivacyData.checkSnapshot(store.rows("SELECT body FROM learning_events").map { LearningEvent.parse(strictJson(it[0]).jsonObject) },s.learning)
         s.cards.forEach { r ->
             require(!VocabularyDeletion.deleted(store,r[0],VocabularyDeletion.identity(r))) { "B26: copia anterior al borrado; no se resucita la tarjeta" }
             val previous=store.rows("SELECT $CARD_COLUMNS FROM vocabulary_cards WHERE profile_id=? AND id=?",PROFILE,r[0])
@@ -201,8 +204,11 @@ object ProductBackup {
         }
     }
     /** Read-only preflight for the confirmation dialog; repeated under the transaction at commit. */
-    fun incompatibility(store: Store, p: BackupPreview): String? = try {
-        store.transaction {
+    fun incompatibility(store: Store, p: BackupPreview): String? = store.transaction { incompatibilityWithin(store,p) }
+    internal fun incompatibilityWithin(store: Store, p: BackupPreview): String? = try {
+        run {
+            PrivacyData.checkMedia(store,p.media.keys)
+            p.product?.let { incoming -> PrivacyData.checkIncomingMedia(incoming.learning,store.rows("SELECT hash FROM media").map { it[0] }.toSet()) }
             p.product?.let { checkDestination(store,it) }
             p.events.forEach { r ->
                 val e=Event.parse(r.getValue("event").jsonObject)

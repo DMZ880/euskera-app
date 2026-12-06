@@ -1,5 +1,9 @@
 # Seguridad y privacidad
 
+## B27 — controles de datos locales — 06/12/2026
+
+La UI distingue ocultar/pausar, borrar del perfil con derivados y retirar copias internas, y eliminar copias externas en su destino. Sin telemetría ni guardado de voz. No se confirma limpieza si falla archivo/checkpoint/compactación; reabrir recupera el plan. Errores fijos sin mensajes de excepciones. ZIP previos, backups de SO, credenciales B21 y borrado forense fuera de este control. [Mapa real y contrato completo](B27_ACCESIBILIDAD_PRIVACIDAD.md). Esta actualización prevalece sobre pendientes históricos de compactación en los apartados B10/B14/B26.
+
 ## B26 — allowlist local y transporte bloqueado (06/12/2026)
 
 Motor de eventos sin sockets: LAN parte deshabilitada y no puede activarse. No se toca HTTP/bind de B21, permisos, firewall, ajustes globales ni se crean credenciales LAN. Faltan TLS mutuo, identidad/pinning, pairing explícito unido al canal, certificados incorrectos/revocación verificados y cliente/Keystore Android. Los UUID/pares del harness no autentican una red. No se presenta como PC↔Moto. [Contrato y bloqueo exacto](B26_SYNC_EVENTOS.md).

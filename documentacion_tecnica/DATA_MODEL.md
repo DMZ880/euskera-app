@@ -1,5 +1,9 @@
 # Modelo de datos
 
+## B27 — mapa real y eliminación explícita — 06/12/2026
+
+Esquema físico 4 y ZIP2/snapshot3 conservados. Marcadores mínimos `private_data_erased` b27-1, purga transaccional, proyección reconstruida y limpieza recuperable de diarios/archivos/copias premigración. El diario B26 se retira con origen nuevo y pares locales revocados. [Mapa de datos, campos y límites](B27_ACCESIBILIDAD_PRIVACIDAD.md).
+
 ## B26 — SQLite física 4 y protocolo de operaciones 1 (06/12/2026)
 
 Migración aditiva v3→v4 con copia previa y rollback de DDL/datos/marcador. `sync_identity` guarda UUID aleatorio, secuencia y reloj Lamport; `sync_operations` conserva operaciones inmutables por `(device,sequence)` y digest; `sync_card_winners` guarda la versión activa; `sync_peers` y `sync_cursors` guardan autorización solo local y prefijos confirmados por par/origen. Las tablas de producto previas se preservan. Identidades históricas B10 no se remapean. [Campos, límites y transacciones](B26_SYNC_EVENTOS.md).

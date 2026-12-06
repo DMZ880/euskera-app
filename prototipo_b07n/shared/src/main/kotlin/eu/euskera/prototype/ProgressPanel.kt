@@ -38,17 +38,17 @@ val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null 
         }
     }
     LaunchedEffect(open, revision) { if (open) load() }
-    TextButton(onClick = { tracker?.pause(); measuring = false; open = !open },
+    FocusTextButton(onClick = { tracker?.pause(); measuring = false; open = !open },
         Modifier.semantics { contentDescription = "Abrir progreso" }) { Text(if (open) "Cerrar progreso" else "Progreso") }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { if (measuring) tracker?.pause() else tracker?.start(); measuring = !measuring },
+        FocusOutlinedButton(onClick = { if (measuring) tracker?.pause() else tracker?.start(); measuring = !measuring },
             Modifier.semantics { contentDescription = "Medición de estudio" }) { Text(if (measuring) "Pausar medición" else "Iniciar medición de estudio") }
     }
     Text("Medición local opcional: solo interacción en lecciones, tarjetas o evaluaciones, en primer plano; se corta tras 60 s sin actividad. Pausa al dejar de estudiar. No mide comprensión ni lectura pasiva prolongada.")
     if (open) {
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Progreso", style = MaterialTheme.typography.titleLarge)
-            TextButton(onClick = { load() }, enabled = !busy) { Text("Actualizar progreso") }
+            FocusTextButton(onClick = { load() }, enabled = !busy) { Text("Actualizar progreso") }
             if (status.isNotEmpty()) Text(status)
             report?.let { (d, available) ->
                 fun label(name: String) = Modifier.semantics { contentDescription = name }
@@ -84,21 +84,21 @@ val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null 
                 Text("Sigue faltando un banco A1 real autorizado y revisado. La ausencia de banco o evidencia no impide estudiar. El panel solo usa resúmenes personales por destreza.")
                 available.plan.choices.firstOrNull()?.let { choice ->
                     Text("Conviene practicar: ${choice.title}. ${choice.reason}", label("Refuerzo de progreso"))
-                    TextButton(onClick = { available.lessons[choice.activityId]?.let { open = false; onPractice(it) } },
+                    FocusTextButton(onClick = { available.lessons[choice.activityId]?.let { open = false; onPractice(it) } },
                         Modifier.semantics { contentDescription = "Practicar desde progreso" }) { Text("Practicar esta recomendación") }
                 } ?: Text("Sin práctica admitida disponible. Puedes volver a consultar el panel sin banco.")
                 available.observations.filter { it.confirmed && !it.retracted && it.outcome == "rejected" && it.at <= d.at }.forEach { e ->
-                    TextButton(onClick = { withdrawal = e.eventId }, label("Impugnar corrección ${e.eventId}")) { Text("Impugnar corrección de práctica del ${e.at}") }
+                    FocusTextButton(onClick = { withdrawal = e.eventId }, label("Impugnar corrección ${e.eventId}")) { Text("Impugnar corrección de práctica del ${e.at}") }
                 }
             }
         } }
     }
     withdrawal?.let { id -> AlertDialog(onDismissRequest = { withdrawal = null }, title = { Text("Retirar esta corrección de la evidencia") },
         text = { Text("El intento original se conserva. La corrección quedará pendiente y no contará como error ni recomendará refuerzo. Esto no confirma otra respuesta.") },
-        confirmButton = { TextButton(onClick = { withdrawal = null; scope.launch {
+        confirmButton = { FocusTextButton(onClick = { withdrawal = null; scope.launch {
             try { withContext(Dispatchers.IO) { service.retract(id, Instant.now()) }; onChanged(); load() }
             catch (_: Exception) { status = "No se pudo retirar la corrección." }
-        } }) { Text("Retirar corrección") } }, dismissButton = { TextButton(onClick = { withdrawal = null }) { Text("Cancelar") } }) }
+        } }) { Text("Retirar corrección") } }, dismissButton = { FocusTextButton(onClick = { withdrawal = null }) { Text("Cancelar") } }) }
 }
 
 /** Observe interaction presence only. No event payload is persisted or retained. */

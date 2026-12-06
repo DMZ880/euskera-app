@@ -182,7 +182,7 @@ class AndroidAudio internal constructor(
             check(peak >= PcmSignal.MIN_PEAK) { "No se ha detectado señal suficiente: la captura contiene silencio o un nivel casi nulo. Revisa el acceso al micrófono de Android, cierra otras apps de audio y habla cerca del teléfono." }
             wav = Wav.wrap(out.toByteArray())
             message = "Grabación de 10 s lista. Entrada: ${input.description}. Pulsa Escuchar grabación."
-        } catch (t: Exception) { message = t.message ?: "No se pudo abrir el micrófono (${t.javaClass.simpleName})." }
+        } catch (t: Exception) { message = "No se pudo abrir el micrófono." }
         finally {
             runCatching { input?.stop() }
             runCatching { input?.release() }
@@ -193,7 +193,7 @@ class AndroidAudio internal constructor(
             try {
                 val bytes = wav
                 if (bytes != null) job.file.writeBytes(bytes) else job.file.delete()
-            } catch (t: Exception) { job.file.delete(); message = "No se pudo guardar el audio temporal: ${t.message}" }
+            } catch (t: Exception) { job.file.delete(); message = "No se pudo guardar el audio temporal: operación no disponible" }
             current = null
             job.finished(message)
         }

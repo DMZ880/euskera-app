@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## D38 — B27: purga recuperable y accesibilidad incremental — 06/12/2026
+
+Se mantiene SQLite4/ZIP2. La eliminación explícita suspende guards de borrado dentro de una transacción, conserva marcadores mínimos y reconstruye proyección; solo después limpia archivos y compacta. Ante fallo no se restaura texto desde una copia. Retirar cuerpos inmutables de B26 exige retirar pares/cursores y renovar origen; no se inventa una operación de redacción incompatible dentro del protocolo existente. B16 conserva las marcas opacas y B27 rechaza copias antiguas conocidas. Correcciones de foco/semántica/escala sobre la UI actual. [Tradeoffs y mapa](B27_ACCESIBILIDAD_PRIVACIDAD.md).
+
 ## D37 — B26: diario transaccional y LAN bloqueada (06/12/2026)
 
 Autorización expresa de desarrollo B26 en rama preparada desde merge B25. Se incorpora diario de operaciones a la misma SQLite (v4), para confirmar progreso/ediciones/cursor reconstruible juntos antes del acuse; no se usa un archivo lateral con otra transacción. IDs estables, reloj Lamport, cursores contiguos por origen y desempate total permiten reenvíos y orden invertido sin depender del reloj de pared. FSRS conserva valoraciones y reconstruye desde historia; marcador versionado b26-1 habilita orden lógico y tiempo efectivo no decreciente, manteniendo el replay histórico sin marca. Nuevas tarjetas usan UUID determinista, tarjetas legadas no se remapean silenciosamente. Tombstones terminales conservados también por B16 manual; no compactación ni borrado forense. [Contrato y tradeoffs](B26_SYNC_EVENTOS.md).

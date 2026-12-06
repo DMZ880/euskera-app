@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## B27 — NF03/NF05, aceptación abierta — 07/12/2026
+
+NF03: borrado de perfil/tarjeta y derivados con recuperación, marcas mínimas, control de copias internas y límites externos visibles; 12 pruebas de privacidad PASS dentro de las 256 JVM. NF05: correcciones incrementales de teclado, foco, semántica y escala; el último retorno Guardar→Repaso y su smoke, lector real, TalkBack y Moto siguen pendientes. No se cierran NF03/NF05 ni G7/G8 de forma global. [Mapa](B27_ACCESIBILIDAD_PRIVACIDAD.md), [evidencia y límites](../prototipo_b07n/evidencias/b27/RESULTADOS.md).
+
 ## B26 — R14/F51–F52 y NF02, avance parcial (06/12/2026)
 
 Motor local de eventos implementado: lecciones B12/B20, vocabulario y repasos B15 entre dos perfiles aislados, sin duplicados al reintentar, conflicto lógico y borrado terminal; migración física SQLite 4 con copia/rollback, B16 manual conservado. [Contrato](B26_SYNC_EVENTOS.md), [pruebas y límites](../prototipo_b07n/evidencias/b26/RESULTADOS.md). **R14/F51–F52 completos siguen abiertos**: no hay transporte LAN seguro, TLS/pinning/pairing y cliente/Keystore Android faltan. B21 conserva loopback y `LanSync.enabled=false`; no es PC↔Moto. NF02/G7/G8 globales abiertos, 57 casos físicos B13 NOT_RUN. Merge B25 no equivale a aceptación física. Esta actualización amplía las referencias históricas que siguen.

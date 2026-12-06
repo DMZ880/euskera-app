@@ -221,7 +221,7 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
             PackageSnapshot(m, files, manifestHash, bodies, evidence, personal)
     }
     private fun checked(directory: File): Pair<Admission, PackageSnapshot?> = try { validate(read(directory)) }
-        catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "INVALID_RESERVED_PACKAGE" else "INVALID:${e.message?.take(160) ?: e.javaClass.simpleName}")) to null }
+        catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "INVALID_RESERVED_PACKAGE" else "INVALID:invalid")) to null }
     override fun inspect(directory: File): Admission = checked(directory).first
     private fun slot(ref: PackageRef) = File(catalog, digest((ref.id + "\n" + ref.version).toByteArray(Charsets.UTF_8)))
     private fun checkCatalog() {
@@ -283,7 +283,7 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
                 }
             }
             admission
-        } catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "RESERVED_CATALOG_REJECTED" else "CATALOG:${e.message?.take(160)}"), snapshot.ref) }
+        } catch (e: Exception) { Admission(AdmissionStatus.REJECTED, listOf(if (reserved) "RESERVED_CATALOG_REJECTED" else "CATALOG:operación no disponible"), snapshot.ref) }
     }
     internal fun admitted(ref: PackageRef): PackageSnapshot {
         val (admission, snapshot) = checked(slot(ref))

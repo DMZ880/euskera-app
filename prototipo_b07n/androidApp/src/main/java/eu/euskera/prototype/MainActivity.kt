@@ -27,6 +27,12 @@ class MainActivity : ComponentActivity() {
     private val worker=Executors.newSingleThreadExecutor()
     private var exportPending: Pair<File,(String)->Unit>?=null
     private var importPending: ((BackupPreview?,String)->Unit)?=null
+    private fun clearPrivateCaches() {
+        cacheDir.listFiles().orEmpty().filter { it.name.matches(Regex("(?:export-|import-|\\.b16-)[a-f0-9-]{36}\\.zip")) }.forEach { file ->
+            check(file.canonicalFile.parentFile == cacheDir.canonicalFile && file.isFile && file.delete()) { "PRIVACY_CACHE_PENDING" }
+        }
+        removeAudioTemporaries(File(cacheDir,"b13-audio").canonicalFile)
+    }
     private val permission=registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed -> audio.permissionResult(allowed) }
     private val createBackup=registerForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
         val pending=exportPending; exportPending=null
@@ -36,7 +42,7 @@ class MainActivity : ComponentActivity() {
                     contentResolver.openOutputStream(uri,"wt")!!.use { out -> pending.first.inputStream().use { it.copyTo(out) } }
                     pending.second("ZIP exportado al documento elegido")
                 }
-            } catch(t: Throwable) { pending.second("Exportación no completada: ${t.message}") }
+            } catch(t: Throwable) { pending.second("Exportación no completada: operación no disponible") }
             finally { pending.first.delete() }
         }
     }
@@ -49,12 +55,14 @@ class MainActivity : ComponentActivity() {
                     temp.writeBytes(contentResolver.openInputStream(uri)!!.use { it.readBytesLimited(Backup.TOTAL_LIMIT) })
                     val p=Backup.preview(temp); done(p,p.description)
                 }
-            } catch(t: Throwable) { done(null,"Copia rechazada: ${t.message}") }
+            } catch(t: Throwable) { done(null,"Copia rechazada: operación no disponible") }
             finally { temp.delete() }
         }
     }
     override fun onCreate(savedInstanceState: Bundle?) {
+        installPrivateFailureHandler()
         super.onCreate(savedInstanceState)
+        clearPrivateCaches()
         store=Store(File(filesDir,"EuskeraB07N").canonicalFile)
         studyActivity = StudyActivityTracker(SqliteProgressRepository(store))
         audio=AndroidAudio(this, { permission.launch(Manifest.permission.RECORD_AUDIO) })
@@ -63,11 +71,12 @@ class MainActivity : ComponentActivity() {
         val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, filter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(noisy, filter)
         val files=object: FilePort {
+            override fun clearPrivateCaches() { this@MainActivity.clearPrivateCaches() }
             override fun export(includeMedia: Boolean,done: (String)->Unit) {
                 worker.submit {
                     val f=File(cacheDir,"export-${uuid()}.zip")
                     try { ProductBackup.export(store,f); runOnUiThread { exportPending=f to done; createBackup.launch("euskera-backup.zip") } }
-                    catch(t: Throwable) { f.delete(); done("Exportación rechazada: ${t.message}") }
+                    catch(t: Throwable) { f.delete(); done("Exportación rechazada: operación no disponible") }
                 }
             }
             override fun importPreview(done: (BackupPreview?,String)->Unit) { importPending=done; openBackup.launch(arrayOf("application/zip","application/octet-stream")) }

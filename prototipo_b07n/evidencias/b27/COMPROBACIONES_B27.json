@@ -1,0 +1,188 @@
+{
+  "date_local": "2026-12-07",
+  "branch": "p4/b27-accesibilidad-seguridad",
+  "head": "4504ab72ac9ebed4d04cf4467d9298e89ac62987",
+  "source_fingerprint_sha256": "66d5e35e3b00a280794c14a2db2f66768f8d80fa9ae9ea12d729666c3de1c948",
+  "source_files": 94,
+  "jvm": {
+    "runner": "Gradle :desktop:test",
+    "totals": {
+      "tests": 256,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "suite": "AdaptivePlanTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "AssessmentTests",
+        "tests": 22,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "AudioSessionTests",
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "AudioSignalTests",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "BackupTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "CardReviewTests",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "ContentTests",
+        "tests": 27,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "CoreTests",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "DesktopAudioTests",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "ErrorObservationTests",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "EvaluationTests",
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "EventSyncTests",
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "GuidedConsultationTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "GuidedTurnPracticeTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "PersonalPracticeTests",
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "PitchPreservingTempoTests",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "PrivacyTests",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "ProgressDashboardTests",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "ProgressTests",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "suite": "VocabularyTests",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "private_canary_scan": {
+    "files": 39,
+    "matches": 0,
+    "values_recorded": false
+  },
+  "android_apks": [
+    {
+      "path": "androidApp/build/outputs/apk/debug/androidApp-debug.apk",
+      "bytes": 17983397,
+      "sha256": "41c5b128481cac1a3ec2bf1399f9c9e14a01c43e9b77d049e10e271c1d840603"
+    },
+    {
+      "path": "androidApp/build/outputs/apk/androidTest/debug/androidApp-debug-androidTest.apk",
+      "bytes": 152570,
+      "sha256": "e50dd179d562fe6af0773e512081e4782629f89a1c0dc15db4c1f5042fc4db6a"
+    }
+  ],
+  "acceptance": {
+    "keyboard": "PARTIAL_OBSERVED; Tab/submit/correction/save observed; latest save-to-review focus pending",
+    "windows_reader": "BLOCKED_OBSERVATION; no auditory PASS",
+    "android_compile": "PASS isolated b27test: assembleDebug, assembleDebugAndroidTest, lintDebug; 0 errors, 5 warnings, 4 hints",
+    "android_runtime": "NOT_RUN B27; emulator boot only",
+    "talkback": "NOT_RUN",
+    "moto": "NOT_RUN",
+    "physical_b13": "57 NOT_RUN",
+    "final_smoke_after_focus_change": "NOT_RUN; user needs computer",
+    "g7": "OPEN",
+    "g8": "OPEN",
+    "pr": "DRAFT_REVIEW_ONLY; final smoke and save-to-review focus pending"
+  }
+}

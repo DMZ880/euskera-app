@@ -4,6 +4,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -25,6 +30,7 @@ import java.util.UUID
     val vocabulary = remember(store, content) { VocabularyService(content, SqliteVocabularyRepository(store)) }
     var cards by remember { mutableStateOf(vocabulary.cards()) }
     var entries by remember { mutableStateOf<List<VocabularyEntry>>(emptyList()) }
+    var vocabularyStep by remember { mutableStateOf("") }
     var chosen by remember { mutableStateOf<VocabularyEntry?>(null) }
     var chosenSense by remember { mutableStateOf<VocabularySense?>(null) }
     var sentence by remember { mutableStateOf("") }
@@ -47,8 +53,23 @@ import java.util.UUID
     var planRevision by remember { mutableStateOf(0) }
     var independent by remember { mutableStateOf(false) }
     var repeatedStep by remember { mutableStateOf<LessonStep?>(null) }
+    val turnOpener = remember { FocusRequester() }
+    var returnTurn by remember { mutableStateOf(false) }
+    LaunchedEffect(returnTurn) { if(returnTurn) { turnOpener.requestFocus(); returnTurn=false } }
     var turnPracticeOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val correctionFocus = remember { FocusRequester() }
+    val stepFocus = remember { FocusRequester() }
+    val cardsHeadingFocus = remember { FocusRequester() }
+    var focusCorrection by remember { mutableStateOf(false) }
+    var focusStep by remember { mutableStateOf(false) }
+    var focusCards by remember { mutableStateOf(false) }
+    val reviewStartFocus = remember { FocusRequester() }
+    var focusReview by remember { mutableStateOf(false) }
+    LaunchedEffect(focusCorrection,busy) { if(focusCorrection && !busy) { correctionFocus.requestFocus(); focusCorrection=false } }
+    LaunchedEffect(focusStep,busy) { if(focusStep && !busy) { stepFocus.requestFocus(); focusStep=false } }
+    LaunchedEffect(focusCards,busy) { if(focusCards && !busy) { cardsHeadingFocus.requestFocus(); focusCards=false } }
+    LaunchedEffect(focusReview,busy) { if(focusReview && !busy) { reviewStartFocus.requestFocus(); focusReview=false } }
     // Installation-local producer identity; no hardware identifier or network service.
     val device = remember(store) { store.deviceId() }
     fun stamp(): EventStamp {
@@ -63,7 +84,7 @@ import java.util.UUID
             catch (e: Exception) {
                 recovery = pending?.first ?: recovery
                 lesson = null; state = null; exercise = null; lessons = emptyList()
-                status = "No se completó la operación. La respuesta se conserva en esta sesión; vuelve a cargar la lección. ${e.message}"
+                status = "No se completó la operación. La respuesta se conserva en esta sesión; vuelve a cargar la lección. operación no disponible"
             }
             finally { busy = false; planRevision++ }
         }
@@ -72,12 +93,17 @@ import java.util.UUID
         explanation = null
         val current = journey.state(selected)
         state = current
+        focusStep = current.nextStep != null || repeat != null
         repeatedStep = repeat
         independent = false
         val activeStep = repeat ?: current.nextStep
         audioRefs = content.audio(selected)
         exercise = activeStep?.exercise?.let { content.exercise(selected, it) }
-        entries = activeStep?.let { vocabulary.choices(selected, it.id) } ?: emptyList()
+        // Keep the reading's declared vocabulary available after the correction, with its real source.
+        val source = activeStep?.takeIf { vocabulary.choices(selected,it.id).isNotEmpty() }
+            ?: selected.steps.takeWhile { it != activeStep }.lastOrNull { vocabulary.choices(selected,it.id).isNotEmpty() }
+        vocabularyStep = source?.id ?: ""
+        entries = source?.let { vocabulary.choices(selected,it.id) } ?: emptyList()
         chosen = null; chosenSense = null; sentence = ""
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
@@ -92,11 +118,11 @@ import java.util.UUID
         refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
         lesson = available
     } }
-    Text(status, Modifier.semantics { contentDescription = "Estado de la lección: $status" })
+    Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" })
     recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
-    OutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
+    FocusOutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
     lessons.forEach { available ->
-        TextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
+        FocusTextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
     }
     val selected = lesson
     val step = repeatedStep ?: state?.nextStep
@@ -104,59 +130,39 @@ import java.util.UUID
         content.sourcePracticeNotice(l)?.let { notice -> Text(notice, Modifier.semantics { contentDescription = "Estado de validación de la unidad: $notice" }) }
         if (GuidedConsultation.supports(l) && content.sourcePracticeNotice(l) != null) {
             key(l.packageRef, l.manifestSha256) {
-                if (turnPracticeOpen) GuidedTurnPracticePanel(onClose = { turnPracticeOpen = false })
+                if (turnPracticeOpen) GuidedTurnPracticePanel(onClose = { turnPracticeOpen = false; returnTurn=true })
                 else {
-                    OutlinedButton(onClick = { onTurnPracticeOpen(); independent = false; turnPracticeOpen = true; tracker?.signal() },
-                        modifier = Modifier.semantics { contentDescription = "Abrir práctica por turnos" }) { Text(GuidedTurnPractice.TITLE) }
+                    FocusOutlinedButton(onClick = { onTurnPracticeOpen(); independent = false; turnPracticeOpen = true; tracker?.signal() },
+                        modifier = Modifier.focusRequester(turnOpener).semantics { contentDescription = "Abrir práctica por turnos" }) { Text(GuidedTurnPractice.TITLE) }
                     GuidedConsultationPanel(onConsulted = { independent = false })
                 }
             }
         }
         l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
-            TextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
+            FocusTextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
         }
     }
     if (selected != null && step != null) {
-        audioRefs.forEach { media -> TextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
+        audioRefs.forEach { media -> FocusTextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
         Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
-        Text(step.textEs, Modifier.semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it) }
-        if (entries.isNotEmpty()) {
-            Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
-            entries.forEach { entry -> TextButton(onClick = {
-                chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
-            }, modifier = Modifier.semantics { contentDescription = "Seleccionar palabra: ${entry.form}" }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
-            chosen?.let { entry ->
-                Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
-                entry.senses.forEach { sense -> TextButton(onClick = { chosenSense = sense }, modifier = Modifier.semantics { contentDescription = "Elegir acepción: ${sense.meaningEs}" }, enabled = !busy) {
-                    Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
-                } }
-                chosenSense?.let { sense ->
-                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase personal de la tarjeta" },
-                        label = { Text("Frase personal editable") })
-                    Button(onClick = { work {
-                        val saved = vocabulary.add(selected, step.id, entry.id, sense.id, sentence)
-                        cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
-                    } }, modifier = Modifier.semantics { contentDescription = "Añadir acepción al vocabulario" }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
-                }
-            }
-        }
+        Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading()) }
         exercise?.let { e ->
             Text(e.promptEs)
             e.criteriaEs.forEach { Text(it) }
-            TextButton(onClick = { independent = !independent; attemptId = null; pending = null }, enabled = !busy,
-                modifier = Modifier.semantics { contentDescription = "Cambiar uso de ayudas" }) {
+            FocusTextButton(onClick = { independent = !independent; attemptId = null; pending = null }, enabled = !busy,
+                modifier = Modifier.semantics { contentDescription = "Cambiar uso de ayudas"; stateDescription = if(independent) "Sin ayudas externas declarado" else "Con ayudas" }) {
                 Text(if (independent) "Sin ayudas externas ni consulta del modelo (declarado)" else "Con ayudas / consulta del modelo; pulsa para declarar intento independiente")
             }
             if (e.content.shape is ResponseShape.Ordering) {
-                e.tokens.forEach { (id, label) -> TextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null },
+                e.tokens.forEach { (id, label) -> FocusTextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null },
                     modifier = Modifier.semantics { contentDescription = "Ordenar ficha: $id" }, enabled = !busy && id !in tokenOrder) { Text(label) } }
                 Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
-                TextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
+                FocusTextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
             } else parts.forEachIndexed { index, value ->
                 OutlinedTextField(value, { new -> if (new.length <= 4096) { parts = parts.toMutableList().also { it[index] = new }; attemptId = null } },
                     Modifier.fillMaxWidth().semantics { contentDescription = "Respuesta ${index + 1} de la lección" }, enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") })
             }
-            Button(onClick = { work {
+            FocusButton(onClick = { work {
                 val raw = when (e.content.shape) {
                     is ResponseShape.Ordering -> JsonArray(tokenOrder.map(::JsonPrimitive)).toString()
                     is ResponseShape.Gap -> JsonArray(parts.map(::JsonPrimitive)).toString()
@@ -165,6 +171,7 @@ import java.util.UUID
                 val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
                 val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
                 explanation = content.correctionExplanation(selected, step.exercise!!)
+                focusCorrection = explanation != null
                 attemptId = submission.second.entityId; pending = null; recovery = null
                 status = when (result.outcome.wire) {
                     "accepted" -> if (explanation != null) "Respuesta respaldada por las fuentes de esta práctica personal." else "Coincide con una respuesta declarada para esta tarea."
@@ -175,15 +182,36 @@ import java.util.UUID
             explanation?.let { correction ->
                 androidx.compose.foundation.text.selection.SelectionContainer {
                     Column {
-                        Text(correction.textEs, Modifier.semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
+                        Text(correction.textEs, Modifier.focusRequester(correctionFocus).reading().announced().semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
                         correction.references.forEachIndexed { index, reference ->
-                            Text(reference, Modifier.semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
+                            Text(reference, Modifier.reading().semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
                         }
                     }
                 }
             }
         }
-        Button(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
+        if (entries.isNotEmpty()) {
+            Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
+            entries.forEach { entry -> FocusTextButton(onClick = {
+                chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
+            }, modifier = Modifier.semantics { contentDescription = "Seleccionar palabra: ${entry.form}" }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
+            chosen?.let { entry ->
+                Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
+                entry.senses.forEach { sense -> FocusTextButton(onClick = { chosenSense = sense }, modifier = Modifier.semantics { contentDescription = "Elegir acepción: ${sense.meaningEs}"; this.selected = chosenSense == sense; stateDescription = if(chosenSense == sense) "Seleccionada" else "Sin seleccionar" }, enabled = !busy) {
+                    Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
+                } }
+                chosenSense?.let { sense ->
+                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase personal de la tarjeta" },
+                        label = { Text("Frase personal editable") })
+                    FocusButton(onClick = { work {
+                        val saved = vocabulary.add(selected, vocabularyStep, entry.id, sense.id, sentence)
+                        cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
+                        focusReview = true
+                    } }, modifier = Modifier.semantics { contentDescription = "Añadir acepción al vocabulario" }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
+                }
+            }
+        }
+        FocusButton(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
             modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) {
@@ -191,8 +219,12 @@ import java.util.UUID
         Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
     }
     ErrorObservationPanel(store, content, planRevision) { planRevision++ }
-    ReviewPanel(store, content, cards)
-    Text("Tarjetas personales (${cards.size})", style = MaterialTheme.typography.titleLarge)
+    ReviewPanel(store, content, cards, reviewStartFocus)
+    Text("Tarjetas personales (${cards.size})", Modifier.focusRequester(cardsHeadingFocus).reading(), style = MaterialTheme.typography.titleLarge)
+    val cardDeleteFocus = remember { mutableMapOf<String,FocusRequester>() }
+    var returnToCard by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(returnToCard) { returnToCard?.let { cardDeleteFocus[it]?.requestFocus() }; returnToCard=null }
+    var deletingCard by remember { mutableStateOf<String?>(null) }
     cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
         val admitted = runCatching {
             val current = content.open(PackageRef(card.packageId, card.packageVersion),
@@ -206,18 +238,32 @@ import java.util.UUID
         Text(cardText, Modifier.semantics { contentDescription = "Forma de la tarjeta: $cardText" })
         if (admitted) {
             Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
-            TextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
+            FocusTextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
             if (revealed == card.id) { Text(card.meaningEs, Modifier.semantics { contentDescription = "Acepción de la tarjeta: ${card.meaningEs}" }); Text(card.context) }
         }
-        TextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }, modifier = Modifier.semantics { contentDescription = "Editar tarjeta: ${card.form}" }) { Text("Editar frase y nota") }
+        FocusTextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }, modifier = Modifier.semantics { contentDescription = "Editar tarjeta: ${card.form}" }) { Text("Editar frase y nota") }
+        FocusTextButton(onClick = { deletingCard=card.id }, modifier=Modifier.focusRequester(cardDeleteFocus.getOrPut(card.id) { FocusRequester() }), enabled=!busy) { Text("Borrar tarjeta y sus repasos") }
         if (editing == card.id) {
             OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase guardada de la tarjeta" }, label = { Text("Frase") })
             OutlinedTextField(personalNote, { if (it.length <= 4096) personalNote = it }, Modifier.fillMaxWidth(), label = { Text("Nota personal") })
-            Button(onClick = { work {
+            FocusButton(onClick = { work {
                 vocabulary.edit(card.id, sentence, personalNote)
                 cards = vocabulary.cards(); editing = null; status = "Texto personal actualizado."
             } }, enabled = !busy) { Text("Guardar edición") }
         }
     } } }
+    deletingCard?.let { id ->
+        val cancel = remember { FocusRequester() }
+        LaunchedEffect(id) { cancel.requestFocus() }
+        fun dismiss() { deletingCard=null; returnToCard=id }
+        AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar tarjeta y sus repasos") },
+            text={ Text("Elimina frase, nota e historial de esta tarjeta del perfil y de los diarios/copia automática internos. Ocultar o pausar conserva esos datos. Los ZIP anteriores siguen existiendo. Se retiran los pares locales B26 para limpiar su diario.",Modifier.reading()) },
+            confirmButton={ FocusTextButton(onClick={ deletingCard=null; work {
+                PrivacyData.erase(store,id); cards=vocabulary.cards(); editing=null; personalNote=""; sentence=""; chosen=null; chosenSense=null
+                status="Tarjeta y repasos borrados; los ZIP externos siguen existiendo."; focusCards=true
+            } }) { Text("Confirmar borrado de tarjeta") } },
+            dismissButton={ FocusTextButton(onClick=::dismiss,Modifier.focusRequester(cancel)) { Text("Cancelar") } })
+    }
+
 }
 }

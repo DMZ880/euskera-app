@@ -184,6 +184,7 @@ object Backup {
         var journal: File?=null
         try {
             store.transaction {
+                require(ProductBackup.incompatibilityWithin(store,preview) == null) { "PRIVACY_OR_BACKUP_CONFLICT" }
                 val absent=preview.media.keys.filter { !safeMediaFile(store,it).exists() }
                 // Missing registered media is corruption of the destination, not permission to repair it silently.
                 absent.forEach { require(store.rows("SELECT hash FROM media WHERE hash=?",it).isEmpty()) { "Falta medio del destino" } }

@@ -363,6 +363,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B27. Accesibilidad y seguridad transversal
 
+- **Estado 07/12/2026: implementación y regresión JVM verificadas; aceptación ABIERTA.** Misma rama `p4/b27-accesibilidad-seguridad`, HEAD/base `4504ab72ac9ebed4d04cf4467d9298e89ac62987`, sin fetch/cambio de copia/commit/push/PR/merge. Foco/semántica/escala en la UI existente, Tab/Shift+Tab fuera de editores, vocabulario de lectura compartido con su fuente real; privacidad/borrado con límites de copias externas y limpieza recuperable de SQLite/archivos/diarios/copias internas. [Mapa y contrato](B27_ACCESIBILIDAD_PRIVACIDAD.md).
+- **Automáticas:** 256/256 JVM estándar PASS (12 privacidad + procedencia + 243 previas), APK/instrumentación Android aisladas y lint PASS (0 errores, sin NewApi). La prueba de procedencia exige rechazos exactos de identidad y paso ajenos. B16 y motor B26 conservados; LAN deshabilitada y B21 sin exposición. [Resultados, incidencias y comandos](../prototipo_b07n/evidencias/b27/RESULTADOS.md).
+- **Validación interactiva:** smoke Windows PASS antes de los últimos cambios de Tab/foco, con negativo controlado intacto; **smoke final tras el último foco NOT_RUN**. Teclado observado hasta responder/corrección/guardar, privacidad/Escape y texto 200 %; retorno final Guardar→Repaso pendiente. Se detuvo el uso interactivo porque el usuario necesitaba el ordenador. Narrador sin salida hablada verificada (observación bloqueada por integridad); TalkBack, UI/semántica/escala B27 en emulador y Moto NOT_RUN. Arranque del AVD y compilación no equivalen a esas pruebas. G7/G8 y **57 físicos B13 abiertos**. Preparada solo para revisión en borrador, no para cierre B27 ni inicio B28.
+
 - **Fase / prioridad:** P4 / P2.
 - **Descripción y objetivo:** Cerrar flujo de datos y controles.
 - **Dependencias:** B13,B21,B25,B26.
