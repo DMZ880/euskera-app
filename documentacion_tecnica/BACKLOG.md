@@ -305,6 +305,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B23. Conversación libre por turnos
 
+- **Estado 06/12/2026:** fallback solicitado implementado como **Práctica guiada por turnos**, respuestas abiertas por texto y cuatro objetivos distintos relacionados con B20, propuestas preescritas elegidas explícitamente, contexto textual completo y consulta B22 con ayuda al final del turno/sesión o ninguna (defecto sesión). Sin proveedor/interpretación/corrección/voz/persistencia/errores B24; no se presenta como conversación libre con IA. [Contrato y uso](B23_PRACTICA_POR_TURNOS.md), [comandos/resultados y pendientes](../prototipo_b07n/evidencias/b23/RESULTADOS.md), [checkpoint tras primer recorrido útil](../prototipo_b07n/evidencias/b23/REANUDAR.md).
+- **Pruebas observadas:** 211/211 JVM PASS, Windows normal B23 con SESSION/TURN/NONE y cancelación/reinicio/ayudas B20, B22 con fuente abierta, B20/reapertura y smoke original con negativo esperado PASS. Inspección visual adicional PASS. APK/Kotlin de instrumentación/lint Android PASS; ejecución Android/Moto NOT_RUN. Fallos sandbox y la incidencia histórica de cierre de ReviewPanel conservados en el expediente.
+- **Dependencias y aceptación:** B06/G5 sin evidencia de cascada real y B08.IA sin aprobación aplicable; B21 local simulado, B22 guiado. **R12/F19–F24/G5 no cerrados** por este fallback ni sus pruebas técnicas. Cancelación local sin cola de proveedor/audio; desconexión/reconexión de proveedor real pendiente (no conectado, no simulada como resultado real). Reproductor/grabadora intactos, 57 casos físicos B13 NOT_RUN; Android compilado no acredita Moto. Sin sincronización, rediseño, piloto B20, commit, push, PR ni merge.
+
 - **Fase / prioridad:** P3 / P2.
 - **Descripción y objetivo:** Practicar sin guion cerrado.
 - **Dependencias:** B06,B13,B21.

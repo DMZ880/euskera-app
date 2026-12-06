@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-06",
+  "delivered": "Práctica guiada por turnos",
+  "model_or_provider_connected": false,
+  "jvm": {
+    "status": "PASS",
+    "methods": 211,
+    "new_b23": 9,
+    "log": "REGRESION.txt"
+  },
+  "windows": {
+    "normal_main": true,
+    "catalog": "B20 product",
+    "guided_turns": "PASS",
+    "b22": "PASS",
+    "b20_reopen": "PASS",
+    "unchanged_smoke": "PASS",
+    "controlled_negative": "EXPECTED_FAIL",
+    "visual": "PASS",
+    "logs": [
+      "WINDOWS.txt",
+      "B23_WINDOWS_FINAL.txt",
+      "OBSERVACION_WINDOWS.md"
+    ]
+  },
+  "android": {
+    "assembleDebug": "PASS",
+    "compileDebugAndroidTestKotlin": "PASS",
+    "lintDebug": "PASS",
+    "execution": "NOT_RUN",
+    "Moto": "NOT_RUN"
+  },
+  "b13_physical": {
+    "cases": 57,
+    "status": "NOT_RUN",
+    "new_physical_evidence": false
+  },
+  "provider_disconnect_recovery": {
+    "guided_product": "N/A_NO_PROVIDER",
+    "real_cascade": "NOT_RUN",
+    "substitute_used": false
+  },
+  "G5": "NOT_RUN / OPEN",
+  "R12": "OPEN",
+  "B06": "OPEN",
+  "B08.IA": "OPEN",
+  "B24": false,
+  "sync": false,
+  "pilot_b20_started": false,
+  "commit_push_pr_merge": false,
+  "preserved_failures": [
+    "WINDOWS_FALLO_SANDBOX.txt",
+    "VISUAL_FALLO_SANDBOX.txt"
+  ],
+  "known_historical_incident": "ReviewPanel connection is closed during unchanged smoke close"
+}

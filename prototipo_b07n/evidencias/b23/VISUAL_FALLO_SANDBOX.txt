@@ -1,0 +1,54 @@
+Requested Gradle arguments: :desktop:run
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:prepareAppResources NO-SOURCE
+
+> Task :desktop:run FAILED
+Exception in thread "main" java.nio.file.AccessDeniedException: C:\Users\USUARIO\.skiko\.skiko.lock
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:89)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108)
+	at java.base/sun.nio.fs.WindowsFileSystemProvider.newFileChannel(WindowsFileSystemProvider.java:118)
+	at java.base/java.nio.channels.FileChannel.open(FileChannel.java:301)
+	at java.base/java.nio.channels.FileChannel.open(FileChannel.java:353)
+	at org.jetbrains.skiko.LibraryLoader.findAndLoadLibrary(LibraryLoader.kt:237)
+	at org.jetbrains.skiko.LibraryLoader.loadOnce(LibraryLoader.kt:125)
+	at org.jetbrains.skiko.Library.load(Library.kt:29)
+	at org.jetbrains.skia.impl.Library$Companion.staticLoad(Library.jvm.kt:9)
+	at androidx.compose.ui.ConfigureSwingGlobalsForCompose_desktopKt.configureSwingGlobalsForCompose(ConfigureSwingGlobalsForCompose.desktop.kt:49)
+	at androidx.compose.ui.ConfigureSwingGlobalsForCompose_desktopKt.configureSwingGlobalsForCompose$default(ConfigureSwingGlobalsForCompose.desktop.kt:38)
+	at androidx.compose.ui.window.Application_desktopKt.application(Application.desktop.kt:112)
+	at androidx.compose.ui.window.Application_desktopKt.application$default(Application.desktop.kt:107)
+	at eu.euskera.prototype.MainKt.runDesktop(Main.kt:47)
+	at eu.euskera.prototype.MainKt.runDesktop$default(Main.kt:21)
+	at eu.euskera.prototype.MainKt.main(Main.kt:17)
+
+5 actionable tasks: 1 executed, 4 up-to-date
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:run' (registered by plugin 'org.jetbrains.compose').
+> Process 'command 'C:\Program Files\Java\jdk-25\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 11s

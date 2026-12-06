@@ -1,0 +1,1 @@
+netstat -ano -p tcp: ninguna línea 8765 observada antes de First ni en esta comprobación; gateway no arrancado.

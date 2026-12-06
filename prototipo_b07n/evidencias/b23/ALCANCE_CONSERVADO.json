@@ -1,0 +1,50 @@
+[
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "e8fbd2dc50de820468fe6829f80f79ba74265519be2746aa59f33ff2352a907a",
+    "sha256_head_blob": "495e6365539e85511b2c4e01113eabb380dc1f153baa67e4372f882fde4bf76f"
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioPanel.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "ac49ce87f8f2862dc1bdeddafc4f54be338ee365b1739f9d38d1a41b7fd62e12",
+    "sha256_head_blob": "c8a9d8f69f05566f68498adbe34874fd99716618a72e1b03085e7034812a6f39"
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "b594e749a203c18a9fa29505d885093d6eca5ad6a2cd29eb89155cfd0432ce36",
+    "sha256_head_blob": "b594e749a203c18a9fa29505d885093d6eca5ad6a2cd29eb89155cfd0432ce36"
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "19f59f60b0921fc4df03a952f565ac42093221a91c541cc2435c2eea8cdc5b97",
+    "sha256_head_blob": "19f59f60b0921fc4df03a952f565ac42093221a91c541cc2435c2eea8cdc5b97"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "19446b49209aea2e3c7021eeb0805391681bd5678b0b5bd828dad1efb13155a7",
+    "sha256_head_blob": "5f6e6cc465b6d68a9fa52c53e4d62781badca4f56d73e06cd68cbb82f2f2c6c2"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalPracticeWindowsCheck.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "25712edc0dd213aeffdc6537db7db49ed7f694bb0d9547c30101d4bd3b19a938",
+    "sha256_head_blob": "25712edc0dd213aeffdc6537db7db49ed7f694bb0d9547c30101d4bd3b19a938"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/GuidedConsultationWindowsCheck.kt",
+    "unchanged_git_diff": true,
+    "sha256_working": "a58a4b641be5cd4d66a342b127f70453ee4f9ef6edba3db7732782dc5b72ff75",
+    "sha256_head_blob": "a58a4b641be5cd4d66a342b127f70453ee4f9ef6edba3db7732782dc5b72ff75"
+  },
+  {
+    "path": "prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md",
+    "unchanged_git_diff": true,
+    "sha256_working": "da8e2e7f9bb754579b22339f3950e5c9596e0e9015e146d5aef21b28d354125a",
+    "sha256_head_blob": "aba720468e6ccf89355ae74317a1af1ab256662c26000e5256eda1222a43fa01"
+  }
+]

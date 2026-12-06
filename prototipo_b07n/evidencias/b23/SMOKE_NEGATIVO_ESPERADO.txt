@@ -1,0 +1,9 @@
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:307)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:327)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:199)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)

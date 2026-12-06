@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## B23 — práctica guiada por turnos (06/12/2026)
+
+Comandos desde `prototipo_b07n`: `./evidencias/b23/run-checks.ps1 -Block First/Unit/Regression/Windows/Android` (elegir un valor). **211/211 JVM PASS** (202 previas + 9 B23), recorridos Windows B23/B22/B20/smoke y observación visual adicional PASS; APK/Kotlin de instrumentación/lint Android PASS, ejecución Android/Moto NOT_RUN. Batería nueva sobre estados/textos originales, propuestas explícitas, ayuda diferida, límites, duplicados/acciones antiguas y cancelación; Windows abre el `main` normal con catálogo B20 de producto, sin proveedor/autoridad/UI sustitutos. Modos SESSION/TURN/NONE, contexto, cancelar/reabrir y retorno B20/B22. Conserva íntegros `:desktop:uiSmoke`, `:desktop:personalPracticeWindows` y `:desktop:guidedConsultationWindows`, gateway apagado. El bloque Windows B22 necesita escritorio normal para abrir la fuente mediante navegador; fallo sandbox se conserva y no se marca PASS. [Resultados por bloque](../prototipo_b07n/evidencias/b23/RESULTADOS.md), [checkpoint](../prototipo_b07n/evidencias/b23/REANUDAR.md).
+
+**No es G5 integrado**: no hay modelos/proveedor, ASR/TTS/micro ni audio de B23. Rechazo de acciones antiguas es prueba técnica del estado local, no cancelación audible o reconexión de cascada. B06/B08.IA/R12/F19–F24/G5 abiertos; 57 casos físicos B13 NOT_RUN. Compilación/lint Android se separan de ejecución Android/Moto NOT_RUN; no se inicia piloto B20.
+
 ## B22 — consulta guiada local (06/12/2026)
 
 `GuidedConsultationTests`: **12 métodos nuevos**, 202/202 JVM totales PASS (190 anteriores + 12), con el lanzador JUnit directo existente y dependencias locales. Comprueba búsqueda es/eu, fichas/citas exactas, abstención sin respaldo, citas existentes pero irrelevantes, cambios/ausencia/duplicado de fuente, material excluido e instrucciones adversarias como datos, variantes válidas, alcance personal y URLs fijas sin texto del alumno. No prueba un tutor generativo ni ejecuta los bancos reservados G2/G3.

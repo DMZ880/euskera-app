@@ -1,4 +1,6 @@
 # Especificación de IA y voz
+
+**B23, 06/12/2026:** se entrega [Práctica guiada por turnos](B23_PRACTICA_POR_TURNOS.md), texto libre del alumno con consignas preescritas elegidas explícitamente, contexto textual y consulta B22 al final del turno/sesión o sin ayuda (defecto: sesión). No interpreta ni corrige respuestas, no usa B21/modelo/ASR/TTS/micro ni simula un interlocutor. B06/B08.IA/G5/R12 siguen abiertos; la política de ayuda no es corrección generativa. La gestión oral descrita más abajo sigue siendo diseño condicionado.
 Estado: candidatos documentados, ninguno aprobado experimentalmente. Consultar [informe](../INFORME_VIABILIDAD.md), [fuentes](../SOURCES.md) y [TESTING](TESTING.md).
 
 **B21, 05/12/2026:** solo infraestructura localhost/autenticación Windows con `SimulatedService`, temporizador que devuelve `simulated=true`, `model=null`. No carga pesos, transcribe, sintetiza, conversa ni evalúa. El merge B20 y B08.N no conceden aprobación B08.IA. [Contrato](../prototipo_b07n/gateway_b21/README.md), [evidencia](../prototipo_b07n/evidencias/b21/RESULTADOS.md). Mantener este simulador hasta decisión específica y evidencia/licencia por componente; ningún runtime/modelo real seleccionable por petición.

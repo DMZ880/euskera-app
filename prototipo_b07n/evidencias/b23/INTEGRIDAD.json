@@ -1,0 +1,198 @@
+{
+  "algorithm": "SHA-256",
+  "excludes_self_updating_inventories": [
+    "INTEGRIDAD.json",
+    "ARBOL_FINAL.txt",
+    "ESTADO_FINAL.json"
+  ],
+  "files": [
+    {
+      "path": "documentacion_tecnica/AI_AND_VOICE.md",
+      "sha256": "b6e764582927478cff27156ee6c531e4154711cc4b9e0b00f3dcc18ba2453433"
+    },
+    {
+      "path": "documentacion_tecnica/B23_PRACTICA_POR_TURNOS.md",
+      "sha256": "510c36f7eea9fc92fad739f14defe991282302c74eb95853080afe17628ee70a"
+    },
+    {
+      "path": "documentacion_tecnica/BACKLOG.md",
+      "sha256": "afd661b3eba52ca522558e6b4e839b0e0d7c901573e32c0c768fa28c36b41749"
+    },
+    {
+      "path": "documentacion_tecnica/DECISIONS.md",
+      "sha256": "6be998c9647626dd2efcb1a8d8f17c72d7d9b4daabc1cce588403759b4e9bfbe"
+    },
+    {
+      "path": "documentacion_tecnica/HANDOFF_CODEX.md",
+      "sha256": "0defd4fb4c216a39d1e1a38d2c48e86300e2ee79ab0e8f2a3acc2ab53a20076a"
+    },
+    {
+      "path": "documentacion_tecnica/REQUIREMENTS.md",
+      "sha256": "cea2acffd76157d7483a35f2a937a358fede5a1ac9532793febfca9007252ce7"
+    },
+    {
+      "path": "documentacion_tecnica/RISKS.md",
+      "sha256": "7a450f017d54545c7b8853f3c57538fa2d91535828c50282eeddface960760f5"
+    },
+    {
+      "path": "documentacion_tecnica/SECURITY_AND_PRIVACY.md",
+      "sha256": "156e40c5ac53fac5b7ef08425bc3af053d7d69bf88ba3a59bbecffffda18f195"
+    },
+    {
+      "path": "documentacion_tecnica/TESTING.md",
+      "sha256": "5769f35941abfc0e58151dabb51a23e9cc0646d5eed5dad1ab0e792c96edb416"
+    },
+    {
+      "path": "prototipo_b07n/desktop/build.gradle.kts",
+      "sha256": "ea36d3ab25a64c7c6be0aaabb37e832525082700cd673bb27c48f72aa7103139"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/GuidedTurnPracticeTests.kt",
+      "sha256": "8af3443b1b9c7e8a51049b469aa380517a9904d615d296f6a5c8476f4d4116fb"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/GuidedTurnPracticeWindowsCheck.kt",
+      "sha256": "d1cc3090cd2c42658aa2d3ef77c3294fd9912bae8b81b9bf471bfea94ca7b404"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/ALCANCE_CONSERVADO.json",
+      "sha256": "babbc450003eff168f45a414897dc467d5fbc265096c50c09c0802f5390e6b9f"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/ANDROID.txt",
+      "sha256": "69bcdc093e80f5c92cba880869d8bb89d875de1ca2acbd2afddd04d4ee4b555f"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/B22_FALLO_SANDBOX.txt",
+      "sha256": "834f14e3e39390442d77f6ddba0190f6a787dc2ea0a14c9b997d1dc409862927"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/B23_PRIMER_WINDOWS_AMPLIADO.txt",
+      "sha256": "975f7dec8c939b359fe210dbabb0f27cab2e70a00fcc93c88d83839badec6292"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/B23_WINDOWS_FINAL.txt",
+      "sha256": "9b2c2b1240803e858ea08440ee366f751df9d95c73e484a3621024a7af098423"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/B23_WINDOWS_PROCESO.txt",
+      "sha256": "e53d7a86e3764912da48c9b1e325c3b3d4bbffa61df192d7ec24cec6c83bae1e"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/COMPROBACIONES_B23.json",
+      "sha256": "c9064dc8ef1568980965012a1da293780a01d4b5dd7061ed36a75d4181bea579"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/DIFF_CHECK.txt",
+      "sha256": "2095d5302e465922147e220c0389f7a923ea0c1509a23097f04b3c220798aef8"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/ENLACES.txt",
+      "sha256": "4adc5ba2d09fef5f1ce1b58b840ac0461000b0b7792e583c5b12673574909757"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/ESTADO_INICIAL.json",
+      "sha256": "000d44d518cefa1e2ef37c64e91faf4b3bd3d10545da4dbfc7f1611dc1dd68b0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/LINT_ANDROID.txt",
+      "sha256": "d5da083035803f505835753a2a17168c7379b18b96502beabfe9661dd85bb052"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/OBSERVACION_WINDOWS.md",
+      "sha256": "7e43a6e3d6e5e18b9ef155a372eda9bcf7ffe6a20a0b537618df95ff294533e0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/PRIMER_RECORRIDO.txt",
+      "sha256": "ff8b439b539658691cd0ba924281fd5d1ddd449bcb8668bcaa280d532c846bed"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/PRIMER_RESULTADO.txt",
+      "sha256": "6a21eb703e5077317ccad95c38beef1c90bce3369c46375fa986c7a4503fc502"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/PRIMER_WINDOWS.txt",
+      "sha256": "a832b7f173b091f3490f1db5e1ed8b238e87d676f65b8d1e9c68b4b03fab7fc0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/PUERTO_B21.txt",
+      "sha256": "bb0bb681420774baaa6fb129542cea1539574e962445b814fc6cbe90a07b884b"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/PUERTO_B21_FINAL.txt",
+      "sha256": "49ebc43dbc32e167c7d500f2fc546da2e954a6ec21ed5ae11d06fcf826479bd7"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/REANUDAR.md",
+      "sha256": "516c762b9bba6c9bdf122088046207697df7ff0fb85de08017188f2e91a4fe2a"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/REGRESION.txt",
+      "sha256": "b0385e498165e1bf54749d74e3393844a2a667a1991595b86e2c88e71ae9a9aa"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/RESULTADOS.md",
+      "sha256": "2f525e34e6753a7d15b73f2867e9fa5f3a0514cdf6e85d837830732e8e00cd8d"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/SMOKE_NEGATIVO_ESPERADO.txt",
+      "sha256": "d302943468969fd574aed08df8299c1f6606012a6bf3354eee145228b06c04e0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/UNIT.txt",
+      "sha256": "493e8816333611eaa2d6188c124014ba5f655cda1c06cb98ba34ecdf75a58b23"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/VISUAL_FALLO_SANDBOX.txt",
+      "sha256": "6e6dd3d9b702c78f1302e27be8dc8f3b2d1f33367e2c5adc1a0114b741abb1d8"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/VISUAL_WINDOWS.txt",
+      "sha256": "0f29c65aa765f6fa004a3843d91ba360a235c6d395f0b2279b976a5ed218c1e0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS.txt",
+      "sha256": "bce472c3fb3ba91b2d1f81639b5ee79ae71c587054ee78e98b8dd0b3a945bb11"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS_B20_result.txt",
+      "sha256": "dee1ee1de2a33ff3cc74115ec5ede3d1e9ccd0624325f90378b001b9c4cf8777"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS_B22_result.txt",
+      "sha256": "3757e623f4d5a2d7371bc602db2e0914839041bf030c9024f2fbfa7290cffe8d"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS_B23_result.txt",
+      "sha256": "9b1cb6201d2c84e055d4e853aaa79f95698935e9af61f1d454081cdcb175d02e"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS_FALLO_SANDBOX.txt",
+      "sha256": "1f71455c877809de6d1710da5900b7648da4b28239a9b89b82c2b6f53a8472c3"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/WINDOWS_SMOKE_result.txt",
+      "sha256": "22686560ec908b55cec0ae9b5d2e66dd2a194040c73d20086d4c87538c253003"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/run-checks.ps1",
+      "sha256": "55f40b40db92c96f478173235a894a2ac19be61157f383a63dc9289349edf3e5"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/App.kt",
+      "sha256": "b7b93bbf0d48b4fe33b04b1aa5586e9c585d1483adcb023dd5c76055fdc0c1ca"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPractice.kt",
+      "sha256": "8589f71944f303b10d8636a38841a941fce59b7e621d96c97736bfb4b02dc364"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPracticePanel.kt",
+      "sha256": "b9fb95f7cb26e6015779e899cbedf910128a055d5fbfa663af56b9ce93ade8e2"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt",
+      "sha256": "4e7a98b78abb6429665c57008f9eeaf45ae4d16b9778cfc7847dce6974faca2d"
+    }
+  ]
+}

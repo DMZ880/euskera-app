@@ -61,3 +61,14 @@ tasks.register<JavaExec>("guidedConsultationWindows") {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("guided.ui.output", layout.buildDirectory.dir("reports/guided-consultation-windows").get().asFile.absolutePath)
 }
+
+tasks.register<JavaExec>("guidedTurnPracticeWindows") {
+    group = "verification"
+    description = "B23 local guided turns through normal Windows main, timing of help and cancellation"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.GuidedTurnPracticeWindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("turns.ui.output", layout.buildDirectory.dir("reports/guided-turn-practice-windows").get().asFile.absolutePath)
+}

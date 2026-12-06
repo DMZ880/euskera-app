@@ -1,0 +1,1 @@
+Comprobación final netstat: ninguna línea 8765 observada. No se arrancó gateway.
