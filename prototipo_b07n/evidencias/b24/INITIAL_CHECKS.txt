@@ -1,0 +1,18 @@
+Observación inicial local del encargo B24 · 06/12/2026
+Comandos ejecutados antes de editar:
+Get-Location
+git branch --show-current
+git status --short
+git rev-parse HEAD
+git merge-base --is-ancestor 246fffd36a4653218e4cd9917c9c4afc56b26dc4 HEAD
+
+Ruta: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX
+Rama: p3/b24-errores-confirmados
+git status --short: sin salida (árbol limpio)
+HEAD: 246fffd36a4653218e4cd9917c9c4afc56b26dc4
+ANCESTOR_EXIT=0
+
+Sin fetch, cambio de copia, recreación/cambio de rama ni operaciones de publicación.
+AGENTS autoriza históricamente documentación; prevalece el encargo actual explícito de desarrollo B24.
+Los documentos enlazados desde AGENTS están realmente bajo documentacion_tecnica, y el informe en la raíz de esta copia.
+Una lectura inicial sin workdir explícito buscó documentación desde la carpeta padre y falló; se corrigió a la ruta autorizada. No se editó otra copia.

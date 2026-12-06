@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## D36 — B24: confirmación personal con respaldo delimitado (06/12/2026)
+
+Se añade un único vínculo documental de corrección: hueco B20 gap-ni, respuesta user exacta zara, primera persona naiz, definición/paquete/traza/fuentes fijados. No se generaliza rejected/no-match a error. B22 sigue como fichas y B23 sin evaluación/persistencia. Confirmación local es elección de estudio, no revisión profesional; retirada terminal enlaza B19/B17 sin cambiar originales ni tarjetas B14. Cola propia reutiliza Fsrs5/configuración B15 sin ajustes. Eventos estrictos b24-1 sobre log B10; sin DDL o formato ZIP nuevo. B16 preserva prefijos, deduplica y rechaza historias divergentes. Datos mínimos y revalidación antes de cada acción que activa repaso. [Contrato, tradeoffs y límites](B24_ERRORES_CONFIRMADOS.md).
+
 ## D35 — B23: andamiaje explícito sin cascada aprobada (06/12/2026)
 
 La petición autoriza desarrollo posterior al límite documental histórico de AGENTS. B06/G5 carecen de evidencia de cascada y B08.IA no aprueba componentes; B13 conserva aceptación física pendiente, B21 es simulado y B22 es consulta preescrita. Se entrega **Práctica guiada por turnos** textual, sin interlocutor simulado. Cuatro objetivos distintos relacionados con el primer encuentro B20; las consignas originales españolas no enseñan nuevas reglas eu ni fuerzan una frase. El alumno elige entre propuestas preescritas y conserva sus palabras completas como contexto; no se extraen entidades ni se inventa aceptación de la propuesta. Ayuda por consulta B22 al final de turno/sesión o ninguna, defecto sesión; cobertura de identificación declarada y abstención fuera de ella. Sin evaluación, errores B24, persistencia, servicios, voz o cambios de audio. [Contrato y evidencia](B23_PRACTICA_POR_TURNOS.md). R12/F19–F24/G5 continúan condicionados a evidencia integrada y decisión B08.IA aplicable; esta entrega no los cierra.

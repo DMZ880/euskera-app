@@ -72,3 +72,14 @@ tasks.register<JavaExec>("guidedTurnPracticeWindows") {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("turns.ui.output", layout.buildDirectory.dir("reports/guided-turn-practice-windows").get().asFile.absolutePath)
 }
+
+tasks.register<JavaExec>("errorObservationWindows") {
+    group = "verification"
+    description = "B24 through normal Windows main and B20, confirmation/review/reopen/retraction in three JVMs"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.ErrorObservationWindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("errors.ui.output", layout.buildDirectory.dir("reports/errors-windows").get().asFile.absolutePath)
+}

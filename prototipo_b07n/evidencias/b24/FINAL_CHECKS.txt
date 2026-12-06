@@ -1,0 +1,61 @@
+git diff --check exit=0
+branch=p3/b24-errores-confirmados
+HEAD=246fffd36a4653218e4cd9917c9c4afc56b26dc4
+git status --short --untracked-files=all:
+ M documentacion_tecnica/BACKLOG.md
+ M documentacion_tecnica/DATA_MODEL.md
+ M documentacion_tecnica/DECISIONS.md
+ M documentacion_tecnica/HANDOFF_CODEX.md
+ M documentacion_tecnica/PEDAGOGY.md
+ M documentacion_tecnica/REQUIREMENTS.md
+ M documentacion_tecnica/RISKS.md
+ M documentacion_tecnica/SECURITY_AND_PRIVACY.md
+ M documentacion_tecnica/TESTING.md
+ M prototipo_b07n/desktop/build.gradle.kts
+ M prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt
+ M prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ProductBackup.kt
+ M prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/SqliteProgressRepository.kt
+ M prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/StudyActivity.kt
+?? documentacion_tecnica/B24_ERRORES_CONFIRMADOS.md
+?? prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationTests.kt
+?? prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/ErrorObservationWindowsCheck.kt
+?? prototipo_b07n/evidencias/b24/ALCANCE_CONSERVADO.json
+?? prototipo_b07n/evidencias/b24/ANDROID.txt
+?? prototipo_b07n/evidencias/b24/B09_QUARANTINE.json
+?? prototipo_b07n/evidencias/b24/B09_TESTS.txt
+?? prototipo_b07n/evidencias/b24/B12_QUARANTINE.json
+?? prototipo_b07n/evidencias/b24/B20_WINDOWS_RESULT.txt
+?? prototipo_b07n/evidencias/b24/B22_FALLO_SANDBOX.txt
+?? prototipo_b07n/evidencias/b24/B22_WINDOWS.txt
+?? prototipo_b07n/evidencias/b24/B23_WINDOWS.txt
+?? prototipo_b07n/evidencias/b24/B24_WINDOWS_PROPONER_CONFIRMAR_REPASAR.txt
+?? prototipo_b07n/evidencias/b24/B24_WINDOWS_REABRIR_RETIRADO.txt
+?? prototipo_b07n/evidencias/b24/B24_WINDOWS_RESULT.txt
+?? prototipo_b07n/evidencias/b24/B24_WINDOWS_RETRACTAR.txt
+?? prototipo_b07n/evidencias/b24/CHECKPOINT_PRIMER_RECORRIDO.txt
+?? prototipo_b07n/evidencias/b24/COMPILACION_INICIAL.txt
+?? prototipo_b07n/evidencias/b24/COMPROBACIONES_B24.json
+?? prototipo_b07n/evidencias/b24/FINAL_B24.txt
+?? prototipo_b07n/evidencias/b24/FINAL_CHECKS.txt
+?? prototipo_b07n/evidencias/b24/FINAL_FECHAS.txt
+?? prototipo_b07n/evidencias/b24/FUENTES.md
+?? prototipo_b07n/evidencias/b24/INITIAL_CHECKS.txt
+?? prototipo_b07n/evidencias/b24/LINT_ANDROID.txt
+?? prototipo_b07n/evidencias/b24/LINT_ANDROID.xml
+?? prototipo_b07n/evidencias/b24/PRIMER_RECORRIDO.txt
+?? prototipo_b07n/evidencias/b24/PRIMER_WINDOWS.txt
+?? prototipo_b07n/evidencias/b24/PRIMER_WINDOWS_CORREGIDO.txt
+?? prototipo_b07n/evidencias/b24/PRIMER_WINDOWS_FALLO_SELECTOR.txt
+?? prototipo_b07n/evidencias/b24/PUERTO_B21.txt
+?? prototipo_b07n/evidencias/b24/REANUDAR.md
+?? prototipo_b07n/evidencias/b24/REGRESSION.txt
+?? prototipo_b07n/evidencias/b24/RESULTADOS.md
+?? prototipo_b07n/evidencias/b24/SMOKE_RESULT.txt
+?? prototipo_b07n/evidencias/b24/UNIT.txt
+?? prototipo_b07n/evidencias/b24/UNIT_INICIAL.txt
+?? prototipo_b07n/evidencias/b24/WINDOWS.txt
+?? prototipo_b07n/evidencias/b24/WINDOWS_ESCRITORIO.txt
+?? prototipo_b07n/evidencias/b24/audit_scope.py
+?? prototipo_b07n/evidencias/b24/run-checks.ps1
+?? prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ErrorObservation.kt
+?? prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ErrorObservationPanel.kt

@@ -1,0 +1,83 @@
+{
+  "recorded_at_utc": "2026-12-06T10:55:58.925106+00:00",
+  "branch": "p3/b24-errores-confirmados",
+  "head": "246fffd36a4653218e4cd9917c9c4afc56b26dc4",
+  "checks": {
+    "regression_jvm": {
+      "status": "PASS",
+      "tests": 225,
+      "b24_tests": 14,
+      "evidence": "REGRESSION.txt"
+    },
+    "final_b24_jvm": {
+      "status": "PASS",
+      "tests": 14,
+      "evidence": "FINAL_FECHAS.txt"
+    },
+    "windows_b24": {
+      "status": "PASS",
+      "normal_main": true,
+      "separate_jvms": 3,
+      "evidence": "FINAL_FECHAS.txt"
+    },
+    "windows_previous": {
+      "status": "PASS",
+      "checks": [
+        "B23",
+        "B22 source browser",
+        "uiSmoke with expected negative",
+        "B20 reopen"
+      ],
+      "evidence": [
+        "WINDOWS.txt",
+        "WINDOWS_ESCRITORIO.txt"
+      ]
+    },
+    "negative_synthetic_asr_valid_variants_no_support": {
+      "status": "PASS",
+      "real_asr_integrated": false,
+      "evidence": "FINAL_FECHAS.txt"
+    },
+    "preservation_backup_rollback": {
+      "status": "PASS",
+      "sqlite_version": 3,
+      "b16_zip_version": 2,
+      "new_payload_version": "b24-1",
+      "evidence": [
+        "REGRESSION.txt",
+        "FINAL_FECHAS.txt"
+      ]
+    },
+    "python_b09": {
+      "status": "PASS",
+      "tests": 28,
+      "b09_b12_pilots": "quarantined_expected_exit_2"
+    },
+    "android_compile_lint": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 5,
+      "hints": 3,
+      "evidence": [
+        "ANDROID.txt",
+        "LINT_ANDROID.txt"
+      ]
+    },
+    "android_moto_execution": {
+      "status": "NOT_RUN"
+    },
+    "b13_physical": {
+      "status": "NOT_RUN",
+      "cells": 57
+    },
+    "R13": {
+      "status": "OPEN"
+    },
+    "G5": {
+      "status": "OPEN"
+    }
+  },
+  "checkpoint": "REANUDAR.md",
+  "scope": "one documented B20 gap-ni negative, written user origin; no professional review, ASR integration or free correction",
+  "no_commit_push_pr_merge": true
+}

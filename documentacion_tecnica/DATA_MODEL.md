@@ -1,5 +1,11 @@
 # Modelo de datos
 
+## ErrorObservation B24 — 06/12/2026
+
+[Subconjunto implementado](B24_ERRORES_CONFIRMADOS.md): identidad estable por intento/regla versionada, referencia al evento B10/B12, taxonomía `izan.person.singular.identification`, UNCONFIRMED/CONFIRMED/RETRACTED y `confirmedBy=local_user` solo tras elección personal explícita. No acredita revisión profesional. Nuevos eventos opacos `error_observed`, `error_status_changed`, `error_review_recorded` con payload estricto `b24-1`; originales/fuentes siguen en la traza B20 existente. Memoria/fecha derivadas con FSRS B15 intacto, cola separada de vocabulario.
+
+SQLite 3, sobre/proyección B10 1 y ZIP B16 2 sin cambio. No se duplica texto de conversaciones ni audio. Retirada terminal conserva valoraciones históricas, excluye repaso/recuento activo y enlaza retirada efectiva B19/B17; rechazo de propuesta sin confirmar solo rechaza guardarla. Copia doble idempotente, prefijo antiguo no reactiva retiradas y divergencia de historia B24 se rechaza. Catálogo/autoridad ausentes bloquean confirmación/repaso, sin borrar historia. Lectores anteriores conservan eventos opacos pero no interpretan B24. [Evidencia](../prototipo_b07n/evidencias/b24/RESULTADOS.md).
+
 ## Traza de práctica personal B20 — 05/12/2026
 
 Sin cambios de SQLite 3, sobre/eventos B10 v1, wrapper B12 ni ZIP B16 v2. Los intentos de la unidad personal reutilizan `attempt_recorded`, originales, ayuda y checkpoints existentes. Su evaluación automática puede devolver accepted/rejected para coincidencias/negativas explícitas documentadas; no es dictamen profesional. La traza B11 conserva `evidence=null` y añade `source_practice` con estado `source_checked_personal`, fingerprint de definición, hash del dossier y referencias. El wrapper B12 mantiene la identidad/versión/hash del paquete. Producción libre sigue needs_review incluso coincidente.

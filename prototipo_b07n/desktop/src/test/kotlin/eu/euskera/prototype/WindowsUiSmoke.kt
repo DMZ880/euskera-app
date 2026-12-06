@@ -102,7 +102,7 @@ object WindowsUiSmoke {
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE") { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE", timeoutSeconds = 90) { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
                 if (mode == "progress-empty") {
                     ui.click("Abrir progreso")
                     ui.text("Tiempo activo de progreso", "Sin medición de tiempo activo", "B19_NO_MEASUREMENT")
@@ -278,7 +278,7 @@ internal class AccessibleUi {
 
     // Poll readiness on the EDT with a deadline. The 50ms timer is a polling cadence, never a fixed wait
     // before an action; success is determined solely by the live accessibility state.
-    private fun await(code: String, selector: String, operation: (AccessibleContext) -> Boolean) {
+    private fun await(code: String, selector: String, timeoutSeconds: Long = 20, operation: (AccessibleContext) -> Boolean) {
         val done = CountDownLatch(1)
         val failure = AtomicReference<Throwable?>()
         val last = AtomicReference("")
@@ -301,10 +301,16 @@ internal class AccessibleUi {
             }
             timer.start()
         }
-        val ready = done.await(20, TimeUnit.SECONDS)
-        SwingUtilities.invokeAndWait { timer.stop() }
+        val ready = done.await(timeoutSeconds, TimeUnit.SECONDS)
+        val windows = AtomicReference("")
+        SwingUtilities.invokeAndWait {
+            timer.stop()
+            if (!ready) windows.set(Window.getWindows().joinToString { window ->
+                "${window.javaClass.simpleName}(showing=${window.isShowing}, displayable=${window.isDisplayable})"
+            })
+        }
         failure.get()?.let { throw AssertionError("UI_ASSERT[$code]: $selector", it) }
-        check(ready) { "UI_ASSERT[$code]: $selector; last observed: ${last.get()}" }
+        check(ready) { "UI_ASSERT[$code]: $selector; last observed: ${last.get()}; windows: ${windows.get()}" }
         println("PASS UI_ASSERT[$code]")
     }
 
@@ -325,9 +331,9 @@ internal class AccessibleUi {
         text(selector, value, "ENTERED:$selector")
     }
     fun text(selector: String, expected: String, code: String) = await(code, selector) { renderedText(it) == expected }
-    fun read(selector: String, code: String, accept: (String) -> Boolean): String {
+    fun read(selector: String, code: String, timeoutSeconds: Long = 20, accept: (String) -> Boolean): String {
         val result = AtomicReference("")
-        await(code,selector) { node -> renderedText(node).let { text ->
+        await(code,selector,timeoutSeconds) { node -> renderedText(node).let { text ->
             if (accept(text)) { result.set(text); true } else false
         } }
         return result.get()

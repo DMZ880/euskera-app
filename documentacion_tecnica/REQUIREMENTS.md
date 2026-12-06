@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## B24 — avance acotado, 06/12/2026
+
+R05/R13 reciben [registro de errores](B24_ERRORES_CONFIRMADOS.md) desde una negativa documentada de B20, propuesta pendiente, fundamento/fuentes visibles, confirmación personal explícita, repaso y retractación terminal. Variantes/dudas/ASR y producción B23 excluidos; retiro de efectos activos con historial conservado y tarjetas independientes intactas. Sin revisión profesional inventada, corrección libre ni cambios de B22/B23. **R13 integral, G5 y aceptación Moto siguen abiertos**; alcance/resultados por plataforma en [evidencias B24](../prototipo_b07n/evidencias/b24/RESULTADOS.md).
+
 ## B23 — avance acotado, 06/12/2026
 
 R12/F19–F24 **no completados**: [Práctica guiada por turnos](B23_PRACTICA_POR_TURNOS.md) es andamiaje textual local con respuestas abiertas, objetivos variados, contexto propio conservado y ayuda de consulta configurable. No hay conversación generativa, voz, nivel adaptado, corrección automática, streaming, VAD, interrupción natural ni eco. B06/G5 y decisión B08.IA de cascada real pendientes. La ayuda B22 no convierte las respuestas en errores ni evidencia de dominio; sin B24.

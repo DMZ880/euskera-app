@@ -72,9 +72,15 @@ object ProductBackup {
             e.validateEnvelope()
             if (e.kind in AssessmentEvents.kinds) AssessmentEvents.validate(e)
             if (e.kind in ProgressPanelEvents.kinds) ProgressPanelEvents.validate(e)
+            if (e.kind in ErrorObservationEvents.kinds) ErrorObservationEvents.validate(e)
             val fsrs=e.kind=="fsrs_policy_changed" || (e.kind=="review_recorded" &&
                 (e.payload["algorithm_version"] as? JsonPrimitive)?.content?.startsWith("FSRS-")==true)
             if(fsrs) require((e.payload["card_id"] as? JsonPrimitive)?.content in ids) { "Falta tarjeta referenciada por B15" }
+        }
+        val observations = ErrorObservationEvents.rebuild(s.learning)
+        require(observations.none { it.id in ids }) { "Identidad de error compartida con tarjeta independiente" }
+        require(s.learning.filter { it.kind in ErrorObservationEvents.kinds }.all { e -> observations.any { it.id == e.entityId } }) {
+            "Falta observación o intento referenciado por B24"
         }
         require(s.projection==projection(s.learning)) { "Progreso o fechas de repaso incompatibles; no se recalculan con la hora actual" }
     }
@@ -149,6 +155,16 @@ object ProductBackup {
         val incoming=s.learning.filter(::isCardEvent).groupBy { it.payload.string("card_id") }
         val local=store.rows("SELECT body FROM learning_events").map { LearningEvent.parse(strictJson(it[0]).jsonObject) }
             .filter(::isCardEvent).groupBy { it.payload.string("card_id") }
+        // B24 snapshots may extend or precede local history, but divergent decisions/reviews are not merged.
+        // A pre-retraction copy is a subset and can never erase the local terminal withdrawal.
+        val localErrors = store.rows("SELECT body FROM learning_events").map { LearningEvent.parse(strictJson(it[0]).jsonObject) }
+            .filter { it.kind in ErrorObservationEvents.kinds }.groupBy { it.entityId }
+        val incomingErrors = s.learning.filter { it.kind in ErrorObservationEvents.kinds }.groupBy { it.entityId }
+        (localErrors.keys intersect incomingErrors.keys).forEach { id ->
+            val old = localErrors.getValue(id).map { canonicalJson(it.json()) }.toSet()
+            val next = incomingErrors.getValue(id).map { canonicalJson(it.json()) }.toSet()
+            require(old.containsAll(next) || next.containsAll(old)) { "Historia B24 divergente; no se fusiona" }
+        }
         s.cards.forEach { card ->
             val old=local[card[0]].orEmpty(); val next=incoming[card[0]].orEmpty()
             if(old.isNotEmpty()) require(old.map { canonicalJson(it.json()) }.toSet()==next.map { canonicalJson(it.json()) }.toSet()) {
