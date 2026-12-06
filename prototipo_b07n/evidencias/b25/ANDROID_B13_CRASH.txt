@@ -1,0 +1,18 @@
+
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: FATAL EXCEPTION: main
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: Process: eu.euskera.prototype, PID: 6043
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: java.lang.IllegalStateException: Check failed.
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at eu.euskera.prototype.B13AudioRegression.run$lambda$3$4(B13AudioRegression.kt:71)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at eu.euskera.prototype.B13AudioRegression.$r8$lambda$Kn47nG28zDxCe3B1Pz18sncCl70(Unknown Source:0)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at eu.euskera.prototype.B13AudioRegression$$ExternalSyntheticLambda19.run(D8$$SyntheticClass:0)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2647)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1070)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.os.Looper.dispatchMessage(Looper.java:333)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:263)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:367)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9287)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:566)
+> 12-06 12:51:24.433  6043  6043 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:929)
+

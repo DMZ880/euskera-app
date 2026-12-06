@@ -7,14 +7,15 @@ android {
         applicationId = "eu.euskera.prototype"
         minSdk = 23
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
         testInstrumentationRunner = "eu.euskera.prototype.AudioRegressionInstrumentation"
     }
     buildFeatures { compose = true; buildConfig = true }
     sourceSets.named("main") {
         kotlin.directories.add("../shared/src/main/kotlin")
         resources.srcDirs("../shared/src/main/resources")
+        assets.srcDirs("../desktop/src/main/resources")
     }
     sourceSets.named("androidTest") {
         kotlin.directories.add("../shared/src/testFixtures/kotlin")

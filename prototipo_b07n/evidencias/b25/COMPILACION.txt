@@ -1,0 +1,16 @@
+06/12/2026 · PowerShell desde prototipo_b07n
+
+./evidencias/b13/run-checks.ps1 -Tasks ':androidApp:assembleDebug',':androidApp:lintDebug'
+Primer intento en sandbox: FAIL del worker Gradle en compileDebugJavaWithJavac, Permission denied: getsockopt (loopback). No era fallo de Kotlin/Android.
+Repetición fuera del sandbox: BUILD SUCCESSFUL in 1m 6s, exit 0. APK versión 0.1.2.
+Lint: 0 errors, 5 warnings, 3 hints. Sin NewApi; minSdk 23 intacto. Es una comprobación estática, no prueba de ejecución API 23–25.
+
+./evidencias/b13/run-checks.ps1 -Tasks ':androidApp:assembleDebugAndroidTest'
+Fuera del sandbox: BUILD SUCCESSFUL in 21s, exit 0. APK de instrumentación generado.
+
+Regresión Windows: ./evidencias/b24/run-checks.ps1 -Block Regression
+PASS 225/225, exit 0. Log: REGRESION_WINDOWS.txt.
+
+Bloque Windows: ./evidencias/b24/run-checks.ps1 -Block Windows
+B24 y B23 pasaron; B22 falló solo al abrir el handler de URL en sandbox, deteniendo los smokes siguientes. Log: WINDOWS_SANDBOX.txt.
+Repetición de :desktop:guidedConsultationWindows, :desktop:uiSmoke y :desktop:personalPracticeWindows fuera del sandbox: BUILD SUCCESSFUL in 2m 28s, exit 0. Logs: CONSULTA_WINDOWS.txt, SMOKE_WINDOWS.txt y B20_WINDOWS.txt. B24: B24_WINDOWS.txt. El fallo negativo controlado REOPEN_CARD del smoke se conservó y detectó ausencia de tarjeta, como estaba diseñado. Hubo además una excepción de cierre SQLite en un hilo de UI después del caso restore, ya registrada como incidencia histórica; no se alteraron las aserciones.
