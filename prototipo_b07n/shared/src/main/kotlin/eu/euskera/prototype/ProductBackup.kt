@@ -61,12 +61,15 @@ object ProductBackup {
         require(s.learning.size<=Backup.EVENT_LIMIT && s.cards.size<=Backup.EVENT_LIMIT)
         require(s.learning.map { it.id }.distinct().size==s.learning.size) { "Evento duplicado" }
         val ids=mutableSetOf<String>(); val identities=mutableSetOf<List<String>>()
+        val deletions=s.learning.filter { it.kind == VocabularyDeletion.kind }.onEach(VocabularyDeletion::validate)
+        val deletedIds=deletions.map { it.entityId }.toSet()
         s.cards.forEach { r ->
             require(r.size==16 && r.all { it.length<=4096 && '\u0000' !in it }) { "Tarjeta inválida" }
             require(UUID.fromString(r[0]).toString()==r[0] && ids.add(r[0])) { "UUID de tarjeta duplicado o inválido" }
             require(Regex("[a-f0-9]{64}").matches(r[3]))
             require(listOf(1,2,4,5,6,7,8,10,11,13).all { r[it].isNotBlank() })
             require(identities.add(listOf(r[1],r[2],r[8],r[10]))) { "Identidad de tarjeta duplicada" }
+            require(deletions.none { it.entityId == r[0] || it.payload.string("identity") == VocabularyDeletion.identity(r) }) { "Copia contiene tarjeta borrada" }
         }
         s.learning.forEach { e ->
             e.validateEnvelope()
@@ -75,7 +78,7 @@ object ProductBackup {
             if (e.kind in ErrorObservationEvents.kinds) ErrorObservationEvents.validate(e)
             val fsrs=e.kind=="fsrs_policy_changed" || (e.kind=="review_recorded" &&
                 (e.payload["algorithm_version"] as? JsonPrimitive)?.content?.startsWith("FSRS-")==true)
-            if(fsrs) require((e.payload["card_id"] as? JsonPrimitive)?.content in ids) { "Falta tarjeta referenciada por B15" }
+            if(fsrs) require((e.payload["card_id"] as? JsonPrimitive)?.content in ids + deletedIds) { "Falta tarjeta referenciada por B15" }
         }
         val observations = ErrorObservationEvents.rebuild(s.learning)
         require(observations.none { it.id in ids }) { "Identidad de error compartida con tarjeta independiente" }
@@ -141,6 +144,7 @@ object ProductBackup {
     private fun checkDestination(store: Store, s: ProductSnapshot) {
         validate(s)
         s.cards.forEach { r ->
+            require(!VocabularyDeletion.deleted(store,r[0],VocabularyDeletion.identity(r))) { "B26: copia anterior al borrado; no se resucita la tarjeta" }
             val previous=store.rows("SELECT $CARD_COLUMNS FROM vocabulary_cards WHERE profile_id=? AND id=?",PROFILE,r[0])
             require(previous.isEmpty() || previous.single()==r) { "Conflicto de tarjeta: UUID con datos distintos" }
             val identity=store.rows("SELECT id FROM vocabulary_cards WHERE profile_id=? AND package_id=? AND package_version=? AND form=? AND sense_id=?",
@@ -165,8 +169,9 @@ object ProductBackup {
             val next = incomingErrors.getValue(id).map { canonicalJson(it.json()) }.toSet()
             require(old.containsAll(next) || next.containsAll(old)) { "Historia B24 divergente; no se fusiona" }
         }
-        s.cards.forEach { card ->
-            val old=local[card[0]].orEmpty(); val next=incoming[card[0]].orEmpty()
+        val historyIds=s.cards.map { it[0] } + s.learning.filter { it.kind == VocabularyDeletion.kind }.map { it.entityId }
+        historyIds.distinct().forEach { cardId ->
+            val old=local[cardId].orEmpty(); val next=incoming[cardId].orEmpty()
             if(old.isNotEmpty()) require(old.map { canonicalJson(it.json()) }.toSet()==next.map { canonicalJson(it.json()) }.toSet()) {
                 "Conflicto de historial de repaso; utiliza un perfil vacío"
             }
@@ -188,6 +193,7 @@ object ProductBackup {
                     e.logicalTime.toString(),e.recordedAt,e.occurredAt,e.kind,e.schemaVersion.toString(),body,sha(body.toByteArray(Charsets.UTF_8)))
                 changed=true
             }
+            if(e.kind == VocabularyDeletion.kind) SyncJournal.applyDeletion(store,e)
         }
         if(changed) {
             val all=store.rows("SELECT body FROM learning_events").map { LearningEvent.parse(strictJson(it[0]).jsonObject) }

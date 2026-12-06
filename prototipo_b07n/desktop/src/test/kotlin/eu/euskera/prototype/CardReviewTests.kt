@@ -115,7 +115,7 @@ class CardReviewTests {
                 assertEquals(2,service.session(t.plusSeconds(11*86400),10).pending)
                 assertEquals(1,progress.state().reviews.size)
                 assertTrue(progress.state().reviews.single().issues.isEmpty())
-                assertTrue(progress.events().any { it == old }); assertEquals("3",store.scalar("PRAGMA user_version"))
+                assertTrue(progress.events().any { it == old }); assertEquals("4",store.scalar("PRAGMA user_version"))
                 assertFails { Backup.export(store,java.io.File(dir,"incomplete.zip"),false) }
             }
             Store(dir).use { store ->

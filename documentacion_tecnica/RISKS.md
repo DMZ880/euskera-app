@@ -1,5 +1,11 @@
 # Registro de riesgos
 
+## B26 — motor parcial y transporte ausente (06/12/2026)
+
+[Contrato B26](B26_SYNC_EVENTOS.md): LAN deshabilitada por ausencia de TLS mutuo/pinning/pairing unido a identidad y cliente/Keystore Android verificados; B21 loopback no demuestra ese canal. No atribuir aceptación PC↔Moto, emulador o pruebas físicas a perfiles JVM. Historias reservadas B18/B24/actividad B19 y datos no reconocidos siguen locales; no es sincronización de todo el perfil. Dos IDs legados para la misma acepción bloquean el lote, sin migración interactiva de alias. Reloj adelantado puede afectar vencimientos FSRS, aunque no el desempate de conflictos. Diario y tombstones no se compactan; coste de replay/captura crece con historial y no se ha medido volumen de producto.
+
+B16 conserva copias privadas y tombstones, sin claves/identidad/cursores. Copia anterior restaurada en perfil vacío no conoce borrados posteriores hasta reconciliar; perder todos los tombstones impide deducirlos. Clonar una SQLite activa puede bifurcar una identidad y se rechaza sin sobrescribir; usar identidad nueva mediante restauración manual B16. Sin borrado forense, resistencia a malware/escritores externos ni garantía de corte eléctrico físico. G7/G8 globales y 57 físicos B13 continúan abiertos. [Resultados reales](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 ## B24 — cobertura delimitada y compatibilidad (06/12/2026)
 
 Un único caso documental B20 y tests sintéticos no validan corrección lingüística general, transcripción/ASR real ni eficacia pedagógica. Confirmación personal no es revisión profesional. App anterior conserva eventos pero ignora la semántica B24; usar versión nueva para interpretar retiradas/repaso. ZIP sin cifrar/firmar y límite de 1.000 eventos siguen vigentes. Sin catálogo/autoridad se preserva historia pero se bloquea repaso. [Contrato](B24_ERRORES_CONFIRMADOS.md), [resultados y límites](../prototipo_b07n/evidencias/b24/RESULTADOS.md). R13/G5/Moto y 57 pruebas físicas B13 permanecen abiertos; no iniciar B25.

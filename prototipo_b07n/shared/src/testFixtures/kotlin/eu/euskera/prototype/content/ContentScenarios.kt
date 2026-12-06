@@ -330,7 +330,7 @@ object ContentScenarios {
                 androidx.sqlite.driver.bundled.BundledSQLiteDriver().open(File(db, "euskera.sqlite").absolutePath).use { c ->
                     c.prepare("PRAGMA user_version").use { check(it.step() && it.getLong(0) == 1L) }
                 }
-                Store(db).use { store -> check(store.scalar("PRAGMA user_version") == "3"); check(store.attempts().size == 1); check(SqliteProgressRepository(store).events().isEmpty()) }
+                Store(db).use { store -> check(store.scalar("PRAGMA user_version") == "4"); check(store.attempts().size == 1); check(SqliteProgressRepository(store).events().isEmpty()) }
             }
         }
     }

@@ -1,5 +1,13 @@
 # Seguridad y privacidad
 
+## B26 — allowlist local y transporte bloqueado (06/12/2026)
+
+Motor de eventos sin sockets: LAN parte deshabilitada y no puede activarse. No se toca HTTP/bind de B21, permisos, firewall, ajustes globales ni se crean credenciales LAN. Faltan TLS mutuo, identidad/pinning, pairing explícito unido al canal, certificados incorrectos/revocación verificados y cliente/Keystore Android. Los UUID/pares del harness no autentican una red. No se presenta como PC↔Moto. [Contrato y bloqueo exacto](B26_SYNC_EVENTOS.md).
+
+Solo progreso reconocido B12/B20, vocabulario guardado, B15 y tombstones mínimos. Excluidos audio/medios, borradores B23, consulta B22, banco/resultados reservados B18, actividad B19, B24, autoridades, soluciones/rúbricas, credenciales y claves. Allowlist anidada, límites por lote/elemento y transacción antes del acuse; hashes comprueban integridad, sin prometer autenticidad. Pruebas exclusivamente sintéticas/perfiles aislados. Sin telemetría ni logs personales.
+
+Borrado terminal conserva identificadores mínimos y bloquea reintroducción por par atrasado o backup antiguo conocido. Logs append-only y copias anteriores pueden conservar texto; no hay borrado forense ni compactación segura implementada. No clonar SQLite/identidad como otro dispositivo activo; un fork de origen se rechaza. Un perfil vacío con solo una copia anterior no puede conocer borrados posteriores hasta reconciliar. B16 continúa como copia manual personal sin cifrar/firmar; no transporta autorización de pares. [Resultados y límites](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 ## B24 — decisiones mínimas y retiradas (06/12/2026)
 
 [Registro B24](B24_ERRORES_CONFIRMADOS.md): SQLite local conserva UUID del intento, regla versionada, decisión local y valoraciones/configuración de memoria. El fragmento y respaldo se resuelven desde la traza/contenido B20 existente; no se copian conversaciones B23 ni audio, y los tests usan únicamente perfiles y respuestas sintéticos. Sin red, proveedor, permisos nuevos ni dependencias. Fuentes visibles como metadatos/URL seleccionable, sin solicitud automática.

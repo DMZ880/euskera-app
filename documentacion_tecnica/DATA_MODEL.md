@@ -1,5 +1,13 @@
 # Modelo de datos
 
+## B26 — SQLite física 4 y protocolo de operaciones 1 (06/12/2026)
+
+Migración aditiva v3→v4 con copia previa y rollback de DDL/datos/marcador. `sync_identity` guarda UUID aleatorio, secuencia y reloj Lamport; `sync_operations` conserva operaciones inmutables por `(device,sequence)` y digest; `sync_card_winners` guarda la versión activa; `sync_peers` y `sync_cursors` guardan autorización solo local y prefijos confirmados por par/origen. Las tablas de producto previas se preservan. Identidades históricas B10 no se remapean. [Campos, límites y transacciones](B26_SYNC_EVENTOS.md).
+
+Nuevas tarjetas del servicio usan ID determinista por paquete/versión/forma/acepción; IDs existentes intactos. `vocabulary_deleted` B10 v1 tiene `{version:b26-1,card_id,identity}` y es terminal por UUID/hash natural, sin reloj de pared. No se compacta ni borra ese marcador. Nuevos repasos/políticas añaden `replay_version=b26-1`: orden lógico y UTC efectiva no decreciente para FSRS, originales conservados; historias sin marca mantienen replay B15. Estado de memoria reconstruido, nunca sumado.
+
+ZIP B16 v2 conserva su **snapshot lógico 3**, eventos B10 v1 y proyección v1, sin copiar diario/identidad/pares/cursores. Tombstones y marcador viajan como eventos; restaurar una copia anterior al borrado en un destino que ya lo conoce se rechaza. Los apartados históricos que siguen describen la versión física vigente en su hito; SQLite actual es 4. [Pruebas y recuperación](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
 ## ErrorObservation B24 — 06/12/2026
 
 [Subconjunto implementado](B24_ERRORES_CONFIRMADOS.md): identidad estable por intento/regla versionada, referencia al evento B10/B12, taxonomía `izan.person.singular.identification`, UNCONFIRMED/CONFIRMED/RETRACTED y `confirmedBy=local_user` solo tras elección personal explícita. No acredita revisión profesional. Nuevos eventos opacos `error_observed`, `error_status_changed`, `error_review_recorded` con payload estricto `b24-1`; originales/fuentes siguen en la traza B20 existente. Memoria/fecha derivadas con FSRS B15 intacto, cola separada de vocabulario.

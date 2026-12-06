@@ -46,11 +46,11 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
         try {
             exec("PRAGMA foreign_keys=ON"); exec("PRAGMA busy_timeout=5000"); exec("PRAGMA synchronous=FULL")
             val version = scalar("PRAGMA user_version").toInt()
-            require(version in 0..3) { "Versión de esquema futura: $version; no se escribe" }
+            require(version in 0..4) { "Versión de esquema futura: $version; no se escribe" }
             // Configure durability before any schema commit; a WAL setup failure cannot
             // report initialization failure after having already upgraded the schema.
             exec("PRAGMA journal_mode=WAL")
-            if (version < 3) {
+            if (version < 4) {
                 if (scalar("SELECT count(*) FROM sqlite_master WHERE type='table'") != "0") {
                     backupDatabase(File(directory, "pre_migration_${uuid()}.sqlite"))
                 }
@@ -60,10 +60,12 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
                     migrationCheckpoint(0)
                     if (version < 2) ProgressMigrationV2.apply(this)
                     migrationCheckpoint(1)
-                    VocabularyMigrationV3.apply(this)
+                    if (version < 3) VocabularyMigrationV3.apply(this)
                     migrationCheckpoint(3)
+                    SyncMigrationV4.apply(this)
+                    migrationCheckpoint(4)
                     checkIntegrity()
-                    exec("PRAGMA user_version=3")
+                    exec("PRAGMA user_version=4")
                     migrationCheckpoint(2)
                 }
             }
@@ -75,6 +77,8 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
         // A crash cannot retain a recording: only explicit future save may persist it.
         File(directory, "ephemeral").listFiles()?.forEach { it.delete() }
     }
+    /** Random installation identity, persisted independently of path, hardware and B16 copies. */
+    fun deviceId(): String = transaction { scalar("SELECT device FROM sync_identity") }
     private fun migrateV1() {
         val old = scalar("SELECT count(*) FROM sqlite_master WHERE type='table' AND name='legacy_attempts'") == "1"
         exec("CREATE TABLE profiles(id TEXT PRIMARY KEY, epoch INTEGER NOT NULL CHECK(epoch=1))")

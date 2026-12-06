@@ -1,0 +1,253 @@
+Requested Gradle arguments: :desktop:uiSmoke
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-09T20:18:52.3610805+01:00 / UTC 2026-12-09T19:18:52.361080500Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_OBSERVED_PRACTICE]
+PASS UI_ASSERT[B19_MEASURED_ACTIVE]
+PASS UI_ASSERT[B19_FIRST_REVIEW_NOT_RETENTION]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS session reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+Exception in thread "AWT-EventQueue-0" androidx.sqlite.SQLiteException: Error code: 21, message: connection is closed
+	at androidx.sqlite.SQLite__SQLiteKt.throwSQLiteException(SQLite.kt:64)
+	at androidx.sqlite.SQLite.throwSQLiteException(Unknown Source)
+	at androidx.sqlite.driver.bundled.BundledSQLiteConnection.prepare(BundledSQLiteConnection.jvmAndAndroid.kt:43)
+	at eu.euskera.prototype.Store.exec(Store.kt:113)
+	at eu.euskera.prototype.Store.transaction(Store.kt:120)
+	at eu.euskera.prototype.SqliteVocabularyRepository.cards(Vocabulary.kt:98)
+	at eu.euskera.prototype.CardReviewService.session(CardReview.kt:84)
+	at eu.euskera.prototype.CardReviewService.session$default(CardReview.kt:81)
+	at eu.euskera.prototype.ReviewPanelKt.ReviewPanel$refresh(ReviewPanel.kt:44)
+	at eu.euskera.prototype.ReviewPanelKt.access$ReviewPanel$refresh(ReviewPanel.kt:1)
+	at eu.euskera.prototype.ReviewPanelKt$ReviewPanel$1$1$1.invokeSuspend(ReviewPanel.kt:54)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [kotlinx.coroutines.UndispatchedMarker@29c7cbf9, androidx.compose.runtime.BroadcastFrameClock@33c7da6b, androidx.compose.runtime.LaunchedEffectImpl@10362ed2, StandaloneCoroutine{Cancelling}@7a485f8c, FlushCoroutineDispatcher@48db170b]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[ACTION:Evaluación sin ayudas]
+PASS UI_ASSERT[ACTION:Iniciar evaluación 1]
+PASS UI_ASSERT[B18_QUESTION_1]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_2]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_3]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_COMPLETED]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_NO_BANK]
+PASS UI_ASSERT[B18_HISTORY_WITHOUT_BANK]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[B18_PRACTICE_WITHOUT_BANK]
+PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen
+PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:313)
+	at eu.euskera.prototype.AccessibleUi.await$default(WindowsUiSmoke.kt:281)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:333)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:199)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+BUILD SUCCESSFUL in 1m 26s
+8 actionable tasks: 4 executed, 4 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

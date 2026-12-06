@@ -50,7 +50,7 @@ import java.util.UUID
     var turnPracticeOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     // Installation-local producer identity; no hardware identifier or network service.
-    val device = remember(store) { UUID.nameUUIDFromBytes(("b12:" + store.directory.absolutePath).toByteArray(Charsets.UTF_8)).toString() }
+    val device = remember(store) { store.deviceId() }
     fun stamp(): EventStamp {
         val now = Instant.now().toString()
         return EventStamp(uuid(), uuid(), device, (progress.events().maxOfOrNull { it.logicalTime } ?: -1) + 1, now, now)

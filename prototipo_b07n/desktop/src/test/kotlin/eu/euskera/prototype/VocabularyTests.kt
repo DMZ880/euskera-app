@@ -54,7 +54,7 @@ class VocabularyTests {
                 assertEquals("etxea eta etxeá", service.cards().first().context)
                 assertEquals("Acepción de prueba A", source.entries.first().senses.first().meaningEs)
                 assertEquals("etxeá", service.cards().last().form)
-                assertEquals("3", store.scalar("PRAGMA user_version"))
+                assertEquals("4", store.scalar("PRAGMA user_version"))
             }
             // Same private SQLite directory, no network dependency or fixture catalog.
             Store(dir).use { reopened ->
@@ -89,7 +89,7 @@ class VocabularyTests {
             }
             Store(dir).use { store ->
                 // This open migrates after rollback. Pre-migration v2 evidence remains in local copies.
-                assertEquals("3", store.scalar("PRAGMA user_version"))
+                assertEquals("4", store.scalar("PRAGMA user_version"))
                 assertEquals("original ñ", store.attempts().single()[1])
                 assertEquals(eventId, SqliteProgressRepository(store).events().single().id)
                 assertEquals("0", store.scalar("SELECT count(*) FROM vocabulary_cards"))

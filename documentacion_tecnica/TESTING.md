@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## B26 — motor local y regresión (06/12/2026)
+
+**PASS 243/243 JVM (18 B26 + 225 regresión), cinco recorridos Windows y smoke final; compilación/lint Android PASS sin NewApi.** Ejecución B26 Android/Moto NOT_RUN. `EventSyncTests` prueba dos perfiles aislados con repositorios/lección reales del fixture y B20 distribuido, duplicados, orden invertido y huecos de cursor, relojes desfasados, ediciones/repasos simultáneos, desconexión a mitad, pérdida del acuse/reapertura, rollback SQL, límites/allowlist, borrado contra edición/copia atrasada/B16 antiguo, identidad clonada, conflicto legado y migración v3→v4/copia/rollback. Runner estándar y script alternativo ejecutan las mismas clases; CI sigue descubriendo todos los *Tests y conserva el smoke Windows completo. [Comandos y resultados reales](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+
+LAN sin transporte: certificados incorrectos/identidad TLS/par no autorizado por red/revocación del canal BLOCKED. Autorización/recibo/revocación local se prueba como lógica del motor, sin equivaler a seguridad LAN. Compilación Android, ejecución de emulador y Moto se registran por separado. G7/G8 completos y 57 físicos B13 abiertos; merge B25 no los cierra. [Contrato](B26_SYNC_EVENTOS.md).
+
 ## B24 — errores confirmados (06/12/2026)
 
 `./evidencias/b24/run-checks.ps1 -Block First/Unit/Regression/Windows/Android` desde `prototipo_b07n` (elegir un valor). Batería B24 sobre el contenido B20 de producto y decisiones sintéticas: propuesta pendiente, fundamento concreto, confirmación personal, recuperación/valoración, fecha, reapertura, rechazo y retractación terminal con historial/tarjetas independientes conservados, B19/B17 sin nueva evidencia competente, variantes válidas, corrección sin respaldo y transcripción equivocada sin integrar ASR. Además, fechas históricas, reintentos, versiones/campos, trazas/contextos alterados, catálogo ausente, copia previa sin B24, doble restauración/prefijo antiguo sin resurrección, conflicto de historias y rollback ante fallos SQL en acciones/restauración.

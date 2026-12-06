@@ -347,6 +347,11 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B26. Sync por eventos en LAN
 
+- **Estado 06/12/2026: motor local implementado; transporte LAN BLOCKED/deshabilitado.** Rama preparada `p4/b26-sync-eventos-lan`, HEAD inicial exacto merge B25 `cde8cfce77746cc20bbd350998d6542bb6ea59d3`, árbol limpio, sin fetch/cambio de copia/commit/push/PR/merge. No implica aceptación física de B25.
+- **Alcance:** dos perfiles aislados estudian offline y unen intentos/checkpoints B12/B20, vocabulario B14 y valoraciones/políticas B15; diario versionado, identidad persistente, Lamport, lotes limitados, cursores contiguos por origen, transacción antes del acuse, reintento/reapertura, ediciones deterministas y borrado terminal. SQLite 4 con migración/copia/rollback; B16 sigue manual ZIP2/snapshot lógico3, preserva tombstones sin incluir identidad/pares/cursores. [Contrato y límites](B26_SYNC_EVENTOS.md), [comandos, resultados y recorrido](../prototipo_b07n/evidencias/b26/RESULTADOS.md).
+- **Bloqueo de LAN:** faltan TLS mutuo/pinning verificados, pairing unido a identidad, certificados incorrectos/revocación del canal y cliente/credenciales Android Keystore. `LanSync.enabled=false`, sin sockets ni conexión de producto; B21 permanece en `127.0.0.1`. Autorización local del harness no equivale a pairing seguro. **No es PC↔Moto**. R14/NF02/G7/G8 completos abiertos; Moto y 57 físicos B13 NOT_RUN. Sin B27/rediseño/nube/IA.
+
+- **Validación observada:** 243/243 JVM Windows (18 B26 + 225 regresión), 28/28 Python B09; cinco recorridos Windows y smoke final con negativo controlado PASS; APK/AndroidTest/lint PASS sin NewApi. Demo: 11 eventos idénticos/SHA igual, 2 intentos, 2 repasos y borrado en ambos perfiles. Ejecución B26 Android/emulador/Moto NOT_RUN; certificados/TLS BLOCKED. CI sin cambios; no se cierran gates globales.
 - **Fase / prioridad:** P4 / P2.
 - **Descripción y objetivo:** Continuar entre dispositivos.
 - **Dependencias:** B16,B21,B25.

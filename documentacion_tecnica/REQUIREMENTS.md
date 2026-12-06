@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## B26 — R14/F51–F52 y NF02, avance parcial (06/12/2026)
+
+Motor local de eventos implementado: lecciones B12/B20, vocabulario y repasos B15 entre dos perfiles aislados, sin duplicados al reintentar, conflicto lógico y borrado terminal; migración física SQLite 4 con copia/rollback, B16 manual conservado. [Contrato](B26_SYNC_EVENTOS.md), [pruebas y límites](../prototipo_b07n/evidencias/b26/RESULTADOS.md). **R14/F51–F52 completos siguen abiertos**: no hay transporte LAN seguro, TLS/pinning/pairing y cliente/Keystore Android faltan. B21 conserva loopback y `LanSync.enabled=false`; no es PC↔Moto. NF02/G7/G8 globales abiertos, 57 casos físicos B13 NOT_RUN. Merge B25 no equivale a aceptación física. Esta actualización amplía las referencias históricas que siguen.
+
 ## B24 — avance acotado, 06/12/2026
 
 R05/R13 reciben [registro de errores](B24_ERRORES_CONFIRMADOS.md) desde una negativa documentada de B20, propuesta pendiente, fundamento/fuentes visibles, confirmación personal explícita, repaso y retractación terminal. Variantes/dudas/ASR y producción B23 excluidos; retiro de efectos activos con historial conservado y tarjetas independientes intactas. Sin revisión profesional inventada, corrección libre ni cambios de B22/B23. **R13 integral, G5 y aceptación Moto siguen abiertos**; alcance/resultados por plataforma en [evidencias B24](../prototipo_b07n/evidencias/b24/RESULTADOS.md).

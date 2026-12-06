@@ -153,7 +153,7 @@ class AssessmentTests {
             val p=SqliteProgressRepository(store)
             val e=LearningEvent(uuid(),uuid(),uuid(),0,now.toString(),now.toString(),"assessment_result",obj("version" to str("b18-1"),"prompt" to str("secret")))
             assertFails { p.append(e) }; assertTrue(p.events().isEmpty())
-            assertEquals("3",store.scalar("PRAGMA user_version"))
+            assertEquals("4",store.scalar("PRAGMA user_version"))
         }
     }
     @Test fun bankAbsenceAndPendingDoNotChangeB17PracticeChoicesOrInferLevel() = fixture { f ->
