@@ -45,7 +45,8 @@ internal fun transfer(a: SyncProfile,b: SyncProfile): Int {
 
 class EventSyncTests {
     private fun profiles(block: (SyncProfile,SyncProfile) -> Unit) {
-        val root = Files.createTempDirectory("b26-test-").toFile()
+        // Windows TEMP may contain an 8.3 alias; content fixtures require canonical paths.
+        val root = Files.createTempDirectory("b26-test-").toFile().canonicalFile
         try { SyncProfile(File(root,"a")).use { a -> SyncProfile(File(root,"b")).use { b -> authorize(a,b); block(a,b) } } }
         finally { root.deleteRecursively() }
     }
@@ -69,7 +70,7 @@ class EventSyncTests {
         assertEquals(snapshot(a),snapshot(b)); assertEquals("review",a.journey.state(a.lesson).nextStep!!.id)
     }
     @Test fun duplicateLostReceiptAndReopenAreIdempotent() {
-        val root=Files.createTempDirectory("b26-reopen-").toFile()
+        val root=Files.createTempDirectory("b26-reopen-").toFile().canonicalFile
         try {
             lateinit var batch: ByteArray; lateinit var aId: String; lateinit var bId: String; lateinit var expected: String
             SyncProfile(File(root,"a")).use { a -> SyncProfile(File(root,"b")).use { b ->
@@ -249,7 +250,7 @@ class EventSyncTests {
         assertTrue(b.sync.cursors()[a.sync.deviceId] == null)
     }
     @Test fun migrationV3PreservesDataAndRollbackAtEveryNewBoundary() {
-        val root=Files.createTempDirectory("b26-migration-").toFile()
+        val root=Files.createTempDirectory("b26-migration-").toFile().canonicalFile
         try {
             fun raw(dir: File): List<List<String>> = BundledSQLiteDriver().open(File(dir,"euskera.sqlite").absolutePath).use { c ->
                 listOf("PRAGMA user_version","SELECT name,sql FROM sqlite_master ORDER BY name","SELECT * FROM learning_events","SELECT * FROM vocabulary_cards","SELECT * FROM events").map { q ->

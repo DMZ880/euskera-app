@@ -1,5 +1,38 @@
 # Integración continua
 
+## Corrección B26: rutas temporales Windows (06/12/2026)
+
+El [PR #25, ejecución 47691766129](https://github.com/DMZ880/euskera/actions/runs/47691766129/job/146215666397?pr=25)
+ejecutó 243 pruebas JVM con 18 fallos, todos de `EventSyncTests`, al preparar
+`UiSmokeFixture` (`IllegalStateException` en los puntos de entrada 49, 75 y 261).
+El smoke Windows pasó. Los tres directorios temporales B26 no se resolvían con
+`canonicalFile`, a diferencia de los fixtures previos. Una ruta temporal con un
+alias Windows 8.3 o componentes `..` no satisface las comprobaciones canónicas del
+importador; el fixture falla antes de ejercitar la sincronización.
+
+Se resuelven únicamente esas tres raíces temporales antes de construir perfiles.
+Se conservan las comprobaciones de rutas/enlaces del importador y todas las
+aserciones B26. Sin cambios en aplicación, workflow, dependencias o permisos.
+
+Reproducción local: un init script en `prototipo_b07n/build/ci-integration-check`
+asigna a `java.io.tmpdir` una ruta existente con `temp-parent/../temp`. Con las
+fuentes anteriores, JUnit directo reproduce **18/18 fallos** en
+`UiSmokeFixture.repository`; con la corrección, **18/18 PASS** usando la misma
+ruta, clases y dependencias. La ruta deliberadamente no canónica reproduce la
+precondición del fallo sin depender de que el equipo tenga habilitados alias 8.3.
+Logs locales en `build/ci-integration-check/before.txt` y `after.txt`.
+
+Regresión final con el worker estándar `:desktop:test`, init B11 y el mismo caso
+de ruta no canónica bajo `C:/Users/USUARIO/Documents/Euskera/.ci-b26-temp`:
+**243/243 PASS**, 19 suites, cero fallos/errores/omitidos (1 min 31 s).
+Log local: `build/ci-integration-check/full-regression-short-temp.txt`.
+El intento dentro del sandbox quedó bloqueado por `Permission denied: getsockopt`;
+se ejecutó fuera. La primera pasada completa con la ruta diagnóstica más larga
+dio 242/243 por un `CATALOG_COMMIT` al renombrar un fixture; no se ha determinado
+su causa ni se presenta esa pasada como PASS. No se repitieron Android ni UI:
+el cambio solo afecta a preparación de tests JVM. La confirmación hospedada
+corresponde a la nueva ejecución del PR.
+
 ## Extensión B16 — 05/12/2026
 
 `Euskera CI` incorpora `:androidApp:lintDebug` antes de compilar las APK: conserva minSdk23 y evita reintroducir NewApi en el respaldo API23–25. Sin baseline ni supresión de errores. Discovery estándar incluye `BackupTests` (16 métodos nuevos); el check de UI Windows existente incorpora exportación/restauración/reapertura manteniendo su aserción negativa. No hay fallback de Actions ni cambios de protección de ramas. [Evidencia local y límites](../prototipo_b07n/evidencias/b16/RESULTADOS.md): workers estándar locales pueden quedar BLOCKED por loopback; el lanzador JUnit directo existente prueba las mismas fuentes/clases y se informa aparte. Android/SAF requieren ejecución independiente. No se ha ejecutado CI hospedado desde esta rama.
