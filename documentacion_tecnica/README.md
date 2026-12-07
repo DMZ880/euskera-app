@@ -1,5 +1,7 @@
 # Euskera: documentación para desarrollo posterior
 
+**Plan operativo solicitado el 07/12:** [informe de pendientes, mejoras, tareas, cronograma y aceptación estricta](INFORME_PLAN_DESARROLLO_2026-12-07.md). Parte del commit `6fa0364`; conserva como pendientes el contenido suficiente, tutor/voz/corrector reales, sync y aceptación física. El siguiente bloque de desarrollo está en su sección 7.2.
+
 **Estado actual 07/12:** [auditoría integral y pendientes](AUDITORIA_ENTREGA_2026-12-07.md), [entrada de la aplicación personal](../README.md) y [validación estricta](../prototipo_b07n/evidencias/ux/RESULTADOS.md). Los estados Bxx siguientes son históricos.
 
 **Uso y mantenimiento:** [Instalación en Windows/Android y copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md) · [Actualización, compatibilidad, backends y limitaciones](GUIA_MANTENIMIENTO.md) · [Historial de cambios](../CHANGELOG.md). [B29: checkpoint de las tandas 1 y 2](../prototipo_b07n/evidencias/b29/RESULTADOS.md); documentación preparada, aceptación independiente pendiente.

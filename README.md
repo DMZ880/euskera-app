@@ -4,6 +4,7 @@ Para usar la copia personal Windows, abre **[Abrir-Euskera.cmd](Abrir-Euskera.cm
 
 La versión personal **0.2.0** reorganiza el estudio en Estudiar, Repaso, Progreso, Mi plan, Materiales, Audio y Ajustes. Carga automáticamente dos lecturas originales de práctica personal (A1 y A2 propuestos), conserva progreso y permite guardar vocabulario, repasar y hacer copias. **El proyecto completo sigue pendiente**: dos lecturas no son un curso A1–B2; tutor/voz generativos y sincronización PC–móvil no están conectados.
 
+- [Informe completo de pendientes, mejoras, plan de desarrollo y prueba estricta](documentacion_tecnica/INFORME_PLAN_DESARROLLO_2026-12-07.md).
 - [Auditoría de todas las ramas, documentación, fuentes y carencias](documentacion_tecnica/AUDITORIA_ENTREGA_2026-12-07.md).
 - [Pruebas funcionales estrictas y resultados de esta corrección](prototipo_b07n/evidencias/ux/RESULTADOS.md).
 - [Primer uso y copias](documentacion_tecnica/GUIA_INSTALACION_PRIMER_USO_COPIAS.md), [mantenimiento](documentacion_tecnica/GUIA_MANTENIMIENTO.md) e [historial](CHANGELOG.md).

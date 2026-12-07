@@ -1,5 +1,9 @@
 # Backlog concreto para desarrollo posterior
 
+## Plan operativo vigente solicitado el 07/12/2026
+
+Usar [INFORME_PLAN_DESARROLLO](INFORME_PLAN_DESARROLLO_2026-12-07.md): tareas D01–D18, secuencia de trabajo, cronograma del 08/12 y aceptación T01–T30. Siguiente bloque: baseline, mapa de primera secuencia y una unidad nueva contrastada e integrada, corrigiendo los bloqueos de uso que aparezcan. La navegación 0.2.0 ya está implementada; no reiniciar otro rediseño general. Las entradas Bxx siguientes conservan el historial y sus evidencias; no equivalen a producto terminado.
+
 ## Prioridad de producto vigente · 07/12/2026
 
 El encargo actual exige una entrega utilizable y comprobada para el 08/12 por la tarde. Se trabaja en la rama `fix/experiencia-estudio-windows`, con el árbol de B32 ya integrado en main, sobre catálogo/navegación/interfaz/entrega personal y validación estricta. [Auditoría y prioridades concretas](AUDITORIA_ENTREGA_2026-12-07.md) · [resultados](../prototipo_b07n/evidencias/ux/RESULTADOS.md). No declarar terminado el conjunto por tener Bxx integrados: siguen abiertos la suficiencia de contenido R15, tutor/voz/corrección libre, sync por red y aceptación física/lectores. Las restricciones de encargos anteriores se conservan como historia, sin frenar este encargo autorizado.
