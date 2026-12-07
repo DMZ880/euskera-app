@@ -1,4 +1,7 @@
 # Euskera: documentación para desarrollo posterior
+
+**Uso y mantenimiento:** [Instalación en Windows/Android y copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md) · [Actualización, compatibilidad, backends y limitaciones](GUIA_MANTENIMIENTO.md) · [Historial de cambios](../CHANGELOG.md). [B29: checkpoint de las tandas 1 y 2](../prototipo_b07n/evidencias/b29/RESULTADOS.md); documentación preparada, aceptación independiente pendiente.
+
 Actualizado: 03/12/2026. **B07.N cerrado y mergeado; B08.N completado: continuar con alcance reducido; B09 completado en diseño y validación de referencia. B10 y B11 implementados en sus alcances técnicos con validación parcial JVM Windows y compilación Android.** [Resultados B11 y bloqueos de integración](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [dependencias y aceptación pendiente](BACKLOG.md#b11-motor-de-evaluación-determinista). Ejecución Android de B10/B11, R03 de producto, R07/NF02 y G7/G8 completos no se dan por cerrados. [Decisión B08.N](DECISION_B08_N.md), [manifiesto B09](CONTENT_MANIFEST.md): piloto propio en cuarentena, sin aprobación de unidad A1; las funciones IA conservan sus gates.
 
 Aplicación personal instalable para Windows y Android. Objetivo: apoyar un programa de euskera batua desde cero hacia B1 funcional en doce meses y ampliar a B2 según desempeño. No sustituye interlocutores, revisión competente ni acreditación oficial.

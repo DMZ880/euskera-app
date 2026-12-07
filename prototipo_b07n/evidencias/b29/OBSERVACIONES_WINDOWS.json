@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Europe/Madrid",
+  "method": "Control de interfaz Windows con @oai/sky; observaciones visuales, selectores nativos sin inyección de FilePort. IDs de captura son referencias de sesión, no archivos de imagen conservados.",
+  "steps": [
+    {
+      "step": "apertura",
+      "accessibility": {
+        "tree": "\t0 window (ventana) Euskera · B07.N Secondary Actions: Raise"
+      }
+    },
+    {
+      "step": "licencias",
+      "observed": "Euskera B28 · 0.28.1 · COPIA LOCAL DE PRUEBA, SIN FIRMA DE DISTRIBUCIÓN",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "catalogo-inicial-antes-de-actualizar",
+      "observed": "Antes de pulsar Actualizar lecciones: Sin lecciones incluidas para esta copia. Actualiza el catálogo para consultar contenido admitido."
+    },
+    {
+      "step": "resultado-actualizar-lecciones",
+      "observed": "No hay lecciones aprobadas disponibles.",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "guardar-texto",
+      "observed": "1 textos guardados; B29 · prueba de copia · Kaixo, Irati!; ID 7c1a945f-8578-45a9-b8b1-dcd735d60435",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "perfil-origen",
+      "observed": "Almacenamiento bajo prototipo_b07n/build/b29-guia/perfil-origen",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "selector-exportacion",
+      "observed": "Exportar copia propia: ruta absoluta a build/b29-guia/euskera-2026-12-07-01.zip",
+      "accessibility": {
+        "tree": "\t0 window (diálogo) Exportar copia propia Secondary Actions: Raise\n\t\t122 text (texto) Nombre: ID: 1090\n\t\t123 combo box (cuadro combinado) (settable, string) Nombre: ID: 1148\n\t\t\t124 text field (editar) (settable, string) Nombre: Value: C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\build\\b29-guia\\euskera-2026-12-07-01.zip ID: 1148\n\t\t130 button (botón) Guardar ID: 1\nThe focused UI element is 0 window (diálogo) Exportar copia propia Secondary Actions: Raise."
+      }
+    },
+    {
+      "step": "exportacion-completa",
+      "observed": "Copia v2 exportada sin cifrar al archivo elegido",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "perfil-destino",
+      "observed": "Almacenamiento bajo prototipo_b07n/build/b29-guia/perfil-restaurado",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "selector-importacion",
+      "observed": "Importar copia propia: ZIP exportado por el perfil origen",
+      "accessibility": {
+        "tree": "\t0 window (diálogo) Importar copia propia Secondary Actions: Raise\n\t\t56 text (texto) Nombre: ID: 1090\n\t\t57 combo box (cuadro combinado) (settable, string) Nombre: ID: 1148\n\t\t\t58 text field (editar) (settable, string) Nombre: Value: C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\build\\b29-guia\\euskera-2026-12-07-01.zip ID: 1148\n\t\t64 button (botón) Abrir ID: 1\nThe focused UI element is 0 window (diálogo) Importar copia propia Secondary Actions: Raise."
+      }
+    },
+    {
+      "step": "previsualizacion",
+      "observed": "Compatible con este destino. 1 evento técnico, 0 borrados, 0 medios, copia v2: 0 eventos educativos y 0 tarjetas. Sin cifrar ni firma; sin catálogo ni aprobaciones.",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "restauracion-texto",
+      "observed": "1 texto, mismo original y UUID 7c1a945f-8578-45a9-b8b1-dcd735d60435 visibles en UI",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "importacion-completa",
+      "observed": "Importación completada sin duplicar UUID. Puedes repetirla para comprobarlo.",
+      "sessionScreenshot": "screenshot-0"
+    },
+    {
+      "step": "reapertura-destino",
+      "observed": "1 texto guardado; mismo original B29 · prueba de copia · Kaixo, Irati! y mismo UUID 7c1a945f-8578-45a9-b8b1-dcd735d60435 visibles tras cerrar y reabrir",
+      "sessionScreenshot": "screenshot-0"
+    }
+  ]
+}
