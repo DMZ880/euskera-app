@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## B30 — falsas correcciones de pronunciación (07/12/2026)
+
+[Decisión NO-GO y evidencia](B30_CAPT_EU.md): diferencias dialectales, alineamiento forzado, normalización ASR y etiquetas derivadas de texto pueden aparentar errores inexistentes. Un inventario eu, una transcripción correcta o una alta accuracy agregada no acreditan precisión por contraste. No hay corpus admisible completo con anotación/acuerdo y test independiente que permita medir el riesgo para esta app; G6 acústico local NOT_RUN. Mitigación: ningún diagnóstico/score/consejo articulatorio generado; conservar escucha/grabación/comparación sin nota. Reabrir solo con referencias múltiples permitidas, datos reales anotados, particiones, métricas e intervalos por hablante y falsos rechazos por variedad. Las licencias de fichas no autorizan automáticamente cada peso/etiqueta, y la discrepancia de licencia del diccionario MFA debe resolverse por artefacto antes de usarlo.
+
 ## B27 — límites que permanecen — 06/12/2026
 
 La eliminación controla perfil y archivos internos enumerados, no SSD/RAM/portapapeles/ZIP previos ni backups de SO. Un lector SQLite ocupado o archivo bloqueado impide finalizar; startup mantiene el fallo cerrado hasta limpiar. Un perfil vacío o lector anterior a B27 no conoce/aplica necesariamente las marcas posteriores. Retirar diarios exige renovar origen y pares locales B26. Falta aceptación manual con lector/TalkBack/Moto y uso sostenido; G7/G8 y 57 físicos B13 no se cierran. [Contrato y pruebas](B27_ACCESIBILIDAD_PRIVACIDAD.md).

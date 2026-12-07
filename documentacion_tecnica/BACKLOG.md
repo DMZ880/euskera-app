@@ -410,6 +410,8 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B30. Investigar CAPT eu
 
+- **Estado — 07/12/2026: RESUELTO COMO INVESTIGACIÓN, NO-GO para el diagnóstico automático.** [Decisión, comparación de candidatos eu, protocolo G6, fuentes y reanálisis reproducible](B30_CAPT_EU.md). Ningún contraste aprobado; G6 acústico local **NOT_RUN**, R16/F43–F46 sin superar. Se conserva escuchar la referencia, grabarse y compararse sin nota ni diagnóstico. Reapertura condicionada a datos permitidos ya anotados, evaluadores/acuerdo documentados, variantes y prueba independiente por contraste; no se contratarán profesionales ni se inventarán etiquetas para cerrar el gate.
+- **Base y alcance:** rama preparada `px/b30-investigacion-capt-eu`, HEAD/origin/main verificados localmente en `ad866866c968b8e0f9f51a677ac55f7efa35ec50` (merge B29); árbol inicial limpio. Sin fetch/recrear rama, cambios de código/CI/interfaz, inferencia, descargas de pesos/corpus, entrenamiento, voz personal, banco reservado, commit/push/PR/merge ni B31/B32. La aceptación independiente de B29 sigue pendiente y no bloquea esta investigación.
 - **Fase / prioridad:** PX / P3.
 - **Descripción y objetivo:** Determinar si diagnóstico fonético es defendible.
 - **Dependencias:** B01,B05,B08.
