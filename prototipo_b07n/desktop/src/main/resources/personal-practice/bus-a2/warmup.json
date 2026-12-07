@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Irteera: 08:10.\n¿Qué hora de salida aparece? Escribe las cifras HH:MM.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b32.personal.bus.warmup-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b32.personal.bus.warmup-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b32.personal.bus.warmup-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

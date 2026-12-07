@@ -2,9 +2,9 @@
 from pathlib import Path
 import argparse,csv,hashlib,io,json,re,zipfile,sys
 ROOT=Path(__file__).resolve().parents[1]
-EXCLUDED={'PersonalPracticeCatalog.kt','AndroidPersonalPracticeCatalog.kt','PersonalErrorSupport.kt','PersonalReadingVocabulary.kt','GuidedConsultation.kt','GuidedConsultationPanel.kt','GuidedTurnPractice.kt','GuidedTurnPracticePanel.kt','Probe.kt'}
+EXCLUDED={'PersonalPracticePackages.kt','PersonalPracticeCatalog.kt','AndroidPersonalPracticeCatalog.kt','PersonalErrorSupport.kt','PersonalReadingVocabulary.kt','GuidedConsultation.kt','GuidedConsultationPanel.kt','GuidedTurnPractice.kt','GuidedTurnPracticePanel.kt','Probe.kt'}
 SOURCE_ROOTS=['shared/src/main/kotlin','desktop/src/main/kotlin','androidApp/src/main/java','packaging/publicTrial']
-FORBIDDEN=[b'personal-practice/',b'b20.personal.identity',b'Ni Oier',b'Nor zara zu?',b'Leire naiz',b'encargo-b22-2026-12-06',b'kaixo-fixture',b'PRIVATE KEY',b'ghp_',b'github_pat_']
+FORBIDDEN=[b'b32.personal.bus',b'euskera.personal.autobus',b'personal-practice/',b'b20.personal.identity',b'Ni Oier',b'Nor zara zu?',b'Leire naiz',b'encargo-b22-2026-12-06',b'kaixo-fixture',b'PRIVATE KEY',b'ghp_',b'github_pat_']
 def sha(data):return hashlib.sha256(data).hexdigest()
 def source_files():
  return {p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for d in SOURCE_ROOTS for p in (ROOT/d).rglob('*.kt') if p.name not in EXCLUDED}

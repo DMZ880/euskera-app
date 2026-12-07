@@ -1,0 +1,1405 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "euskera.personal.autobus",
+  "package_version": "1.0.0",
+  "created_at": "2026-12-07T00:00:00Z",
+  "title": "¿Qué autobús me conviene? · práctica personal",
+  "language": "eu",
+  "variety": "batua",
+  "level": "A2",
+  "level_status": "proposed",
+  "release_state": "candidate",
+  "audience": "practice",
+  "objectives": [
+    {
+      "id": "b32.personal.bus.reading",
+      "description": "Localizar información práctica en un horario y aplicar un aviso para elegir un servicio disponible que llegue antes de una cita. HEOC A2, comprensión lectora, p. interna 77 / PDF 85; nivel propuesto.",
+      "skills": [
+        "reading"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "b32.personal.bus.unit",
+      "version": "1.0.0"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "b32.personal.bus.warmup-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "warmup-solution.json",
+      "sha256": "65868f8fb7610d6442b5c8cfbafd1e3f2aba5cc3b8788fa98edebec78be7a184",
+      "bytes": 156,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.warmup-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "warmup-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.warmup-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "warmup-rubric.json",
+      "sha256": "011cad271557825b8a48b0b712cae9217998cefda8cc2c3ef1e95e991bdf8727",
+      "bytes": 267,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.warmup",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "warmup.json",
+      "sha256": "81990ef2f51422b9614a0d7c14150200cabcb943594bee049fba9b9aa8faccb6",
+      "bytes": 736,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.warmup-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.warmup-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.warmup-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.table-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "table-solution.json",
+      "sha256": "47ef3c7300733cf00fa63d06bae7ef12dec2dad802c571bbd01a31ea8a6e3c14",
+      "bytes": 156,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.table-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "table-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.table-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "table-rubric.json",
+      "sha256": "011cad271557825b8a48b0b712cae9217998cefda8cc2c3ef1e95e991bdf8727",
+      "bytes": 267,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.table",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "table.json",
+      "sha256": "d010690b591049366b9d38be7e0c69761f0c12225dcb8ecd78390cd2a666e1b7",
+      "bytes": 964,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.table-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.table-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.table-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.notice-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "notice-solution.json",
+      "sha256": "08c495a4230fe2040fb02f15fbf67bd22ffc836199a5c8e1e59d075af82192e0",
+      "bytes": 152,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.notice-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "notice-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.notice-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "notice-rubric.json",
+      "sha256": "011cad271557825b8a48b0b712cae9217998cefda8cc2c3ef1e95e991bdf8727",
+      "bytes": 267,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.notice",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "notice.json",
+      "sha256": "9a649b846063c3c40885854f89cf1c58ca4fc1aa9e896fbc366541a786c08e15",
+      "bytes": 984,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.notice-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.notice-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.notice-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.guided-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "guided-solution.json",
+      "sha256": "08c495a4230fe2040fb02f15fbf67bd22ffc836199a5c8e1e59d075af82192e0",
+      "bytes": 152,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.guided-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "guided-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.guided-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "guided-rubric.json",
+      "sha256": "011cad271557825b8a48b0b712cae9217998cefda8cc2c3ef1e95e991bdf8727",
+      "bytes": 267,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.guided",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "guided.json",
+      "sha256": "17e1828198f6e8ddf269a7820e50805d6de2bf30b58d9ca0c8ecb7c21b813c59",
+      "bytes": 1285,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.guided-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.guided-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.guided-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.explain-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "explain-solution.json",
+      "sha256": "f86ff2a1793cff33e57104e4f36bd7a8752bd8c8bb4c461d01af01287685560d",
+      "bytes": 198,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.explain-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "explain-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.explain-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "explain-rubric.json",
+      "sha256": "8802cf8d9adae92571521310a5df391f9d5993b17e7873d2859c2a6ad65a43d2",
+      "bytes": 265,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.explain",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "explain.json",
+      "sha256": "f743ec44ae95d808ccee4c197b9a02e40bf0f951575cf0f90a1cdfdfcae3d9c8",
+      "bytes": 1155,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.explain-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.explain-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.explain-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.transfer-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "transfer-solution.json",
+      "sha256": "311a591414c79838f2d5b7ddef629886ea3818868b0a063fc2300778c37e1ce1",
+      "bytes": 152,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.transfer-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "transfer-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.transfer-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "transfer-rubric.json",
+      "sha256": "011cad271557825b8a48b0b712cae9217998cefda8cc2c3ef1e95e991bdf8727",
+      "bytes": 267,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.transfer",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "transfer.json",
+      "sha256": "1a8a979072578af62a2c006627ffb023e1b5a19904fdaf5b0100406639d25f62",
+      "bytes": 1397,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "b32.personal.bus.transfer-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "b32.personal.bus.transfer-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "b32.personal.bus.transfer-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "b32.personal.bus.unit",
+      "version": "1.0.0",
+      "kind": "unit",
+      "path": "unit.json",
+      "sha256": "00925c0399f68eda11cd623b293e9d6ecf39698d110b703e30082ace1568d2a3",
+      "bytes": 2801,
+      "objective_ids": [
+        "b32.personal.bus.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Codex (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Codex, familia GPT-6; identificador de despliegue no expuesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Revisión exacta del servicio no expuesta; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-b32-2026-12-07",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.warmup",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.table",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.notice",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.guided",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.explain",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "b32.personal.bus.transfer",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    }
+  ]
+}

@@ -143,3 +143,7 @@ La APK instala los mismos bytes B20 y verifica los mismos hashes, dossier y perm
 ## B28 · audiencia pública separada (07/12/2026)
 
 El encargo B28 autoriza paquetes locales aptos para preparar distribución, sin publicarlos. Se elige `-PpublicTrial`, salidas `build-public-trial`, catálogo vacío e identificadores/perfiles propios. Los permisos personales B20/B22/B23 no se convierten en redistribución; originales y flujo personal permanecen. Fuentes/avisos correspondientes acompañan WiX/MS-RL y desugar/GPL2+Classpath. Aprobaciones estáticas y verificación del MSI/APK real preceden a la entrega. Sin licencia pública inventada para código propio ni claves de distribución. [Decisión, evidencia y condiciones pendientes](B28_LICENCIAS_INSTALADORES.md).
+
+## B32 — concesión independiente por paquete personal (07/12/2026)
+
+Se extrae a código compartido el verificador de originales fijados del anfitrión Windows/Android y se conserva la concesión B20 exacta. B32 tiene identidad y pins propios de manifiesto/dossier, derechos por recurso y correcciones ligadas a B11; no se acepta autorización declarada por un paquete. Un recurso/concesión alterado deja fuera solo su paquete. Se conserva admisión estricta/reservada y B24; el mensaje de finalización deja de mencionar exclusivamente A1 para servir también a A2 propuesto. B28 excluye también el nuevo verificador compartido y detecta IDs B32 en payloads. Más unidades necesitarán autorización independiente; este cambio no autoriza automáticamente una carpeta nueva. [Expediente](../contenido_personal_b32/README.md).

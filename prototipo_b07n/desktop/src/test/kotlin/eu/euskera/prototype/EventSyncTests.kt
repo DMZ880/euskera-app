@@ -275,7 +275,7 @@ class EventSyncTests {
     }
     @Test fun realB20B25LessonEventsTransferWithoutCatalogOrAuthorityInWire() {
         profiles { a,b ->
-            val repo=PersonalPracticeCatalog.open(File(a.home,"b20")); val lesson=repo.lessons().single()
+            val repo=PersonalPracticeCatalog.open(File(a.home,"b20")); val lesson=repo.lessons().single { it.packageRef.id == "euskera.personal.identidad" }
             val journey=LessonJourney(repo,a.progress)
             while(journey.state(lesson).nextStep!!.exercise==null) journey.completeStep(lesson,journey.state(lesson).nextStep!!.id,null,a.stamp())
             val s=a.stamp(); journey.submit(lesson,journey.state(lesson).nextStep!!.id,"Nahia",ResponseOrigin.USER,s)
@@ -283,7 +283,7 @@ class EventSyncTests {
             val bytes=a.sync.batch(b.sync.deviceId); assertFalse(bytes.toString(Charsets.UTF_8).contains("solutions"))
             b.sync.receive(bytes); assertEquals(a.progress.events().toSet(),b.progress.events().toSet())
             val destination=PersonalPracticeCatalog.open(File(b.home,"b20"))
-            assertEquals(journey.state(lesson).nextStep!!.id,LessonJourney(destination,b.progress).state(destination.lessons().single()).nextStep!!.id)
+            assertEquals(journey.state(lesson).nextStep!!.id,LessonJourney(destination,b.progress).state(destination.lessons().single { it.packageRef.id == "euskera.personal.identidad" }).nextStep!!.id)
         }
     }
 }

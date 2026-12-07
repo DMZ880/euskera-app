@@ -1,0 +1,9 @@
+{
+  "body_version": "1.0.0",
+  "mode": "declared_exact",
+  "criteria_es": [
+    "Práctica personal contrastada; sin revisión profesional.",
+    "Solo alternativas negativas documentadas. Desconocidos sin penalización."
+  ],
+  "uncertain_outcome": "needs_review"
+}

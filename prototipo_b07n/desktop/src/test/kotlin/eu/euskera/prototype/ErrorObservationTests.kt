@@ -23,7 +23,7 @@ class ErrorObservationTests {
     private val base = Instant.parse("2026-12-06T09:00:00Z")
     @Before fun setup() {
         root = Files.createTempDirectory("euskera-errors-test-").toFile().canonicalFile
-        content = PersonalPracticeCatalog.open(File(root, "catalog")); lesson = content.lessons().single()
+        content = PersonalPracticeCatalog.open(File(root, "catalog")); lesson = content.lessons().single { it.packageRef.id == "euskera.personal.identidad" }
         store = Store(File(root, "profile")); progress = SqliteProgressRepository(store)
         service = ErrorObservationService(content, progress)
     }

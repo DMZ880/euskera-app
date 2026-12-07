@@ -1,0 +1,19 @@
+{
+  "branch": "b32/primera-unidad-a2",
+  "head": "f269f09a9d35fd3503ee0cdfddd63e9a3ddfeec8",
+  "manifest_sha256": "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a",
+  "dossier_sha256": "9426c2319758475dc6b2ca282264f7b1f94ad0693e1f104b9b038abb3a592389",
+  "artifacts": 25,
+  "level": "A2",
+  "level_status": "proposed",
+  "review": "pending",
+  "b20_pins_unchanged": true,
+  "logic": "PASS 41/41",
+  "windows": "PASS normal main; three isolated JVM sessions",
+  "android_kotlin": "PASS",
+  "android_apk": "BLOCKED worker loopback permission",
+  "android_emulator": "NOT_RUN ADB unavailable",
+  "android_physical": "NOT_RUN",
+  "public_exclusion": "PASS rebuilt public JAR/assets and existing B28 payloads",
+  "commit_push_pr_merge": false
+}

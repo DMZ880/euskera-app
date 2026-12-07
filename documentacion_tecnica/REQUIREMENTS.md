@@ -142,3 +142,7 @@ La APK 0.1.2 abre B20 sin cuenta/gateway, guarda una tarjeta y recupera paso/rep
 ## B28 · trazabilidad acotada R08/NF10 (07/12/2026)
 
 [R08/NF10 en la entrega local B28](B28_LICENCIAS_INSTALADORES.md): inventario y permisos por componente/archivo, exclusión de contenido personal/cuarentena y gate de contenido real; MSI por usuario/APK con perfil separado, sin cuenta ni gateway. Instalación/reapertura/actualización verificadas en Windows actual y emulador, con límites y firmas de prueba. No se cierran R08/NF10 globales, Moto ni G7/G8 por este resultado.
+
+## B32, primera entrega personal (07/12/2026)
+
+R15/F37 recibe una primera unidad original de lectura A2 propuesta, no acreditada, con mapeo HEOC y práctica guiada/final nueva. R15 integral, F38 noticias, F39 evaluaciones formales y F40 nivel integral permanecen abiertos; no se amplía banco reservado ni se transforma práctica en evidencia competente. [Uso y mapa](../contenido_personal_b32/README.md), [resultados por plataforma](../prototipo_b07n/evidencias/b32/RESULTADOS.md).

@@ -1,0 +1,5 @@
+// Avoid Gradle's forked javac loopback transport in this restricted environment.
+// Same compiler, source and checks; no dependency, permission or global setting changes.
+allprojects {
+    tasks.withType(JavaCompile).configureEach { options.fork = false }
+}

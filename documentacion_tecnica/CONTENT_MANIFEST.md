@@ -158,3 +158,7 @@ No crea registros `reviews`/`DefinitionReview`. La traza personal tiene `evidenc
 ## B28 · separación de paquetes locales (07/12/2026)
 
 La variante pública de prueba no incorpora manifiestos didácticos: B20 solo acredita uso personal; B09/B12 siguen en cuarentena y reservado/fixtures quedan fuera. También se excluyen textos privados incrustados B22/B23/B24/B25. El catálogo vacío se explica sin sustituirlo por ejemplos de test. No se modifica este contrato ni se crean revisiones/permisos. [Auditoría del payload real](../prototipo_b07n/evidencias/b28/RESULTADOS.md).
+
+## B32 — varios originales personales (07/12/2026)
+
+Windows/Android comparten ahora la verificación de una lista cerrada de pins externos al paquete. B20 y B32 tienen cada uno una PersonalPracticeGrant sobre su identidad/hash, dossier y derechos exactos; un fallo no admite ni retira el otro. Revisiones pending y nivel proposed permanecen. La vía estricta/reservada y B28 no reciben esta capacidad. [Expediente B32](../contenido_personal_b32/README.md).

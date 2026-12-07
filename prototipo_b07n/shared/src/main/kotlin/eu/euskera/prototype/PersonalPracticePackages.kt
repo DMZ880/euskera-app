@@ -1,0 +1,109 @@
+package eu.euskera.prototype
+
+import eu.euskera.prototype.content.*
+import eu.euskera.prototype.evaluation.*
+import kotlinx.serialization.json.*
+import java.io.File
+
+internal data class PersonalPackagePin(val folder: String, val dossier: String, val manifestSha: String, val dossierSha: String)
+
+/** Host authorization list, outside untrusted packages. One failed package never authorizes or hides another. */
+internal object PersonalPracticePackages {
+    val pins = listOf(
+        PersonalPackagePin("identity/", "checks.json", "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4", "9d8bd19534ab13ba7b739b29574bbf15e754a7d99e1a9a7efb81afe39727a1e8"),
+        PersonalPackagePin("bus-a2/", "bus-a2-checks.json", "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a", "9426c2319758475dc6b2ca282264f7b1f94ad0693e1f104b9b038abb3a592389")
+    )
+    internal fun checked(pin: PersonalPackagePin, read: (String) -> ByteArray): EvidenceSnapshot {
+        val MANIFEST_SHA = pin.manifestSha
+        val DOSSIER_SHA = pin.dossierSha
+        val dossierBytes = read(pin.dossier)
+        require(sha(dossierBytes) == DOSSIER_SHA) { "PERSONAL_DOSSIER_INTEGRITY" }
+        val dossier = contentJson(dossierBytes)
+        dossier.fields("profile_version", "package", "manifest_sha256", "status", "professional_review",
+            "provenance_note", "rights_basis_es", "sources", "corrections")
+        require(dossier.text("profile_version") == "source-checked-personal-1" && dossier.text("status") == "source_checked_personal" &&
+            !dossier.flag("professional_review") && dossier.text("manifest_sha256") == MANIFEST_SHA && dossier.text("rights_basis_es").isNotBlank())
+        val manifestBytes = read(pin.folder + "manifest.json")
+        require(sha(manifestBytes) == MANIFEST_SHA) { "PERSONAL_MANIFEST_INTEGRITY" }
+        val manifest = contentJson(manifestBytes)
+        val packageRef = PackageRef(manifest.text("package_id"), manifest.text("package_version"))
+        require(reference(dossier.getValue("package")) == ContentRef(packageRef.id, packageRef.version))
+        val sources = dossier.list("sources").map { it.jsonObject }.associateBy { it.text("id") }
+        require(sources.size == dossier.list("sources").size && sources.isNotEmpty())
+        sources.values.forEach { s ->
+            s.fields("id", "url", "title", "locator", "checked_on", "finding_es")
+            require(java.net.URI(s.text("url")).let { it.scheme == "https" && it.host in setOf("www.ikasbil.eus", "www.euskaltzaindia.eus", "www.euskadi.eus") })
+            require(s.text("locator").isNotBlank() && s.text("finding_es").isNotBlank())
+        }
+        val files = manifest.list("artifacts").map { it.jsonObject }.associate { it.text("path") to read(pin.folder + it.text("path")) }
+        manifest.list("artifacts").map { it.jsonObject }.forEach { artifact ->
+            val bytes = files.getValue(artifact.text("path"))
+            require(sha(bytes) == artifact.text("sha256") && bytes.size.toLong() == artifact.getValue("bytes").jsonPrimitive.long) { "PERSONAL_ARTIFACT_INTEGRITY" }
+        }
+        val bodies = parseBodies(manifest, files)
+        val corrections = dossier.list("corrections").map { raw -> raw.jsonObject.let { c ->
+            c.fields("exercise", "definition_sha256", "explanation_es", "source_ids", "answers", "rejected_responses", "negative_basis_es", "automatic")
+            val ref = reference(c.getValue("exercise")); val exercise = bodies.exercises.getValue(ref)
+            val ids = c.strings("source_ids")
+            require(ids.isNotEmpty() && ids.distinct().size == ids.size && ids.all { it in sources })
+            require(c.text("definition_sha256") == DeterministicEvaluator.fingerprint(exercise.content))
+            require(c.flag("automatic") == !exercise.humanReview)
+            // The dossier must account for EVERY accepted solution and variant, not just one model.
+            val answers = c.list("answers").map { it.jsonObject }
+            answers.forEach { a ->
+                a.fields("parts", "source_ids", "basis_es")
+                require(a.strings("source_ids").isNotEmpty() && a.strings("source_ids").all { it in ids } && a.text("basis_es").isNotBlank())
+            }
+            require(answers.map { it.strings("parts") } == (exercise.content.solutions + exercise.content.variants.orEmpty()).map { it.parts })
+            val negatives = c.list("rejected_responses").map { row -> row.jsonArray.map { it.jsonPrimitive.content } }
+            require(c.text("negative_basis_es").isNotBlank())
+            val explanation = c.text("explanation_es") + "\n" + ids.joinToString("\n") { id ->
+                val s = sources.getValue(id); "${s.text("title")} · ${s.text("locator")}" }
+            ref to SourceCorrection(SourcePracticeEvidence(c.text("definition_sha256"), DOSSIER_SHA,
+                ids.map { sources.getValue(it).text("url") }, negatives), explanation)
+        } }
+        require(corrections.map { it.first }.distinct().size == corrections.size && corrections.map { it.first }.toSet() == bodies.exercises.keys)
+        val grant = PersonalPracticeGrant(packageRef, MANIFEST_SHA, dossier.text("provenance_note"), corrections.toMap())
+        // Rights are derived only from the shipped, pinned original manifest and its pinned dossier.
+        // No reviewer_id, professional dictamen or DefinitionReview is created here.
+        val snapshot = EvidenceSnapshot(rights = manifest.list("artifacts").map { rightsRecord(manifest, it.jsonObject) }, personalPractice = listOf(grant))
+        return snapshot
+    }
+
+    private fun available(read: (String) -> ByteArray) = pins.mapNotNull { pin ->
+        runCatching { pin to checked(pin, read) }.getOrElse {
+            System.err.println("PERSONAL_PACKAGE_UNAVAILABLE:${pin.folder}")
+            null
+        }
+    }
+    fun authority(read: (String) -> ByteArray) = ContentAuthority {
+        val snapshots = available(read).map { it.second }
+        EvidenceSnapshot(rights = snapshots.flatMap { it.rights }, personalPractice = snapshots.flatMap { it.personalPractice })
+    }
+    fun open(home: File, tempRoot: File, read: (String) -> ByteArray): ContentRepository {
+        val repository = DirectoryContentRepository.personalPractice(File(home, "content-catalog"), authority(read))
+        for ((pin, _) in available(read)) {
+            val stage = File.createTempFile("euskera-personal-", "", tempRoot).canonicalFile
+            check(stage.delete() && stage.mkdir())
+            try {
+                val bytes = read(pin.folder + "manifest.json")
+                require(sha(bytes) == pin.manifestSha)
+                val manifest = contentJson(bytes)
+                File(stage, "manifest.json").writeBytes(bytes)
+                manifest.list("artifacts").map { it.jsonObject.text("path") }.forEach { path ->
+                    require(Regex("[a-z0-9][a-z0-9.-]*\\.json").matches(path))
+                    File(stage, path).writeBytes(read(pin.folder + path))
+                }
+                val admission = repository.importPackage(stage)
+                check(admission.status == AdmissionStatus.ACCEPTED) { "PERSONAL_PACKAGE_ADMISSION:${pin.folder}:${admission.reasons}" }
+            } catch (e: Exception) {
+                // Admission is still all-or-nothing for EACH package. No authority is taken from a package flag.
+                System.err.println("PERSONAL_PACKAGE_IMPORT_FAILED:${pin.folder}")
+            } finally {
+                check(stage.parentFile == tempRoot.canonicalFile && stage.name.startsWith("euskera-personal-"))
+                stage.deleteRecursively()
+            }
+        }
+        return personalReadingVocabulary(repository, pins.first().manifestSha)
+    }
+}

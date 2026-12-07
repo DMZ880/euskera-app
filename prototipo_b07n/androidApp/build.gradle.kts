@@ -3,7 +3,7 @@ val publicTrial = providers.gradleProperty("publicTrial").isPresent
 val trialSources = tasks.register<Sync>("preparePublicTrialSources") {
     into(layout.buildDirectory.dir("public-sources"))
     from(listOf("src/main/java", "../shared/src/main/kotlin")) {
-        exclude("**/AndroidPersonalPracticeCatalog.kt", "**/PersonalErrorSupport.kt", "**/PersonalReadingVocabulary.kt",
+        exclude("**/AndroidPersonalPracticeCatalog.kt", "**/PersonalPracticePackages.kt", "**/PersonalErrorSupport.kt", "**/PersonalReadingVocabulary.kt",
             "**/GuidedConsultation.kt", "**/GuidedConsultationPanel.kt", "**/GuidedTurnPractice.kt", "**/GuidedTurnPracticePanel.kt")
     }
     from("../packaging/publicTrial/kotlin", "../packaging/publicTrial/android")

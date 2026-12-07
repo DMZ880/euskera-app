@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "OHARRA · Larunbat honetan A zerbitzua bertan behera geratuko da. B eta C zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: udaletxearen aurrean.\n\n¿Qué anuncia el aviso? Escribe una letra.\nA: Se cancela A este sábado; B y C mantienen el horario.\nB: Se cancelan todos los servicios.\nC: Se cancela B este sábado.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b32.personal.bus.notice-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b32.personal.bus.notice-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b32.personal.bus.notice-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

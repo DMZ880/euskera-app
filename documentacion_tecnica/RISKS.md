@@ -149,3 +149,7 @@ El emulador Android 36.1 de 2 GB expulsó la app en primer plano por lowmemoryki
 ## B28 · distribución futura (07/12/2026)
 
 Paquetes locales 0.28.1 verificados con contenido vacío; MSI NotSigned y APK Android Debug. Antes de terceros: términos del código propio, firma/custodia externa, correspondencia de fuentes y revisión final de avisos; Oracle NFTC condiciona redistribución sin cobro. No se extrapola instalación/emulador a Windows limpio de SO, Moto, lectores o audio físico. B20 no tiene permiso público. Las listas de aprobación rechazan cambios de bytes/componentes; un hash por sí solo no concede derechos. [Inventario y límites](B28_LICENCIAS_INSTALADORES.md).
+
+## B32 — primera lectura A2 propuesta (07/12/2026)
+
+Riesgo: confundir lectura de cifras con competencia A2 o trasladar la respuesta guiada a otro trayecto. Mitigación acotada: calentamiento A1 explícito y tarea final de cruce horario/aviso con datos nuevos y respuesta distinta. Persisten riesgo lingüístico y falta de revisión externa/eficacia: nivel proposed, revisión pending, desconocidos sin penalización, ninguna evidencia formal. Concesiones independientes y exclusión B28 mantienen la frontera de uso personal. [Pruebas y límites](../prototipo_b07n/evidencias/b32/RESULTADOS.md).

@@ -215,7 +215,7 @@ import java.util.UUID
             modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
     }
     if (state?.submitted == true) {
-        val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel A1."
+        val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel."
         Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
     }
     ErrorObservationPanel(store, content, planRevision) { planRevision++ }
