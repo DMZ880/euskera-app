@@ -5,6 +5,8 @@ android {
     buildToolsVersion = "36.1.0"
     defaultConfig {
         applicationId = "eu.euskera.prototype"
+        // Isolated B27 emulator package; never replaces the learner's installed profile.
+        if (providers.gradleProperty("b27TestProfile").isPresent) applicationIdSuffix = ".b27test"
         minSdk = 23
         targetSdk = 36
         versionCode = 3

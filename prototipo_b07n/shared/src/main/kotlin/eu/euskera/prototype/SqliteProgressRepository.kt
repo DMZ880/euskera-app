@@ -22,8 +22,12 @@ internal object ProgressMigrationV2 {
 
 /** Shares Store's transaction lock. Owns neither the connection nor its lifecycle. */
 class SqliteProgressRepository(private val store: Store) : ProgressRepository {
+    private val privacyEpoch = store.privacyEpoch
     override fun append(event: LearningEvent): Boolean = store.transaction {
+        check(privacyEpoch == store.privacyEpoch) { "PRIVACY_SESSION_RETIRED" }
         event.validateEnvelope()
+        PrivacyData.checkLearning(store,event)
+        if (event.kind == PrivacyData.kind) PrivacyData.validate(event)
         if (event.kind in AssessmentEvents.kinds) AssessmentEvents.validate(event)
         if (event.kind in ProgressPanelEvents.kinds) ProgressPanelEvents.validate(event)
         if (event.kind in ErrorObservationEvents.kinds) ErrorObservationEvents.validate(event)

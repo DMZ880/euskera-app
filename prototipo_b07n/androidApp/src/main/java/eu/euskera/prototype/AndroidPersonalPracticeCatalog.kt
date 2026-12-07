@@ -81,17 +81,7 @@ class AndroidPersonalPracticeCatalog(private val context: Context) {
             }
             val admission = repository.importPackage(stage)
             check(admission.status == AdmissionStatus.ACCEPTED) { "Práctica personal no admitida: ${admission.reasons}" }
-            // B20's pinned original unit has no vocabulary rows. Offer only the
-            // "Ni = yo" pair stated verbatim in its input, tied to this exact manifest.
-            return object : ContentRepository by repository {
-                override fun vocabulary(lesson: Lesson, stepId: String): List<VocabularyEntry> {
-                    val original = repository.vocabulary(lesson, stepId)
-                    if (lesson.manifestSha256 != MANIFEST_SHA || lesson.packageRef.id != "euskera.personal.identidad" ||
-                        stepId != "input" || lesson.steps.singleOrNull { it.id == stepId }?.textEu?.contains("Ni") != true) return original
-                    return original + VocabularyEntry("b25-personal-ni", "input", "Ni", "ni", null,
-                        listOf(VocabularySense("yo", "yo")))
-                }
-            }
+            return personalReadingVocabulary(repository,MANIFEST_SHA)
         } finally {
             check(stage.parentFile == context.cacheDir.canonicalFile && stage.name.startsWith("euskera-personal-"))
             stage.deleteRecursively()

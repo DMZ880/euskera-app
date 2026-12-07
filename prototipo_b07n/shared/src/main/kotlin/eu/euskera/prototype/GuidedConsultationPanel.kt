@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
     var opening by remember { mutableStateOf("") }
     val uriHandler = LocalUriHandler.current
     val tracker = LocalStudyActivity.current
-    TextButton(onClick = { expanded = !expanded; tracker?.signal(); if (expanded) onConsulted()
+    FocusTextButton(onClick = { expanded = !expanded; tracker?.signal(); if (expanded) onConsulted()
         if (!expanded) { query = ""; reply = null; matches = GuidedConsultation.cards; searched = false; opening = "" }
     }, modifier = Modifier.semantics { contentDescription = "Consultar una duda" }) { Text(if (expanded) "Cerrar consulta guiada" else "Consultar una duda") }
     if (expanded) Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.dp
         OutlinedTextField(query, { if (it.length <= 256) { query = it; reply = null; opening = ""; searched = false; matches = emptyList() } },
             Modifier.fillMaxWidth().semantics { contentDescription = "Buscar duda local" }, label = { Text("Palabras de la duda · máximo 256 caracteres") }, singleLine = true)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { matches = GuidedConsultation.search(query); searched = true; reply = null; opening = ""; tracker?.signal() },
+            FocusButton(onClick = { matches = GuidedConsultation.search(query); searched = true; reply = null; opening = ""; tracker?.signal() },
                 modifier = Modifier.semantics { contentDescription = "Buscar fichas" }, enabled = query.isNotBlank()) { Text("Buscar fichas") }
-            TextButton(onClick = { query = ""; matches = GuidedConsultation.cards; reply = null; searched = false; opening = "" }) { Text("Ver todas las fichas") }
+            FocusTextButton(onClick = { query = ""; matches = GuidedConsultation.cards; reply = null; searched = false; opening = "" }) { Text("Ver todas las fichas") }
         }
         if (matches.isNotEmpty()) Text("Fichas disponibles; elige la que corresponde a tu duda:")
-        matches.forEach { card -> TextButton(onClick = { reply = GuidedConsultation.select(card.id); opening = ""; tracker?.signal() },
+        matches.forEach { card -> FocusTextButton(onClick = { reply = GuidedConsultation.select(card.id); opening = ""; tracker?.signal() },
             modifier = Modifier.semantics { contentDescription = "Consultar ficha: ${card.id}" }) { Text("${card.titleEs}\n${card.titleEu}") } }
         val result = reply ?: if (searched && matches.isEmpty()) GuidedReply(SupportStatus.ABSTAIN) else null
         result?.let { answer ->
@@ -58,7 +58,7 @@ import androidx.compose.ui.unit.dp
             answer.sources.forEach { source ->
                 Text("${source.id} · ${source.title}\n${source.locator}\n${source.version} · comprobación documental ${source.checkedOn}")
                 SelectionContainer { Text(source.url, Modifier.semantics { contentDescription = "URL guiada: ${source.id}" }) }
-                TextButton(onClick = {
+                FocusTextButton(onClick = {
                     opening = try { uriHandler.openUri(source.url); "Fuente enviada al navegador: ${source.id}" }
                     catch (_: Exception) { "No se pudo abrir la fuente. Copia la URL visible y ábrela en tu navegador." }
                 }, modifier = Modifier.semantics { contentDescription = "Abrir fuente guiada: ${source.id}" }) { Text("Abrir fuente · ${source.id}") }

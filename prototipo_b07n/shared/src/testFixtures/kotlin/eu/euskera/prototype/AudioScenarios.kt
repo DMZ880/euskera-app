@@ -96,7 +96,8 @@ object AudioScenarios {
                     val loader = { check(allowed) { "revoked" }; Wav.tone(1) }
                     session.playReference(loader); session.pauseOrResume(); allowed = false; session.pauseOrResume()
                     check(session.state().playback.state == PlaybackState.STOPPED)
-                    session.playReference(loader); check(session.state().message.contains("revoked"))
+                    session.playReference(loader); check(session.state().message == "No se pudo reproducir: operación no disponible")
+                    check(!session.state().message.contains("revoked"))
                 }
                 "invalidWav" -> {
                     for (bytes in listOf(ByteArray(0), Wav.tone(1).copyOf(100), Wav.tone(1).also { it[22] = 2 }, ByteArray(LocalWav.LIMIT + 1))) fail { LocalWav.validate(bytes) }
@@ -119,7 +120,8 @@ object AudioScenarios {
                 }
                 "playbackErrors" -> {
                     audio.failPlayback = true; session.playReference { Wav.tone(1) }
-                    check(session.state().message.contains("synthetic output error"))
+                    check(session.state().message == "No se pudo reproducir: operación no disponible")
+                    check(!session.state().message.contains("synthetic output error"))
                     audio.failPlayback = false; session.playReference { Wav.tone(1) }
                     audio.snapshot = audio.snapshot.copy(state = PlaybackState.ERROR, error = "asynchronous native error")
                     check(session.state().playback.error == "asynchronous native error")

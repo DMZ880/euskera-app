@@ -40,7 +40,7 @@ import java.time.Instant
             } finally { busy = false; changed() }
         }
     }
-    TextButton(onClick = { opened = !opened; if (opened) work {
+    FocusTextButton(onClick = { opened = !opened; if (opened) work {
         offers = service.available(); report = service.report(Instant.now())
         message = if (offers.isEmpty()) "No hay evaluaciones disponibles" else "Evaluaciones verificadas para uso local."
     } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Abrir evaluaciones" }) { Text("Evaluaciones") }
@@ -56,7 +56,7 @@ import java.time.Instant
             Text("Declaro realizarla sin ayudas (declaración personal)")
         }
         offers.forEachIndexed { index, offer ->
-            Button(onClick = { work {
+            FocusButton(onClick = { work {
                 setQuestion(service.start(offer.id, independent, Instant.now())); message = "Evaluación en curso."
             } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Iniciar evaluación ${index + 1}" }) {
                 Text("Evaluación ${index + 1}: ${offer.items} tareas; ${offer.skills.sorted().joinToString { ASSESSMENT_SKILL_LABELS.getValue(it) }}")
@@ -68,7 +68,7 @@ import java.time.Instant
         Text(q.prompt, Modifier.semantics { contentDescription = "Tarea de evaluación: ${q.prompt}" })
         if (q.shape is ResponseShape.Ordering) {
             q.tokens.forEach { (id, text) ->
-                TextButton(onClick = { order = if (id in order) order - id else order + id }, enabled = !busy) { Text(text) }
+                FocusTextButton(onClick = { order = if (id in order) order - id else order + id }, enabled = !busy) { Text(text) }
             }
             Text(order.joinToString(" ") { q.tokens.getValue(it) })
         } else parts.forEachIndexed { i, part ->
@@ -76,7 +76,7 @@ import java.time.Instant
                 enabled = !busy, label = { Text("Tu respuesta ${i + 1}") },
                 modifier = Modifier.semantics { contentDescription = "Respuesta de evaluación ${i + 1}" })
         }
-        Button(onClick = { work {
+        FocusButton(onClick = { work {
             val response = when(q.shape) {
                 is ResponseShape.Ordering -> JsonArray(order.map(::JsonPrimitive)).toString()
                 is ResponseShape.Gap -> JsonArray(parts.map(::JsonPrimitive)).toString()
@@ -85,7 +85,7 @@ import java.time.Instant
             setQuestion(service.submit(q.sessionId, response, Instant.now()))
             if (question == null) { message = "Evaluación terminada. Evidencia por destreza."; report = service.report(Instant.now()) }
         } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Enviar tarea de evaluación" }) { Text("Enviar y continuar") }
-        TextButton(onClick = { work {
+        FocusTextButton(onClick = { work {
             service.abandon(q.sessionId); setQuestion(null); report = service.report(Instant.now()); message = "Evaluación abandonada; las tareas vistas se conservan como conocidas."
         } }, enabled = !busy) { Text("Abandonar evaluación") }
     }

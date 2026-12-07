@@ -122,7 +122,7 @@ class DesktopAudioTests {
             assertTrue(done.await(4, TimeUnit.SECONDS)); assertTrue(releasedOnCallback)
             assertEquals(expectedFile, file.exists(), message)
             if (expectedFile) assertContentEquals(Wav.wrap(signal), file.readBytes())
-            else assertTrue(message.contains(if (denied) "revoked" else "señal"), message)
+            else assertTrue(message.contains(if (denied) "denegado" else "señal") && !message.contains("revoked"), message)
         } finally { audio.close() }
     }
     @Test fun syntheticCaptureIsExactAndReleased() = capture(Wav.tone(10).copyOfRange(44, 320044), true)

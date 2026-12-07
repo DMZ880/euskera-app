@@ -113,7 +113,7 @@ class DesktopAudio internal constructor(
                 synchronized(this) {
                 if (generation.get() == token) {
                     capture?.delete(); capture = null; completion = null
-                    finished("Micrófono no disponible, denegado o sin señal: ${e.message?.take(160)}")
+                    finished("Micrófono no disponible, denegado o sin señal: operación no disponible")
                 }
             } } finally {
                 timer.cancel(); runCatching { local?.stop() }; runCatching { local?.close() }

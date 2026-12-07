@@ -1,5 +1,9 @@
 # Validación técnica, lingüística y pedagógica
 
+## B27 — validación parcial y último foco pendiente — 07/12/2026
+
+256/256 JVM estándar PASS y compilación/lint Android aislados PASS, 0 errores/sin NewApi. Smoke Windows anterior a los últimos ajustes PASS con negativo controlado; después del último foco, NOT_RUN por disponibilidad del ordenador. Teclado parcialmente observado, sin aprobación de Narrador/TalkBack, semántica/escala en emulador o Moto. G7/G8 y 57 físicos B13 abiertos. [Resultados exactos y siguiente comprobación](../prototipo_b07n/evidencias/b27/RESULTADOS.md).
+
 ## B26 — motor local y regresión (06/12/2026)
 
 **PASS 243/243 JVM (18 B26 + 225 regresión), cinco recorridos Windows y smoke final; compilación/lint Android PASS sin NewApi.** Ejecución B26 Android/Moto NOT_RUN. `EventSyncTests` prueba dos perfiles aislados con repositorios/lección reales del fixture y B20 distribuido, duplicados, orden invertido y huecos de cursor, relojes desfasados, ediciones/repasos simultáneos, desconexión a mitad, pérdida del acuse/reapertura, rollback SQL, límites/allowlist, borrado contra edición/copia atrasada/B16 antiguo, identidad clonada, conflicto legado y migración v3→v4/copia/rollback. Runner estándar y script alternativo ejecutan las mismas clases; CI sigue descubriendo todos los *Tests y conserva el smoke Windows completo. [Comandos y resultados reales](../prototipo_b07n/evidencias/b26/RESULTADOS.md).

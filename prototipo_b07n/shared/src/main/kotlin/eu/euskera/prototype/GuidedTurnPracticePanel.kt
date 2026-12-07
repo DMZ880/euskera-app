@@ -21,7 +21,7 @@ import androidx.compose.ui.window.Dialog
     fun close() { session = session?.cancel(); draft = ""; onClose() }
     Dialog(onDismissRequest = { close() }) {
         Surface(Modifier.widthIn(max = 760.dp).fillMaxWidth().heightIn(max = 760.dp), shape = MaterialTheme.shapes.large) {
-            Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.keyboardTraversal().padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(GuidedTurnPractice.TITLE, style = MaterialTheme.typography.titleLarge)
                 Text(GuidedTurnPractice.NOTICE, Modifier.semantics { contentDescription = "Modo de práctica por turnos" })
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).studyActivity(tracker),
@@ -33,13 +33,13 @@ import androidx.compose.ui.window.Dialog
                     if (active == null) {
                         Text("Cuándo mostrar ayuda (consulta opcional, sin corrección):")
                         TurnHelp.entries.forEach { option ->
-                            TextButton(onClick = { help = option; tracker?.signal() },
+                            FocusTextButton(onClick = { help = option; tracker?.signal() },
                                 modifier = Modifier.semantics { contentDescription = "Elegir ayuda: ${option.name}" }) {
                                 Text("${if (help == option) "✓ " else ""}${option.label}")
                             }
                         }
                         Text("Ayuda elegida: ${help.label}", Modifier.semantics { contentDescription = "Ayuda por turnos" })
-                        Button(onClick = { session = GuidedTurnPractice.start(help); tracker?.signal() },
+                        FocusButton(onClick = { session = GuidedTurnPractice.start(help); tracker?.signal() },
                             modifier = Modifier.semantics { contentDescription = "Empezar sesión por turnos" }) { Text("Empezar · 4 turnos") }
                     } else key(active.sessionId) {
                         Text("Ayuda elegida: ${active.help.label}", Modifier.semantics { contentDescription = "Ayuda por turnos" })
@@ -55,7 +55,7 @@ import androidx.compose.ui.window.Dialog
                                 Text("Turno ${active.turns.size + 1} de 4", Modifier.semantics { contentDescription = "Paso por turnos" })
                                 Text("Propuestas preescritas para este paso; elige una. No dependen del significado de tu respuesta.")
                                 active.proposals.forEachIndexed { index, proposal ->
-                                    TextButton(onClick = { session = session?.choose(index, active.key); tracker?.signal() },
+                                    FocusTextButton(onClick = { session = session?.choose(index, active.key); tracker?.signal() },
                                         modifier = Modifier.semantics { contentDescription = "Elegir propuesta: $index" }) {
                                         Text("${if (active.choice == index) "✓ " else ""}${proposal.title}")
                                     }
@@ -64,7 +64,7 @@ import androidx.compose.ui.window.Dialog
                                 OutlinedTextField(draft, { if (it.length <= GuidedTurnPractice.MAX_RESPONSE) draft = it },
                                     Modifier.fillMaxWidth().semantics { contentDescription = "Respuesta abierta por turnos" },
                                     label = { Text("Tus palabras en euskera · máximo 2.000 caracteres") }, minLines = 2)
-                                Button(onClick = {
+                                FocusButton(onClick = {
                                     val next = session?.submit(draft, active.key)
                                     if (next != session) { session = next; draft = ""; tracker?.signal() }
                                 },
@@ -72,7 +72,7 @@ import androidx.compose.ui.window.Dialog
                             }
                             TurnPhase.REVIEW -> {
                                 Text("Turno añadido sin evaluar. Relee tu texto antes de seguir.", Modifier.semantics { contentDescription = "Estado por turnos" })
-                                Button(onClick = { session = session?.advance(active.key); tracker?.signal() },
+                                FocusButton(onClick = { session = session?.advance(active.key); tracker?.signal() },
                                     modifier = Modifier.semantics { contentDescription = "Siguiente turno" }) { Text("Siguiente turno") }
                             }
                             TurnPhase.COMPLETED -> Text("Sesión terminada · 4 respuestas propias, sin evaluar. Revisa por tu cuenta si tus textos cumplen el objetivo de presentarte y proponer un encuentro. No acredita dominio ni nivel.",
@@ -85,7 +85,7 @@ import androidx.compose.ui.window.Dialog
                         }
                     }
                 }
-                OutlinedButton(onClick = { close() }, modifier = Modifier.semantics { contentDescription = "Cerrar práctica por turnos" }) {
+                FocusOutlinedButton(onClick = { close() }, modifier = Modifier.semantics { contentDescription = "Cerrar práctica por turnos" }) {
                     Text(if (session?.phase == TurnPhase.COMPLETED) "Cerrar sesión" else "Cancelar práctica")
                 }
             }

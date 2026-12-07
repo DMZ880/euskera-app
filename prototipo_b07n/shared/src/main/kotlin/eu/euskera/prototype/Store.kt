@@ -38,6 +38,7 @@ data class Event(val id: String, val entity: String, val kind: String, val origi
 }
 
 class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : AutoCloseable {
+    @Volatile internal var privacyEpoch = 0L
     private val connection: SQLiteConnection
     val media = File(directory, "media")
     init {
@@ -45,6 +46,7 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
         connection = BundledSQLiteDriver().open(File(directory, "euskera.sqlite").absolutePath)
         try {
             exec("PRAGMA foreign_keys=ON"); exec("PRAGMA busy_timeout=5000"); exec("PRAGMA synchronous=FULL")
+            exec("PRAGMA secure_delete=ON")
             val version = scalar("PRAGMA user_version").toInt()
             require(version in 0..4) { "Versión de esquema futura: $version; no se escribe" }
             // Configure durability before any schema commit; a WAL setup failure cannot
@@ -69,6 +71,7 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
                     migrationCheckpoint(2)
                 }
             }
+            PrivacyData.recover(this)
             BackupMediaJournal.recover(this)
         } catch (t: Throwable) {
             connection.close()
@@ -116,6 +119,13 @@ class Store(val directory: File, migrationCheckpoint: (Int) -> Unit = {}) : Auto
         buildList { while(s.step()) add((0 until s.getColumnCount()).map { s.getText(it) }) }
     }
     fun scalar(sql: String) = rows(sql).first().first()
+    /** Outside transactions. A busy reader prevents a claim of completed cleanup. */
+    @Synchronized internal fun compactPrivateData() {
+        check(rows("PRAGMA wal_checkpoint(TRUNCATE)").single()[0] == "0") { "PRIVACY_CHECKPOINT_BUSY" }
+        exec("VACUUM")
+        check(rows("PRAGMA wal_checkpoint(TRUNCATE)").single()[0] == "0") { "PRIVACY_CHECKPOINT_BUSY" }
+        checkIntegrity()
+    }
     @Synchronized fun <T> transaction(block: () -> T): T {
         exec("BEGIN IMMEDIATE")
         try { val value = block(); exec("COMMIT"); return value }

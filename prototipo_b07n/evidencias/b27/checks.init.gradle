@@ -1,0 +1,22 @@
+// Main app with isolated data and native cache, for observed keyboard checks only.
+gradle.projectsEvaluated {
+    def desktop = rootProject.project(':desktop')
+    desktop.tasks.register('b27WriteLaunch') {
+        dependsOn desktop.tasks.named('testClasses')
+        doLast {
+            def out = rootProject.file('build/reports/b27-keyboard')
+            out.mkdirs()
+            def quote = { s -> '"' + s.toString().replace('\\','\\\\').replace('"','\\"') + '"' }
+            new File(out,'launch.args').setText(['--enable-native-access=ALL-UNNAMED','-Dfile.encoding=UTF-8','-Djava.awt.headless=false',
+                '-cp',quote(desktop.sourceSets.test.runtimeClasspath.asPath),'eu.euskera.prototype.ManualAccessibilityWindows',quote(out.absolutePath)].join('\n'),'UTF-8')
+        }
+    }
+    desktop.tasks.register('b27KeyboardWindows', JavaExec) {
+        dependsOn desktop.tasks.named('testClasses')
+        classpath = desktop.sourceSets.test.runtimeClasspath
+        mainClass = 'eu.euskera.prototype.ManualAccessibilityWindows'
+        executable = new File(System.getProperty('java.home'), 'bin/java.exe').absolutePath
+        jvmArgs '--enable-native-access=ALL-UNNAMED', '-Dfile.encoding=UTF-8', '-Djava.awt.headless=false'
+        args rootProject.file('build/reports/b27-keyboard').absolutePath
+    }
+}

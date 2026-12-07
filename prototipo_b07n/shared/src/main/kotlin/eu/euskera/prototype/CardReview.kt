@@ -62,7 +62,7 @@ object CardReviewReplay {
                 }
             } catch (ex: Exception) {
                 cardId?.let(blocked::add)
-                issues += "${e.id}: ${ex.message}"
+                issues += "${e.id}: operación no disponible"
             }
         }
         return ReviewProjection(cards,blocked,issues)

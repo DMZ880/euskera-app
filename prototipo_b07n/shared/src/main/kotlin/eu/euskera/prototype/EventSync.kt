@@ -181,6 +181,11 @@ internal object SyncJournal {
     }
     fun put(s: Store, op: SyncOperation): Boolean {
         op.validate(); val body = canonicalJson(op.json()); val digest = hashJson(op.json())
+        if (op.kind == "learning") PrivacyData.checkLearning(s,LearningEvent.parse(op.data))
+        if (op.kind == "card" && s.rows("SELECT id FROM learning_events WHERE kind=?",PrivacyData.kind).isNotEmpty()) {
+            val row = SyncData.card(op.data)
+            require(!VocabularyDeletion.deleted(s,row[0],VocabularyDeletion.identity(row))) { "PRIVACY_OLD_CARD" }
+        }
         val old = s.rows("SELECT body,digest FROM sync_operations WHERE device=? AND sequence=?",op.device,op.sequence.toString())
         if (old.isNotEmpty()) { require(old.single() == listOf(body,digest)) { "SYNC_ORIGIN_FORK" }; return false }
         val neighbors = s.rows("SELECT sequence,clock FROM sync_operations WHERE device=?",op.device)

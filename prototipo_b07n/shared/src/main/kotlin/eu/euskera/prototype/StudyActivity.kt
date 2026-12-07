@@ -8,7 +8,7 @@ import kotlinx.serialization.json.*
  * Only verified foreground heartbeat pairs are committed; a stalled/suspended clock never accrues.
  * No timer survives the composition. Closing/crashing loses uncommitted time, never adds time.
  */
-class StudyActivityTracker(private val progress: ProgressRepository,
+class StudyActivityTracker(private var progress: ProgressRepository,
     private val clock: () -> Instant = Instant::now, private val monotonic: () -> Long = System::nanoTime) {
     private var enabled = false
     private var foreground = true
@@ -18,6 +18,9 @@ class StudyActivityTracker(private val progress: ProgressRepository,
     private var pending: LearningEvent? = null
     var failure: String? = null; private set
     @Synchronized fun start() { enabled = true; lastSignal = null; previous = null }
+    @Synchronized fun resetAfterDeletion(repository: ProgressRepository) {
+        progress=repository; enabled=false; lastSignal=null; previous=null; segment=null; pending=null; failure=null
+    }
     @Synchronized fun pause() { tick(); enabled = false; lastSignal = null; previous = null; flush() }
     @Synchronized fun foreground(value: Boolean) {
         // Never bridge the lifecycle boundary, including the time until a delayed callback.

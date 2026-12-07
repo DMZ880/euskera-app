@@ -74,7 +74,7 @@ private data class ErrorPanelSnapshot(val observations: List<ErrorObservation>, 
     Text("Confirmados activos: ${active.size}. Propuestas sin confirmar: ${observations.count { it.status == ErrorStatus.UNCONFIRMED }}.",
         Modifier.semantics { contentDescription = "Recuento de errores: activos=${active.size}; propuestas=${observations.count { it.status == ErrorStatus.UNCONFIRMED }}" })
     candidates.filter { candidate -> observations.none { it.attemptEventId == candidate } }.forEach { candidate ->
-        OutlinedButton(onClick = { action("propose:$candidate") { service.propose(candidate, it); message = "Propuesta sin confirmar. Lee el fragmento, motivo y fuentes antes de decidir." } },
+        FocusOutlinedButton(onClick = { action("propose:$candidate") { service.propose(candidate, it); message = "Propuesta sin confirmar. Lee el fragmento, motivo y fuentes antes de decidir." } },
             enabled = !busy, modifier = Modifier.semantics { contentDescription = "Examinar propuesta: $candidate" }) { Text("Examinar corrección respaldada de Ni Oier ___") }
     }
     observations.forEach { observation ->
@@ -100,12 +100,12 @@ private data class ErrorPanelSnapshot(val observations: List<ErrorObservation>, 
                 Text("Taxonomía: persona de izan en identificación singular. Historial de recuerdo: ${observation.reviews} valoraciones.",
                     Modifier.semantics { contentDescription = "Historial B24: ${observation.reviews}" })
                 if (observation.status == ErrorStatus.UNCONFIRMED) {
-                    Button(onClick = { action("confirm:${observation.id}") { service.change(observation.id, ErrorStatus.CONFIRMED, it); message = "Confirmación personal guardada para repasar; no es revisión profesional." } },
+                    FocusButton(onClick = { action("confirm:${observation.id}") { service.change(observation.id, ErrorStatus.CONFIRMED, it); message = "Confirmación personal guardada para repasar; no es revisión profesional." } },
                         enabled = !busy && observation.attemptEventId in candidates,
                         modifier = Modifier.semantics { contentDescription = "Confirmar error: ${observation.id}" }) { Text("Confirmar y guardar para repasar") }
                 }
                 if (observation.status != ErrorStatus.RETRACTED) {
-                    TextButton(onClick = { action("retract:${observation.id}") {
+                    FocusTextButton(onClick = { action("retract:${observation.id}") {
                         service.change(observation.id, ErrorStatus.RETRACTED, it); revealed = null; reviewing = null
                         message = "Retirada guardada. Historial conservado; tarjetas independientes intactas."
                     } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Retirar error: ${observation.id}" }) {
@@ -117,16 +117,16 @@ private data class ErrorPanelSnapshot(val observations: List<ErrorObservation>, 
                     Text("Próximo repaso: ${due ?: "pendiente de primer repaso"} · ${ReviewConfiguration.zone}",
                         Modifier.semantics { contentDescription = "Fecha B24: ${due ?: "primer repaso"}" })
                     if (due == null || due <= Instant.now()) {
-                        if (reviewing != observation.id) Button(onClick = { reviewing = observation.id; revealed = null; tracker?.signal() }, enabled = !busy,
+                        if (reviewing != observation.id) FocusButton(onClick = { reviewing = observation.id; revealed = null; tracker?.signal() }, enabled = !busy,
                             modifier = Modifier.semantics { contentDescription = "Repasar error B24" }) { Text("Repasar este error") }
                         if (reviewing == observation.id) {
                         Text("Recuerda el verbo para: ${support.reviewPrompt}. Intenta responder antes de revelar.")
-                        Button(onClick = { revealed = observation.id; tracker?.signal() },
+                        FocusButton(onClick = { revealed = observation.id; tracker?.signal() },
                             enabled = !busy, modifier = Modifier.semantics { contentDescription = "Revelar repaso B24" }) { Text("Revelar respuesta del repaso de error") }
                         if (revealed == observation.id) {
                             Text("${support.correction} Valora tu recuerdo; no es una nota lingüística.")
                             listOf("Otra vez", "Difícil", "Bien", "Fácil").forEachIndexed { index, label ->
-                                TextButton(onClick = { action("rate:${observation.id}:$index") {
+                                FocusTextButton(onClick = { action("rate:${observation.id}:$index") {
                                     service.rate(observation.id, index + 1, it); revealed = null; reviewing = null; message = "Repaso de error guardado con FSRS B15, sin cambiar sus parámetros."
                                 } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Valorar error B24: ${index + 1}" }) { Text(label) }
                             }

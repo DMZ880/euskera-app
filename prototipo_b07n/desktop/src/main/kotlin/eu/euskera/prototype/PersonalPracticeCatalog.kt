@@ -81,7 +81,7 @@ object PersonalPracticeCatalog {
             }
             val admission = repository.importPackage(stage)
             check(admission.status == AdmissionStatus.ACCEPTED) { "Práctica personal no admitida: ${admission.reasons}" }
-            return repository
+            return personalReadingVocabulary(repository,MANIFEST_SHA)
         } finally {
             check(stage.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && stage.name.startsWith("euskera-personal-"))
             stage.deleteRecursively()

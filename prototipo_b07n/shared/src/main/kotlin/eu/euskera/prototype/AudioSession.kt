@@ -77,7 +77,7 @@ class AudioSession(private val audio: AudioPort, private val directory: File) : 
         check(!closed)
         check(value.capture !in setOf(CaptureState.RECORDING, CaptureState.AWAITING_PERMISSION)) { "Espera a que termine la captura o cancélala." }
         try { audio.stop(); audio.play(source(), value.speed); value = value.copy(message = "Reproducción local · ${value.speed}×") }
-        catch (e: Exception) { audio.stop(); value = value.copy(message = "No se pudo reproducir: ${e.message?.take(160)}") }
+        catch (e: Exception) { audio.stop(); value = value.copy(message = "No se pudo reproducir: operación no disponible") }
     }
     @Synchronized fun pauseOrResume() {
         check(!closed)

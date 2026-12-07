@@ -40,17 +40,17 @@ import java.time.Instant
         plan.choices.firstOrNull()?.let { choice ->
             Text(choice.title, Modifier.semantics { contentDescription = "Actividad del plan: ${choice.title}" })
             Text(choice.reason, Modifier.semantics { contentDescription = "Motivo del plan: ${choice.reason}" })
-            Button(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy,
+            FocusButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy,
                 modifier = Modifier.semantics { contentDescription = "Practicar recomendación" }) { Text("Practicar recomendación") }
         }
         Text("Alternativa: puedes elegir cualquier lección de la lista, repetir una tarea visitada o ajustar la destreza de esta sesión. El progreso se conserva.")
         plan.choices.drop(1).forEach { choice ->
-            TextButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy) { Text("Otra actividad: ${choice.title}") }
+            FocusTextButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy) { Text("Otra actividad: ${choice.title}") }
         }
-        TextButton(onClick = { focus = null }, enabled = !busy) { Text("Plan equilibrado") }
+        FocusTextButton(onClick = { focus = null }, enabled = !busy) { Text("Plan equilibrado") }
         val labels = mapOf("reading" to "lectura", "listening" to "escucha", "writing" to "escritura", "speaking" to "expresión oral", "interaction" to "interacción")
         result.lessons.values.flatMap { it.skillsByStep.values.flatten() }.distinct().sorted().forEach { skill ->
-            TextButton(onClick = { focus = skill }, enabled = !busy) { Text("Priorizar ${labels[skill] ?: skill}${if (focus == skill) " ✓" else ""}") }
+            FocusTextButton(onClick = { focus = skill }, enabled = !busy) { Text("Priorizar ${labels[skill] ?: skill}${if (focus == skill) " ✓" else ""}") }
         }
         Text("Ajuste solo para esta sesión. Referencia: ${plan.at}")
         plan.choices.forEach { choice ->
@@ -63,5 +63,5 @@ import java.time.Instant
         Text(plan.levelMessage)
         Text("Complemento opcional: ${plan.dueCards} tarjetas pendientes al calcular; su fuente debe estar disponible para repasarlas. Usa el repaso de abajo y combina con práctica; FSRS no mide dominio lingüístico.")
     }
-    TextButton(onClick = { refresh++ }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Actualizar plan" }) { Text("Actualizar plan") }
+    FocusTextButton(onClick = { refresh++ }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Actualizar plan" }) { Text("Actualizar plan") }
 }

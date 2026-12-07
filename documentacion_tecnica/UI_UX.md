@@ -1,5 +1,9 @@
 # Experiencia de usuario
 
+## B27 — accesibilidad acotada — 06/12/2026
+
+Foco visible en controles y textos de lectura, entrada al paso/corrección, estados seleccionados y anuncios polite; privacidad/borrado con Cancelar inicial y retorno del foco. Texto 100/150/200 % de sesión y scroll, sin rediseño ni cambio global de navegación. La acepción de lectura sigue accesible después de responder con su origen real. [Contrato y evidencia](B27_ACCESIBILIDAD_PRIVACIDAD.md).
+
 ## Flujo B15 (04/12/2026)
 
 En la pantalla existente se muestra carga pendiente, máximo por sesión (1–100) e inicio de repaso. La tarjeta pide recordar antes de revelar y entonces habilita las cuatro valoraciones; al guardar muestra próxima fecha. Todas las tarjetas conservan fecha futura visible tras reabrir, estado de pausa y acción de reanudar. Aplazar al próximo día no es valorar ni olvidar. Carga/pausa no penalizan dominio lingüístico; contenido sin admisión no se muestra ni se valora. No se rediseñan tema ni navegación. [Contrato y evidencia](B15_REPASO_FSRS.md).
