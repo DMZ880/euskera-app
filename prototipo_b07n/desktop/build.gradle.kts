@@ -1,8 +1,28 @@
 plugins { kotlin("jvm"); id("org.jetbrains.compose"); id("org.jetbrains.kotlin.plugin.compose") }
+val publicTrial = providers.gradleProperty("publicTrial").isPresent
+val trialSources = tasks.register<Sync>("preparePublicTrialSources") {
+    into(layout.buildDirectory.dir("public-sources"))
+    from(listOf("src/main/kotlin", "../shared/src/main/kotlin")) {
+        exclude("**/PersonalPracticeCatalog.kt", "**/PersonalErrorSupport.kt", "**/PersonalReadingVocabulary.kt",
+            "**/GuidedConsultation.kt", "**/GuidedConsultationPanel.kt", "**/GuidedTurnPractice.kt", "**/GuidedTurnPracticePanel.kt", "**/Probe.kt")
+        // Main's technical probe is not part of this audience.
+        filter { line ->
+            if (line.contains("if(args.firstOrNull()==\"--probe\")")) ""
+            else if (line.contains("val home=")) line.replace("EuskeraB07N", "EuskeraB28Trial").replace("EUSKERA_DATA_HOME", "EUSKERA_B28_DATA_HOME").replace("euskera.data", "euskera.b28.data")
+            else line
+        }
+    }
+    from("../packaging/publicTrial/kotlin")
+}
 kotlin { jvmToolchain(21) }
 sourceSets.main {
-    kotlin.srcDir("../shared/src/main/kotlin")
+    if (publicTrial) kotlin.setSrcDirs(listOf(trialSources.map { it.destinationDir }))
+    else kotlin.srcDir("../shared/src/main/kotlin")
     resources.srcDir("../shared/src/main/resources")
+    if (publicTrial) {
+        resources.exclude("personal-practice/**")
+        resources.srcDir("../packaging/notices")
+    }
 }
 sourceSets.test { kotlin.srcDir("../shared/src/testFixtures/kotlin") }
 dependencies {
@@ -17,8 +37,8 @@ compose.desktop { application {
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
     javaHome = System.getenv("EUSKERA_PACKAGE_JAVA") ?: "C:/Program Files/Java/jdk-25"
     nativeDistributions {
-        packageName = "EuskeraB07N"
-        packageVersion = "0.1.0"
+        packageName = if (publicTrial) "EuskeraB28Trial" else "EuskeraB07N"
+        packageVersion = if (publicTrial) "0.28.1" else "0.1.0"
         modules("java.sql", "java.desktop", "java.management", "jdk.unsupported")
     }
 } }

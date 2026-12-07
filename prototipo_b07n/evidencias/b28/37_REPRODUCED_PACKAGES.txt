@@ -1,0 +1,3 @@
+PASS inputs: sources, runtime/dependencies, notices and corresponding source archives exactly approved
+PASS APK: 179 exact approved entries; no personal lessons/test assets
+FAIL INSTALLER_TABLE_OR_STREAM_NOT_APPROVED

@@ -1,0 +1,364 @@
+{
+  "windows_jars": [
+    {
+      "file": "animation-core-desktop-1.13.0-0a562d8bd4544bef25b5f99d02b6f39.jar",
+      "origin": "org.jetbrains.compose.animation:animation-core-desktop:1.13.0",
+      "entries": 199,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "animation-desktop-1.13.0-c6adfebe99a87f814b26942bd6a9c03e.jar",
+      "origin": "org.jetbrains.compose.animation:animation-desktop:1.13.0",
+      "entries": 187,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "annotation-jvm-1.9.1-1d6a04b3b9847638d0529df8ef76a.jar",
+      "origin": "androidx.annotation:annotation-jvm:1.9.1",
+      "entries": 86,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "annotations-23.0.0-8484cd17d040d837983323f760b2c660.jar",
+      "origin": "org.jetbrains:annotations:23.0.0",
+      "entries": 68,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "atomicfu-jvm-0.28.0-70921245a0aed3c3e3d17c34ca3dbd87.jar",
+      "origin": "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0",
+      "entries": 46,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "collection-jvm-1.6.0-5c83ba2e8758868955f1b1526ecc73.jar",
+      "origin": "androidx.collection:collection-jvm:1.6.0",
+      "entries": 167,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "core-common-2.2.0-2212d240dfe1e8a7598ee117ccc316d.jar",
+      "origin": "androidx.arch.core:core-common:2.2.0",
+      "entries": 16,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "desktop-ba58e1016938015948f8a818b76b36.jar",
+      "origin": "47 reviewed project source files (approved-sources.json); no tests",
+      "entries": 291
+    },
+    {
+      "file": "desktop-jvm-1.13.0-8153889dd83f84fd58d462b4352c04c.jar",
+      "origin": "org.jetbrains.compose.desktop:desktop-jvm:1.13.0",
+      "entries": 13,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "foundation-desktop-1.13.0-11f837e4da643f1e475c3a887da4ad3.jar",
+      "origin": "org.jetbrains.compose.foundation:foundation-desktop:1.13.0",
+      "entries": 2294,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "foundation-layout-desktop-1.13.0-2bb0e65625bf124532e71aed535fe6a.jar",
+      "origin": "org.jetbrains.compose.foundation:foundation-layout-desktop:1.13.0",
+      "entries": 328,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "graphics-shapes-desktop-1.1.0-dee1da92dcd95a52b7faca62f4f942.jar",
+      "origin": "androidx.graphics:graphics-shapes-desktop:1.1.0",
+      "entries": 63,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "jbr-api-1.9.0-4ae6ce27bcafb233efdbf54395d03.jar",
+      "origin": "org.jetbrains.runtime:jbr-api:1.9.0",
+      "entries": 72,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "jspecify-1.0.0-9133aba420d0ca3b01dbb6ae9992cf6.jar",
+      "origin": "org.jspecify:jspecify:1.0.0",
+      "entries": 14,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "kotlin-stdlib-2.5.0-c3414b7f2546de8c914623c555c847.jar",
+      "origin": "org.jetbrains.kotlin:kotlin-stdlib:2.5.0",
+      "entries": 1098,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "kotlinx-coroutines-core-jvm-1.9.0-7c86c3f6dbf92d46634a45f7727a3f6.jar",
+      "origin": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "entries": 856,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "kotlinx-datetime-jvm-0.7.1-70b44e22ebc7eebfa53f7d1941af072.jar",
+      "origin": "org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.7.1",
+      "entries": 445,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "kotlinx-serialization-core-jvm-1.9.0-b84dd8f79d9415c243324bd22d7c3cc5.jar",
+      "origin": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
+      "entries": 249,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "kotlinx-serialization-json-jvm-1.9.0-1e81a9f08daa85e116eb8551d2f3bc0.jar",
+      "origin": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
+      "entries": 146,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-common-jvm-2.11.0-14b667ae927764855aedc4f3c099.jar",
+      "origin": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+      "entries": 51,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-runtime-compose-desktop-2.11.0-b176c793de60d9c31bc2ae3987f7d29e.jar",
+      "origin": "androidx.lifecycle:lifecycle-runtime-compose-desktop:2.11.0",
+      "entries": 34,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-runtime-compose-desktop-2.9.6-497e8fcabac8a5f5ee68cb2a1c8e70a4.jar",
+      "origin": "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.6",
+      "entries": 3,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-runtime-desktop-2.11.0-f14af19f336c43981285f2b83ea88f.jar",
+      "origin": "androidx.lifecycle:lifecycle-runtime-desktop:2.11.0",
+      "entries": 36,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-viewmodel-compose-desktop-2.11.0-9b8cf0a583b9f95d6c80da92f398b5.jar",
+      "origin": "androidx.lifecycle:lifecycle-viewmodel-compose-desktop:2.11.0",
+      "entries": 25,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-viewmodel-desktop-2.11.0-f82f9216259467601fb180d915a6b118.jar",
+      "origin": "androidx.lifecycle:lifecycle-viewmodel-desktop:2.11.0",
+      "entries": 51,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "lifecycle-viewmodel-savedstate-desktop-2.11.0-32f127f2f7fce65ea95a871fd81b1a2.jar",
+      "origin": "androidx.lifecycle:lifecycle-viewmodel-savedstate-desktop:2.11.0",
+      "entries": 39,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "material-desktop-1.13.0-42bed7b528cc5af95d6859163d54dad.jar",
+      "origin": "org.jetbrains.compose.material:material-desktop:1.13.0",
+      "entries": 503,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "material-ripple-desktop-1.13.0-de6d59ac967fbd4846a0c140673df1d7.jar",
+      "origin": "org.jetbrains.compose.material:material-ripple-desktop:1.13.0",
+      "entries": 46,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "material3-desktop-1.9.0-e8b6edb91fefebc65537db222e7bd1.jar",
+      "origin": "org.jetbrains.compose.material3:material3-desktop:1.9.0",
+      "entries": 1442,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "navigationevent-compose-desktop-1.1.0-6370d5c46488f619be7b5e63333545d2.jar",
+      "origin": "org.jetbrains.androidx.navigationevent:navigationevent-compose-desktop:1.1.0",
+      "entries": 7,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "navigationevent-compose-desktop-1.1.1-7c81c6a8aa54e8beed4bae895cb91.jar",
+      "origin": "androidx.navigationevent:navigationevent-compose-desktop:1.1.1",
+      "entries": 22,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "navigationevent-desktop-1.1.1-5d6b5b7abab9bd6abdc6485ffd91541.jar",
+      "origin": "androidx.navigationevent:navigationevent-desktop:1.1.1",
+      "entries": 35,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-annotation-jvm-1.13.0-1765d2e795397121e9512eafac3dfcce.jar",
+      "origin": "androidx.compose.runtime:runtime-annotation-jvm:1.13.0",
+      "entries": 18,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-desktop-1.13.0-a7a6cc196e45a4e33227505f55efb051.jar",
+      "origin": "org.jetbrains.compose.runtime:runtime-desktop:1.13.0",
+      "entries": 9,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-desktop-1.13.0-dc4c6a69e4386723b8cd654caf218b6.jar",
+      "origin": "androidx.compose.runtime:runtime-desktop:1.13.0",
+      "entries": 811,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-retain-desktop-1.13.0-3830b113efe8528296fedefae888ebc.jar",
+      "origin": "androidx.compose.runtime:runtime-retain-desktop:1.13.0",
+      "entries": 37,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-saveable-desktop-1.13.0-6634bc8f57c51d74c768fbf0639027f5.jar",
+      "origin": "androidx.compose.runtime:runtime-saveable-desktop:1.13.0",
+      "entries": 35,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "runtime-saveable-desktop-1.13.0-8b538925c9da3ac1194eaff38fa8353c.jar",
+      "origin": "org.jetbrains.compose.runtime:runtime-saveable-desktop:1.13.0",
+      "entries": 9,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "savedstate-compose-desktop-1.3.6-8de11644e97845eaa45d9e74fdec755.jar",
+      "origin": "org.jetbrains.androidx.savedstate:savedstate-compose-desktop:1.3.6",
+      "entries": 3,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "savedstate-compose-desktop-1.5.0-437fa7f5171ad5153bdf32822cc715.jar",
+      "origin": "androidx.savedstate:savedstate-compose-desktop:1.5.0",
+      "entries": 21,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "savedstate-desktop-1.5.0-789c7f70ef3f616934e5e4b464eea2e4.jar",
+      "origin": "androidx.savedstate:savedstate-desktop:1.5.0",
+      "entries": 129,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "skiko-awt-0.156.1-dbc8476d3c666d598af3cff3fadf6d.jar",
+      "origin": "org.jetbrains.skiko:skiko-awt:0.156.1",
+      "entries": 742,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "skiko-awt-runtime-all-0.156.1-7f21fb8eaa79308b4048e3357e222a28.jar",
+      "origin": "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1",
+      "entries": 2,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "sqlite-bundled-jvm-2.7.1-e7df4851327b8144a3c610982c93eae9.jar",
+      "origin": "androidx.sqlite:sqlite-bundled-jvm:2.7.1",
+      "entries": 41,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "sqlite-jvm-2.7.1-184e62118e2b9df219b46b8652aa36.jar",
+      "origin": "androidx.sqlite:sqlite-jvm:2.7.1",
+      "entries": 19,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-backhandler-desktop-1.13.0-ce88b9bb28d515fe9be7dcfac23f3d.jar",
+      "origin": "org.jetbrains.compose.ui:ui-backhandler-desktop:1.13.0",
+      "entries": 26,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-desktop-1.13.0-9b9f1ffe50c4fee01531acdb1e8aad7c.jar",
+      "origin": "org.jetbrains.compose.ui:ui-desktop:1.13.0",
+      "entries": 1869,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-geometry-desktop-1.13.0-f1c80d75215cf416b9bf4352ac8371.jar",
+      "origin": "org.jetbrains.compose.ui:ui-geometry-desktop:1.13.0",
+      "entries": 32,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-graphics-desktop-1.13.0-3d97065a4471498d3d5c6c6b2bede.jar",
+      "origin": "org.jetbrains.compose.ui:ui-graphics-desktop:1.13.0",
+      "entries": 307,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-skiko-desktop-1.13.0-b5b6d5970b40f497773e168d3348ad.jar",
+      "origin": "org.jetbrains.compose.ui:ui-skiko-desktop:1.13.0",
+      "entries": 142,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-text-desktop-1.13.0-dea6be9e863683be257ebb74167aa7c6.jar",
+      "origin": "org.jetbrains.compose.ui:ui-text-desktop:1.13.0",
+      "entries": 305,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-tooling-preview-desktop-1.13.0-513428f31d44c34f4d476112d2e6d85f.jar",
+      "origin": "org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.13.0",
+      "entries": 43,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-unit-desktop-1.13.0-55c3bbd80cecd9136223ed12fcecee.jar",
+      "origin": "org.jetbrains.compose.ui:ui-unit-desktop:1.13.0",
+      "entries": 57,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    },
+    {
+      "file": "ui-util-desktop-1.13.0-1ed0d0dee66f2deaa1ee19ea63e51d5.jar",
+      "origin": "org.jetbrains.compose.ui:ui-util-desktop:1.13.0",
+      "entries": 22,
+      "transformation": "Compose rename; Skiko native extraction/target OS filtering only"
+    }
+  ],
+  "skiko_native": "byte-identical to pinned artifact",
+  "runtime_legal": "byte-identical to Oracle JDK legal tree",
+  "apk_entries": 135,
+  "apk_assets": [
+    "assets/distribution/THIRD_PARTY_NOTICES.txt",
+    "assets/licenses/Apache-2.0.txt",
+    "assets/licenses/Skia-BSD-3-Clause.txt",
+    "assets/licenses/Skiko-NOTICE.txt",
+    "assets/licenses/WiX-MS-RL.txt",
+    "assets/licenses/desugar/ADDITIONAL_LICENSE_INFO",
+    "assets/licenses/desugar/ASSEMBLY_EXCEPTION",
+    "assets/licenses/desugar/LICENSE",
+    "assets/licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "assets/licenses/native/brotli/LICENSE",
+    "assets/licenses/native/d3d12allocator/LICENSE.txt",
+    "assets/licenses/native/expat/COPYING",
+    "assets/licenses/native/expat/expat_COPYING",
+    "assets/licenses/native/freetype/docs_FTL.TXT",
+    "assets/licenses/native/harfbuzz/COPYING",
+    "assets/licenses/native/icu/LICENSE",
+    "assets/licenses/native/libjpeg-turbo/LICENSE.md",
+    "assets/licenses/native/libjpeg-turbo/README.ijg",
+    "assets/licenses/native/libpng/LICENSE",
+    "assets/licenses/native/libwebp/COPYING",
+    "assets/licenses/native/libwebp/PATENTS",
+    "assets/licenses/native/partition_alloc/LICENSE",
+    "assets/licenses/native/vulkanmemoryallocator/LICENSE.txt",
+    "assets/licenses/native/wuffs/LICENSE",
+    "assets/licenses/native/zlib/LICENSE",
+    "assets/licenses/ts-fsrs-MIT.txt"
+  ],
+  "app_sources": 47,
+  "android_unused_test_layouts_removed": [
+    "ime_base_split_test_activity.xml",
+    "ime_secondary_split_test_activity.xml"
+  ],
+  "android_public_processing": "R8 minification + resource shrinking; no res/ entries in final APK"
+}

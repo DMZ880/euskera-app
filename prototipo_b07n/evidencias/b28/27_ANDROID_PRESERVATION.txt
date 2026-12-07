@@ -1,0 +1,1 @@
+PASS reinstall -r + offline COLD reopen: exact synthetic attempt UUID/text/date preserved

@@ -1,0 +1,179 @@
+[
+  {
+    "component": "icu",
+    "revision": "d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738",
+    "source": "https://chromium.googlesource.com/chromium/deps/icu.git/+/d578f2e8b7bd5938e21cfb6bf15c079e0aa5b738/LICENSE?format=TEXT",
+    "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+    "notice": "licenses\\native\\icu\\LICENSE",
+    "license": "Unicode-3.0 and legacy notices in pinned LICENSE",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\icu\\LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "harfbuzz",
+    "revision": "9cb1fee51069b206effb4736e443b038d230789d",
+    "source": "https://chromium.googlesource.com/external/github.com/harfbuzz/harfbuzz.git/+/9cb1fee51069b206effb4736e443b038d230789d/COPYING?format=TEXT",
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+    "notice": "licenses\\native\\harfbuzz\\COPYING",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\harfbuzz\\COPYING",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "libpng",
+    "revision": "d5515b5b8be3901aac04e5bd8bd5c89f287bcd33",
+    "source": "https://skia.googlesource.com/third_party/libpng.git/+/d5515b5b8be3901aac04e5bd8bd5c89f287bcd33/LICENSE?format=TEXT",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+    "notice": "licenses\\native\\libpng\\LICENSE",
+    "license": "libpng license (full pinned text)",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\libpng\\LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "libjpeg-turbo",
+    "revision": "e14cbfaa85529d47f9f55b0f104a579c1061f9ad",
+    "source": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git/+/e14cbfaa85529d47f9f55b0f104a579c1061f9ad/LICENSE.md?format=TEXT",
+    "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+    "notice": "licenses\\native\\libjpeg-turbo\\LICENSE.md",
+    "license": "IJG and BSD-3-Clause and Zlib",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\libjpeg-turbo\\LICENSE.md",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "libjpeg-turbo",
+    "revision": "e14cbfaa85529d47f9f55b0f104a579c1061f9ad",
+    "source": "https://chromium.googlesource.com/chromium/deps/libjpeg_turbo.git/+/e14cbfaa85529d47f9f55b0f104a579c1061f9ad/README.ijg?format=TEXT",
+    "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+    "notice": "licenses\\native\\libjpeg-turbo\\README.ijg",
+    "license": "IJG and BSD-3-Clause and Zlib",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\libjpeg-turbo\\README.ijg",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "libwebp",
+    "revision": "845d5476a866141ba35ac133f856fa62f0b7445f",
+    "source": "https://chromium.googlesource.com/webm/libwebp.git/+/845d5476a866141ba35ac133f856fa62f0b7445f/COPYING?format=TEXT",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+    "notice": "licenses\\native\\libwebp\\COPYING",
+    "license": "BSD-3-Clause with PATENTS grant",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\libwebp\\COPYING",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "libwebp",
+    "revision": "845d5476a866141ba35ac133f856fa62f0b7445f",
+    "source": "https://chromium.googlesource.com/webm/libwebp.git/+/845d5476a866141ba35ac133f856fa62f0b7445f/PATENTS?format=TEXT",
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+    "notice": "licenses\\native\\libwebp\\PATENTS",
+    "license": "BSD-3-Clause with PATENTS grant",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\libwebp\\PATENTS",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "zlib",
+    "revision": "646b7f569718921d7d4b5b8e22572ff6c76f2596",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/zlib/+/646b7f569718921d7d4b5b8e22572ff6c76f2596/LICENSE?format=TEXT",
+    "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "notice": "licenses\\native\\zlib\\LICENSE",
+    "license": "Zlib",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\zlib\\LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "expat",
+    "revision": "6154446fccefbf3ca644894f598969113b0c7bcd",
+    "source": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git/+/6154446fccefbf3ca644894f598969113b0c7bcd/COPYING?format=TEXT",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "notice": "licenses\\native\\expat\\COPYING",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\expat\\COPYING",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "expat",
+    "revision": "6154446fccefbf3ca644894f598969113b0c7bcd",
+    "source": "https://chromium.googlesource.com/external/github.com/libexpat/libexpat.git/+/6154446fccefbf3ca644894f598969113b0c7bcd/expat/COPYING?format=TEXT",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "notice": "licenses\\native\\expat\\expat_COPYING",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\expat\\expat_COPYING",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "d3d12allocator",
+    "revision": "169895d529dfce00390a20e69c2f516066fe7a3b",
+    "source": "https://skia.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator.git/+/169895d529dfce00390a20e69c2f516066fe7a3b/LICENSE.txt?format=TEXT",
+    "sha256": "e078ee4f8c5ed0673f4d93b5318557eb8b4e0d7dbccef2ab45c763c7693f0f37",
+    "notice": "licenses\\native\\d3d12allocator\\LICENSE.txt",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\d3d12allocator\\LICENSE.txt",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "wuffs",
+    "revision": "e3f919ccfe3ef542cfc983a82146070258fb57f8",
+    "source": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git/+/e3f919ccfe3ef542cfc983a82146070258fb57f8/LICENSE?format=TEXT",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "notice": "licenses\\native\\wuffs\\LICENSE",
+    "license": "Apache-2.0 (selected permitted option)",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\wuffs\\LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "freetype",
+    "revision": "264b5fbf5b912b39f98d038bf75d39be0a73f21b",
+    "source": "https://chromium.googlesource.com/chromium/src/third_party/freetype2.git/+/264b5fbf5b912b39f98d038bf75d39be0a73f21b/docs/FTL.TXT?format=TEXT",
+    "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+    "notice": "licenses\\native\\freetype\\docs_FTL.TXT",
+    "license": "FTL (permissive option)",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\freetype\\docs_FTL.TXT",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "brotli",
+    "revision": "6d03dfbedda1615c4cba1211f8d81735575209c8",
+    "source": "https://skia.googlesource.com/external/github.com/google/brotli.git/+/6d03dfbedda1615c4cba1211f8d81735575209c8/LICENSE?format=TEXT",
+    "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+    "notice": "licenses\\native\\brotli\\LICENSE",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\brotli\\LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "vulkanmemoryallocator",
+    "revision": "eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7",
+    "source": "https://chromium.googlesource.com/external/github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/+/eb744ea7a2b17040121b4bbb4d6f9e8a77e3cae7/LICENSE.txt?format=TEXT",
+    "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38",
+    "notice": "licenses\\native\\vulkanmemoryallocator\\LICENSE.txt",
+    "license": "MIT",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses\\native\\vulkanmemoryallocator\\LICENSE.txt",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  },
+  {
+    "component": "partition_alloc",
+    "revision": "03cc513177b4340bee3dbfd46f6dd5fdded43b79",
+    "source": "https://github.com/chromium/chromium/blob/main/LICENSE",
+    "sha256": "51b174f5dbf6859bdff0cd4d45b71c6cc21681df17ece083e487562727c81b49",
+    "notice": "licenses/native/partition_alloc/LICENSE",
+    "note": "Pinned PartitionAlloc header refers to Chromium BSD license; preserved text/hash accessed 2026-12-07",
+    "license": "BSD-3-Clause",
+    "redistribution": "permitted under pinned full notice, retain attribution and conditions",
+    "attribution": "Original copyright holders listed in licenses/native/partition_alloc/LICENSE",
+    "decision": "include notice for Skiko/Skia native dependency; conservative attribution superset for optional features"
+  }
+]

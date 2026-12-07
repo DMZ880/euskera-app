@@ -1,0 +1,92 @@
+[
+  {
+    "component": "project application",
+    "origin": "https://github.com/DMZ880/euskera @ bb504a4559b6e7c98895440eeac479c2528377ac + uncommitted B28 work",
+    "version": "0.28.1 local trial",
+    "hashes": "packaging/approved-sources.json (47 exact reviewed source paths/hashes)",
+    "license": "LicenseRef-B28-Local-Authorization; no new public license assigned",
+    "redistribution": "local preparation/use explicitly authorized by user; public terms for own code to be defined before third-party distribution",
+    "attribution": "Project rights retained; no authorship invented",
+    "decision": "include local trial only"
+  },
+  {
+    "component": "FSRS Kotlin port",
+    "origin": "https://github.com/open-spaced-repetition/ts-fsrs/tree/v4.1.0",
+    "version": "4.1.0 / FSRS 5; tree e25151b694d2ce6a0f42845e89401918b8f0883b",
+    "hashes": "bc5eac5b534518dfe793ba7b254083c17175e73c0e614caab039a994bc1fc64d",
+    "license": "MIT",
+    "redistribution": "permitted with license and copyright",
+    "attribution": "Copyright (c) 2024 Open Spaced Repetition; Kotlin port identified in source",
+    "decision": "include"
+  },
+  {
+    "component": "Oracle runtime/jpackage launcher and MSI helper",
+    "origin": "C:/Program Files/Java/jdk-25; https://www.oracle.com/java/technologies/javase/jdk-faqs.html",
+    "version": "25.0.1+8-LTS-27",
+    "hashes": "13a2b2edffbbae20c6d40f622fdf0aaa67529f5ebecf54f9d8761e795a496148",
+    "license": "Oracle NFTC + component-specific runtime/legal terms",
+    "redistribution": "permitted only without charging fees for distribution/use of bundled product/services; legal tree preserved",
+    "attribution": "Oracle and component copyright holders in runtime/legal",
+    "decision": "include Windows jlink runtime and installer helper"
+  },
+  {
+    "component": "WiX installer runtime/actions/artwork",
+    "origin": "https://github.com/wixtoolset/wix3/tree/wix3112rtm",
+    "version": "3.11.2.4516",
+    "hashes": "WIX_SOURCE.json and approved-installer-streams.json",
+    "license": "MS-RL",
+    "redistribution": "permitted preserving notices and providing corresponding source files; full upstream source archive accompanies MSI",
+    "attribution": ".NET Foundation and contributors",
+    "decision": "include in MSI only; source archive adjacent"
+  },
+  {
+    "component": "Windows application icon",
+    "origin": "Compose desktop plugin default-icon-windows.ico",
+    "version": "1.13.0",
+    "hashes": "2738ce2d486c99cde34f5a2c2a1ad5c5449f33965f170a4da83a7837559e890c",
+    "license": "Apache-2.0",
+    "redistribution": "permitted under Compose license, notices included",
+    "attribution": "JetBrains / Compose contributors",
+    "decision": "include default icon, exclude user Ikurrina.ico"
+  },
+  {
+    "component": "educational lessons/bank/media/images/voices",
+    "origin": "reviewed project resource roots",
+    "version": "public catalog empty",
+    "hashes": "EXCLUSIONS.json + exact APK/MSI allowlists",
+    "license": "no distributable educational artifacts admitted",
+    "redistribution": "none",
+    "attribution": "not applicable",
+    "decision": "0 included; no substitute fixtures"
+  },
+  {
+    "component": "fonts",
+    "origin": "Android system fonts / Windows system and JVM font services",
+    "version": "OS supplied; JVM legal notices preserved",
+    "hashes": "runtime file manifest; APK contains no .ttf/.otf",
+    "license": "OS fonts not redistributed; JVM-specific notices in runtime/legal",
+    "redistribution": "no external font files included",
+    "attribution": "runtime/legal where applicable",
+    "decision": "system UI fonts only"
+  },
+  {
+    "component": "audio",
+    "origin": "own tone generator Wav.tone and audio code; no packaged WAV/MP3/voice",
+    "version": "B13 code unchanged",
+    "hashes": "approved-sources.json",
+    "license": "project code, local authorization",
+    "redistribution": "no third-party audio",
+    "attribution": "not applicable",
+    "decision": "include technical code, not educational audio; physical B13 untested"
+  },
+  {
+    "component": "build tools",
+    "origin": "existing local JBR 21.0.8, Gradle 9.6.0, Kotlin 2.5.0, Compose 1.13.0, AGP 9.4.1, Android SDK 36/36.1.0",
+    "version": "pinned wrapper/lockfiles",
+    "hashes": "existing lockfiles; package manifests",
+    "license": "tool licenses retained locally; no build SDK/JBR/Gradle in app payload",
+    "redistribution": "not included except desugar runtime; WiX actions and jpackage components separately audited",
+    "attribution": "not applicable for excluded tool binaries",
+    "decision": "build only"
+  }
+]

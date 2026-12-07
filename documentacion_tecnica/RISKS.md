@@ -141,3 +141,7 @@ Tiempo medido es interacción verificable y puede omitir estudio pasivo/fuera de
 ## Seguimiento B25 — 06/12/2026
 
 El emulador Android 36.1 de 2 GB expulsó la app en primer plano por lowmemorykiller durante la primera sesión; con 2560 MiB temporales se completó el recorrido y SAF, pero no se midieron 20 minutos sostenidos ni el Moto. La ejecución API 23–25 sigue pendiente aunque lint no reporte NewApi. La tarjeta «Ni → yo» se deriva del paso B20 y está anclada a su hash; no forma parte del manifiesto original ni equivale a contenido revisado. La prueba sintética B13 de MediaPlayer falló con el AVD arrancado -no-audio; no acredita audibilidad y los 57 casos físicos siguen NOT_RUN. [Detalle y reanudación](../prototipo_b07n/evidencias/b25/RESULTADOS.md).
+
+## B28 · distribución futura (07/12/2026)
+
+Paquetes locales 0.28.1 verificados con contenido vacío; MSI NotSigned y APK Android Debug. Antes de terceros: términos del código propio, firma/custodia externa, correspondencia de fuentes y revisión final de avisos; Oracle NFTC condiciona redistribución sin cobro. No se extrapola instalación/emulador a Windows limpio de SO, Moto, lectores o audio físico. B20 no tiene permiso público. Las listas de aprobación rechazan cambios de bytes/componentes; un hash por sí solo no concede derechos. [Inventario y límites](B28_LICENCIAS_INSTALADORES.md).

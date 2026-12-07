@@ -1,0 +1,1 @@
+PASS final R8 APK: original synthetic UUID/text/date preserved after installation and offline reopen

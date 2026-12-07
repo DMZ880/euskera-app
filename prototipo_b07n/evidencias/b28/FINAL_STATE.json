@@ -1,0 +1,16 @@
+{
+  "branch": "p5/b28-licencias-instaladores",
+  "base_head": "bb504a4559b6e7c98895440eeac479c2528377ac",
+  "base": "fresh origin/main merge B27; ancestor 754310b checked before branch creation",
+  "commits_created": false,
+  "push_pr_merge_publication": false,
+  "personal_b20_resources_unchanged": true,
+  "ci_workflow_unchanged": true,
+  "ci_workflow_git_blob": "4562ccd4167da7f04866e84a04fa80184dc0fc0d",
+  "checks": [
+    "Euskera CI",
+    "Euskera UI Smoke (Windows)"
+  ],
+  "delivery_hashes_verified": true,
+  "ui_windows_and_emulator_closed": true
+}

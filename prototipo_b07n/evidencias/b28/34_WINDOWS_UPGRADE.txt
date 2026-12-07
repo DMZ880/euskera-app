@@ -1,0 +1,2 @@
+WINDOWS_UPGRADE_EXIT=0
+PASS 0.2.8 -> 0.28.1: exact saved attempt UUID/original/NFC/date preserved

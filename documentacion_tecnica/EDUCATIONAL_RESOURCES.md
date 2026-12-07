@@ -65,3 +65,7 @@ Se añade [piloto textual de demostración](../contenido_b12/README.md), generad
 ## B18 — banco real ausente
 
 No se admite un recurso por estar en el repositorio. No hay banco reserved_assessment A1 con autoridad real; pilotos B09/B12 en cuarentena y originales sin reutilización nueva. Los fixtures reservados son únicamente mecánicos en fuentes de test. [Revisión por destreza, licencias y requisitos previos a publicar](B18_EVALUACIONES_RESERVADAS.md).
+
+## B28 · exclusiones de redistribución (07/12/2026)
+
+Los paquetes locales públicos de prueba 0.28.1 incluyen **0 lecciones/medios educativos**. Contrastado con fuentes para uso personal B20 no equivale a redistribuible. Libros/AISA/Ikurrina.ico, B09/B12 en cuarentena, banco reservado, fixtures y textos privados incrustados no entran. El flujo personal conserva sus archivos y permisos originales. R8 retira del APK público dos layouts de test de AndroidX encontrados en la inspección. [Exclusiones por archivo/hash](../prototipo_b07n/evidencias/b28/EXCLUSIONS.json), [inventario instalado y licencias](../prototipo_b07n/evidencias/b28/PAYLOAD_FILES.json).

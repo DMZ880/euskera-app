@@ -1,0 +1,1 @@
+PASS installed Windows profile reopen: saved synthetic attempt preserved

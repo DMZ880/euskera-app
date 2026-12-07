@@ -31,7 +31,7 @@ interface FilePort {
         File(store.directory, "reserved-assessments"), File(store.directory, "content-catalog")) }
     val assessment = remember(store, bank) { AssessmentService(bank, SqliteProgressRepository(store)) }
     var assessmentRevision by remember { mutableIntStateOf(0) }
-    var text by remember { mutableStateOf("Kaixo! Zer moduz? Ñ ñ · Etxea · agur\u0301") }
+    var text by remember { mutableStateOf("") }
     var items by remember { mutableStateOf(store.attempts()) }
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
     var deleting by remember { mutableStateOf(false) }
@@ -69,7 +69,8 @@ interface FilePort {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.keyboardTraversal().padding(24.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
                 Text("Euskera · prototipo B07.N",style=MaterialTheme.typography.headlineMedium)
-                Text("$platform · fixtures propios · sin evaluación lingüística")
+                Text("$platform · datos locales · sin evaluación lingüística")
+                LicenseNoticesPanel()
                 Text("Lecciones, vocabulario y repaso funcionan sin gateway. La IA del PC es opcional; no hay modelos conectados.",
                     Modifier.semantics { contentDescription="Disponibilidad del estudio" })
                 Text(status,Modifier.announced().semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)

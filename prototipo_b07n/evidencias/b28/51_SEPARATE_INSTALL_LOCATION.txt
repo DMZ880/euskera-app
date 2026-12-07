@@ -1,0 +1,4 @@
+PASS inputs: sources, runtime/dependencies, notices and corresponding source archives exactly approved
+PASS APK: 135 exact approved entries; no personal lessons/test assets
+PASS all 12 raw MSI streams are admitted
+FAIL INSTALLER_TABLE_OR_STREAM_NOT_APPROVED

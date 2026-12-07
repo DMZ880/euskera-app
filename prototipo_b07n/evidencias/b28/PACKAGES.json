@@ -1,0 +1,38 @@
+[
+  {
+    "path": "entrega/B28/Android/desugar_jdk_libs-2.1.5-source.zip",
+    "absolute_path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\entrega\\B28\\Android\\desugar_jdk_libs-2.1.5-source.zip",
+    "bytes": 30020254,
+    "MiB": 28.63,
+    "sha256": "cf0b48cb046b6517ed8e2a816c125116a907e13e48e341882ba6f4016a155d9f",
+    "version": "third-party corresponding source",
+    "signature": "hash only"
+  },
+  {
+    "path": "entrega/B28/Android/EuskeraB28Trial-0.28.1-local-debug.apk",
+    "absolute_path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\entrega\\B28\\Android\\EuskeraB28Trial-0.28.1-local-debug.apk",
+    "bytes": 17507705,
+    "MiB": 16.7,
+    "sha256": "72935d878eeb03e42639eba9fd02facb34a87461c02c6b2ee5537e82332bd4cc",
+    "version": "0.28.1 local trial",
+    "signature": "Android Debug only; v1/v2"
+  },
+  {
+    "path": "entrega/B28/Windows/EuskeraB28Trial-0.28.1.msi",
+    "absolute_path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\entrega\\B28\\Windows\\EuskeraB28Trial-0.28.1.msi",
+    "bytes": 67428564,
+    "MiB": 64.3,
+    "sha256": "b7989a2f9cc5fcb17ec1a3e6805fb17a607f25aa99b3427bc170de58a1c72e67",
+    "version": "0.28.1 local trial",
+    "signature": "NotSigned"
+  },
+  {
+    "path": "entrega/B28/Windows/wix3-wix3112rtm-source.zip",
+    "absolute_path": "C:\\Users\\USUARIO\\Documents\\Euskera\\EUSKERA_PAQUETE_REVISADO_CODEX\\prototipo_b07n\\entrega\\B28\\Windows\\wix3-wix3112rtm-source.zip",
+    "bytes": 14383536,
+    "MiB": 13.72,
+    "sha256": "9407a4a13bd4e5862da38daf4d3d46e9ae4ec7fda25bf77fd40aed841fd112bd",
+    "version": "third-party corresponding source",
+    "signature": "hash only"
+  }
+]

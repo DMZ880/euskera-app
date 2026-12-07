@@ -135,3 +135,7 @@ Implementación del panel offline con tiempo activo instrumentado desde señales
 ## B25 vigente — R01/R09 (06/12/2026)
 
 La APK 0.1.2 abre B20 sin cuenta/gateway, guarda una tarjeta y recupera paso/repaso; Progreso y ausencia de banco en Evaluaciones se comprobaron en emulador Android 36.1. SAF, Unicode original, rotación, segundo plano y denegación del micro tienen evidencia UI acotada; migración/rollback usan fixtures instrumentados. No se cierra R01/R09 multiplataforma ni G8 por falta de Moto, uso sostenido, captura/escucha física y ejecución API 23–25. [Resultados B25](../prototipo_b07n/evidencias/b25/RESULTADOS.md).
+
+## B28 · trazabilidad acotada R08/NF10 (07/12/2026)
+
+[R08/NF10 en la entrega local B28](B28_LICENCIAS_INSTALADORES.md): inventario y permisos por componente/archivo, exclusión de contenido personal/cuarentena y gate de contenido real; MSI por usuario/APK con perfil separado, sin cuenta ni gateway. Instalación/reapertura/actualización verificadas en Windows actual y emulador, con límites y firmas de prueba. No se cierran R08/NF10 globales, Moto ni G7/G8 por este resultado.

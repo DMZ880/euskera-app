@@ -1,0 +1,87 @@
+Requested Gradle arguments: :desktop:createDistributable :androidApp:assembleDebug -PpublicTrial
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+
+> Task :downloadWix SKIPPED
+> Task :unzipWix
+> Task :desktop:checkRuntime
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:preparePublicTrialSources
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:assembleMainResources
+> Task :desktop:processResources
+> Task :desktop:createRuntimeImage
+> Task :desktop:prepareAppResources NO-SOURCE
+> Task :desktop:unpackDefaultComposeDesktopJvmApplicationResources
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig
+> Task :androidApp:generateDebugResources
+> Task :androidApp:packageDebugResources
+> Task :androidApp:processDebugNavigationResources
+> Task :androidApp:parseDebugLocalResources
+> Task :androidApp:generateDebugRFile
+> Task :androidApp:preparePublicTrialSources
+> Task :desktop:compileKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/AudioSession.kt:66:34 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:223:31 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:224:46 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:229:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:39:12 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:39:18 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:40:15 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:40:21 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:85:33 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:85:63 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:112:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:112:48 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:119:33 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/DesktopAudio.kt:119:64 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/Main.kt:39:21 Expression is unused.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/build-public-trial/public-sources/eu/euskera/prototype/Main.kt:45:21 Expression is unused.
+
+> Task :androidApp:compileDebugKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AndroidAudio.kt:93:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AndroidAudio.kt:93:23 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AndroidAudio.kt:96:19 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AndroidAudio.kt:187:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AndroidAudio.kt:188:13 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/AudioSession.kt:66:34 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:223:31 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:224:46 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/Backup.kt:229:9 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/PrivacyData.kt:53:54 Unsafe call on receiver of nullable type 'File?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build-public-trial/public-sources/eu/euskera/prototype/PrivacyData.kt:53:84 Unsafe call on receiver of nullable type 'File?'. Consider using a safe call '?.' or non-null asserted call '!!.'.
+
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes
+> Task :androidApp:javaPreCompileDebug
+> Task :desktop:jar
+> Task :desktop:createDistributableImpl FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:createDistributableImpl' (registered by plugin 'org.jetbrains.compose').
+> External tool execution failed:
+  * Command: [C:\Program Files\Java\jdk-25\bin\jpackage.exe, @C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build-public-trial\compose\tmp\createDistributableImpl.args.txt]
+  * Working dir: []
+  * Exit code: 1
+  * Standard output log: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build-public-trial\compose\logs\createDistributableImpl\jpackage-2026-12-07-11-27-26-out.txt
+  * Error log: C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build-public-trial\compose\logs\createDistributableImpl\jpackage-2026-12-07-11-27-26-err.txt
+
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 54s
+19 actionable tasks: 19 executed

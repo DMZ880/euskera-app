@@ -1,0 +1,2 @@
+FAIL APK_PAYLOAD_NOT_APPROVED: additions, removals or changed bytes
+PASS inputs: sources, runtime/dependencies and notices exactly approved
