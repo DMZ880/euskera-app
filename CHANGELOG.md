@@ -1,0 +1,35 @@
+# Historial de cambios
+
+07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
+
+## Sin publicar · B29 · 07/12/2026
+
+- Tanda1: guía de instalación, primer uso y B16; entrada desde README. MSI/APK contrastados por SHA con B28. Windows aislado: copia/restauración/reapertura desde payload extraído; instalación nueva bloqueada por 1638.
+- Tanda2: guía de actualización/compatibilidad, opciones reales de backend, trazabilidad sin secretos y límites; backlog actualizado con evidencia reutilizada.
+- Cambios **solo documentales**. No cambia versión de app, esquema, formato ZIP, código, CI ni empaquetado. Sin reconstrucción/suites nuevas. Instalación por usuario independiente y aceptación completa B29 pendientes. [Checkpoint](prototipo_b07n/evidencias/b29/RESULTADOS.md).
+
+## Entrega local de prueba 0.28.1 · B28 · 07/12/2026
+
+- MSI Windows x64 por usuario con runtime incluido; directorio final de programa `EuskeraB28TrialApp` separado del perfil `EuskeraB28Trial`. APK con ID `eu.euskera.prototype.b28trial`, versionCode 281 y versionName 0.28.1-local-trial.
+- Catálogo público vacío explícito; exclusión de B20/textos derivados privados, cuarentena y fixtures. Auditoría de payload/tablas/streams/avisos y fuentes correspondientes; R8 reduce recursos Android no usados. No elimina el flujo personal.
+- Actualización observada de un registro sintético: Windows 0.2.8→0.28.1 y Android 28→281 en emulador. No equivale a migrar todos los datos personales ni a aceptación Moto.
+- MSI `NotSigned`, APK firmado Android Debug. Sin publicación final; permisos/términos/firma y aceptación pendientes. [Paquetes exactos y SHA](prototipo_b07n/evidencias/b28/PACKAGES.json), [resultados y límites](prototipo_b07n/evidencias/b28/RESULTADOS.md).
+- Integrado mediante PR#27, merge `74f549f6348c5f582b98aa48d8a9e3c9fcda3b7e`, base verificada al comenzar B29. Los «sin commit/merge» del informe B28 describen su entrega original, no el estado posterior de integración.
+
+## Datos y acceso · B25–B27 · 06–07/12/2026
+
+- B25: paridad offline Android comprobada en ámbitos concretos de emulador; sin aceptación física global. [Resultados B25](prototipo_b07n/evidencias/b25/RESULTADOS.md).
+- B26: esquema SQLite físico4 para motor de eventos, diario/identidad/cursores y borrados terminales; replay b26-1. B16 conserva ZIP 2/snapshot lógico3, sin pares/diario. **LAN deshabilitada**, sin sincronización PC↔Moto aceptada. [Contrato B26](documentacion_tecnica/B26_SYNC_EVENTOS.md).
+- B27: foco/teclado/semántica y gestión explícita de datos privados; marca `private_data_erased` b27-1 y limpieza de datos/copias internas. Sin cambiar SQLite 4 ni ZIP 2. Una app anterior no garantiza aplicar esa protección de borrado. Lectores y aceptación física siguen pendientes. [Contrato B27](documentacion_tecnica/B27_ACCESIBILIDAD_PRIVACIDAD.md).
+
+## Práctica personal y herramientas locales · B17–B24 · 05–06/12/2026
+
+- Plan/métricas con incertidumbre y evaluaciones reservadas separadas; B20 ofrece la unidad personal contrastada con fuentes, sin revisión profesional ni piloto longitudinal iniciado.
+- B21: gateway localhost simulado/autenticación DPAPI Windows. B22: consulta preescrita con fuentes. B23: turnos escritos predefinidos, sin inferencia ni voz. B24: selección personal de errores acotados, sin corrector general. No son un tutor o interlocutor IA aprobado.
+- [Uso personal B20](contenido_personal_b20/README.md), [B21](prototipo_b07n/gateway_b21/README.md), [B22](documentacion_tecnica/B22_CONSULTA_GUIADA.md), [B23](documentacion_tecnica/B23_PRACTICA_POR_TURNOS.md), [B24](documentacion_tecnica/B24_ERRORES_CONFIRMADOS.md).
+
+## Progreso, tarjetas y copias · B10–B16 · 03–05/12/2026
+
+- Eventos versionados conservan originales y trazas; recorrido vinculado a versión/hash del contenido, sin reevaluación retroactiva. Tarjetas/notas y FSRS con versiones/fechas originales. Contenido ausente no borra historia ni crea aprobación editorial.
+- B16 incorpora copia portátil personal ZIP v2, previsualización, confirmación, conflictos y restauración idempotente; v1 solo subconjunto técnico. Catálogo/autoridad/modelos/credenciales/audio efímero fuera. La versión física actual y extensiones B26/B27 prevalecen sobre descripciones históricas de esquema.
+- [B10](documentacion_tecnica/B10_EVENTOS_MIGRACIONES.md), [B12](documentacion_tecnica/B12_LECCION_A1.md), [B15](documentacion_tecnica/B15_REPASO_FSRS.md), [B16 y pruebas](documentacion_tecnica/B16_EXPORTACION_IMPORTACION.md).

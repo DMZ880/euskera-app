@@ -389,10 +389,11 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 - **Resultado B28 · 07/12/2026:** entrega local de prueba **0.28.1** preparada en `p5/b28-licencias-instaladores` desde merge B27 `bb504a4`. MSI por usuario con runtime y APK con ID aislado; B20/B22/B23 y derivados privados excluidos sin eliminar el flujo personal. Catálogo público vacío explícito. Inventario por archivo/dependencia/runtime, avisos y fuentes WiX/desugar; verificación de MSI extraído/tablas/streams y APK con fail-closed. R8 elimina layouts de test transitivos Android. [Contrato y límites](B28_LICENCIAS_INSTALADORES.md), [paquetes/SHA/comandos y resultados](../prototipo_b07n/evidencias/b28/RESULTADOS.md).
 - **Aceptación local:** JVM personal 256/256 PASS; compilación/lint, instalación aislada, apertura sin Gradle/cuenta/gateway, reapertura offline y conservación tras actualización Windows0.2.8→0.28.1 y Android28→281 verificadas en los ámbitos documentados. APK reducido final ejecutado en emulador. MSI sin firma; APK solo Android Debug. Sin publicación, commit/push/PR/merge. Firma/términos del código y revisión final de cumplimiento pendientes para distribución a terceros; no se declara release final.
-- **Pendientes preservados:** lectores/B27, G7/G8 completos, Moto y 57 físicos B13, LAN B26 y piloto B20 abiertos; sin B29. Los dos jobs de GitHub se conservan sin cambios.
+- **Pendientes preservados:** lectores/B27, G7/G8 completos, Moto y 57 físicos B13, LAN B26 y piloto B20 abiertos. El «sin B29» del cierre B28 es histórico; avance posterior en B29 debajo. Los dos jobs de GitHub se conservan sin cambios. PR#27 integrado en `main` como `74f549f6348c5f582b98aa48d8a9e3c9fcda3b7e`, verificado al iniciar B29; el «sin commit/push/PR/merge» de la aceptación local anterior describe aquella entrega original.
 
 ## B29. Documentación y mantenimiento
 
+- **Estado · 07/12/2026:** tandas 1 y 2 documentadas en `p5/b29-documentacion-mantenimiento`, base verificada `74f549f6348c5f582b98aa48d8a9e3c9fcda3b7e`. **B29 ABIERTO: aceptación por usuario nuevo independiente pendiente.** Sin commit/push/PR/merge del trabajo B29.
 - **Fase / prioridad:** P5 / P2.
 - **Descripción y objetivo:** Permitir soporte reproducible.
 - **Dependencias:** B28.
@@ -401,6 +402,11 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 - **Pruebas necesarias:** Usuario nuevo sigue instalación sin intervención del autor.
 - **Complejidad estimada:** M.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
+
+- **Documentación disponible:** [instalación/primer uso/copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md), [actualización/compatibilidad/backends/limitaciones](GUIA_MANTENIMIENTO.md), [historial de cambios](../CHANGELOG.md), enlazados desde los README. Prueba pública y uso personal separados; MSI sin firma/APK Debug y catálogo vacío explícitos. Offline por defecto; B21 solo simulación localhost, sin selector de modelos ni inferencia integrada; LAN deshabilitada.
+- **Verificado, sin repetir suites:** evidencia B28 de actualización Windows 0.2.8→0.28.1 y Android 28→281 en emulador conserva **un registro sintético**, con los límites de su informe. Tanda 1: SHA de MSI/APK y 212 archivos del MSI extraído coincidentes; UI Windows con dos perfiles nuevos, selector nativo → exportar/importar/confirmar → reabrir → texto/UUID conservados. Tanda 2: contraste documental con contratos/código y evidencia B12/B16/B21/B22/B23/B26/B27/B28, historial local, enlaces y sintaxis de comandos; sin nueva ejecución de actualización, gateway, Android o UI. [Checkpoint y evidencia por tanda](../prototipo_b07n/evidencias/b29/RESULTADOS.md).
+- **NF06/NF09, alcance:** procedencia/revisiones y secretos documentados; no hay inferencia real que permita cerrar NF06 completo. Versiones de app/SQLite 4 / ZIP 2 / snapshot lógico 3 separadas; eventos y contenido versionados, borrados B26/B27 y ausencia de downgrade documentados. Evidencia previa de migraciones/restauración conservada; no se afirma actualización de todo el perfil personal ni compatibilidad de un modelo/futuro formato no probado.
+- **Pendientes explícitos:** instalación MSI nueva de tanda 1 **BLOCKED por 1638**; asistente/avisos/accesos, Android/SAF manual, Moto y persona nueva independiente siguiendo la guía **NOT_RUN en B29**. No se resuelve 1638 con reparación/desinstalación/borrado. Sin nueva desconexión física, apagón o ensayo multiproceso/grandes perfiles. G7/G8, lectores/B27, 57 físicos B13, gates IA, firma/cumplimiento final, LAN y piloto B20 conservan sus pendientes. Siguiente aceptación B29: persona nueva usa la guía en un entorno de prueba limpio disponible, registra pasos reales y bloqueos sin intervención del autor; actualizar evidencia/backlog sin convertir lo no ejecutado en PASS.
 
 ## B30. Investigar CAPT eu
 

@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Europe/Madrid",
+  "branch": "p5/b29-documentacion-mantenimiento",
+  "base": "74f549f6348c5f582b98aa48d8a9e3c9fcda3b7e",
+  "packages": [
+    {
+      "path": "prototipo_b07n/entrega/B28/Android/EuskeraB28Trial-0.28.1-local-debug.apk",
+      "bytes": 17507705,
+      "sha256": "72935d878eeb03e42639eba9fd02facb34a87461c02c6b2ee5537e82332bd4cc",
+      "matches_b28": true
+    },
+    {
+      "path": "prototipo_b07n/entrega/B28/Windows/EuskeraB28Trial-0.28.1.msi",
+      "bytes": 67428564,
+      "sha256": "b7989a2f9cc5fcb17ec1a3e6805fb17a607f25aa99b3427bc170de58a1c72e67",
+      "matches_b28": true
+    }
+  ],
+  "msi_signature_observed": "NotSigned",
+  "msi_install_exit": 1638,
+  "msi_install_status": "BLOCKED",
+  "msi_extraction_exit": 0,
+  "payload_files_matching_b28": 212,
+  "payload_no_extra_files": true,
+  "backup": {
+    "path": "prototipo_b07n/build/b29-guia/euskera-2026-12-07-01.zip",
+    "bytes": 2377,
+    "sha256": "7187a124daa6b036de5bb2bb7b0760016b6cf7cbc4dd660a1b453083d8adfbde",
+    "format_version": 2,
+    "schema_version": 3,
+    "entries": [
+      "learning.jsonl",
+      "cards.jsonl",
+      "review.json",
+      "events.jsonl",
+      "preferences.json",
+      "content.json",
+      "media.json",
+      "manifest.json"
+    ],
+    "hashes_and_sizes_match": true,
+    "technical_events": 1,
+    "educational_events": 0,
+    "cards": 0,
+    "media": 0
+  },
+  "limits": {
+    "new_installation_completed": false,
+    "independent_new_user": "NOT_RUN",
+    "android_saf_moto": "NOT_RUN",
+    "new_network_restriction_test": "NOT_RUN",
+    "physical_disconnection": "NOT_RUN",
+    "b28_suites": "NOT_RUN",
+    "rebuild": "NOT_RUN"
+  }
+}
