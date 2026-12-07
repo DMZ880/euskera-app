@@ -52,7 +52,8 @@ object StudyExperienceWindowsCheck {
             try {
                 val ui=AccessibleUi(autoRoute=false)
                 // No refresh button, test repository or authority is used to get started.
-                ui.read("Abrir lección: Quién es quién en el taller · lectura inicial","AUTOMATIC_CATALOG") { it.contains("lectura") }
+                // Allow the same cold-start budget as WindowsUiSmoke before the first window is shown.
+                ui.read("Abrir lección: Quién es quién en el taller · lectura inicial","AUTOMATIC_CATALOG", timeoutSeconds = 90) { it.contains("lectura") }
                 ui.absent("Privacidad y datos","NO_TECHNICAL_CONTROLS_ON_HOME")
                 ui.absent("Exportar copia local","BACKUPS_IN_SETTINGS")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
