@@ -1,0 +1,58 @@
+Requested Gradle arguments: b28RuntimeInputs --init-script packaging/audit.init.gradle -PpublicTrial
+
+> Configure project :androidApp
+Unable to initialize metrics, ensure C:\Users\USUARIO\.android is writable, details: C:\Users\USUARIO\.android\analytics.settings (Acceso denegado)
+e: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:5:56: Passing value as a vararg is allowed only inside a parenthesized argument list.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:29:18: 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:30:20: 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:32:19: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:34:20: 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:35:23: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:36:23: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:40:16: 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build.gradle.kts:45:28: 'val material3: String' is deprecated. Specify dependency directly.
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file 'C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\androidApp\build.gradle.kts' line: 5
+
+* What went wrong:
+Script compilation errors:
+
+  Line 05:     from("src/main/java", "../shared/src/main/kotlin") {
+                                                                  ^ Passing value as a vararg is allowed only inside a parenthesized argument list.
+
+  Line 29:             java.setSrcDirs(emptyList<String>())
+                            ^ 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 30:             kotlin.setSrcDirs(listOf(trialSources.map { it.destinationDir }))
+                              ^ 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 32:         resources.srcDirs("../shared/src/main/resources")
+                             ^ 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 34:             assets.setSrcDirs(listOf("../packaging/notices"))
+                              ^ 'fun setSrcDirs(srcDirs: Iterable<*>): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 35:             resources.srcDir("../packaging/notices")
+                                 ^ 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 36:         } else assets.srcDirs("../desktop/src/main/resources")
+                                 ^ 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 40:         assets.srcDirs("../../contenido_b12", "../desktop/src/test/resources")
+                          ^ 'fun srcDirs(vararg srcDirs: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+  Line 45:     implementation(compose.material3)
+                                      ^ 'val material3: String' is deprecated. Specify dependency directly.
+
+9 errors
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 19s

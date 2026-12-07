@@ -1,0 +1,16 @@
+gradle.projectsEvaluated {
+    rootProject.tasks.register('b28RuntimeInputs') {
+        doLast {
+            def out = rootProject.file('build/b28-audit/runtime-inputs.tsv')
+            out.parentFile.mkdirs()
+            out.text = 'platform\tcoordinate\tfile\n'
+            [['desktop','runtimeClasspath'], ['androidApp','debugRuntimeClasspath'], ['androidApp','coreLibraryDesugaring']].each { pair ->
+                def (projectName, configName) = pair
+                def p = rootProject.project(':' + projectName)
+                p.configurations.getByName(configName).resolvedConfiguration.resolvedArtifacts.sort { it.moduleVersion.id.toString() }.each { a ->
+                    out << "${configName == 'coreLibraryDesugaring' ? 'android-desugar' : projectName}\t${a.moduleVersion.id}\t${a.file.absolutePath}\n"
+                }
+            }
+        }
+    }
+}

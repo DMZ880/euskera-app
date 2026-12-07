@@ -1,0 +1,1 @@
+B28 MSI/APK built locally. Run verify_public.py against actual extracted MSI and APK before handing off.

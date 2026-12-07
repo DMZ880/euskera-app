@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+
+    versionCode=281 minSdk=23 targetSdk=36
+    versionName=0.28.1-local-trial
+

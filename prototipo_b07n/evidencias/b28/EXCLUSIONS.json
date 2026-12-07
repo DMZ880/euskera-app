@@ -1,0 +1,767 @@
+[
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/checks.json",
+    "sha256": "9d8bd19534ab13ba7b739b29574bbf15e754a7d99e1a9a7efb81afe39727a1e8",
+    "bytes": 19668,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-solution.json",
+    "sha256": "606a2c82d082cef2a311f113bd429fc082926471eccfc64a23d4e8eaba1952f0",
+    "bytes": 155,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-ni.json",
+    "sha256": "6b6601ab4bbcc1541ea69367a6cd83f153bebc831b64282fcd4def3a4fb25607",
+    "bytes": 801,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-solution.json",
+    "sha256": "1ef61b173c03613a2323c213cb879862d83eea046795734b05911cd7177f2b7d",
+    "bytes": 153,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-third.json",
+    "sha256": "2b95ffe4c11393fd9b42005ee02ccad2122ce4fe45bd900da562ef0cda89fa57",
+    "bytes": 853,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-solution.json",
+    "sha256": "1d82dccab6df6154b142808b08e260b1cc69d3f96a00968b7a21fdd5b495dc68",
+    "bytes": 155,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/gap-zu.json",
+    "sha256": "ee39d7da085ecacbebeace4c25315743c04363d1186a1aa75d27b793825c7233",
+    "bytes": 792,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-solution.json",
+    "sha256": "ab97c2bf1f5c134b3bc55aa36bf68e3f1089a31b2182125bd697eca1a629f038",
+    "bytes": 164,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce-variant.json",
+    "sha256": "13d0da013b368e5962c79a404a150b66ad9de561f83b8c8d9f583f1d68aac18b",
+    "bytes": 599,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/introduce.json",
+    "sha256": "9551eee1c73ddfabdbb21da7d38575ba47a56219892c478b5d86eb1c64ab26b2",
+    "bytes": 863,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/manifest.json",
+    "sha256": "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4",
+    "bytes": 67690,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-solution.json",
+    "sha256": "08c495a4230fe2040fb02f15fbf67bd22ffc836199a5c8e1e59d075af82192e0",
+    "bytes": 152,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/meaning.json",
+    "sha256": "d639f2627f228369d16b13a0c011851757ac9d397da53012c0113fabefdcc656",
+    "bytes": 860,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-solution.json",
+    "sha256": "de49c28541f384a2eeb0246fe7a9860d172c73175f14bfd25efcc75dfe33f236",
+    "bytes": 155,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/new-reading.json",
+    "sha256": "cc9c4d6af6f5e0962724c10b11a8c0480429e854d259a7bde7f8cf23cacfef3f",
+    "bytes": 845,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-solution.json",
+    "sha256": "e7fa7c29d5a03094a4462b40814ce8009ced4e38bbab6e0c07c1829aaae6bd07",
+    "bytes": 193,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/order.json",
+    "sha256": "e091e6385d3f927031ed67c8ceffd00f420de429a3b1d8e93e3658554d86863a",
+    "bytes": 1039,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-rubric.json",
+    "sha256": "ca11a7f1d86bb498aed448ae94ef41f687e38a5e66784c0990c8525e6a7b5db8",
+    "bytes": 303,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-solution.json",
+    "sha256": "a8c414d2695b27e492760a1f0f98619c10cd11fd427ab04a41663ff5568bde31",
+    "bytes": 179,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/own-reading.json",
+    "sha256": "e03ed375cca919eb63b7e27343cb0533a622ee90ab61f17273e892ad02865610",
+    "bytes": 852,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-rubric.json",
+    "sha256": "b1a9fd080a9ee9491d24197307f21f0410e46e4ba490bba586169aa06b7075ec",
+    "bytes": 305,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-solution.json",
+    "sha256": "5f607e0fb6cd150df76073c032eacdd1e3450b523e1ebd26c5e6afa4ebdf1801",
+    "bytes": 156,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/read-name.json",
+    "sha256": "5874093d571360e27810ce767780db224a7f4811e62d1aad2bf912227accad7a",
+    "bytes": 872,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/identity/unit.json",
+    "sha256": "83cd79a5ac706b8686e854c22e7b30349af3149c547cd0f6d6a35e11b6da8a9c",
+    "bytes": 3547,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B20: permiso privado consult/index_private/adapt_private; no redistribute; no revisión profesional"
+  },
+  {
+    "path": "contenido_b09/check_b09.py",
+    "sha256": "4ae60c021c5420d192d9ecfd8b3e206aa4c0722d00ccc815669226eb043fbb1c",
+    "bytes": 2601,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/COMPROBACIONES_B09.json",
+    "sha256": "31a920ae4da8620862a9d5fce74c19e013fd31b24468226e98a25c6b346dbf0f",
+    "bytes": 3727,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/manifest.schema.json",
+    "sha256": "47ec27f8d9b76bb9d3247ff652105ba2fd2c3e8d78660d4c45bd8c9571118789",
+    "bytes": 15627,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/ORIGEN_PILOTO.md",
+    "sha256": "a0fd2c0ab91f28c062919b05d39c75d6efa7e906808d8b3fcef476081f4769d2",
+    "bytes": 2272,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/README.md",
+    "sha256": "5a73b76f32f45f0cdf1e01899fa0d9144ed1c8b55df2875ae151913fd2298a83",
+    "bytes": 1491,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/test_manifest.py",
+    "sha256": "96e77cc38896bd71c33ab91963b8c6cb8aea74b07a33329d31ea355db8a2cd85",
+    "bytes": 13507,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/validate_manifest.py",
+    "sha256": "f0d8cafa1068e9e26e6cf9fcb462828c688b312b7466bb56d6daf4274ed42b27",
+    "bytes": 19084,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/manifest.json",
+    "sha256": "7b742a04eb5e6883b3e0a4ee70bed8a32b0532561d014afd10491f9d820744ba",
+    "bytes": 9225,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/assets/exercise.json",
+    "sha256": "90bc43a58d346607daf2cacf5a9b98a951d350aa1536efeb334edbb3a1851320",
+    "bytes": 151,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/assets/rubric.json",
+    "sha256": "ca525a95992859c96663ebe9664652a38c3d439d81ed6a4b045eb9f2b5c493a4",
+    "bytes": 223,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/assets/solution.json",
+    "sha256": "ef8bea8c599272d478ed848e903a322c9fef39c1db4297f5f0f5ee57cd571900",
+    "bytes": 114,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/assets/unit.json",
+    "sha256": "41798e7de8cdbcabedaa0d54da4e0254d2f38b8643f551c0785ea1155036c5f0",
+    "bytes": 128,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b09/piloto/assets/variant.json",
+    "sha256": "bcbf16cc7335032ae85c0772ef8f76eb0c0bced4d28076c718bd034b3d9f9efe",
+    "bytes": 183,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B09: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/ORIGEN_PILOTO.md",
+    "sha256": "132772648271ba7588030348194e18b3a5ddeb6246b4013adab96ac258b397f3",
+    "bytes": 2032,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/README.md",
+    "sha256": "8db4813a72430246420203df0ce392ba0fbd642480ee2659699a63e6cab394a5",
+    "bytes": 1792,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/gap-rubric.json",
+    "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "bytes": 238,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/gap-solution.json",
+    "sha256": "495873b98ae5482324e0faea18a362ab879557ee0388135801e39d0d7bc6569a",
+    "bytes": 153,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/gap-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/gap.json",
+    "sha256": "df39cc13c3347377203413aaf5458acb784467914a0bd3eb0feaf2a940b9b065",
+    "bytes": 697,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/manifest.json",
+    "sha256": "8f201d8d249ef8585da21067c2a904fcf0417becbeb15d682cec789f0ff7d132",
+    "bytes": 35349,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/order-rubric.json",
+    "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "bytes": 238,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/order-solution.json",
+    "sha256": "18dd5c9e54969199db6989924bed3be81b75cbd089a29b29715a014ba607b946",
+    "bytes": 182,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/order-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/order.json",
+    "sha256": "45c73852e8fe8fa3f9f0620e898c9fdf6db6f69a67f3cccce9b604bc4a3ee3b5",
+    "bytes": 927,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/production-rubric.json",
+    "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+    "bytes": 285,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/production-solution.json",
+    "sha256": "6243a774ce1a621d2247e5f0d97daf3759f294b2603f9a0c50aa12daed3d5e7c",
+    "bytes": 168,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/production-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/production.json",
+    "sha256": "87b8d211cab13f4aaa57fc7433e90fdf6d3506c9c07f88a5f08af37a9b6d7122",
+    "bytes": 748,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/transfer-rubric.json",
+    "sha256": "1c56625a57f9ab5eb1568f18b9eadb653cd1c8119a0bca28fb9bbe0223603b2d",
+    "bytes": 285,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/transfer-solution.json",
+    "sha256": "41ef031a9f48195a78cf8ca719d7c64077cd9637b3d680b11f65ad467f2a6590",
+    "bytes": 191,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/transfer-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/transfer.json",
+    "sha256": "1bf92d2ad8fff4a4f7938ebe74cb90973b6c66d317128876212d46c455dc6e84",
+    "bytes": 790,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/translation-rubric.json",
+    "sha256": "43fb3b3d40f2aa0693d03ca76537f170d48df0eb15a46ce2422bc9337661321a",
+    "bytes": 238,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/translation-solution.json",
+    "sha256": "263c4dc13e557929b7921d32f8ef02bf87d5b187c42620e2c89048bd75ea025c",
+    "bytes": 161,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/translation-variant.json",
+    "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+    "bytes": 47,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/translation.json",
+    "sha256": "48cfbe05c309509b4b2911836407f27128fc56a40bb1220bb8e871d4fe8878d2",
+    "bytes": 720,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "contenido_b12/piloto/unit.json",
+    "sha256": "e06982d49fb94c600039733e1ef384e07da4aff190a1df48f0ac2d45ba49fd5b",
+    "bytes": 2458,
+    "license": "no public grant verified",
+    "redistribution": false,
+    "decision": "exclude from public trial; personal/editorial flow preserved",
+    "reason": "B12: cuarentena, derechos y revisión pendientes; fuera de roots de empaquetado"
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/PersonalPracticeCatalog.kt",
+    "sha256": "41c4bffc187200efb1a43be192f38f836531ca191f009c90d9739855f9e2b3ee",
+    "bytes": 6434,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/androidApp/src/main/java/eu/euskera/prototype/AndroidPersonalPracticeCatalog.kt",
+    "sha256": "853f837ce69b326585fc3ffcee44a3988bbd93f11601ca5cb2ac743f2305352c",
+    "bytes": 6403,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PersonalErrorSupport.kt",
+    "sha256": "53c8dfa0875b83a44f5b736c0d6f992d288a8391c000b0cf072401c53687c3c1",
+    "bytes": 2638,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PersonalReadingVocabulary.kt",
+    "sha256": "b17ce37b14e4fa9bee651a1e66437aaf946425c1403d395762ab46d3e3a043fe",
+    "bytes": 814,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultation.kt",
+    "sha256": "a8fda8204900e96cf58e6aea41eb8ee7bad516d8459f2f94d3ae2f84503e1976",
+    "bytes": 9263,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedConsultationPanel.kt",
+    "sha256": "6b547af2a9b934b1c0a122924ea82e058d576e839ffd48705fe1d9a298b66c47",
+    "bytes": 5627,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPractice.kt",
+    "sha256": "ac3a462f38c054ad3998bfecfa9011c6da38e6c323ddd26d730e626745da8185",
+    "bytes": 4336,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/GuidedTurnPracticePanel.kt",
+    "sha256": "81b89693d2b91a39e281b5c4a6630cf70fe8eaa1df3862ea847cd50018be8ee9",
+    "bytes": 7409,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  },
+  {
+    "path": "prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Probe.kt",
+    "sha256": "2d586b9c0e0e232f5f98afa10879b5876156284bd6bc57976a4af939c7e26100",
+    "bytes": 1017,
+    "license": "project code / private embedded educational material or technical probe",
+    "redistribution": false,
+    "decision": "exclude public compilation; original source retained",
+    "reason": "No public educational grant. Public replacements contain no lessons or private explanations."
+  }
+]

@@ -1,0 +1,488 @@
+[
+  {
+    "artifact": "androidx.annotation:annotation-jvm:1.9.1",
+    "path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.collection:collection-jvm:1.6.0",
+    "path": "META-INF/androidx/collection/collection/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-annotation-jvm:1.13.0",
+    "path": "META-INF/androidx/compose/runtime/runtime-annotation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-desktop:1.13.0",
+    "path": "META-INF/androidx/compose/runtime/runtime/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-retain-desktop:1.13.0",
+    "path": "META-INF/androidx/compose/runtime/runtime-retain/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-saveable-desktop:1.13.0",
+    "path": "META-INF/androidx/compose/runtime/runtime-saveable/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.graphics:graphics-shapes-desktop:1.1.0",
+    "path": "META-INF/androidx/graphics/graphics-shapes/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-runtime-compose-desktop:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-runtime-desktop:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-compose-desktop:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-desktop:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-savedstate-desktop:2.11.0",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.navigationevent:navigationevent-compose-desktop:1.1.1",
+    "path": "META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.navigationevent:navigationevent-desktop:1.1.1",
+    "path": "META-INF/androidx/navigationevent/navigationevent/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.savedstate:savedstate-compose-desktop:1.5.0",
+    "path": "META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.savedstate:savedstate-desktop:1.5.0",
+    "path": "META-INF/androidx/savedstate/savedstate/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.sqlite:sqlite-bundled-jvm:2.7.1",
+    "path": "META-INF/androidx/sqlite/sqlite-bundled/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.sqlite:sqlite-jvm:2.7.1",
+    "path": "META-INF/androidx/sqlite/sqlite/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.androidx.navigationevent:navigationevent-compose-desktop:1.1.0",
+    "path": "META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.animation:animation-core-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/animation/animation-core/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.animation:animation-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/animation/animation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.desktop:desktop-jvm:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/desktop/desktop/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.foundation:foundation-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/foundation/foundation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.foundation:foundation-layout-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/foundation/foundation-layout/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.material:material-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/material/material/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.material:material-ripple-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/material/material-ripple/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.runtime:runtime-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/runtime/runtime/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.runtime:runtime-saveable-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/runtime/runtime-saveable/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-backhandler-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-backhandler/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-geometry-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-geometry/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-graphics-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-graphics/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-skiko-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-skiko/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-text-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-text/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-tooling-preview/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-unit-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-unit/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "org.jetbrains.compose.ui:ui-util-desktop:1.13.0",
+    "path": "META-INF/org/jetbrains/compose/ui/ui-util/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.activity:activity-compose:1.12.0",
+    "path": "META-INF/androidx/activity/activity-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.activity:activity-ktx:1.12.0",
+    "path": "META-INF/androidx/activity/activity-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.activity:activity:1.12.0",
+    "path": "META-INF/androidx/activity/activity/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.annotation:annotation-jvm:1.9.1",
+    "path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.collection:collection-jvm:1.5.0",
+    "path": "META-INF/androidx/collection/collection/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.collection:collection-ktx:1.5.0",
+    "path": "META-INF/androidx/collection/collection-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.animation:animation-android:1.9.3",
+    "path": "META-INF/androidx/compose/animation/animation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.animation:animation-core-android:1.9.3",
+    "path": "META-INF/androidx/compose/animation/animation-core/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.foundation:foundation-android:1.9.3",
+    "path": "META-INF/androidx/compose/foundation/foundation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.foundation:foundation-layout-android:1.9.3",
+    "path": "META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.material3:material3-android:1.4.0",
+    "path": "META-INF/androidx/compose/material3/material3/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.material:material-ripple-android:1.9.3",
+    "path": "META-INF/androidx/compose/material/material-ripple/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-android:1.9.3",
+    "path": "META-INF/androidx/compose/runtime/runtime/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-annotation-android:1.9.3",
+    "path": "META-INF/androidx/compose/runtime/runtime-annotation/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.runtime:runtime-saveable-android:1.9.3",
+    "path": "META-INF/androidx/compose/runtime/runtime-saveable/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-geometry-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui-geometry/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-graphics-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui-graphics/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-text-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui-text/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-unit-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui-unit/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.compose.ui:ui-util-android:1.9.3",
+    "path": "META-INF/androidx/compose/ui/ui-util/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.core:core-ktx:1.16.0",
+    "path": "META-INF/androidx/core/core-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.core:core-viewtree:1.0.0",
+    "path": "META-INF/androidx/core/core-viewtree/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.core:core:1.16.0",
+    "path": "META-INF/androidx/core/core/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.core:core:1.16.0",
+    "path": "META-INF/androidx/core/core/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-common-java8:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-common-jvm:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-livedata-core:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-process:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-runtime-android:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-runtime-compose-android:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-android:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.4",
+    "path": "META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.navigationevent:navigationevent-android:1.0.0",
+    "path": "META-INF/androidx/navigationevent/navigationevent/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.navigationevent:navigationevent-compose-android:1.0.0",
+    "path": "META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.profileinstaller:profileinstaller:1.4.0",
+    "path": "META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.savedstate:savedstate-android:1.3.3",
+    "path": "META-INF/androidx/savedstate/savedstate/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.savedstate:savedstate-compose-android:1.3.3",
+    "path": "META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.savedstate:savedstate-ktx:1.3.3",
+    "path": "META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.sqlite:sqlite-android:2.7.1",
+    "path": "META-INF/androidx/sqlite/sqlite/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  },
+  {
+    "artifact": "androidx.sqlite:sqlite-bundled-android:2.7.1",
+    "path": "META-INF/androidx/sqlite/sqlite-bundled/LICENSE.txt",
+    "notice": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+  }
+]

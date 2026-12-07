@@ -1,0 +1,12 @@
+[
+  {
+    "path": "entrega/B28/Android/desugar_jdk_libs-2.1.5-source.zip",
+    "sha256": "cf0b48cb046b6517ed8e2a816c125116a907e13e48e341882ba6f4016a155d9f",
+    "license": "GPL-2.0-with-classpath-exception"
+  },
+  {
+    "path": "entrega/B28/Windows/wix3-wix3112rtm-source.zip",
+    "sha256": "9407a4a13bd4e5862da38daf4d3d46e9ae4ec7fda25bf77fd40aed841fd112bd",
+    "license": "MS-RL"
+  }
+]

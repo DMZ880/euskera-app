@@ -1,0 +1,6 @@
+PASS inputs: sources, runtime/dependencies, notices and corresponding source archives exactly approved
+PASS APK: 135 exact approved entries; no personal lessons/test assets
+PASS MSI tables/actions and 10 embedded executable/artwork streams
+PASS Windows installed/extracted payload: 212 approved files
+Verified actual MSI extraction in C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\build\b28-verify-b8570d3b-4468-42ae-a5b0-dd11fe6f6df0
+PASS actual MSI/APK payload audit; local trial only, no publication.

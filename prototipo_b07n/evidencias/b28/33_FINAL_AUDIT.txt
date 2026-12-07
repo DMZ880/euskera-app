@@ -1,0 +1,4 @@
+PASS inputs: sources, runtime/dependencies, notices and corresponding source archives exactly approved
+PASS APK: 179 exact approved entries; no personal lessons/test assets
+PASS Windows installed/extracted payload: 212 approved files
+PASS MSI tables/actions and 10 embedded executable/artwork streams

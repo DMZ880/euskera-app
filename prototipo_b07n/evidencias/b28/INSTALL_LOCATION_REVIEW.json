@@ -1,0 +1,95 @@
+{
+  "program_default": "%LOCALAPPDATA%/EuskeraB28TrialApp",
+  "profile_default": "%LOCALAPPDATA%/EuskeraB28Trial",
+  "changes": [
+    [
+      [
+        "Directory",
+        {
+          "Id": "INSTALLDIR",
+          "Name": "EuskeraB28Trial",
+          "ShortName": "ij9scd-p"
+        },
+        ""
+      ],
+      [
+        "Directory",
+        {
+          "Id": "INSTALLDIR",
+          "Name": "EuskeraB28TrialApp",
+          "ShortName": "wakmvevo"
+        },
+        ""
+      ]
+    ],
+    [
+      [
+        "ComponentRef",
+        {
+          "Id": "cshortcutdc7a1673b909361eb32bf7ad3965b1a5"
+        },
+        ""
+      ],
+      [
+        "ComponentRef",
+        {
+          "Id": "cshortcut35bc5ea8193430d6bac7fba67fd22996"
+        },
+        ""
+      ]
+    ],
+    [
+      [
+        "ComponentRef",
+        {
+          "Id": "cshortcut35bc5ea8193430d6bac7fba67fd22996"
+        },
+        ""
+      ],
+      [
+        "ComponentRef",
+        {
+          "Id": "cshortcutdc7a1673b909361eb32bf7ad3965b1a5"
+        },
+        ""
+      ]
+    ],
+    [
+      [
+        "Property",
+        {
+          "Id": "JP_INSTALL_DESKTOP_SHORTCUT",
+          "Value": "1"
+        },
+        ""
+      ],
+      [
+        "Property",
+        {
+          "Id": "JP_INSTALL_STARTMENU_SHORTCUT",
+          "Value": "1"
+        },
+        ""
+      ]
+    ],
+    [
+      [
+        "Property",
+        {
+          "Id": "JP_INSTALL_STARTMENU_SHORTCUT",
+          "Value": "1"
+        },
+        ""
+      ],
+      [
+        "Property",
+        {
+          "Id": "JP_INSTALL_DESKTOP_SHORTCUT",
+          "Value": "1"
+        },
+        ""
+      ]
+    ]
+  ],
+  "all_code_streams_unchanged": true
+}

@@ -1,0 +1,3472 @@
+[
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "EuskeraB28Trial.exe",
+    "sha256": "9b87316d545a1ee7806e63a924f50bb71641376fa5ae8c78248b5c99f4d4cf57",
+    "origin": "jpackage launcher Oracle25, generated local application metadata, Compose icon",
+    "license": "NFTC + Apache-2.0 icon + project local authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle / JetBrains; license notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/.package",
+    "sha256": "7df1e1415c912e983eb803e9d0af704c2e18b23524a18626babeb77897250167",
+    "origin": "jpackage generated local package metadata",
+    "license": "project local packaging authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "not applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/animation-core-desktop-1.13.0-0a562d8bd4544bef25b5f99d02b6f39.jar",
+    "sha256": "5813734d596bff434ce2d4350afed30870d708a423e9871e0bf63e48491e4344",
+    "origin": "org.jetbrains.compose.animation:animation-core-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/animation-desktop-1.13.0-c6adfebe99a87f814b26942bd6a9c03e.jar",
+    "sha256": "528f62670ac244cd73677bc7bc499b185a6c4fe67358c4b40e5ce0699a94c2a0",
+    "origin": "org.jetbrains.compose.animation:animation-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/annotation-jvm-1.9.1-1d6a04b3b9847638d0529df8ef76a.jar",
+    "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0",
+    "origin": "androidx.annotation:annotation-jvm:1.9.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/annotations-23.0.0-8484cd17d040d837983323f760b2c660.jar",
+    "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+    "origin": "org.jetbrains:annotations:23.0.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/atomicfu-jvm-0.28.0-70921245a0aed3c3e3d17c34ca3dbd87.jar",
+    "sha256": "39576ec46b83412ff7a2909d24cccbba90400e91f9aa67b250309bc0872ecf52",
+    "origin": "org.jetbrains.kotlinx:atomicfu-jvm:0.28.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/collection-jvm-1.6.0-5c83ba2e8758868955f1b1526ecc73.jar",
+    "sha256": "839fcec147704611a222159fa84e3e062f68eee80caa549ddd1222d5210a13df",
+    "origin": "androidx.collection:collection-jvm:1.6.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/core-common-2.2.0-2212d240dfe1e8a7598ee117ccc316d.jar",
+    "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41",
+    "origin": "androidx.arch.core:core-common:2.2.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/desktop-ba58e1016938015948f8a818b76b36.jar",
+    "sha256": "5583262c58d629b5e4e833c467ba01dd9e41c73243e1ec53a991496bdca20cc8",
+    "origin": "47 reviewed project source files (approved-sources.json); no tests",
+    "license": "Project local authorization + MIT FSRS",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/desktop-jvm-1.13.0-8153889dd83f84fd58d462b4352c04c.jar",
+    "sha256": "ccf74d60d6d48ab7d89eca28cf287aecc405e9d536bec877c76e4163799a4f50",
+    "origin": "org.jetbrains.compose.desktop:desktop-jvm:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/EuskeraB28Trial.cfg",
+    "sha256": "6a184bb77149c47b44e7cfbd04b4f99b746f0a792083e4a621e88f1fbf009613",
+    "origin": "jpackage generated local package metadata",
+    "license": "project local packaging authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "not applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/foundation-desktop-1.13.0-11f837e4da643f1e475c3a887da4ad3.jar",
+    "sha256": "7942d12e715ddfac601df2e994addef958915665cd2feb36ccc0074297e01c38",
+    "origin": "org.jetbrains.compose.foundation:foundation-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/foundation-layout-desktop-1.13.0-2bb0e65625bf124532e71aed535fe6a.jar",
+    "sha256": "43da49b9520b1ba4b6f4b608e2ff68e2dddfeee8721fa1c4972f448a12a8fc4b",
+    "origin": "org.jetbrains.compose.foundation:foundation-layout-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/graphics-shapes-desktop-1.1.0-dee1da92dcd95a52b7faca62f4f942.jar",
+    "sha256": "8d7a4d3812cae2e3ef8272e97f6e9917ae45931f17cf1391f0246a92c955d9f4",
+    "origin": "androidx.graphics:graphics-shapes-desktop:1.1.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/icudtl.dat",
+    "sha256": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+    "origin": "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1 / Skia m156-6416302ae5",
+    "license": "Apache-2.0, Skia BSD3 and native dependency licenses",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "JetBrains, Google, Unicode and native holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/jbr-api-1.9.0-4ae6ce27bcafb233efdbf54395d03.jar",
+    "sha256": "7e37284e33b5b304ee6174dcaa92db949b257cc4c8991ca865e7daf5113d8279",
+    "origin": "org.jetbrains.runtime:jbr-api:1.9.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/jspecify-1.0.0-9133aba420d0ca3b01dbb6ae9992cf6.jar",
+    "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+    "origin": "org.jspecify:jspecify:1.0.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/kotlin-stdlib-2.5.0-c3414b7f2546de8c914623c555c847.jar",
+    "sha256": "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7",
+    "origin": "org.jetbrains.kotlin:kotlin-stdlib:2.5.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/kotlinx-coroutines-core-jvm-1.9.0-7c86c3f6dbf92d46634a45f7727a3f6.jar",
+    "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a",
+    "origin": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/kotlinx-datetime-jvm-0.7.1-70b44e22ebc7eebfa53f7d1941af072.jar",
+    "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade",
+    "origin": "org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.7.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/kotlinx-serialization-core-jvm-1.9.0-b84dd8f79d9415c243324bd22d7c3cc5.jar",
+    "sha256": "1f0afa172110e45a7231ef1b44ae8fd84c1ebaff96f3fc3ad68ef8c48120b59c",
+    "origin": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/kotlinx-serialization-json-jvm-1.9.0-1e81a9f08daa85e116eb8551d2f3bc0.jar",
+    "sha256": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8",
+    "origin": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-common-jvm-2.11.0-14b667ae927764855aedc4f3c099.jar",
+    "sha256": "e6a66e67b9f63a0fb6344f165c1d872376e5fe6d235bffb138af45122cf452a9",
+    "origin": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-runtime-compose-desktop-2.11.0-b176c793de60d9c31bc2ae3987f7d29e.jar",
+    "sha256": "d5336753ea4d5881ccfb8b0613e034eb241f0d8b4349536df1cd0ec86cf63664",
+    "origin": "androidx.lifecycle:lifecycle-runtime-compose-desktop:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-runtime-compose-desktop-2.9.6-497e8fcabac8a5f5ee68cb2a1c8e70a4.jar",
+    "sha256": "31c3c4b6dea38f078c46829dee2c43abba2bf8757b7ee8a0f660f31217364898",
+    "origin": "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose-desktop:2.9.6",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-runtime-desktop-2.11.0-f14af19f336c43981285f2b83ea88f.jar",
+    "sha256": "09f75a4a8d763cee5d6af36f422139a0205d3f6df2e2c5288cae42836f0b36ea",
+    "origin": "androidx.lifecycle:lifecycle-runtime-desktop:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-viewmodel-compose-desktop-2.11.0-9b8cf0a583b9f95d6c80da92f398b5.jar",
+    "sha256": "1b4c58125c7b3693444f40c8ab76881d17fa74726860c24872a3dec3e0fad34b",
+    "origin": "androidx.lifecycle:lifecycle-viewmodel-compose-desktop:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-viewmodel-desktop-2.11.0-f82f9216259467601fb180d915a6b118.jar",
+    "sha256": "175c349266ccbb6a2036615725b7066ee3f3319665c98af42206ab3a582a43c3",
+    "origin": "androidx.lifecycle:lifecycle-viewmodel-desktop:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/lifecycle-viewmodel-savedstate-desktop-2.11.0-32f127f2f7fce65ea95a871fd81b1a2.jar",
+    "sha256": "ca21720ce7f370cb21cabb5329b959eda624107ec06282e3bdc92582917b1d27",
+    "origin": "androidx.lifecycle:lifecycle-viewmodel-savedstate-desktop:2.11.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/material-desktop-1.13.0-42bed7b528cc5af95d6859163d54dad.jar",
+    "sha256": "2b7a1185dc43c09c25438c636201abfd483ddd4ae1cff6ec81c51c148f51f7c0",
+    "origin": "org.jetbrains.compose.material:material-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/material-ripple-desktop-1.13.0-de6d59ac967fbd4846a0c140673df1d7.jar",
+    "sha256": "391ddcd0e8c491cbeda6bce00423a96583818cde3df0f988405c037c55b84a74",
+    "origin": "org.jetbrains.compose.material:material-ripple-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/material3-desktop-1.9.0-e8b6edb91fefebc65537db222e7bd1.jar",
+    "sha256": "78f0787a1c6d20f9b2460a387f51ecf554e211d3c874b22d66530a540390b811",
+    "origin": "org.jetbrains.compose.material3:material3-desktop:1.9.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/navigationevent-compose-desktop-1.1.0-6370d5c46488f619be7b5e63333545d2.jar",
+    "sha256": "0514f5d5c14de3b422c48a4eaf1d9dd2ce265041339e4c51ce30db8da1690874",
+    "origin": "org.jetbrains.androidx.navigationevent:navigationevent-compose-desktop:1.1.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/navigationevent-compose-desktop-1.1.1-7c81c6a8aa54e8beed4bae895cb91.jar",
+    "sha256": "1d7d20d7826a2cc63ace9862cddd8a7085a11a3ea2cff258c28b3d58e57f143b",
+    "origin": "androidx.navigationevent:navigationevent-compose-desktop:1.1.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/navigationevent-desktop-1.1.1-5d6b5b7abab9bd6abdc6485ffd91541.jar",
+    "sha256": "4c92508d4bd3b9cafb2785e8211057d39ed8465b529660223864a19625cedb5b",
+    "origin": "androidx.navigationevent:navigationevent-desktop:1.1.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-annotation-jvm-1.13.0-1765d2e795397121e9512eafac3dfcce.jar",
+    "sha256": "d5afbc509919492ddfbb7dddd480a0fbcb5ed1e641a2c3fb52d17d1789921b89",
+    "origin": "androidx.compose.runtime:runtime-annotation-jvm:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-desktop-1.13.0-a7a6cc196e45a4e33227505f55efb051.jar",
+    "sha256": "b34e4050e3e60bb12851d72eca7e8c36f1557acd183de7681cbadd74f289c1f5",
+    "origin": "org.jetbrains.compose.runtime:runtime-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-desktop-1.13.0-dc4c6a69e4386723b8cd654caf218b6.jar",
+    "sha256": "b40c6e62669a9e7408183d7f3485531c51e873cd8cdfbde6df9494097f27c16d",
+    "origin": "androidx.compose.runtime:runtime-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-retain-desktop-1.13.0-3830b113efe8528296fedefae888ebc.jar",
+    "sha256": "7bdca5d4fb5eeb8940ef2105da33a3e50624e4a1460e27f78b04cd9d98261f28",
+    "origin": "androidx.compose.runtime:runtime-retain-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-saveable-desktop-1.13.0-6634bc8f57c51d74c768fbf0639027f5.jar",
+    "sha256": "9e3c5b17c993b10bc082c277c5074b632e57701cbec2ea8b8aac6a98896bf7aa",
+    "origin": "androidx.compose.runtime:runtime-saveable-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/runtime-saveable-desktop-1.13.0-8b538925c9da3ac1194eaff38fa8353c.jar",
+    "sha256": "55830da67bb21ca67669deb75da337b5eb597198f7fc4c3095daa0bce3fa6c3a",
+    "origin": "org.jetbrains.compose.runtime:runtime-saveable-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/savedstate-compose-desktop-1.3.6-8de11644e97845eaa45d9e74fdec755.jar",
+    "sha256": "0f3d045c5fd7e1301ab6c38cd0778067b0484cf39acac1233be71a723a6a8075",
+    "origin": "org.jetbrains.androidx.savedstate:savedstate-compose-desktop:1.3.6",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/savedstate-compose-desktop-1.5.0-437fa7f5171ad5153bdf32822cc715.jar",
+    "sha256": "67be8f2949943826f652c2b5b6910a1af0872f1457e59445ab227c99023ff42b",
+    "origin": "androidx.savedstate:savedstate-compose-desktop:1.5.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/savedstate-desktop-1.5.0-789c7f70ef3f616934e5e4b464eea2e4.jar",
+    "sha256": "58198c6c979a400fc7831f1ca51d8caa972ca0b1fbe3df5e469b53cf552332b5",
+    "origin": "androidx.savedstate:savedstate-desktop:1.5.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/skiko-awt-0.156.1-dbc8476d3c666d598af3cff3fadf6d.jar",
+    "sha256": "7a86a4b649127c944a0e3117b9115f5ff256162b84a768019665bbac1aa38322",
+    "origin": "org.jetbrains.skiko:skiko-awt:0.156.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/skiko-awt-runtime-all-0.156.1-7f21fb8eaa79308b4048e3357e222a28.jar",
+    "sha256": "1d3a9eeb20b5645a828ab0132019ae7efed3d4c9ef48ea782e0dd82c5276bda3",
+    "origin": "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/skiko-windows-x64.dll",
+    "sha256": "1f21410cb678c1c220a1e09d812d736df9554bf2ea9acab9221f7b9ed1e6f193",
+    "origin": "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1 / Skia m156-6416302ae5",
+    "license": "Apache-2.0, Skia BSD3 and native dependency licenses",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "JetBrains, Google, Unicode and native holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/skiko-windows-x64.dll.sha256",
+    "sha256": "90b1ec709c5b4818308471247dc6395d214015a54de9fe677eacb4329d0126de",
+    "origin": "org.jetbrains.skiko:skiko-awt-runtime-all:0.156.1 / Skia m156-6416302ae5",
+    "license": "Apache-2.0, Skia BSD3 and native dependency licenses",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "JetBrains, Google, Unicode and native holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/sqlite-bundled-jvm-2.7.1-e7df4851327b8144a3c610982c93eae9.jar",
+    "sha256": "ced6f3d8433a7091745c294f1e4bd7f17434986d81dfd2145147cd571b167251",
+    "origin": "androidx.sqlite:sqlite-bundled-jvm:2.7.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/sqlite-jvm-2.7.1-184e62118e2b9df219b46b8652aa36.jar",
+    "sha256": "7a6d8db5ae363d96a4f65c9b6f6b3361b178c41e15a4f06bb2cd59403807474f",
+    "origin": "androidx.sqlite:sqlite-jvm:2.7.1",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-backhandler-desktop-1.13.0-ce88b9bb28d515fe9be7dcfac23f3d.jar",
+    "sha256": "a19f5a495f63dbb9506213b17d829ff668ea26e16687b9d99d1b0d6a77351b55",
+    "origin": "org.jetbrains.compose.ui:ui-backhandler-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-desktop-1.13.0-9b9f1ffe50c4fee01531acdb1e8aad7c.jar",
+    "sha256": "d939767df8875027498ec809fc832cb3735c8d741c5074b50c4e725d45ea8605",
+    "origin": "org.jetbrains.compose.ui:ui-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-geometry-desktop-1.13.0-f1c80d75215cf416b9bf4352ac8371.jar",
+    "sha256": "2e8fabd49660ca72835679b6227cc3257cb2ccb4d3a611e1749ce00eda3992bb",
+    "origin": "org.jetbrains.compose.ui:ui-geometry-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-graphics-desktop-1.13.0-3d97065a4471498d3d5c6c6b2bede.jar",
+    "sha256": "f07735f0407ff1c320b0c470b86a64f7367b3edc3c1b69e4eda5e53134102bd3",
+    "origin": "org.jetbrains.compose.ui:ui-graphics-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-skiko-desktop-1.13.0-b5b6d5970b40f497773e168d3348ad.jar",
+    "sha256": "ad4a2b0e8c74cb62503d01453c5bd3d05fc29f803ebc7e24c7235d7acf24b6f2",
+    "origin": "org.jetbrains.compose.ui:ui-skiko-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-text-desktop-1.13.0-dea6be9e863683be257ebb74167aa7c6.jar",
+    "sha256": "f39e48ec0c896b502187bef8c707ef6c8922f63c46d2d47045f94f8575669315",
+    "origin": "org.jetbrains.compose.ui:ui-text-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-tooling-preview-desktop-1.13.0-513428f31d44c34f4d476112d2e6d85f.jar",
+    "sha256": "8f01ac4be301a98db5c4a2399801cda0f719ca344db6f33c6592bea20192c54d",
+    "origin": "org.jetbrains.compose.ui:ui-tooling-preview-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-unit-desktop-1.13.0-55c3bbd80cecd9136223ed12fcecee.jar",
+    "sha256": "18aed0065bc9e36100cd98a713ac9547994e334fb7e0016f46631d854bd3d015",
+    "origin": "org.jetbrains.compose.ui:ui-unit-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "app/ui-util-desktop-1.13.0-1ed0d0dee66f2deaa1ee19ea63e51d5.jar",
+    "sha256": "24835324992e80e395d44844ab3c04cab48ca8a6fec132f3de18096d94db6e8c",
+    "origin": "org.jetbrains.compose.ui:ui-util-desktop:1.13.0",
+    "license": "Apache-2.0; original archive entries verified",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Project / dependency holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "legal/DEPENDENCIES.json",
+    "sha256": "00d62f90f67128c16bf850092877a873054cc00ba9af192f4aaff91ef82553d5",
+    "origin": "B28 local terms and complete license/POM inventory",
+    "license": "License notices and project local authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Original third-party attributions retained",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "legal/THIRD_PARTY_NOTICES.txt",
+    "sha256": "a498b78363ae8e6420c6926adcdf2a3ad2ad04264b290908c9c860b576344db2",
+    "origin": "B28 local terms and complete license/POM inventory",
+    "license": "License notices and project local authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Original third-party attributions retained",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "legal/TRIAL_TERMS.txt",
+    "sha256": "e5007f492dbc794b0005af0500b06ccc42fa904f19e14bcb8a1239c58228d50f",
+    "origin": "B28 local terms and complete license/POM inventory",
+    "license": "License notices and project local authorization",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Original third-party attributions retained",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/release",
+    "sha256": "335f32afdd6dee2443630c22f6b5b4b096845896233c7e688bb81397fa2f6a37",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-console-l1-1-0.dll",
+    "sha256": "880cb1680bf1977aa232cccb59a49dc9d3708d940af0f0a9029734216a6dc2bb",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-console-l1-2-0.dll",
+    "sha256": "233bb2af5176deb0957c42651cc2126328640c0816ccfd09a619aa5bee9ce309",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-datetime-l1-1-0.dll",
+    "sha256": "d5bcedb99014c6d0993eb76af35ac16e820969ecfb149f19b75d02d603dd52a9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-debug-l1-1-0.dll",
+    "sha256": "7c8276339755acd397f44b7affa938103ea72966d4c066a4cdc259bc0e8500fe",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-errorhandling-l1-1-0.dll",
+    "sha256": "0c06dfc6cd7d358b58ea4e6af0cb54e0469bb89d5b2a12c187fc788f9543741f",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-fibers-l1-1-0.dll",
+    "sha256": "804c3ae2c3dc033bdc5beec45cb369c8470c0d9a790bed79b05ae93cdad83460",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-fibers-l1-1-1.dll",
+    "sha256": "0456c30ee2124ebe7788cd7c41a96a8ce8f5c18e4f28c782e1be4b9852c5b0b0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-file-l1-1-0.dll",
+    "sha256": "7645683e443ba242e8ae03fa8241aaec1c304bbb3b6eacd5897f85846d98e2c7",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-file-l1-2-0.dll",
+    "sha256": "b2c7cb7d8cc4d78d3aeaa33be5f37fa72c8dacdafb9259e2ab9c633eb4523221",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-file-l2-1-0.dll",
+    "sha256": "cf9bbd97661a1bafe171e5f9fc1edf7f172da0bc6424e1b68550455196a0a049",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-handle-l1-1-0.dll",
+    "sha256": "a6a86eed6c1b67723d66b8715bc148e45650f3017c2a22d35ae2b06348a4b8e0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-heap-l1-1-0.dll",
+    "sha256": "81cae96e0876aa0b5242e2acc6014b5c51f811389979d7dc583d3cb9374e549c",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-interlocked-l1-1-0.dll",
+    "sha256": "bcb5b0ec15fd59cf19d5ffc490a40d907c1f320c3a5f2b9570c24bf62d8c43d6",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+    "sha256": "d3667ed353e1548c8833280e50834b634b9775d15d25ce0511d2b385d7a607a8",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-libraryloader-l1-1-0.dll",
+    "sha256": "007305876bdf0472c403ddcf8c1f8a0d3831427e06ddfaea8e40aaaa8d870384",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-localization-l1-2-0.dll",
+    "sha256": "058a3bcb3c1e463bce5c1990c369600dcca924f1b0aac87dde15f10c00fb4aaf",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-memory-l1-1-0.dll",
+    "sha256": "b27f216be782ad764c881d45612838efe3e4ee34ac8a7171319d6d42c0bee37b",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-namedpipe-l1-1-0.dll",
+    "sha256": "9054404f0aff7ac16d86f672117715047ec1d2797a47ed44bdcb2fbb022421c5",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-processenvironment-l1-1-0.dll",
+    "sha256": "1ec7a2a06577bb6781fbd3e32176de34e22692134e79ed3b478bde9048c007f9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-processthreads-l1-1-0.dll",
+    "sha256": "dd41abec22841140f58ee12b60f825d72bdb7b6c61765c4465c10dcb6072373e",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-processthreads-l1-1-1.dll",
+    "sha256": "0203d7ebe58d19216f53812a8944044c663df83ad118fc3e308dfe8a694774fe",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-profile-l1-1-0.dll",
+    "sha256": "c4f24e945d3cb6362ac6cc396b8d235f16308c80831770e2b8b72456330fb475",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-rtlsupport-l1-1-0.dll",
+    "sha256": "e93bcae3cce38e176e7cda2d3f83c04aee03288062fb2a111468ec2fbc641bbb",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-string-l1-1-0.dll",
+    "sha256": "8eb1da72518c92b2250e16e5fcf221bcc3febdcb9294f6830f3034756d44aae9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-synch-l1-1-0.dll",
+    "sha256": "5f2c9c688fcba002f7dd0ffcb22b213402a3f18fa5cede2a0a6d960a614ab6f6",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-synch-l1-2-0.dll",
+    "sha256": "7bd60aee2db91901c5804c6c69f9d877727bd8cddec30bcd047bc3afec5d8852",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-sysinfo-l1-1-0.dll",
+    "sha256": "0eea540b635eadae0d4fd77d72438d8f49658bc6433253babf99fdf1fe3aec0a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-sysinfo-l1-2-0.dll",
+    "sha256": "f03792b75b79cd3ed91953c2960019e5b5d331dd5bad713b617cd3ec8d3150fb",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-timezone-l1-1-0.dll",
+    "sha256": "ef80d454da25256a4c5af5322ced313867576978e8201ec0946eac21d44fe637",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-core-util-l1-1-0.dll",
+    "sha256": "910f94a276ac11a8f2721a5bdaf25c2089d2c5fa83fa593b05dbb0f5b00b6d27",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-conio-l1-1-0.dll",
+    "sha256": "d306cb07db31e3d74d2c79891e8c861feaa13e8dfa5d1ce042cd777ea1566b0a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-convert-l1-1-0.dll",
+    "sha256": "81f4b3cd11611aeaa94171ebc1079e501ec247e8da6c113e6c81a3877acca15d",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-environment-l1-1-0.dll",
+    "sha256": "1884872dbbe89023100d7f15e7b3a3eac16c3c8e3c103016c87c223bdc60ba7a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-filesystem-l1-1-0.dll",
+    "sha256": "54545d0571542469e80141d18e1af3c5185f6ce849478f1bd829f53703a92ae1",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-heap-l1-1-0.dll",
+    "sha256": "0d69f5d5720655dd15172949e379dce5dc364e1920f6fcab8f809aed7ed2ce9c",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-locale-l1-1-0.dll",
+    "sha256": "7d49900ca3815f1737b10e0c7e603dde326053d56e89139c41eae3d27dec7d8b",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-math-l1-1-0.dll",
+    "sha256": "a991ecd3b528f586274c638cdfa196454f2bccca70692652867bf224f7cc6258",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-multibyte-l1-1-0.dll",
+    "sha256": "0cd1b25eaf2ec2988f3be4df11da60f0306fd0834b3465710dae025d7781db6d",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-private-l1-1-0.dll",
+    "sha256": "b481e525346526ceccac17603eb7d10b565201735e94e76aa0333bca230fa723",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-process-l1-1-0.dll",
+    "sha256": "95a4f71991dc98393a69a56c3562f38882a9842daeb7f905e49d9b40a1ea5e38",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-runtime-l1-1-0.dll",
+    "sha256": "09b320d575b456b1199e4e2b09d34d4200fb8146b297ca78d06d80e9158a45e0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-stdio-l1-1-0.dll",
+    "sha256": "4e72f645f47abae98427b4ce8c510f96112c16e640721ce3f82d3619eb3961a8",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-string-l1-1-0.dll",
+    "sha256": "265c87b9a63420de788ba7855e847b4eb794c4256080eeacf64b81e70af889cd",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-time-l1-1-0.dll",
+    "sha256": "ac90c44b194135bf555ac7df2405d443da87e1374e5b5bb408a2761a9bc63e3d",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/api-ms-win-crt-utility-l1-1-0.dll",
+    "sha256": "3fc3564e2276e8149856e74f59f594549d017a3a967ea66450e1c04af8768bc8",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/awt.dll",
+    "sha256": "1562200a1dfbc99dde1e5071bf9913fe93c178ac8f15a2a04bad3a014d71e321",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/fontmanager.dll",
+    "sha256": "2fbb91ca05c65fd6f9c4f56d668c7384b60cf2c1157fd4bc9c76d7ebca2860fd",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/freetype.dll",
+    "sha256": "7afa93814ccc9ffd389152f4adc14c33460d69d95e8eb7c26f5cfe8c28386c89",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/java.dll",
+    "sha256": "7b5c86ed9652deaa3a4fe9bbeadfdc1746ab8397ad69cc83d5f18335ac353aa0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/javajpeg.dll",
+    "sha256": "f5902c41492aa2248c6249d63c9872b2c81647209356f544ffbf10255721287a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/jawt.dll",
+    "sha256": "d8bf7d8c39b02e5e0a2d050529328e17495b965d05d87a09073278743e2bd25f",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/jimage.dll",
+    "sha256": "673796ea5cecdfac68f8a2895faf94136863d944dc176dc9cccf1efca5c180ad",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/jli.dll",
+    "sha256": "bff7daa60570d41771e889c3a36f5c56a82eda423529e21bf1a840de17ec862c",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/jsound.dll",
+    "sha256": "c29dac79269a7a205c6f824c7c4183a5f0713e652bd31015d637827c775c2260",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/lcms.dll",
+    "sha256": "91a9cba11343143452576e51bfc6a407cfb2b0cfc5252dfa2ce8b800f92ee58f",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/management.dll",
+    "sha256": "44baaf9ca959c348e70df2550a4bbadff7b547a396ed691fc38e8c74fc5c17b8",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/mlib_image.dll",
+    "sha256": "58854e5fa607f6c1a101f747303a93460090a350f2165cb392a2f830a60d7a9d",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/msvcp140.dll",
+    "sha256": "b99eb28a471311113f5c4109cb3c463f39cfd9bdb3b07f706204dedddb4516a1",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/net.dll",
+    "sha256": "bcecbb7eb71a6345014fc2f30f3b6b9c910a26721be808ba01489a8a74727072",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/nio.dll",
+    "sha256": "232617200d1f8ebce1226839ca305e976a0b00f797a331886dac553e115b2e42",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/prefs.dll",
+    "sha256": "26902ca3033ec2b0733c5cdd83310a4cef9fe53de2e80b9a75b853c378482e52",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/splashscreen.dll",
+    "sha256": "9abfe45c38e6b308a11d3b6b8c520647c8e56534bf612de62591ce35e3b15189",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/syslookup.dll",
+    "sha256": "87f7a2f3d6cfa97748200f76c88dd59f65943b7e7e8130c044f6ab531feaae81",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/ucrtbase.dll",
+    "sha256": "3088326cb0fe5b5646e02c7b2de71ae363fcd26a0000cf32209c8bed05a7a866",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/vcruntime140.dll",
+    "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/vcruntime140_1.dll",
+    "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/verify.dll",
+    "sha256": "5289b851ba28e1a454eaefd86e513dcae0699b5fe799e63eff28ded30ba83a70",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/zip.dll",
+    "sha256": "98dd318a63239a583475db52a15175f3807d1c1298f33b324ee95d1d91d90fa2",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/jaxp-strict.properties.template",
+    "sha256": "3cc9b87633769414b22c24c97ecded8a15df630fe5ab12abca2398d88e31b32b",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/jaxp.properties",
+    "sha256": "d4f45052a100e5aef02b6638a3b9c69b2bdd46155ceb58a52671e5d594c30100",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/logging.properties",
+    "sha256": "8590633e1e8a7d88ffe74cc04189c5c61b1ed4703180cbc851dcd5575efcce74",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/net.properties",
+    "sha256": "594bc40230a0bd7c441fe069989d66e534a6bae2ee5910f9f4bf64e59b583256",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/sound.properties",
+    "sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/classlist",
+    "sha256": "e56b92a978c843ebd8a1ff8f906d19903480c7bf8f3dcdc32bdfcc432c049fa4",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/fontconfig.bfc",
+    "sha256": "c7e2e76b908cb6330823e698889943c162e9861a4575501cbb59c9b830158ab0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/fontconfig.properties.src",
+    "sha256": "cb3cad9d445f4d8e70eea962ed5c63f510e3721305522e9fc275a7bff5086b17",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/jawt.lib",
+    "sha256": "163220a0ca37814a50676294b8d1fe5079694aac27bb05d68b4c02fa011df1e1",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/jrt-fs.jar",
+    "sha256": "128728d47c9ee24ed705fbd9993e2fbca49de4ea3eae00978785521f37067600",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/jvm.cfg",
+    "sha256": "aa9efb969444c1484e29adecab55a122458090616e766b2f1230ef05bc3867e0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/jvm.lib",
+    "sha256": "7e060d96d1b0965d881b651c8cbfb0fa95b1b27b5b291f0069c9100a6c8735ca",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/modules",
+    "sha256": "ceb60b3a74225ec9b548a3d420f7e6c48f1431c6d62fe42da7e62f33ee21145a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/psfont.properties.ja",
+    "sha256": "0c790de696536165913685785ea8cbe1ac64acf09e2c8d92d802083a6da09393",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/psfontj2d.properties",
+    "sha256": "df8fd14f8930f93f174fa6f08f4d1d0e9aa3a60d17d4c0800c8feda4d4550ced",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/tzdb.dat",
+    "sha256": "7be2a3adf10ff841579629f7725b15f0db41e8856527ec72847b5477073a3d29",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/tzmappings",
+    "sha256": "3929ab1380771d0d542d91cfbae02ce519a76678f5f63813739a6c6b98dc6d72",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/security/blocked.certs",
+    "sha256": "583500b76965eb54b03493372989ab4d3426f85462d1db232c5ae6706a4d6c58",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/security/cacerts",
+    "sha256": "707312d3e8018928f53d108e4534f628cbbfad18196df1a2e72884300be1a69f",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/lib/security/public_suffix_list.dat",
+    "sha256": "37e71e43c8605f29b9072f152d0ea4708735cdf335a5b68b2bc2f875760806c3",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/aes.md",
+    "sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/c-libutl.md",
+    "sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/cldr.md",
+    "sha256": "472e341c36efc1136860ed7a6461a2af4a53ae95d55d1126726340f5ba62b06a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/COPYRIGHT",
+    "sha256": "df5f7e2e65fcdddd78af69dbd5c92fa98f20aa1e229046fea64330302151efce",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/icu.md",
+    "sha256": "be23ad20a8231d2241b37fcf401548febd8597de8373f89268882020cb7c8818",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/LICENSE",
+    "sha256": "4d156eecbf6ca462d8cf772552fff874b167f87def9566837fb8e4fb347f29a5",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/public_suffix.md",
+    "sha256": "861de1e4992a7d28f1de25c73cd50d26a94779ebd749c0643fecfa56442c3429",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/siphash.md",
+    "sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/unicode.md",
+    "sha256": "5194d6760f2e7eccc07804196cc619f84e730fa9d10c0529b71416186f4d12dc",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/wepoll.md",
+    "sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.base/zlib.md",
+    "sha256": "809b62ba648e02302f7d9ea6b6886c10d5253ac86ad528038a50c73eada5fce2",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.datatransfer/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.datatransfer/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/colorimaging.md",
+    "sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/freetype.md",
+    "sha256": "03f89c29c1fa09ff2763fa7206d505b4b7bc556c88ec8129e4982dcb04e4c933",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/giflib.md",
+    "sha256": "2abb4ea821fd70bfe62269913d4872766748533be5dc3de88d15df7ff6cfb0bf",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/harfbuzz.md",
+    "sha256": "b3f327a8b36d56beb152b3fd1bb5a7f245362cbea123ebbc68f8907f741b552a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/jpeg.md",
+    "sha256": "c1dfb9719a71ad9f861f8728550542d681e25c8ef40e6393606e6e2a0c1d653a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/lcms.md",
+    "sha256": "3fea7c1d86ee0955f4b3911f9edfc0452008131727e6219255efdd3cc11095be",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/libpng.md",
+    "sha256": "4e4c0ecd9795b9181538ea94fa63e6817e6e1f4b51481d720adaee0fde409c20",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.desktop/mesa3d.md",
+    "sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.logging/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.logging/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.management/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.management/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.prefs/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.prefs/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.sql/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.sql/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.transaction.xa/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.transaction.xa/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/bcel.md",
+    "sha256": "853a1e7ce397bb10de0e2b3bde0844bcc651f17d983decd07d2d003c0304c311",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/dom.md",
+    "sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/jcup.md",
+    "sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/schema10part1.md",
+    "sha256": "b220f891e5bfa3aa4b2a4b34dfab53a291553c2ae0fd0b15a4cb1116d4e97770",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/schema10part2.md",
+    "sha256": "2350e35e91866d5ee5bd7ee7c303b3e424bbca335d36c71452588aac494eaa3e",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xalan.md",
+    "sha256": "02bd013fc3f438dbb8fa41fa57888177e015efa6431d37fce6e794c6f353a6a1",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xerces.md",
+    "sha256": "4a6bf6b367193ee68681cb2d9fed30ffc5d62dd2d477bd62e0271707d71b3244",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xhtml10.md",
+    "sha256": "9a5cde47073ca80cf59127891420f4aed603eb65070738ad027bb19e76fb9319",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xhtml10schema.md",
+    "sha256": "7bc51d884aaae6ef27551ee78d404ba3116356790da3d06b665679eb2e1cc002",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xhtml11.md",
+    "sha256": "4f99a390896f0f55a0b78376de89bfd2ac845713de85e67e37f884b77e0c3122",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xhtml11schema.md",
+    "sha256": "8cd69b1392e286538008f4cb003f85caea3a375c619e697813d820b69857cf74",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xmlspec.md",
+    "sha256": "afec263bf5dc67697ee33734ee243f86a878161335ef6298273e4041673b0544",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/java.xml/xmlxsd.md",
+    "sha256": "498a5fec63509a8f3949983bb6878ac5c95aaf1d5e3679272d93314371aa0211",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/jdk.crypto.ec/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/jdk.crypto.ec/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/jdk.unsupported/COPYRIGHT",
+    "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/legal/jdk.unsupported/LICENSE",
+    "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/java.security",
+    "sha256": "778c41102c3a82f92d1717cf0768e5c82bc6d143a10dfa3f084a331b430ddd5c",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/README.txt",
+    "sha256": "6da0747334b0fea7592fd92614b2bbc8b126535e129b1fee483774d914e98eb5",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/limited/default_local.policy",
+    "sha256": "2b2627548e61316150d47ffc3e6cad465ca05b3cccd4785eb7d21aa7baa0f441",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/limited/default_US_export.policy",
+    "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/limited/exempt_local.policy",
+    "sha256": "8c3d7648abcd95a272ce12db870082937f4d7f6878d730d83cb7fbb31eb8b2c9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/unlimited/default_local.policy",
+    "sha256": "8d8a318e6d90dfd7e26612d2b6385aa704f686ca6134c551f8928418d92b851a",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/conf/security/policy/unlimited/default_US_export.policy",
+    "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Windows installed MSI payload",
+    "path": "runtime/bin/server/jvm.dll",
+    "sha256": "aed5304107572a2ac328dd0c8bd50f43c10c8e856ba3b808306ee5f3aac84a5c",
+    "origin": "Oracle JDK 25.0.1+8-LTS-27 / jlink runtime",
+    "license": "NFTC + runtime/legal separate terms",
+    "redistribution": "conditional on attached license; local trial only",
+    "attribution": "Oracle and component holders; legal notices preserved",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/com/android/build/gradle/app-metadata.properties",
+    "sha256": "ed14943ee07928d60f8c05bfd712665ebd1c0794bfdb351a492949e8444f2083",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+    "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+    "origin": "androidx.graphics:graphics-path:1.0.1",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/arm64-v8a/libsqliteJni.so",
+    "sha256": "9d3ad85cca0b7b02e0fe31beec3f17c86cccdebf62e1d1c47ac46743f4967a99",
+    "origin": "androidx.sqlite:sqlite-bundled-android:2.7.1",
+    "license": "Apache-2.0; SQLite core public domain",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+    "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+    "origin": "androidx.graphics:graphics-path:1.0.1",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/armeabi-v7a/libsqliteJni.so",
+    "sha256": "d1bcd83899465f738a7e155007f318be8331bbae97b942cce5d29c24b633501e",
+    "origin": "androidx.sqlite:sqlite-bundled-android:2.7.1",
+    "license": "Apache-2.0; SQLite core public domain",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/x86/libandroidx.graphics.path.so",
+    "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af",
+    "origin": "androidx.graphics:graphics-path:1.0.1",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/x86/libsqliteJni.so",
+    "sha256": "b30393b5fd4414f5ccb52d20d70001ec5da6a47a7d455f7ccd36d502e70d45b9",
+    "origin": "androidx.sqlite:sqlite-bundled-android:2.7.1",
+    "license": "Apache-2.0; SQLite core public domain",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/x86_64/libandroidx.graphics.path.so",
+    "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+    "origin": "androidx.graphics:graphics-path:1.0.1",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "lib/x86_64/libsqliteJni.so",
+    "sha256": "0d1892faf4a90c1c99c375df704ac5dc498af492e71661fdda12c6a497a6691b",
+    "origin": "androidx.sqlite:sqlite-bundled-android:2.7.1",
+    "license": "Apache-2.0; SQLite core public domain",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Open Source Project; SQLite authors where applicable",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/distribution/THIRD_PARTY_NOTICES.txt",
+    "sha256": "a498b78363ae8e6420c6926adcdf2a3ad2ad04264b290908c9c860b576344db2",
+    "origin": "packaging/notices/distribution/THIRD_PARTY_NOTICES.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/Apache-2.0.txt",
+    "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "origin": "packaging/notices/licenses/Apache-2.0.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/Skia-BSD-3-Clause.txt",
+    "sha256": "59538d509fac671be19190bb51e25516fe7725cdb570c9768f2f944b920c603d",
+    "origin": "packaging/notices/licenses/Skia-BSD-3-Clause.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/Skiko-NOTICE.txt",
+    "sha256": "edef7f063a71ab78b2e9d25bfc5d512543cfdb4139a33a784b011ac01d4e5036",
+    "origin": "packaging/notices/licenses/Skiko-NOTICE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/WiX-MS-RL.txt",
+    "sha256": "4004370957cfc16afa52582f0cbd56c98a2f00846d6dadc51c7c7ab0500c0000",
+    "origin": "packaging/notices/licenses/WiX-MS-RL.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/desugar/ADDITIONAL_LICENSE_INFO",
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "origin": "packaging/notices/licenses/desugar/ADDITIONAL_LICENSE_INFO",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/desugar/ASSEMBLY_EXCEPTION",
+    "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+    "origin": "packaging/notices/licenses/desugar/ASSEMBLY_EXCEPTION",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/desugar/LICENSE",
+    "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+    "origin": "packaging/notices/licenses/desugar/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "packaging/notices/licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/brotli/LICENSE",
+    "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+    "origin": "packaging/notices/licenses/native/brotli/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/d3d12allocator/LICENSE.txt",
+    "sha256": "e078ee4f8c5ed0673f4d93b5318557eb8b4e0d7dbccef2ab45c763c7693f0f37",
+    "origin": "packaging/notices/licenses/native/d3d12allocator/LICENSE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/expat/COPYING",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "origin": "packaging/notices/licenses/native/expat/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/expat/expat_COPYING",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "origin": "packaging/notices/licenses/native/expat/expat_COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/freetype/docs_FTL.TXT",
+    "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+    "origin": "packaging/notices/licenses/native/freetype/docs_FTL.TXT",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/harfbuzz/COPYING",
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+    "origin": "packaging/notices/licenses/native/harfbuzz/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/icu/LICENSE",
+    "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+    "origin": "packaging/notices/licenses/native/icu/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/libjpeg-turbo/LICENSE.md",
+    "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+    "origin": "packaging/notices/licenses/native/libjpeg-turbo/LICENSE.md",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/libjpeg-turbo/README.ijg",
+    "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+    "origin": "packaging/notices/licenses/native/libjpeg-turbo/README.ijg",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/libpng/LICENSE",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+    "origin": "packaging/notices/licenses/native/libpng/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/libwebp/COPYING",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+    "origin": "packaging/notices/licenses/native/libwebp/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/libwebp/PATENTS",
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+    "origin": "packaging/notices/licenses/native/libwebp/PATENTS",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/partition_alloc/LICENSE",
+    "sha256": "51b174f5dbf6859bdff0cd4d45b71c6cc21681df17ece083e487562727c81b49",
+    "origin": "packaging/notices/licenses/native/partition_alloc/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/vulkanmemoryallocator/LICENSE.txt",
+    "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38",
+    "origin": "packaging/notices/licenses/native/vulkanmemoryallocator/LICENSE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/wuffs/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "origin": "packaging/notices/licenses/native/wuffs/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/native/zlib/LICENSE",
+    "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "origin": "packaging/notices/licenses/native/zlib/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "assets/licenses/ts-fsrs-MIT.txt",
+    "sha256": "486609317548d5fc6639607d0668cd7520bf09195bd7be7c351a01ff6f832db7",
+    "origin": "packaging/notices/licenses/ts-fsrs-MIT.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "AndroidManifest.xml",
+    "sha256": "e342f557e73bb543629ae334f150c67066a5a9b5d8c7dca321ad00d6d52da8bb",
+    "origin": "AGP9.4.1/aapt2 generated from project config and admitted dependency metadata; R8 resource shrinking removes unused test layouts",
+    "license": "Project packaging authorization / Apache-2.0 upstream metadata",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Project / Android Open Source Project",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "DebugProbesKt.bin",
+    "sha256": "4d13bd92f86a0b1415062b8ed57655c0738ccfbdf0786c1d730d988b27fd4400",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.activity_activity-compose.version",
+    "sha256": "c92df6bdde330be219d62f48ec6490b01889436f2f59027aab200e74de619168",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.activity_activity-ktx.version",
+    "sha256": "c92df6bdde330be219d62f48ec6490b01889436f2f59027aab200e74de619168",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.activity_activity.version",
+    "sha256": "c92df6bdde330be219d62f48ec6490b01889436f2f59027aab200e74de619168",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.annotation_annotation-experimental.version",
+    "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.arch.core_core-runtime.version",
+    "sha256": "1b7c606370188534dac5561fba2b2988093829697fce9e6e8832e9291d24ed00",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.autofill_autofill.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.animation_animation-core.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.animation_animation.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.foundation_foundation-layout.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.foundation_foundation.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.material3_material3.version",
+    "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.material_material-ripple.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.runtime_runtime-annotation.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.runtime_runtime-saveable.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.runtime_runtime.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui-geometry.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui-graphics.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui-text.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui-unit.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui-util.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.compose.ui_ui.version",
+    "sha256": "272bc91e0090267f931e4afb8cbf47facd446b6556710cfe5f70621caeb8bb19",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.core_core-ktx.version",
+    "sha256": "46081fd90571a274160408ebc81fc91b78ffca4049d477998e3b6909ac245e05",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.core_core-viewtree.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.core_core.version",
+    "sha256": "46081fd90571a274160408ebc81fc91b78ffca4049d477998e3b6909ac245e05",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.customview_customview-poolingcontainer.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.emoji2_emoji2.version",
+    "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.graphics_graphics-path.version",
+    "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.interpolator_interpolator.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-process.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-runtime-compose.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+    "sha256": "01a5e9fea8b161cb6a13b869c4b927459b3639c401bdef3a69036206683bbe24",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.navigationevent_navigationevent-compose.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.navigationevent_navigationevent.version",
+    "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.profileinstaller_profileinstaller.version",
+    "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.savedstate_savedstate-compose.version",
+    "sha256": "a74a0cf84ef0b15e01e64746c3465813312b763796f4f6362b092f092dccb8b5",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.savedstate_savedstate-ktx.version",
+    "sha256": "a74a0cf84ef0b15e01e64746c3465813312b763796f4f6362b092f092dccb8b5",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.savedstate_savedstate.version",
+    "sha256": "a74a0cf84ef0b15e01e64746c3465813312b763796f4f6362b092f092dccb8b5",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.sqlite_sqlite-bundled.version",
+    "sha256": "9927e4392d0216300aa135317885771db7cb72706f05e6a3c1e9ff63194b8cae",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.sqlite_sqlite.version",
+    "sha256": "9927e4392d0216300aa135317885771db7cb72706f05e6a3c1e9ff63194b8cae",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.startup_startup-runtime.version",
+    "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.tracing_tracing.version",
+    "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+    "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx/collection/collection-ktx/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx/collection/collection/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/kotlinx_coroutines_android.version",
+    "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/kotlinx_coroutines_core.version",
+    "sha256": "7717cbf90c63a3b096008763a02066239916fa9916f98254d1aa3b2470830fcd",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/org.jetbrains.compose.ui_ui-backhandler.version",
+    "sha256": "0ab4fa190ca1b1d1f630ac87cf34672bfbaf1395d0148c7568d38e58335b8d68",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+    "sha256": "3129b8edf6db07de6f8ff47695e2177c8bba4eed2962d3085c719e5acbb58a33",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+    "sha256": "a1ea77ea8f93f419256b6e66f29713f950d8d6e90442b608d880a48003b5eb72",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "distribution/THIRD_PARTY_NOTICES.txt",
+    "sha256": "a498b78363ae8e6420c6926adcdf2a3ad2ad04264b290908c9c860b576344db2",
+    "origin": "packaging/notices/distribution/THIRD_PARTY_NOTICES.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/annotation/annotation.kotlin_builtins",
+    "sha256": "ae9ec2e633ab0777b8ec1e7c15218382ceac8c5ead2cdedde7cc9ea31457ce85",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/collections/collections.kotlin_builtins",
+    "sha256": "ce49200a7ebbdc82ec217d2f717e90ce752534e02ec8b737518a744850bc8e3e",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/concurrent/atomics/atomics.kotlin_builtins",
+    "sha256": "dd63195c7714bd3755d938dce9600132ff508a2838674fdf19108275c8dc9077",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/coroutines/coroutines.kotlin_builtins",
+    "sha256": "f947b45a78233ddbe229290e0c240c946910649cf6ce1c5fd003f834f6f90369",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/internal/internal.kotlin_builtins",
+    "sha256": "6e29094940ebfc967e34d9ccf24521a52ffef3c4b6b47566b19960a04131557e",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/kotlin.kotlin_builtins",
+    "sha256": "5c0574f555f5cf46e7a87bf1de21ea42a59910ef62e450edba54d5f171327491",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/ranges/ranges.kotlin_builtins",
+    "sha256": "629c166aa811101d3954f76c58b7ce3648647a1b3529d2351a799fcb43347a34",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "kotlin/reflect/reflect.kotlin_builtins",
+    "sha256": "eeb5c2f4756a5d80414002948483b375378cb0bd5c2fc54a1d1d2e2ad3c038f6",
+    "origin": "Pinned dependency Java/Kotlin metadata/resources; exact output allowlist",
+    "license": "Apache-2.0",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android, JetBrains and dependency copyright holders in notices",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/Apache-2.0.txt",
+    "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c",
+    "origin": "packaging/notices/licenses/Apache-2.0.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/Skia-BSD-3-Clause.txt",
+    "sha256": "59538d509fac671be19190bb51e25516fe7725cdb570c9768f2f944b920c603d",
+    "origin": "packaging/notices/licenses/Skia-BSD-3-Clause.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/Skiko-NOTICE.txt",
+    "sha256": "edef7f063a71ab78b2e9d25bfc5d512543cfdb4139a33a784b011ac01d4e5036",
+    "origin": "packaging/notices/licenses/Skiko-NOTICE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/WiX-MS-RL.txt",
+    "sha256": "4004370957cfc16afa52582f0cbd56c98a2f00846d6dadc51c7c7ab0500c0000",
+    "origin": "packaging/notices/licenses/WiX-MS-RL.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/desugar/ADDITIONAL_LICENSE_INFO",
+    "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+    "origin": "packaging/notices/licenses/desugar/ADDITIONAL_LICENSE_INFO",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/desugar/ASSEMBLY_EXCEPTION",
+    "sha256": "a44eb7b5caf5534c6ef536b21edb40b4d6babf91bf97d9d45596868618b2c6fb",
+    "origin": "packaging/notices/licenses/desugar/ASSEMBLY_EXCEPTION",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/desugar/LICENSE",
+    "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+    "origin": "packaging/notices/licenses/desugar/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+    "origin": "packaging/notices/licenses/embedded/809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/brotli/LICENSE",
+    "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+    "origin": "packaging/notices/licenses/native/brotli/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/d3d12allocator/LICENSE.txt",
+    "sha256": "e078ee4f8c5ed0673f4d93b5318557eb8b4e0d7dbccef2ab45c763c7693f0f37",
+    "origin": "packaging/notices/licenses/native/d3d12allocator/LICENSE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/expat/COPYING",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "origin": "packaging/notices/licenses/native/expat/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/expat/expat_COPYING",
+    "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+    "origin": "packaging/notices/licenses/native/expat/expat_COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/freetype/docs_FTL.TXT",
+    "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+    "origin": "packaging/notices/licenses/native/freetype/docs_FTL.TXT",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/harfbuzz/COPYING",
+    "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+    "origin": "packaging/notices/licenses/native/harfbuzz/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/icu/LICENSE",
+    "sha256": "e55522d81edc687a341a4411e0776e54ca654e90147f354a90458aaced4116af",
+    "origin": "packaging/notices/licenses/native/icu/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/libjpeg-turbo/LICENSE.md",
+    "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+    "origin": "packaging/notices/licenses/native/libjpeg-turbo/LICENSE.md",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/libjpeg-turbo/README.ijg",
+    "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+    "origin": "packaging/notices/licenses/native/libjpeg-turbo/README.ijg",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/libpng/LICENSE",
+    "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+    "origin": "packaging/notices/licenses/native/libpng/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/libwebp/COPYING",
+    "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+    "origin": "packaging/notices/licenses/native/libwebp/COPYING",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/libwebp/PATENTS",
+    "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+    "origin": "packaging/notices/licenses/native/libwebp/PATENTS",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/partition_alloc/LICENSE",
+    "sha256": "51b174f5dbf6859bdff0cd4d45b71c6cc21681df17ece083e487562727c81b49",
+    "origin": "packaging/notices/licenses/native/partition_alloc/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/vulkanmemoryallocator/LICENSE.txt",
+    "sha256": "52df2c03d6cfc9ffec13c9d3626c530fc9ce0cbe41d5ea3d10cd46edeb1aeb38",
+    "origin": "packaging/notices/licenses/native/vulkanmemoryallocator/LICENSE.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/wuffs/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "origin": "packaging/notices/licenses/native/wuffs/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/native/zlib/LICENSE",
+    "sha256": "e1cfcc55c325b3f78cf55df9664abaa066e2271dffe8213347d9fccdfbac8f2c",
+    "origin": "packaging/notices/licenses/native/zlib/LICENSE",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "licenses/ts-fsrs-MIT.txt",
+    "sha256": "486609317548d5fc6639607d0668cd7520bf09195bd7be7c351a01ff6f832db7",
+    "origin": "packaging/notices/licenses/ts-fsrs-MIT.txt",
+    "license": "preserved complete third-party licenses and local terms",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Named holders in each original notice",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "third-party/ts-fsrs-LICENSE.txt",
+    "sha256": "486609317548d5fc6639607d0668cd7520bf09195bd7be7c351a01ff6f832db7",
+    "origin": "ts-fsrs4.1.0; original shared MIT notice",
+    "license": "MIT",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Copyright (c) 2024 Open Spaced Repetition",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "classes.dex",
+    "sha256": "17e9782916922bc82e70fc4c0d78be59bf3409a28a3e659312f7f263ec011ea9",
+    "origin": "R8/AGP9.4.1 compilation of 47 allowed platform source files, resolved dependencies and desugar2.1.5; sources/lockfiles recorded",
+    "license": "Project local authorization, Apache-2.0, MIT FSRS, GPL2+Classpath desugar",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Project and upstream notices; no educational content sources",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "classes2.dex",
+    "sha256": "5aac3932349100a3b76304c50c2169695cf620a60feaa043c11fc7a3abdd53dc",
+    "origin": "R8/AGP9.4.1 compilation of 47 allowed platform source files, resolved dependencies and desugar2.1.5; sources/lockfiles recorded",
+    "license": "Project local authorization, Apache-2.0, MIT FSRS, GPL2+Classpath desugar",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Project and upstream notices; no educational content sources",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "resources.arsc",
+    "sha256": "3eb93d350586b1ebc9b0ca65da4b5ebb4a1c989f0290b776441b951d1c441e67",
+    "origin": "AGP9.4.1/aapt2 generated from project config and admitted dependency metadata; R8 resource shrinking removes unused test layouts",
+    "license": "Project packaging authorization / Apache-2.0 upstream metadata",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Project / Android Open Source Project",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/CERT.SF",
+    "sha256": "d0df2f86c0a7336f1756e9841edb7bf878998ea8caccce2473355feebe5b41bf",
+    "origin": "Android debug signing output; public certificate only",
+    "license": "Generated metadata; no private key included",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Debug local certificate",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/CERT.RSA",
+    "sha256": "da80530c7d0d674573618e7ccd7c3a68dc4ff0bc6fc768d2d9b8fec5648d60bd",
+    "origin": "Android debug signing output; public certificate only",
+    "license": "Generated metadata; no private key included",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Debug local certificate",
+    "decision": "include"
+  },
+  {
+    "platform": "Android APK",
+    "path": "META-INF/MANIFEST.MF",
+    "sha256": "ff5894ec627a88420fd7ba42a2fba1186b0cfdf61820f4161f3ec050dbe54570",
+    "origin": "Android debug signing output; public certificate only",
+    "license": "Generated metadata; no private key included",
+    "redistribution": "conditional on attached license; desugar source adjacent; local trial only",
+    "attribution": "Android Debug local certificate",
+    "decision": "include"
+  }
+]

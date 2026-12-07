@@ -47,7 +47,7 @@ import java.util.UUID
     var attemptId by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<Pair<String, EventStamp>?>(null) }
     var recovery by remember { mutableStateOf<String?>(null) }
-    var status by remember { mutableStateOf("Carga las lecciones disponibles. Cada unidad indica su estado de validación.") }
+    var status by remember { mutableStateOf("Sin lecciones incluidas para esta copia. Actualiza el catálogo para consultar contenido admitido.") }
     var explanation by remember { mutableStateOf<CorrectionExplanation?>(null) }
     var busy by remember { mutableStateOf(false) }
     var planRevision by remember { mutableStateOf(0) }

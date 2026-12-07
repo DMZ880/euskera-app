@@ -1,0 +1,9 @@
+Copia local de prueba B28, version 0.28.1. No es una release final.
+Sin firma de distribucion ni publicacion de paquetes.
+El encargo B28 autoriza preparar y probar esta copia local del proyecto.
+No se concede aqui una licencia publica nueva al codigo propio del proyecto.
+Los componentes de terceros conservan sus licencias en legal y runtime/legal.
+Oracle Java runtime: NFTC, redistribucion sin cobrar por el producto incluido.
+Android: fuentes desugar_jdk_libs-2.1.5-source.zip junto al APK y avisos GPL con excepcion Classpath.
+Sin lecciones autorizadas para distribucion en esta copia. Catalogo vacio.
+B20 sigue disponible exclusivamente en el flujo personal del proyecto.

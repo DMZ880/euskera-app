@@ -75,7 +75,7 @@ private data class ErrorPanelSnapshot(val observations: List<ErrorObservation>, 
         Modifier.semantics { contentDescription = "Recuento de errores: activos=${active.size}; propuestas=${observations.count { it.status == ErrorStatus.UNCONFIRMED }}" })
     candidates.filter { candidate -> observations.none { it.attemptEventId == candidate } }.forEach { candidate ->
         FocusOutlinedButton(onClick = { action("propose:$candidate") { service.propose(candidate, it); message = "Propuesta sin confirmar. Lee el fragmento, motivo y fuentes antes de decidir." } },
-            enabled = !busy, modifier = Modifier.semantics { contentDescription = "Examinar propuesta: $candidate" }) { Text("Examinar corrección respaldada de Ni Oier ___") }
+            enabled = !busy, modifier = Modifier.semantics { contentDescription = "Examinar propuesta: $candidate" }) { Text("Examinar corrección respaldada") }
     }
     observations.forEach { observation ->
         key(observation.id) {

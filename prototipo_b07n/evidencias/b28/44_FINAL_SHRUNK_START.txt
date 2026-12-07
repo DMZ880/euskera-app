@@ -1,0 +1,7 @@
+Starting: Intent { cmp=eu.euskera.prototype.b28trial/eu.euskera.prototype.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: eu.euskera.prototype.b28trial/eu.euskera.prototype.MainActivity
+TotalTime: 6695
+WaitTime: 6701
+Complete

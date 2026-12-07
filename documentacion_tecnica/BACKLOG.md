@@ -387,6 +387,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 - **Complejidad estimada:** L.
 - **Resultado esperado:** evidencia y documentación actualizadas, sin funciones marcadas completas por una demo aislada.
 
+- **Resultado B28 · 07/12/2026:** entrega local de prueba **0.28.1** preparada en `p5/b28-licencias-instaladores` desde merge B27 `bb504a4`. MSI por usuario con runtime y APK con ID aislado; B20/B22/B23 y derivados privados excluidos sin eliminar el flujo personal. Catálogo público vacío explícito. Inventario por archivo/dependencia/runtime, avisos y fuentes WiX/desugar; verificación de MSI extraído/tablas/streams y APK con fail-closed. R8 elimina layouts de test transitivos Android. [Contrato y límites](B28_LICENCIAS_INSTALADORES.md), [paquetes/SHA/comandos y resultados](../prototipo_b07n/evidencias/b28/RESULTADOS.md).
+- **Aceptación local:** JVM personal 256/256 PASS; compilación/lint, instalación aislada, apertura sin Gradle/cuenta/gateway, reapertura offline y conservación tras actualización Windows0.2.8→0.28.1 y Android28→281 verificadas en los ámbitos documentados. APK reducido final ejecutado en emulador. MSI sin firma; APK solo Android Debug. Sin publicación, commit/push/PR/merge. Firma/términos del código y revisión final de cumplimiento pendientes para distribución a terceros; no se declara release final.
+- **Pendientes preservados:** lectores/B27, G7/G8 completos, Moto y 57 físicos B13, LAN B26 y piloto B20 abiertos; sin B29. Los dos jobs de GitHub se conservan sin cambios.
+
 ## B29. Documentación y mantenimiento
 
 - **Fase / prioridad:** P5 / P2.
