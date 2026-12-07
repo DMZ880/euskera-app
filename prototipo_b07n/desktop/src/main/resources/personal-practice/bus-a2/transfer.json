@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "ORDUTEGIA · Urkiola → Itsasalde · Larunbatak\nZerbitzua | Irteera | Iritsiera\nD | 10:05 | 10:40\nE | 10:20 | 10:55\nF | 10:45 | 11:20\n\nOHARRA · Larunbat honetan D zerbitzua bertan behera geratuko da. E eta F zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: liburutegiaren aurrean; ez plazan.\n\nLarunbat honetan Itsasaldera joan nahi duzu. Hitzordua: 11:10.\nElige el único plan que permite llegar antes de las 11:10 este sábado y esperar en la parada indicada. Escribe una letra.\nA: D, salida 10:05, llegada 10:40; delante de la biblioteca.\nB: E, salida 10:20, llegada 10:55; delante de la biblioteca.\nC: F, salida 10:45, llegada 11:20; delante de la biblioteca.\nD: E, salida 10:20, llegada 10:55; en la plaza.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b32.personal.bus.transfer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b32.personal.bus.transfer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b32.personal.bus.transfer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -98,3 +98,7 @@ Se muestra evidencia por destreza, fecha, muestras y pendientes; sin nota global
 ## B19 — interpretar métricas (05/12/2026)
 
 El panel separa tiempo de interacción verificable, recuerdo diferido autorreportado B15, predicción FSRS, evidencia de práctica/dominio B17 y muestras nuevas reservadas admisibles B18. Con menos de cinco observaciones de recuerdo/transferencia muestra Datos insuficientes; este mínimo de presentación no es calibración estadística. Cobertura restringida al catálogo disponible, sin porcentaje de todo A1, nota global, nivel ni certificado. Ayudas/pendientes visibles; impugnar retira confianza sin fabricar un nuevo dictamen o error. Sigue faltando banco A1 real autorizado/revisado; no bloquea estudio. [Reglas y límites B19](B19_PANEL_PROGRESO.md). No implementa ni acredita el piloto B20.
+
+## B32 — primera lectura A2 propuesta (07/12/2026)
+
+Horario y aviso originales con calentamiento A1, práctica guiada, explicación libre pendiente y tarea final con nuevos datos que exige aplicar la excepción del sábado y una hora límite. Mapeo propuesto al HEOC A2, comprensión lectora p.77/PDF85; no suficiencia curricular ni acreditación del alumno. La prueba final sigue siendo práctica visible, sin convertirla en transferencia reservada o retención diferida. [Descriptor, actividades y datos exactos](../contenido_personal_b32/REFERENCIAS.md).

@@ -1,0 +1,268 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.autobus",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por Codex (familia GPT-6, revisión de despliegue no expuesta), por encargo B32 del 07/12/2026; contraste documental sin revisor profesional. A2 propuesto.",
+  "rights_basis_es": "Encargo expreso del usuario para crear e integrar textos y ejercicios originales de uso personal. Sin textos, PDFs, audio o imágenes externos incorporados; las fuentes se consultan y se enlazan, sin permiso de redistribución del contenido personal.",
+  "sources": [
+    {
+      "id": "HEOC-A2",
+      "url": "https://www.euskadi.eus/bopv2/datos/2015/07/1503391a.pdf#page=85",
+      "title": "HABE · HEOC 2015 · A2 Objetivos, comprensión lectora",
+      "locator": "página interna 77, página PDF/BOPV 85/236, viñetas 3, 8 y 10",
+      "checked_on": "2026-12-07",
+      "finding_es": "Paráfrasis: localizar datos previsibles en horarios y comprender avisos e información práctica de servicios públicos. Mapeo propuesto; no acredita el nivel de esta unidad ni al alumno."
+    },
+    {
+      "id": "EBO203",
+      "url": "https://www.euskaltzaindia.eus/dok/arauak/Araua_0203.pdf#page=48",
+      "title": "Euskaltzaindia · norma 203, §14",
+      "locator": "§14.1 p.48, §14.2 pp.49–50, §14.3.1 p.51",
+      "checked_on": "2026-12-07",
+      "finding_es": "Horas en cifras en textos precisos; notación 24 horas y separador de dos puntos, sin marcas en tablas. No se evalúan formas declinadas ni horas en palabras."
+    },
+    {
+      "id": "HABE-A1",
+      "url": "https://www.ikasbil.eus/eu/hasi-hizketan-fitxa?articleId=16278364",
+      "title": "HABE · Eskolen ordutegia · A1",
+      "locator": "Ficha, diálogo Basque y etiqueta A1",
+      "checked_on": "2026-12-07",
+      "finding_es": "Referencia comunicativa de horarios. Su nivel A1 solo respalda el calentamiento, no el nivel A2."
+    },
+    {
+      "id": "DAYS",
+      "url": "https://www.euskadi.eus/gobierno-vasco/contenidos/informacion/agiri_ereduak_11_ordutegia/eu_ordu/ordutegi_egunak.html",
+      "title": "Eusko Jaurlaritza · Ordutegia",
+      "locator": "apartado de los días, larunbatean para un solo sábado",
+      "checked_on": "2026-12-07",
+      "finding_es": "Se distingue un sábado concreto de los sábados habituales; aplicado a larunbat honetan en los avisos originales."
+    },
+    {
+      "id": "CANCEL",
+      "url": "https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/83500.pdf#page=130",
+      "title": "Adolfo Arejita · Euskaltzaindia · Faktoriako geziak (2022)",
+      "locator": "página interna 113 / PDF 130, Bertanbeheratu?, párrafo Zein aditzekin",
+      "checked_on": "2026-12-07",
+      "finding_es": "La expresión puede utilizarse para una cancelación; se contrasta la construcción bertan behera geratu. Los números, rutas, paradas y excepciones son datos originales de los textos incluidos, no se atribuyen a esta fuente."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "b32.personal.bus.warmup",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "2e636894ca9098995af3c3564bca8035cae05e406a8fc358f9ebbd454f6e876b",
+      "explanation_es": "El dato original es Irteera: 08:10; 08:50 no aparece en esta tarjeta. La norma 203 §14.2 y §14.3.1 permite horas numéricas con dos puntos; aquí no se exige producir horas en palabras.",
+      "source_ids": [
+        "EBO203"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "08:10"
+          ],
+          "source_ids": [
+            "EBO203"
+          ],
+          "basis_es": "El dato original es Irteera: 08:10; 08:50 no aparece en esta tarjeta. La norma 203 §14.2 y §14.3.1 permite horas numéricas con dos puntos; aquí no se exige producir horas en palabras."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "08:50"
+        ]
+      ],
+      "negative_basis_es": "El dato original es Irteera: 08:10; 08:50 no aparece en esta tarjeta. La norma 203 §14.2 y §14.3.1 permite horas numéricas con dos puntos; aquí no se exige producir horas en palabras.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b32.personal.bus.table",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "b49cc3636fcbfb6dd752ffa5dea0b6fea9e40dfd949f3f10f8a33cd37b903c8c",
+      "explanation_es": "En el horario original, fila B: salida 08:35, llegada 09:15. 08:35 es la salida de B; 08:50 corresponde a A y 09:40 a C. No se aplica aún el aviso.",
+      "source_ids": [
+        "EBO203",
+        "HABE-A1"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "09:15"
+          ],
+          "source_ids": [
+            "EBO203",
+            "HABE-A1"
+          ],
+          "basis_es": "En el horario original, fila B: salida 08:35, llegada 09:15. 08:35 es la salida de B; 08:50 corresponde a A y 09:40 a C. No se aplica aún el aviso."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "08:35"
+        ],
+        [
+          "08:50"
+        ],
+        [
+          "09:40"
+        ]
+      ],
+      "negative_basis_es": "En el horario original, fila B: salida 08:35, llegada 09:15. 08:35 es la salida de B; 08:50 corresponde a A y 09:40 a C. No se aplica aún el aviso.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b32.personal.bus.notice",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e8eac9d2c135c481cb67247feef2f349729e2ec67a84eef4a76be8741372d578",
+      "explanation_es": "El aviso original limita bertan behera geratuko da a A y a larunbat honetan (este sábado). La segunda frase mantiene B y C; por eso B y C como respuestas contradicen el texto. No se generaliza la cancelación a todos los sábados.",
+      "source_ids": [
+        "HEOC-A2",
+        "DAYS",
+        "CANCEL"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "HEOC-A2",
+            "DAYS",
+            "CANCEL"
+          ],
+          "basis_es": "El aviso original limita bertan behera geratuko da a A y a larunbat honetan (este sábado). La segunda frase mantiene B y C; por eso B y C como respuestas contradicen el texto. No se generaliza la cancelación a todos los sábados."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "negative_basis_es": "El aviso original limita bertan behera geratuko da a A y a larunbat honetan (este sábado). La segunda frase mantiene B y C; por eso B y C como respuestas contradicen el texto. No se generaliza la cancelación a todos los sábados.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b32.personal.bus.guided",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "55e3464872e56823646a59f015a606f41b7612442533d829f11468f01eba4e8e",
+      "explanation_es": "A es el plan B: sigue en servicio y llega 09:15, antes de 09:30. La opción B usa A, cancelado por el aviso, aunque su llegada sea temprana. La opción C llega 09:40, después de la cita. Son datos ficticios de estos dos textos, no horarios reales.",
+      "source_ids": [
+        "HEOC-A2",
+        "EBO203",
+        "CANCEL",
+        "DAYS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "HEOC-A2",
+            "EBO203",
+            "CANCEL",
+            "DAYS"
+          ],
+          "basis_es": "A es el plan B: sigue en servicio y llega 09:15, antes de 09:30. La opción B usa A, cancelado por el aviso, aunque su llegada sea temprana. La opción C llega 09:40, después de la cita. Son datos ficticios de estos dos textos, no horarios reales."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "negative_basis_es": "A es el plan B: sigue en servicio y llega 09:15, antes de 09:30. La opción B usa A, cancelado por el aviso, aunque su llegada sea temprana. La opción C llega 09:40, después de la cita. Son datos ficticios de estos dos textos, no horarios reales.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "b32.personal.bus.explain",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "4cd8f2931739d7b569ebb6a31dcc5e0a9efbbe50227fd07b3f113a53117f5038",
+      "explanation_es": "Modelo orientativo: B mantiene su servicio y llega 09:15; A está cancelado y C llega tarde. La explicación libre, incluso si coincide con el modelo, queda needs_review. No se evalúa escritura ni se agotan las variantes válidas.",
+      "source_ids": [
+        "HEOC-A2",
+        "EBO203",
+        "CANCEL",
+        "DAYS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "B sigue funcionando y llega antes de las 09:30."
+          ],
+          "source_ids": [
+            "HEOC-A2",
+            "EBO203",
+            "CANCEL",
+            "DAYS"
+          ],
+          "basis_es": "Modelo orientativo: B mantiene su servicio y llega 09:15; A está cancelado y C llega tarde. La explicación libre, incluso si coincide con el modelo, queda needs_review. No se evalúa escritura ni se agotan las variantes válidas."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Modelo orientativo: B mantiene su servicio y llega 09:15; A está cancelado y C llega tarde. La explicación libre, incluso si coincide con el modelo, queda needs_review. No se evalúa escritura ni se agotan las variantes válidas.",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "b32.personal.bus.transfer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "7f4790d8f0ee5e18f418f8a051b08ae56ea637b8873ed9ab5fa28af18cdf4e7f",
+      "explanation_es": "B combina ambos textos nuevos: E sigue funcionando, sale 10:20, llega 10:55 antes de 11:10 y la parada está delante de la biblioteca. A usa D, cancelado; C llega 11:20, tarde; D espera en la plaza, expresamente excluida por ez plazan. La respuesta del ejemplo guiado (A) no sirve aquí. Esta tarea es práctica visible, no evaluación reservada ni evidencia formal de A2.",
+      "source_ids": [
+        "HEOC-A2",
+        "EBO203",
+        "CANCEL",
+        "DAYS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "B"
+          ],
+          "source_ids": [
+            "HEOC-A2",
+            "EBO203",
+            "CANCEL",
+            "DAYS"
+          ],
+          "basis_es": "B combina ambos textos nuevos: E sigue funcionando, sale 10:20, llega 10:55 antes de 11:10 y la parada está delante de la biblioteca. A usa D, cancelado; C llega 11:20, tarde; D espera en la plaza, expresamente excluida por ez plazan. La respuesta del ejemplo guiado (A) no sirve aquí. Esta tarea es práctica visible, no evaluación reservada ni evidencia formal de A2."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ],
+        [
+          "D"
+        ]
+      ],
+      "negative_basis_es": "B combina ambos textos nuevos: E sigue funcionando, sale 10:20, llega 10:55 antes de 11:10 y la parada está delante de la biblioteca. A usa D, cancelado; C llega 11:20, tarde; D espera en la plaza, expresamente excluida por ez plazan. La respuesta del ejemplo guiado (A) no sirve aquí. Esta tarea es práctica visible, no evaluación reservada ni evidencia formal de A2.",
+      "automatic": true
+    }
+  ]
+}

@@ -20,13 +20,13 @@ class PersonalPracticeTests {
     private val prefix = "b20.personal.identity."
     @Before fun setup() {
         root = Files.createTempDirectory("personal-practice-test-").toFile().canonicalFile
-        home = File(root, "profile"); repo = PersonalPracticeCatalog.open(home); lesson = repo.lessons().single()
+        home = File(root, "profile"); repo = PersonalPracticeCatalog.open(home); lesson = repo.lessons().single { it.packageRef.id == "euskera.personal.identidad" }
     }
     @After fun cleanup() {
         check(root.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("personal-practice-test-"))
         root.deleteRecursively()
     }
-    private fun catalogSource() = File(home, "content-catalog").listFiles()!!.single { Regex("[a-f0-9]{64}").matches(it.name) }
+    private fun catalogSource() = File(home, "content-catalog").listFiles()!!.single { Regex("[a-f0-9]{64}").matches(it.name) && File(it, "manifest.json").readText().contains("euskera.personal.identidad") }
     private fun exercise(key: String) = ContentRef(prefix + key, "1.0.0")
     private fun evaluate(key: String, raw: String) = repo.evaluate(lesson, exercise(key), raw, ResponseOrigin.USER)
     @Test fun b27ReadingWordHasTheSamePinnedSourceOnWindowsAndAndroid() {
@@ -115,17 +115,17 @@ class PersonalPracticeTests {
         } })))
         File(copy, "manifest.json").writeText(changed.toString(), Charsets.UTF_8)
         assertEquals(AdmissionStatus.QUARANTINED, repo.inspect(copy).status)
-        assertEquals(lesson.manifestSha256, repo.lessons().single().manifestSha256)
+        assertEquals(lesson.manifestSha256, repo.lessons().single { it.packageRef.id == "euskera.personal.identidad" }.manifestSha256)
     }
     @Test fun removingGrantOrRevokingPackageBlocksFurtherUse() {
         var snapshot = PersonalPracticeCatalog.authority().current()
         val renewable = DirectoryContentRepository.personalPractice(File(home, "content-catalog"), ContentAuthority { snapshot })
-        assertEquals(1, renewable.lessons().size)
+        assertEquals(2, renewable.lessons().size)
         snapshot = snapshot.copy(personalPractice = emptyList())
         assertTrue(renewable.lessons().isEmpty())
         assertFails { renewable.evaluate(lesson, exercise("read-name"), "Nahia", ResponseOrigin.USER) }
         snapshot = PersonalPracticeCatalog.authority().current().copy(revokedPackages = setOf(lesson.packageRef))
-        assertTrue(renewable.lessons().isEmpty())
+        assertEquals(listOf("euskera.personal.autobus"), renewable.lessons().map { it.packageRef.id })
     }
     @Test fun personalGrantDoesNotBypassRights() {
         val snapshot = PersonalPracticeCatalog.authority().current().copy(rights = emptyList())
@@ -136,7 +136,7 @@ class PersonalPracticeTests {
     }
     @Test fun personalGrantRequiresExactDefinitionAndCompleteSources() {
         val snapshot = PersonalPracticeCatalog.authority().current()
-        val grant = snapshot.personalPractice.single()
+        val grant = snapshot.personalPractice.single { it.packageRef == lesson.packageRef }
         val ref = exercise("gap-ni"); val correction = grant.corrections.getValue(ref)
         for (invalid in listOf(correction.copy(evidence = correction.evidence.copy(definitionSha256 = "0".repeat(64))),
             correction.copy(evidence = correction.evidence.copy(references = emptyList())))) {
@@ -178,7 +178,7 @@ class PersonalPracticeTests {
         }
         val reopened = PersonalPracticeCatalog.open(restoredHome)
         Store(restoredHome).use { store ->
-            assertTrue(LessonJourney(reopened, SqliteProgressRepository(store)).state(reopened.lessons().single()).submitted)
+            assertTrue(LessonJourney(reopened, SqliteProgressRepository(store)).state(reopened.lessons().single { it.packageRef.id == "euskera.personal.identidad" }).submitted)
             assertEquals(9, SqliteProgressRepository(store).events().count { it.kind == "attempt_recorded" })
         }
     }

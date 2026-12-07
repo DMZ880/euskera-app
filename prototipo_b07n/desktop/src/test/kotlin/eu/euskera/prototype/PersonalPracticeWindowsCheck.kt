@@ -93,7 +93,7 @@ object PersonalPracticeWindowsCheck {
                     ui.click("Continuar lección"); step("9 · Leer otro encuentro")
                     answer("Peru", accepted)
                     ui.click("Continuar lección")
-                    ui.read("Recorrido de la lección", "COMPLETED") { it.contains("No acredita dominio ni nivel A1") }
+                    ui.read("Recorrido de la lección", "COMPLETED") { it.contains("No acredita dominio ni nivel") }
                 } else {
                     check(mode == "completed")
                     ui.read("Recorrido de la lección", "COMPLETION_SURVIVES_NEW_JVM") { it.startsWith("Recorrido enviado.") }

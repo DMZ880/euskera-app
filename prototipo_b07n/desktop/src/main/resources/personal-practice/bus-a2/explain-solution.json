@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "B sigue funcionando y llega antes de las 09:30."
+      ],
+      "required_context": {}
+    }
+  ]
+}

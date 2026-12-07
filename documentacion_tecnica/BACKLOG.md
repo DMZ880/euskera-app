@@ -434,6 +434,10 @@ Estimaciones S/M/L/XL = baja/media/alta/muy alta complejidad relativa; horas P0 
 
 ## B32. Ampliar A2/B1 y después B2
 
+- **Primera entrega B32, 07/12/2026; B32 y R15 ABIERTOS.** Unidad original «¿Qué autobús me conviene?», seis actividades de lectura, A2 `proposed`, revisión `pending`, práctica `source_checked_personal`. Calentamiento A1, horario/aviso guiados, explicación libre pendiente y tarea final con nuevos datos, cancelación de sábado, hora límite y parada. [Material y mapa HEOC](../contenido_personal_b32/README.md), [pruebas ejecutadas, uso y pendientes](../prototipo_b07n/evidencias/b32/RESULTADOS.md).
+- **Alcance:** dos paquetes personales con concesiones independientes, fijadas por identidad/manifiesto/dossier; B20 conserva bytes, identidades y progreso. No cambia admisión estricta, cuarentena, banco reservado, B24 ni exclusión B28. Sin nivel asignado, IA, audio, B31 o curso A2–B2 completo. Pendientes: más unidades, revisión externa para aceptación formal, niveles posteriores, retención y transferencia diferidas.
+
+
 - **Fase / prioridad:** Posterior / P2.
 - **Descripción y objetivo:** Completar currículo con revisión.
 - **Dependencias:** B20.

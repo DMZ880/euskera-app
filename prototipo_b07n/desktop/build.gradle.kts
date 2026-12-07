@@ -3,7 +3,7 @@ val publicTrial = providers.gradleProperty("publicTrial").isPresent
 val trialSources = tasks.register<Sync>("preparePublicTrialSources") {
     into(layout.buildDirectory.dir("public-sources"))
     from(listOf("src/main/kotlin", "../shared/src/main/kotlin")) {
-        exclude("**/PersonalPracticeCatalog.kt", "**/PersonalErrorSupport.kt", "**/PersonalReadingVocabulary.kt",
+        exclude("**/PersonalPracticeCatalog.kt", "**/PersonalPracticePackages.kt", "**/PersonalErrorSupport.kt", "**/PersonalReadingVocabulary.kt",
             "**/GuidedConsultation.kt", "**/GuidedConsultationPanel.kt", "**/GuidedTurnPractice.kt", "**/GuidedTurnPracticePanel.kt", "**/Probe.kt")
         // Main's technical probe is not part of this audience.
         filter { line ->
@@ -78,6 +78,17 @@ tasks.register<JavaExec>("personalPracticeWindows") {
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("personal.ui.output", layout.buildDirectory.dir("reports/personal-practice-windows").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("busA2Windows") {
+    group = "verification"
+    description = "B32 through normal Windows main, independent B20/A2 progress in three isolated JVM sessions"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.BusA2WindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("b32.ui.output", layout.buildDirectory.dir("reports/b32-windows").get().asFile.absolutePath)
 }
 
 tasks.register<JavaExec>("guidedConsultationWindows") {

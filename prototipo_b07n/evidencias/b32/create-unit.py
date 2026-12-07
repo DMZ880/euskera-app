@@ -1,0 +1,59 @@
+"""Rebuild only the ORIGINAL B32 package/dossier; never edits B20 or grants itself authority.
+Run from any directory. Compiled host pins must be reviewed/updated separately.
+"""
+from pathlib import Path
+import json, hashlib, copy
+ROOT = Path(__file__).resolve().parents[3]
+RES = ROOT/'prototipo_b07n/desktop/src/main/resources/personal-practice'
+OUT = RES/'bus-a2'
+OUT.mkdir(exist_ok=True)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def encoded(x): return (json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+def write(path,x): path.write_bytes(encoded(x))
+P='b32.personal.bus.'
+def ref(key): return dict(id=P+key,version='1.0.0')
+table='ORDUTEGIA · Aritzondo → Mendialde · Larunbatak\nZerbitzua | Irteera | Iritsiera\nA | 08:10 | 08:50\nB | 08:35 | 09:15\nC | 09:00 | 09:40'
+notice='OHARRA · Larunbat honetan A zerbitzua bertan behera geratuko da. B eta C zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: udaletxearen aurrean.'
+final_table='ORDUTEGIA · Urkiola → Itsasalde · Larunbatak\nZerbitzua | Irteera | Iritsiera\nD | 10:05 | 10:40\nE | 10:20 | 10:55\nF | 10:45 | 11:20'
+final_notice='OHARRA · Larunbat honetan D zerbitzua bertan behera geratuko da. E eta F zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: liburutegiaren aurrean; ez plazan.'
+tasks=[
+ ('warmup','PRACTICE','1 · Calentamiento A1: leer una hora','Irteera: 08:10.\n¿Qué hora de salida aparece? Escribe las cifras HH:MM.','08:10',['08:50'], 'El dato original es Irteera: 08:10; 08:50 no aparece en esta tarjeta. La norma 203 §14.2 y §14.3.1 permite horas numéricas con dos puntos; aquí no se exige producir horas en palabras.', ['EBO203']),
+ ('table','PRACTICE','2 · Práctica guiada: salida y llegada',table+'\n\nGuía: irteera = salida; iritsiera = llegada; larunbatak = sábados. Busca primero la fila B y luego la columna Iritsiera. ¿A qué hora llega B? Escribe HH:MM.','09:15',['08:35','08:50','09:40'], 'En el horario original, fila B: salida 08:35, llegada 09:15. 08:35 es la salida de B; 08:50 corresponde a A y 09:40 a C. No se aplica aún el aviso.', ['EBO203','HABE-A1']),
+ ('notice','PRACTICE','3 · Comprender el cambio del sábado',notice+'\n\n¿Qué anuncia el aviso? Escribe una letra.\nA: Se cancela A este sábado; B y C mantienen el horario.\nB: Se cancelan todos los servicios.\nC: Se cancela B este sábado.','A',['B','C'], 'El aviso original limita bertan behera geratuko da a A y a larunbat honetan (este sábado). La segunda frase mantiene B y C; por eso B y C como respuestas contradicen el texto. No se generaliza la cancelación a todos los sábados.', ['HEOC-A2','DAYS','CANCEL']),
+ ('guided','PRACTICE','4 · Combinar horario y aviso',table+'\n\n'+notice+'\n\nLarunbat honetan Mendialdera joan nahi duzu. Hitzordua: 09:30.\nDebes llegar antes de las 09:30 este sábado. Guía: descarta el servicio cancelado y compara las llegadas restantes. ¿Qué plan sirve? Escribe una letra.\nA: B, salida 08:35, llegada 09:15.\nB: A, salida 08:10, llegada 08:50.\nC: C, salida 09:00, llegada 09:40.','A',['B','C'], 'A es el plan B: sigue en servicio y llega 09:15, antes de 09:30. La opción B usa A, cancelado por el aviso, aunque su llegada sea temprana. La opción C llega 09:40, después de la cita. Son datos ficticios de estos dos textos, no horarios reales.', ['HEOC-A2','EBO203','CANCEL','DAYS']),
+ ('explain','PRODUCTION','5 · Explicar tu elección sin nota',table+'\n\n'+notice+'\n\nExplica con tus palabras por qué elegirías B para la cita de las 09:30. Puedes escribir en español o euskera. Esta respuesta libre siempre queda pendiente; no se penaliza ni se infiere nivel.','B sigue funcionando y llega antes de las 09:30.',[], 'Modelo orientativo: B mantiene su servicio y llega 09:15; A está cancelado y C llega tarde. La explicación libre, incluso si coincide con el modelo, queda needs_review. No se evalúa escritura ni se agotan las variantes válidas.', ['HEOC-A2','EBO203','CANCEL','DAYS']),
+ ('transfer','REVIEW','6 · Tarea final: otro trayecto, otro aviso',final_table+'\n\n'+final_notice+'\n\nLarunbat honetan Itsasaldera joan nahi duzu. Hitzordua: 11:10.\nElige el único plan que permite llegar antes de las 11:10 este sábado y esperar en la parada indicada. Escribe una letra.\nA: D, salida 10:05, llegada 10:40; delante de la biblioteca.\nB: E, salida 10:20, llegada 10:55; delante de la biblioteca.\nC: F, salida 10:45, llegada 11:20; delante de la biblioteca.\nD: E, salida 10:20, llegada 10:55; en la plaza.','B',['A','C','D'], 'B combina ambos textos nuevos: E sigue funcionando, sale 10:20, llega 10:55 antes de 11:10 y la parada está delante de la biblioteca. A usa D, cancelado; C llega 11:20, tarde; D espera en la plaza, expresamente excluida por ez plazan. La respuesta del ejemplo guiado (A) no sirve aquí. Esta tarea es práctica visible, no evaluación reservada ni evidencia formal de A2.', ['HEOC-A2','EBO203','CANCEL','DAYS'])]
+template=json.loads((RES/'identity/manifest.json').read_bytes())
+artifact_template=template['artifacts'][0]
+artifacts=[]; corrections=[]
+def artifact(key,kind,body,relations=()):
+ path=key+'.json'; data=encoded(body); (OUT/path).write_bytes(data)
+ a=copy.deepcopy(artifact_template)
+ a.update(id=P+key,kind=kind,path=path,sha256=sha(data),bytes=len(data),objective_ids=[P+'reading'],relations=list(relations))
+ a['source']['locator']='contenido_personal_b32/ORIGEN_PERSONAL.md#encargo-y-procedencia'
+ a['source']['generation']['prompt_ref']=a['source']['locator']
+ a['rights'].update(license_or_permission='encargo-original-uso-personal-b32-2026-12-07',evidence_ref='contenido_personal_b32/ORIGEN_PERSONAL.md#permiso-y-limites')
+ artifacts.append(a)
+rule=dict(id='declared-exact',version='1.0.0',unicode='NFC',case='ASCII_INSENSITIVE',spaces='TRIM_ASCII_SPACE',ignored_punctuation=[])
+for key,phase,label,prompt,answer,negatives,basis,sources in tasks:
+ human=phase=='PRODUCTION'
+ sol=ref(key+'-solution'); var=ref(key+'-variant'); rub=ref(key+'-rubric')
+ body=dict(body_version='1.0.0',prompt_es=prompt,shape=dict(type='translation'),solutions=[sol],variants=[var],rubric=rub,context=dict(purpose='personal_reading'),closed_answer_set=False,rule=rule)
+ artifact(key+'-solution','solution',dict(body_version='1.0.0',answers=[dict(id='answer0',parts=[answer],required_context={})]))
+ artifact(key+'-variant','variant',dict(body_version='1.0.0',answers=[]))
+ artifact(key+'-rubric','rubric',dict(body_version='1.0.0',mode='human_review' if human else 'declared_exact',criteria_es=['Práctica personal contrastada; sin revisión profesional.', 'Solo alternativas negativas documentadas. Desconocidos sin penalización.'],uncertain_outcome='needs_review'))
+ artifact(key,'exercise',body,[dict(role=role,target=r) for role,r in [('solution',sol),('variant',var),('rubric',rub)]])
+ definition=dict(contract_version='1.0.0',exercise=ref(key),shape=dict(type='translation'),solutions=[dict(ref=dict(id=sol['id']+':answer0',version='1.0.0'),parts=[answer],required_context={},unsupported_constraints=[])],variants=[],context=body['context'],rule=dict(id=rule['id'],version=rule['version'],text={k:v for k,v in rule.items() if k not in ('id','version')}),closed_answer_set=False)
+ fingerprint=sha(json.dumps(definition,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode('utf-8'))
+ corrections.append(dict(exercise=ref(key),definition_sha256=fingerprint,explanation_es=basis,source_ids=sources,answers=[dict(parts=[answer],source_ids=sources,basis_es=basis)],rejected_responses=[[x] for x in negatives],negative_basis_es=basis,automatic=not human))
+steps=[dict(id='situation',phase='SITUATION',text_es='¿Qué autobús me conviene? Objetivo: localizar datos de un horario y aplicar un aviso de cancelación para elegir un viaje. A2 propuesto, sin revisión profesional ni acreditación. Horarios y lugares ficticios; no planifiques un viaje real con ellos. 20–25 minutos. Seis actividades; las horas aisladas son calentamiento A1.',text_eu=None,exercise=None),dict(id='input',phase='INPUT',text_es='Observa la tabla y el aviso. Irteera: salida; iritsiera: llegada; oharra: aviso; larunbat honetan: este sábado; bertan behera geratuko da: se cancelará; aurrean: delante de; ez: no. Lee primero el servicio y el día, después salida/llegada y finalmente la excepción. Las explicaciones aparecen tras enviar. Puedes continuar con respuestas pendientes, sin penalización.',text_eu=table+'\n\n'+notice,exercise=None)]
+steps += [dict(id=k,phase=phase,text_es=label,text_eu=None,exercise=ref(k)) for k,phase,label,*_ in tasks]
+artifact('unit','unit',dict(body_version='1.0.0',title_es='¿Qué autobús me conviene? · lectura A2 propuesta',steps=steps),[dict(role='exercise',target=ref(t[0])) for t in tasks])
+m={k:v for k,v in template.items() if k!='artifacts'}
+m.update(package_id='euskera.personal.autobus',created_at='2026-12-07T00:00:00Z',title='¿Qué autobús me conviene? · práctica personal',level='A2',objectives=[dict(id=P+'reading',description='Localizar información práctica en un horario y aplicar un aviso para elegir un servicio disponible que llegue antes de una cita. HEOC A2, comprensión lectora, p. interna 77 / PDF 85; nivel propuesto.',skills=['reading'])],units=[ref('unit')],artifacts=artifacts)
+write(OUT/'manifest.json',m)
+def source(id,url,title,locator,finding): return dict(id=id,url=url,title=title,locator=locator,checked_on='2026-12-07',finding_es=finding)
+sources=[source('HEOC-A2','https://www.euskadi.eus/bopv2/datos/2015/07/1503391a.pdf#page=85','HABE · HEOC 2015 · A2 Objetivos, comprensión lectora','página interna 77, página PDF/BOPV 85/236, viñetas 3, 8 y 10','Paráfrasis: localizar datos previsibles en horarios y comprender avisos e información práctica de servicios públicos. Mapeo propuesto; no acredita el nivel de esta unidad ni al alumno.'),source('EBO203','https://www.euskaltzaindia.eus/dok/arauak/Araua_0203.pdf#page=48','Euskaltzaindia · norma 203, §14','§14.1 p.48, §14.2 pp.49–50, §14.3.1 p.51','Horas en cifras en textos precisos; notación 24 horas y separador de dos puntos, sin marcas en tablas. No se evalúan formas declinadas ni horas en palabras.'),source('HABE-A1','https://www.ikasbil.eus/eu/hasi-hizketan-fitxa?articleId=16278364','HABE · Eskolen ordutegia · A1','Ficha, diálogo Basque y etiqueta A1','Referencia comunicativa de horarios. Su nivel A1 solo respalda el calentamiento, no el nivel A2.'),source('DAYS','https://www.euskadi.eus/gobierno-vasco/contenidos/informacion/agiri_ereduak_11_ordutegia/eu_ordu/ordutegi_egunak.html','Eusko Jaurlaritza · Ordutegia','apartado de los días, larunbatean para un solo sábado','Se distingue un sábado concreto de los sábados habituales; aplicado a larunbat honetan en los avisos originales.'),source('CANCEL','https://www.euskaltzaindia.eus/dok/iker_jagon_tegiak/83500.pdf#page=130','Adolfo Arejita · Euskaltzaindia · Faktoriako geziak (2022)','página interna 113 / PDF 130, Bertanbeheratu?, párrafo Zein aditzekin','La expresión puede utilizarse para una cancelación; se contrasta la construcción bertan behera geratu. Los números, rutas, paradas y excepciones son datos originales de los textos incluidos, no se atribuyen a esta fuente.')]
+d=dict(profile_version='source-checked-personal-1',package=dict(id=m['package_id'],version='1.0.0'),manifest_sha256=sha((OUT/'manifest.json').read_bytes()),status='source_checked_personal',professional_review=False,provenance_note='Unidad original generada por Codex (familia GPT-6, revisión de despliegue no expuesta), por encargo B32 del 07/12/2026; contraste documental sin revisor profesional. A2 propuesto.',rights_basis_es='Encargo expreso del usuario para crear e integrar textos y ejercicios originales de uso personal. Sin textos, PDFs, audio o imágenes externos incorporados; las fuentes se consultan y se enlazan, sin permiso de redistribución del contenido personal.',sources=sources,corrections=corrections)
+write(RES/'bus-a2-checks.json',d)
+print('MANIFEST_SHA='+d['manifest_sha256']); print('DOSSIER_SHA='+sha(encoded(d)))

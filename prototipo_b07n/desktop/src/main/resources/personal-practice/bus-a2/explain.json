@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "ORDUTEGIA · Aritzondo → Mendialde · Larunbatak\nZerbitzua | Irteera | Iritsiera\nA | 08:10 | 08:50\nB | 08:35 | 09:15\nC | 09:00 | 09:40\n\nOHARRA · Larunbat honetan A zerbitzua bertan behera geratuko da. B eta C zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: udaletxearen aurrean.\n\nExplica con tus palabras por qué elegirías B para la cita de las 09:30. Puedes escribir en español o euskera. Esta respuesta libre siempre queda pendiente; no se penaliza ni se infiere nivel.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "b32.personal.bus.explain-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "b32.personal.bus.explain-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "b32.personal.bus.explain-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

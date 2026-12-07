@@ -122,7 +122,7 @@ class GuidedConsultationTests {
     }
     private fun personal(block: (eu.euskera.prototype.content.ContentRepository, eu.euskera.prototype.content.Lesson) -> Unit) {
         val root = Files.createTempDirectory("b22-personal-test-").toFile().canonicalFile
-        try { val repo = PersonalPracticeCatalog.open(root); block(repo, repo.lessons().single()) }
+        try { val repo = PersonalPracticeCatalog.open(root); block(repo, repo.lessons().single { it.packageRef.id == "euskera.personal.identidad" }) }
         finally {
             check(root.parentFile == File(System.getProperty("java.io.tmpdir")).canonicalFile && root.name.startsWith("b22-personal-test-"))
             root.deleteRecursively()

@@ -1,0 +1,80 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "¿Qué autobús me conviene? · lectura A2 propuesta",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "¿Qué autobús me conviene? Objetivo: localizar datos de un horario y aplicar un aviso de cancelación para elegir un viaje. A2 propuesto, sin revisión profesional ni acreditación. Horarios y lugares ficticios; no planifiques un viaje real con ellos. 20–25 minutos. Seis actividades; las horas aisladas son calentamiento A1.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Observa la tabla y el aviso. Irteera: salida; iritsiera: llegada; oharra: aviso; larunbat honetan: este sábado; bertan behera geratuko da: se cancelará; aurrean: delante de; ez: no. Lee primero el servicio y el día, después salida/llegada y finalmente la excepción. Las explicaciones aparecen tras enviar. Puedes continuar con respuestas pendientes, sin penalización.",
+      "text_eu": "ORDUTEGIA · Aritzondo → Mendialde · Larunbatak\nZerbitzua | Irteera | Iritsiera\nA | 08:10 | 08:50\nB | 08:35 | 09:15\nC | 09:00 | 09:40\n\nOHARRA · Larunbat honetan A zerbitzua bertan behera geratuko da. B eta C zerbitzuak ohiko ordutegian ibiliko dira. Geltokia: udaletxearen aurrean.",
+      "exercise": null
+    },
+    {
+      "id": "warmup",
+      "phase": "PRACTICE",
+      "text_es": "1 · Calentamiento A1: leer una hora",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.warmup",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "table",
+      "phase": "PRACTICE",
+      "text_es": "2 · Práctica guiada: salida y llegada",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.table",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "notice",
+      "phase": "PRACTICE",
+      "text_es": "3 · Comprender el cambio del sábado",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.notice",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "guided",
+      "phase": "PRACTICE",
+      "text_es": "4 · Combinar horario y aviso",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.guided",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "explain",
+      "phase": "PRODUCTION",
+      "text_es": "5 · Explicar tu elección sin nota",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.explain",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "transfer",
+      "phase": "REVIEW",
+      "text_es": "6 · Tarea final: otro trayecto, otro aviso",
+      "text_eu": null,
+      "exercise": {
+        "id": "b32.personal.bus.transfer",
+        "version": "1.0.0"
+      }
+    }
+  ]
+}
