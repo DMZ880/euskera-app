@@ -1,5 +1,9 @@
 # Registro de riesgos
 
+## Riesgo de entrega aparente · 07/12/2026
+
+Una sucesión de hitos técnicos integrados no acredita un producto educativo terminado. Dos lecturas y fichas locales no satisfacen un curso A1–B2, y el instalador B28 vacío no sirve para estudiar. Mitigación actual: [auditoría explícita](AUDITORIA_ENTREGA_2026-12-07.md), entrega personal diferenciada, navegación que permita usar lo existente y prueba estricta con resultados separados por plataforma. Los enlaces de Materiales dependen de Internet y pueden pedir acceso; no se atribuye progreso ni disponibilidad offline a esos portales. La aceptación Moto/audio físico, lector/TalkBack y calidad/suficiencia pedagógica permanecen abiertas.
+
 ## B30 — falsas correcciones de pronunciación (07/12/2026)
 
 [Decisión NO-GO y evidencia](B30_CAPT_EU.md): diferencias dialectales, alineamiento forzado, normalización ASR y etiquetas derivadas de texto pueden aparentar errores inexistentes. Un inventario eu, una transcripción correcta o una alta accuracy agregada no acreditan precisión por contraste. No hay corpus admisible completo con anotación/acuerdo y test independiente que permita medir el riesgo para esta app; G6 acústico local NOT_RUN. Mitigación: ningún diagnóstico/score/consejo articulatorio generado; conservar escucha/grabación/comparación sin nota. Reabrir solo con referencias múltiples permitidas, datos reales anotados, particiones, métricas e intervalos por hablante y falsos rechazos por variedad. Las licencias de fichas no autorizan automáticamente cada peso/etiqueta, y la discrepancia de licencia del diccionario MFA debe resolverse por artefacto antes de usarlo.

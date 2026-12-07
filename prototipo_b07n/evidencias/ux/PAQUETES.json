@@ -1,0 +1,1061 @@
+{
+  "android_application_id": "eu.euskera.prototype",
+  "android_version_code": 4,
+  "windows_runtime_included": true,
+  "audience": "personal-local",
+  "version": "0.2.0-personal",
+  "files": [
+    {
+      "sha256": "2574b0d63a791eba63eb85483ace1e54b26618845df178e13ba2232d06c9cd38",
+      "path": "entrega/Personal/Windows/Euskera/Euskera.exe",
+      "bytes": 604160
+    },
+    {
+      "sha256": "abd9af1f89e5fbe8101131fe5da3e7ce238546b16bcd594f25743c1020629ddc",
+      "path": "entrega/Personal/Windows/Euskera/app/.jpackage.xml",
+      "bytes": 223
+    },
+    {
+      "sha256": "5813734d596bff434ce2d4350afed30870d708a423e9871e0bf63e48491e4344",
+      "path": "entrega/Personal/Windows/Euskera/app/animation-core-desktop-1.13.0-0a562d8bd4544bef25b5f99d02b6f39.jar",
+      "bytes": 408148
+    },
+    {
+      "sha256": "528f62670ac244cd73677bc7bc499b185a6c4fe67358c4b40e5ce0699a94c2a0",
+      "path": "entrega/Personal/Windows/Euskera/app/animation-desktop-1.13.0-c6adfebe99a87f814b26942bd6a9c03e.jar",
+      "bytes": 505239
+    },
+    {
+      "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0",
+      "path": "entrega/Personal/Windows/Euskera/app/annotation-jvm-1.9.1-1d6a04b3b9847638d0529df8ef76a.jar",
+      "bytes": 60577
+    },
+    {
+      "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05",
+      "path": "entrega/Personal/Windows/Euskera/app/annotations-23.0.0-8484cd17d040d837983323f760b2c660.jar",
+      "bytes": 29371
+    },
+    {
+      "sha256": "39576ec46b83412ff7a2909d24cccbba90400e91f9aa67b250309bc0872ecf52",
+      "path": "entrega/Personal/Windows/Euskera/app/atomicfu-jvm-0.28.0-70921245a0aed3c3e3d17c34ca3dbd87.jar",
+      "bytes": 48578
+    },
+    {
+      "sha256": "839fcec147704611a222159fa84e3e062f68eee80caa549ddd1222d5210a13df",
+      "path": "entrega/Personal/Windows/Euskera/app/collection-jvm-1.6.0-5c83ba2e8758868955f1b1526ecc73.jar",
+      "bytes": 914238
+    },
+    {
+      "sha256": "65308a06b1c00ee186cb9e19321383f043b993813f1522c47f4a3e3303bdba41",
+      "path": "entrega/Personal/Windows/Euskera/app/core-common-2.2.0-2212d240dfe1e8a7598ee117ccc316d.jar",
+      "bytes": 11657
+    },
+    {
+      "sha256": "f38a9064596c4dc737c0e71ac01d632b3123c918c3a04157b52d4e0d7af8c456",
+      "path": "entrega/Personal/Windows/Euskera/app/desktop-c779a381b8518d6038e5527dc4b93.jar",
+      "bytes": 1236446
+    },
+    {
+      "sha256": "ccf74d60d6d48ab7d89eca28cf287aecc405e9d536bec877c76e4163799a4f50",
+      "path": "entrega/Personal/Windows/Euskera/app/desktop-jvm-1.13.0-8153889dd83f84fd58d462b4352c04c.jar",
+      "bytes": 9400
+    },
+    {
+      "sha256": "7fa35e712df2ec843dfc902c3e89822781974c6aed2ded228c978ea28be758ea",
+      "path": "entrega/Personal/Windows/Euskera/app/Euskera.cfg",
+      "bytes": 5118
+    },
+    {
+      "sha256": "7942d12e715ddfac601df2e994addef958915665cd2feb36ccc0074297e01c38",
+      "path": "entrega/Personal/Windows/Euskera/app/foundation-desktop-1.13.0-11f837e4da643f1e475c3a887da4ad3.jar",
+      "bytes": 5208280
+    },
+    {
+      "sha256": "43da49b9520b1ba4b6f4b608e2ff68e2dddfeee8721fa1c4972f448a12a8fc4b",
+      "path": "entrega/Personal/Windows/Euskera/app/foundation-layout-desktop-1.13.0-2bb0e65625bf124532e71aed535fe6a.jar",
+      "bytes": 689353
+    },
+    {
+      "sha256": "8d7a4d3812cae2e3ef8272e97f6e9917ae45931f17cf1391f0246a92c955d9f4",
+      "path": "entrega/Personal/Windows/Euskera/app/graphics-shapes-desktop-1.1.0-dee1da92dcd95a52b7faca62f4f942.jar",
+      "bytes": 130657
+    },
+    {
+      "sha256": "d1ebb55298e6f72e483224341c610da5153eb4035fb70dea33aa139b435784fa",
+      "path": "entrega/Personal/Windows/Euskera/app/icudtl.dat",
+      "bytes": 3902192
+    },
+    {
+      "sha256": "7e37284e33b5b304ee6174dcaa92db949b257cc4c8991ca865e7daf5113d8279",
+      "path": "entrega/Personal/Windows/Euskera/app/jbr-api-1.9.0-4ae6ce27bcafb233efdbf54395d03.jar",
+      "bytes": 50453
+    },
+    {
+      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+      "path": "entrega/Personal/Windows/Euskera/app/jspecify-1.0.0-9133aba420d0ca3b01dbb6ae9992cf6.jar",
+      "bytes": 3819
+    },
+    {
+      "sha256": "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7",
+      "path": "entrega/Personal/Windows/Euskera/app/kotlin-stdlib-2.5.0-c3414b7f2546de8c914623c555c847.jar",
+      "bytes": 1906666
+    },
+    {
+      "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a",
+      "path": "entrega/Personal/Windows/Euskera/app/kotlinx-coroutines-core-jvm-1.9.0-7c86c3f6dbf92d46634a45f7727a3f6.jar",
+      "bytes": 1463587
+    },
+    {
+      "sha256": "3b8b98657c9aff3be7f6b4b575e9f3fb9a3a1f452a801da0f438901734acdade",
+      "path": "entrega/Personal/Windows/Euskera/app/kotlinx-datetime-jvm-0.7.1-70b44e22ebc7eebfa53f7d1941af072.jar",
+      "bytes": 694336
+    },
+    {
+      "sha256": "1f0afa172110e45a7231ef1b44ae8fd84c1ebaff96f3fc3ad68ef8c48120b59c",
+      "path": "entrega/Personal/Windows/Euskera/app/kotlinx-serialization-core-jvm-1.9.0-b84dd8f79d9415c243324bd22d7c3cc5.jar",
+      "bytes": 399128
+    },
+    {
+      "sha256": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8",
+      "path": "entrega/Personal/Windows/Euskera/app/kotlinx-serialization-json-jvm-1.9.0-1e81a9f08daa85e116eb8551d2f3bc0.jar",
+      "bytes": 278414
+    },
+    {
+      "sha256": "e6a66e67b9f63a0fb6344f165c1d872376e5fe6d235bffb138af45122cf452a9",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-common-jvm-2.11.0-14b667ae927764855aedc4f3c099.jar",
+      "bytes": 65749
+    },
+    {
+      "sha256": "d5336753ea4d5881ccfb8b0613e034eb241f0d8b4349536df1cd0ec86cf63664",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-runtime-compose-desktop-2.11.0-b176c793de60d9c31bc2ae3987f7d29e.jar",
+      "bytes": 52000
+    },
+    {
+      "sha256": "31c3c4b6dea38f078c46829dee2c43abba2bf8757b7ee8a0f660f31217364898",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-runtime-compose-desktop-2.9.6-497e8fcabac8a5f5ee68cb2a1c8e70a4.jar",
+      "bytes": 452
+    },
+    {
+      "sha256": "09f75a4a8d763cee5d6af36f422139a0205d3f6df2e2c5288cae42836f0b36ea",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-runtime-desktop-2.11.0-f14af19f336c43981285f2b83ea88f.jar",
+      "bytes": 52884
+    },
+    {
+      "sha256": "1b4c58125c7b3693444f40c8ab76881d17fa74726860c24872a3dec3e0fad34b",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-viewmodel-compose-desktop-2.11.0-9b8cf0a583b9f95d6c80da92f398b5.jar",
+      "bytes": 34551
+    },
+    {
+      "sha256": "175c349266ccbb6a2036615725b7066ee3f3319665c98af42206ab3a582a43c3",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-viewmodel-desktop-2.11.0-f82f9216259467601fb180d915a6b118.jar",
+      "bytes": 61420
+    },
+    {
+      "sha256": "ca21720ce7f370cb21cabb5329b959eda624107ec06282e3bdc92582917b1d27",
+      "path": "entrega/Personal/Windows/Euskera/app/lifecycle-viewmodel-savedstate-desktop-2.11.0-32f127f2f7fce65ea95a871fd81b1a2.jar",
+      "bytes": 60307
+    },
+    {
+      "sha256": "2b7a1185dc43c09c25438c636201abfd483ddd4ae1cff6ec81c51c148f51f7c0",
+      "path": "entrega/Personal/Windows/Euskera/app/material-desktop-1.13.0-42bed7b528cc5af95d6859163d54dad.jar",
+      "bytes": 1484716
+    },
+    {
+      "sha256": "391ddcd0e8c491cbeda6bce00423a96583818cde3df0f988405c037c55b84a74",
+      "path": "entrega/Personal/Windows/Euskera/app/material-ripple-desktop-1.13.0-de6d59ac967fbd4846a0c140673df1d7.jar",
+      "bytes": 79885
+    },
+    {
+      "sha256": "78f0787a1c6d20f9b2460a387f51ecf554e211d3c874b22d66530a540390b811",
+      "path": "entrega/Personal/Windows/Euskera/app/material3-desktop-1.9.0-e8b6edb91fefebc65537db222e7bd1.jar",
+      "bytes": 4436970
+    },
+    {
+      "sha256": "0514f5d5c14de3b422c48a4eaf1d9dd2ce265041339e4c51ce30db8da1690874",
+      "path": "entrega/Personal/Windows/Euskera/app/navigationevent-compose-desktop-1.1.0-6370d5c46488f619be7b5e63333545d2.jar",
+      "bytes": 4677
+    },
+    {
+      "sha256": "1d7d20d7826a2cc63ace9862cddd8a7085a11a3ea2cff258c28b3d58e57f143b",
+      "path": "entrega/Personal/Windows/Euskera/app/navigationevent-compose-desktop-1.1.1-7c81c6a8aa54e8beed4bae895cb91.jar",
+      "bytes": 31752
+    },
+    {
+      "sha256": "4c92508d4bd3b9cafb2785e8211057d39ed8465b529660223864a19625cedb5b",
+      "path": "entrega/Personal/Windows/Euskera/app/navigationevent-desktop-1.1.1-5d6b5b7abab9bd6abdc6485ffd91541.jar",
+      "bytes": 45586
+    },
+    {
+      "sha256": "d5afbc509919492ddfbb7dddd480a0fbcb5ed1e641a2c3fb52d17d1789921b89",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-annotation-jvm-1.13.0-1765d2e795397121e9512eafac3dfcce.jar",
+      "bytes": 9495
+    },
+    {
+      "sha256": "b34e4050e3e60bb12851d72eca7e8c36f1557acd183de7681cbadd74f289c1f5",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-desktop-1.13.0-a7a6cc196e45a4e33227505f55efb051.jar",
+      "bytes": 4925
+    },
+    {
+      "sha256": "b40c6e62669a9e7408183d7f3485531c51e873cd8cdfbde6df9494097f27c16d",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-desktop-1.13.0-dc4c6a69e4386723b8cd654caf218b6.jar",
+      "bytes": 2054329
+    },
+    {
+      "sha256": "7bdca5d4fb5eeb8940ef2105da33a3e50624e4a1460e27f78b04cd9d98261f28",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-retain-desktop-1.13.0-3830b113efe8528296fedefae888ebc.jar",
+      "bytes": 54518
+    },
+    {
+      "sha256": "9e3c5b17c993b10bc082c277c5074b632e57701cbec2ea8b8aac6a98896bf7aa",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-saveable-desktop-1.13.0-6634bc8f57c51d74c768fbf0639027f5.jar",
+      "bytes": 56831
+    },
+    {
+      "sha256": "55830da67bb21ca67669deb75da337b5eb597198f7fc4c3095daa0bce3fa6c3a",
+      "path": "entrega/Personal/Windows/Euskera/app/runtime-saveable-desktop-1.13.0-8b538925c9da3ac1194eaff38fa8353c.jar",
+      "bytes": 4979
+    },
+    {
+      "sha256": "0f3d045c5fd7e1301ab6c38cd0778067b0484cf39acac1233be71a723a6a8075",
+      "path": "entrega/Personal/Windows/Euskera/app/savedstate-compose-desktop-1.3.6-8de11644e97845eaa45d9e74fdec755.jar",
+      "bytes": 438
+    },
+    {
+      "sha256": "67be8f2949943826f652c2b5b6910a1af0872f1457e59445ab227c99023ff42b",
+      "path": "entrega/Personal/Windows/Euskera/app/savedstate-compose-desktop-1.5.0-437fa7f5171ad5153bdf32822cc715.jar",
+      "bytes": 18489
+    },
+    {
+      "sha256": "58198c6c979a400fc7831f1ca51d8caa972ca0b1fbe3df5e469b53cf552332b5",
+      "path": "entrega/Personal/Windows/Euskera/app/savedstate-desktop-1.5.0-789c7f70ef3f616934e5e4b464eea2e4.jar",
+      "bytes": 220431
+    },
+    {
+      "sha256": "7a86a4b649127c944a0e3117b9115f5ff256162b84a768019665bbac1aa38322",
+      "path": "entrega/Personal/Windows/Euskera/app/skiko-awt-0.156.1-dbc8476d3c666d598af3cff3fadf6d.jar",
+      "bytes": 1312308
+    },
+    {
+      "sha256": "1d3a9eeb20b5645a828ab0132019ae7efed3d4c9ef48ea782e0dd82c5276bda3",
+      "path": "entrega/Personal/Windows/Euskera/app/skiko-awt-runtime-all-0.156.1-7f21fb8eaa79308b4048e3357e222a28.jar",
+      "bytes": 293
+    },
+    {
+      "sha256": "1f21410cb678c1c220a1e09d812d736df9554bf2ea9acab9221f7b9ed1e6f193",
+      "path": "entrega/Personal/Windows/Euskera/app/skiko-windows-x64.dll",
+      "bytes": 13290496
+    },
+    {
+      "sha256": "90b1ec709c5b4818308471247dc6395d214015a54de9fe677eacb4329d0126de",
+      "path": "entrega/Personal/Windows/Euskera/app/skiko-windows-x64.dll.sha256",
+      "bytes": 64
+    },
+    {
+      "sha256": "ced6f3d8433a7091745c294f1e4bd7f17434986d81dfd2145147cd571b167251",
+      "path": "entrega/Personal/Windows/Euskera/app/sqlite-bundled-jvm-2.7.1-e7df4851327b8144a3c610982c93eae9.jar",
+      "bytes": 3781360
+    },
+    {
+      "sha256": "7a6d8db5ae363d96a4f65c9b6f6b3361b178c41e15a4f06bb2cd59403807474f",
+      "path": "entrega/Personal/Windows/Euskera/app/sqlite-jvm-2.7.1-184e62118e2b9df219b46b8652aa36.jar",
+      "bytes": 14307
+    },
+    {
+      "sha256": "a19f5a495f63dbb9506213b17d829ff668ea26e16687b9d99d1b0d6a77351b55",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-backhandler-desktop-1.13.0-ce88b9bb28d515fe9be7dcfac23f3d.jar",
+      "bytes": 28681
+    },
+    {
+      "sha256": "d939767df8875027498ec809fc832cb3735c8d741c5074b50c4e725d45ea8605",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-desktop-1.13.0-9b9f1ffe50c4fee01531acdb1e8aad7c.jar",
+      "bytes": 3812062
+    },
+    {
+      "sha256": "2e8fabd49660ca72835679b6227cc3257cb2ccb4d3a611e1749ce00eda3992bb",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-geometry-desktop-1.13.0-f1c80d75215cf416b9bf4352ac8371.jar",
+      "bytes": 61262
+    },
+    {
+      "sha256": "f07735f0407ff1c320b0c470b86a64f7367b3edc3c1b69e4eda5e53134102bd3",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-graphics-desktop-1.13.0-3d97065a4471498d3d5c6c6b2bede.jar",
+      "bytes": 655234
+    },
+    {
+      "sha256": "ad4a2b0e8c74cb62503d01453c5bd3d05fc29f803ebc7e24c7235d7acf24b6f2",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-skiko-desktop-1.13.0-b5b6d5970b40f497773e168d3348ad.jar",
+      "bytes": 319100
+    },
+    {
+      "sha256": "f39e48ec0c896b502187bef8c707ef6c8922f63c46d2d47045f94f8575669315",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-text-desktop-1.13.0-dea6be9e863683be257ebb74167aa7c6.jar",
+      "bytes": 580362
+    },
+    {
+      "sha256": "8f01ac4be301a98db5c4a2399801cda0f719ca344db6f33c6592bea20192c54d",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-tooling-preview-desktop-1.13.0-513428f31d44c34f4d476112d2e6d85f.jar",
+      "bytes": 28773
+    },
+    {
+      "sha256": "18aed0065bc9e36100cd98a713ac9547994e334fb7e0016f46631d854bd3d015",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-unit-desktop-1.13.0-55c3bbd80cecd9136223ed12fcecee.jar",
+      "bytes": 92152
+    },
+    {
+      "sha256": "24835324992e80e395d44844ab3c04cab48ca8a6fec132f3de18096d94db6e8c",
+      "path": "entrega/Personal/Windows/Euskera/app/ui-util-desktop-1.13.0-1ed0d0dee66f2deaa1ee19ea63e51d5.jar",
+      "bytes": 22970
+    },
+    {
+      "sha256": "335f32afdd6dee2443630c22f6b5b4b096845896233c7e688bb81397fa2f6a37",
+      "path": "entrega/Personal/Windows/Euskera/runtime/release",
+      "bytes": 183
+    },
+    {
+      "sha256": "880cb1680bf1977aa232cccb59a49dc9d3708d940af0f0a9029734216a6dc2bb",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-console-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "233bb2af5176deb0957c42651cc2126328640c0816ccfd09a619aa5bee9ce309",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-console-l1-2-0.dll",
+      "bytes": 22056
+    },
+    {
+      "sha256": "d5bcedb99014c6d0993eb76af35ac16e820969ecfb149f19b75d02d603dd52a9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-datetime-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "7c8276339755acd397f44b7affa938103ea72966d4c066a4cdc259bc0e8500fe",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-debug-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "0c06dfc6cd7d358b58ea4e6af0cb54e0469bb89d5b2a12c187fc788f9543741f",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "804c3ae2c3dc033bdc5beec45cb369c8470c0d9a790bed79b05ae93cdad83460",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-fibers-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "0456c30ee2124ebe7788cd7c41a96a8ce8f5c18e4f28c782e1be4b9852c5b0b0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-fibers-l1-1-1.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "7645683e443ba242e8ae03fa8241aaec1c304bbb3b6eacd5897f85846d98e2c7",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-file-l1-1-0.dll",
+      "bytes": 26192
+    },
+    {
+      "sha256": "b2c7cb7d8cc4d78d3aeaa33be5f37fa72c8dacdafb9259e2ab9c633eb4523221",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-file-l1-2-0.dll",
+      "bytes": 22064
+    },
+    {
+      "sha256": "cf9bbd97661a1bafe171e5f9fc1edf7f172da0bc6424e1b68550455196a0a049",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-file-l2-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "a6a86eed6c1b67723d66b8715bc148e45650f3017c2a22d35ae2b06348a4b8e0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-handle-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "81cae96e0876aa0b5242e2acc6014b5c51f811389979d7dc583d3cb9374e549c",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-heap-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "bcb5b0ec15fd59cf19d5ffc490a40d907c1f320c3a5f2b9570c24bf62d8c43d6",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-interlocked-l1-1-0.dll",
+      "bytes": 22056
+    },
+    {
+      "sha256": "d3667ed353e1548c8833280e50834b634b9775d15d25ce0511d2b385d7a607a8",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-kernel32-legacy-l1-1-1.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "007305876bdf0472c403ddcf8c1f8a0d3831427e06ddfaea8e40aaaa8d870384",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "bytes": 22056
+    },
+    {
+      "sha256": "058a3bcb3c1e463bce5c1990c369600dcca924f1b0aac87dde15f10c00fb4aaf",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-localization-l1-2-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "b27f216be782ad764c881d45612838efe3e4ee34ac8a7171319d6d42c0bee37b",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-memory-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "9054404f0aff7ac16d86f672117715047ec1d2797a47ed44bdcb2fbb022421c5",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "1ec7a2a06577bb6781fbd3e32176de34e22692134e79ed3b478bde9048c007f9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "dd41abec22841140f58ee12b60f825d72bdb7b6c61765c4465c10dcb6072373e",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-processthreads-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "0203d7ebe58d19216f53812a8944044c663df83ad118fc3e308dfe8a694774fe",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-processthreads-l1-1-1.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "c4f24e945d3cb6362ac6cc396b8d235f16308c80831770e2b8b72456330fb475",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-profile-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "e93bcae3cce38e176e7cda2d3f83c04aee03288062fb2a111468ec2fbc641bbb",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "8eb1da72518c92b2250e16e5fcf221bcc3febdcb9294f6830f3034756d44aae9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-string-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "5f2c9c688fcba002f7dd0ffcb22b213402a3f18fa5cede2a0a6d960a614ab6f6",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-synch-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "7bd60aee2db91901c5804c6c69f9d877727bd8cddec30bcd047bc3afec5d8852",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-synch-l1-2-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "0eea540b635eadae0d4fd77d72438d8f49658bc6433253babf99fdf1fe3aec0a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "f03792b75b79cd3ed91953c2960019e5b5d331dd5bad713b617cd3ec8d3150fb",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-sysinfo-l1-2-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "ef80d454da25256a4c5af5322ced313867576978e8201ec0946eac21d44fe637",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-timezone-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "910f94a276ac11a8f2721a5bdaf25c2089d2c5fa83fa593b05dbb0f5b00b6d27",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-core-util-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "d306cb07db31e3d74d2c79891e8c861feaa13e8dfa5d1ce042cd777ea1566b0a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-conio-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "81f4b3cd11611aeaa94171ebc1079e501ec247e8da6c113e6c81a3877acca15d",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-convert-l1-1-0.dll",
+      "bytes": 26192
+    },
+    {
+      "sha256": "1884872dbbe89023100d7f15e7b3a3eac16c3c8e3c103016c87c223bdc60ba7a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-environment-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "54545d0571542469e80141d18e1af3c5185f6ce849478f1bd829f53703a92ae1",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "0d69f5d5720655dd15172949e379dce5dc364e1920f6fcab8f809aed7ed2ce9c",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-heap-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "7d49900ca3815f1737b10e0c7e603dde326053d56e89139c41eae3d27dec7d8b",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-locale-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "a991ecd3b528f586274c638cdfa196454f2bccca70692652867bf224f7cc6258",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-math-l1-1-0.dll",
+      "bytes": 30272
+    },
+    {
+      "sha256": "0cd1b25eaf2ec2988f3be4df11da60f0306fd0834b3465710dae025d7781db6d",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-multibyte-l1-1-0.dll",
+      "bytes": 30288
+    },
+    {
+      "sha256": "b481e525346526ceccac17603eb7d10b565201735e94e76aa0333bca230fa723",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-private-l1-1-0.dll",
+      "bytes": 75344
+    },
+    {
+      "sha256": "95a4f71991dc98393a69a56c3562f38882a9842daeb7f905e49d9b40a1ea5e38",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-process-l1-1-0.dll",
+      "bytes": 22080
+    },
+    {
+      "sha256": "09b320d575b456b1199e4e2b09d34d4200fb8146b297ca78d06d80e9158a45e0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-runtime-l1-1-0.dll",
+      "bytes": 26192
+    },
+    {
+      "sha256": "4e72f645f47abae98427b4ce8c510f96112c16e640721ce3f82d3619eb3961a8",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-stdio-l1-1-0.dll",
+      "bytes": 26192
+    },
+    {
+      "sha256": "265c87b9a63420de788ba7855e847b4eb794c4256080eeacf64b81e70af889cd",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-string-l1-1-0.dll",
+      "bytes": 26192
+    },
+    {
+      "sha256": "ac90c44b194135bf555ac7df2405d443da87e1374e5b5bb408a2761a9bc63e3d",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-time-l1-1-0.dll",
+      "bytes": 22072
+    },
+    {
+      "sha256": "3fc3564e2276e8149856e74f59f594549d017a3a967ea66450e1c04af8768bc8",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/api-ms-win-crt-utility-l1-1-0.dll",
+      "bytes": 22096
+    },
+    {
+      "sha256": "1562200a1dfbc99dde1e5071bf9913fe93c178ac8f15a2a04bad3a014d71e321",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/awt.dll",
+      "bytes": 1439400
+    },
+    {
+      "sha256": "2fbb91ca05c65fd6f9c4f56d668c7384b60cf2c1157fd4bc9c76d7ebca2860fd",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/fontmanager.dll",
+      "bytes": 961704
+    },
+    {
+      "sha256": "7afa93814ccc9ffd389152f4adc14c33460d69d95e8eb7c26f5cfe8c28386c89",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/freetype.dll",
+      "bytes": 548520
+    },
+    {
+      "sha256": "7b5c86ed9652deaa3a4fe9bbeadfdc1746ab8397ad69cc83d5f18335ac353aa0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/java.dll",
+      "bytes": 119464
+    },
+    {
+      "sha256": "f5902c41492aa2248c6249d63c9872b2c81647209356f544ffbf10255721287a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/javajpeg.dll",
+      "bytes": 185512
+    },
+    {
+      "sha256": "d8bf7d8c39b02e5e0a2d050529328e17495b965d05d87a09073278743e2bd25f",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/jawt.dll",
+      "bytes": 21672
+    },
+    {
+      "sha256": "673796ea5cecdfac68f8a2895faf94136863d944dc176dc9cccf1efca5c180ad",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/jimage.dll",
+      "bytes": 34472
+    },
+    {
+      "sha256": "bff7daa60570d41771e889c3a36f5c56a82eda423529e21bf1a840de17ec862c",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/jli.dll",
+      "bytes": 84648
+    },
+    {
+      "sha256": "c29dac79269a7a205c6f824c7c4183a5f0713e652bd31015d637827c775c2260",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/jsound.dll",
+      "bytes": 61608
+    },
+    {
+      "sha256": "91a9cba11343143452576e51bfc6a407cfb2b0cfc5252dfa2ce8b800f92ee58f",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/lcms.dll",
+      "bytes": 259752
+    },
+    {
+      "sha256": "44baaf9ca959c348e70df2550a4bbadff7b547a396ed691fc38e8c74fc5c17b8",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/management.dll",
+      "bytes": 29864
+    },
+    {
+      "sha256": "58854e5fa607f6c1a101f747303a93460090a350f2165cb392a2f830a60d7a9d",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/mlib_image.dll",
+      "bytes": 519848
+    },
+    {
+      "sha256": "b99eb28a471311113f5c4109cb3c463f39cfd9bdb3b07f706204dedddb4516a1",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/msvcp140.dll",
+      "bytes": 575568
+    },
+    {
+      "sha256": "bcecbb7eb71a6345014fc2f30f3b6b9c910a26721be808ba01489a8a74727072",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/net.dll",
+      "bytes": 62120
+    },
+    {
+      "sha256": "232617200d1f8ebce1226839ca305e976a0b00f797a331886dac553e115b2e42",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/nio.dll",
+      "bytes": 82088
+    },
+    {
+      "sha256": "26902ca3033ec2b0733c5cdd83310a4cef9fe53de2e80b9a75b853c378482e52",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/prefs.dll",
+      "bytes": 25768
+    },
+    {
+      "sha256": "9abfe45c38e6b308a11d3b6b8c520647c8e56534bf612de62591ce35e3b15189",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/splashscreen.dll",
+      "bytes": 215208
+    },
+    {
+      "sha256": "87f7a2f3d6cfa97748200f76c88dd59f65943b7e7e8130c044f6ab531feaae81",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/syslookup.dll",
+      "bytes": 28840
+    },
+    {
+      "sha256": "3088326cb0fe5b5646e02c7b2de71ae363fcd26a0000cf32209c8bed05a7a866",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/ucrtbase.dll",
+      "bytes": 1361464
+    },
+    {
+      "sha256": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/vcruntime140_1.dll",
+      "bytes": 49776
+    },
+    {
+      "sha256": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/vcruntime140.dll",
+      "bytes": 120400
+    },
+    {
+      "sha256": "5289b851ba28e1a454eaefd86e513dcae0699b5fe799e63eff28ded30ba83a70",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/verify.dll",
+      "bytes": 55464
+    },
+    {
+      "sha256": "98dd318a63239a583475db52a15175f3807d1c1298f33b324ee95d1d91d90fa2",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/zip.dll",
+      "bytes": 84136
+    },
+    {
+      "sha256": "aed5304107572a2ac328dd0c8bd50f43c10c8e856ba3b808306ee5f3aac84a5c",
+      "path": "entrega/Personal/Windows/Euskera/runtime/bin/server/jvm.dll",
+      "bytes": 14611112
+    },
+    {
+      "sha256": "3cc9b87633769414b22c24c97ecded8a15df630fe5ab12abca2398d88e31b32b",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/jaxp-strict.properties.template",
+      "bytes": 4937
+    },
+    {
+      "sha256": "d4f45052a100e5aef02b6638a3b9c69b2bdd46155ceb58a52671e5d594c30100",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/jaxp.properties",
+      "bytes": 8222
+    },
+    {
+      "sha256": "8590633e1e8a7d88ffe74cc04189c5c61b1ed4703180cbc851dcd5575efcce74",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/logging.properties",
+      "bytes": 2740
+    },
+    {
+      "sha256": "594bc40230a0bd7c441fe069989d66e534a6bae2ee5910f9f4bf64e59b583256",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/net.properties",
+      "bytes": 7404
+    },
+    {
+      "sha256": "299c2360b6155eb28990ec49cd21753f97e43442fe8fab03e04f3e213df43a66",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/sound.properties",
+      "bytes": 1210
+    },
+    {
+      "sha256": "778c41102c3a82f92d1717cf0768e5c82bc6d143a10dfa3f084a331b430ddd5c",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/java.security",
+      "bytes": 69016
+    },
+    {
+      "sha256": "6da0747334b0fea7592fd92614b2bbc8b126535e129b1fee483774d914e98eb5",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/README.txt",
+      "bytes": 2390
+    },
+    {
+      "sha256": "2b2627548e61316150d47ffc3e6cad465ca05b3cccd4785eb7d21aa7baa0f441",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/limited/default_local.policy",
+      "bytes": 647
+    },
+    {
+      "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/limited/default_US_export.policy",
+      "bytes": 146
+    },
+    {
+      "sha256": "8c3d7648abcd95a272ce12db870082937f4d7f6878d730d83cb7fbb31eb8b2c9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/limited/exempt_local.policy",
+      "bytes": 566
+    },
+    {
+      "sha256": "8d8a318e6d90dfd7e26612d2b6385aa704f686ca6134c551f8928418d92b851a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/unlimited/default_local.policy",
+      "bytes": 193
+    },
+    {
+      "sha256": "758b930a526fc670ab7537f8c26321527050a31f5f42149a2dda623c56a0a1a9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/conf/security/policy/unlimited/default_US_export.policy",
+      "bytes": 146
+    },
+    {
+      "sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/aes.md",
+      "bytes": 1444
+    },
+    {
+      "sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/c-libutl.md",
+      "bytes": 1556
+    },
+    {
+      "sha256": "472e341c36efc1136860ed7a6461a2af4a53ae95d55d1126726340f5ba62b06a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/cldr.md",
+      "bytes": 8790
+    },
+    {
+      "sha256": "df5f7e2e65fcdddd78af69dbd5c92fa98f20aa1e229046fea64330302151efce",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/COPYRIGHT",
+      "bytes": 3244
+    },
+    {
+      "sha256": "be23ad20a8231d2241b37fcf401548febd8597de8373f89268882020cb7c8818",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/icu.md",
+      "bytes": 4147
+    },
+    {
+      "sha256": "4d156eecbf6ca462d8cf772552fff874b167f87def9566837fb8e4fb347f29a5",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/LICENSE",
+      "bytes": 6186
+    },
+    {
+      "sha256": "861de1e4992a7d28f1de25c73cd50d26a94779ebd749c0643fecfa56442c3429",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/public_suffix.md",
+      "bytes": 17783
+    },
+    {
+      "sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/siphash.md",
+      "bytes": 8256
+    },
+    {
+      "sha256": "5194d6760f2e7eccc07804196cc619f84e730fa9d10c0529b71416186f4d12dc",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/unicode.md",
+      "bytes": 15098
+    },
+    {
+      "sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/wepoll.md",
+      "bytes": 1454
+    },
+    {
+      "sha256": "809b62ba648e02302f7d9ea6b6886c10d5253ac86ad528038a50c73eada5fce2",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.base/zlib.md",
+      "bytes": 1010
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.datatransfer/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.datatransfer/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/colorimaging.md",
+      "bytes": 167
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "03f89c29c1fa09ff2763fa7206d505b4b7bc556c88ec8129e4982dcb04e4c933",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/freetype.md",
+      "bytes": 11899
+    },
+    {
+      "sha256": "2abb4ea821fd70bfe62269913d4872766748533be5dc3de88d15df7ff6cfb0bf",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/giflib.md",
+      "bytes": 1603
+    },
+    {
+      "sha256": "b3f327a8b36d56beb152b3fd1bb5a7f245362cbea123ebbc68f8907f741b552a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/harfbuzz.md",
+      "bytes": 3628
+    },
+    {
+      "sha256": "c1dfb9719a71ad9f861f8728550542d681e25c8ef40e6393606e6e2a0c1d653a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/jpeg.md",
+      "bytes": 3474
+    },
+    {
+      "sha256": "3fea7c1d86ee0955f4b3911f9edfc0452008131727e6219255efdd3cc11095be",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/lcms.md",
+      "bytes": 2642
+    },
+    {
+      "sha256": "4e4c0ecd9795b9181538ea94fa63e6817e6e1f4b51481d720adaee0fde409c20",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/libpng.md",
+      "bytes": 7212
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.desktop/mesa3d.md",
+      "bytes": 5732
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.logging/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.logging/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.management/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.management/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.prefs/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.prefs/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.sql/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.sql/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.transaction.xa/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.transaction.xa/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "853a1e7ce397bb10de0e2b3bde0844bcc651f17d983decd07d2d003c0304c311",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/bcel.md",
+      "bytes": 11195
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/dom.md",
+      "bytes": 3761
+    },
+    {
+      "sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/jcup.md",
+      "bytes": 1448
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "b220f891e5bfa3aa4b2a4b34dfab53a291553c2ae0fd0b15a4cb1116d4e97770",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/schema10part1.md",
+      "bytes": 2138
+    },
+    {
+      "sha256": "2350e35e91866d5ee5bd7ee7c303b3e424bbca335d36c71452588aac494eaa3e",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/schema10part2.md",
+      "bytes": 2136
+    },
+    {
+      "sha256": "02bd013fc3f438dbb8fa41fa57888177e015efa6431d37fce6e794c6f353a6a1",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xalan.md",
+      "bytes": 13477
+    },
+    {
+      "sha256": "4a6bf6b367193ee68681cb2d9fed30ffc5d62dd2d477bd62e0271707d71b3244",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xerces.md",
+      "bytes": 11848
+    },
+    {
+      "sha256": "9a5cde47073ca80cf59127891420f4aed603eb65070738ad027bb19e76fb9319",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xhtml10.md",
+      "bytes": 2634
+    },
+    {
+      "sha256": "7bc51d884aaae6ef27551ee78d404ba3116356790da3d06b665679eb2e1cc002",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xhtml10schema.md",
+      "bytes": 7521
+    },
+    {
+      "sha256": "4f99a390896f0f55a0b78376de89bfd2ac845713de85e67e37f884b77e0c3122",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xhtml11.md",
+      "bytes": 3258
+    },
+    {
+      "sha256": "8cd69b1392e286538008f4cb003f85caea3a375c619e697813d820b69857cf74",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xhtml11schema.md",
+      "bytes": 3224
+    },
+    {
+      "sha256": "afec263bf5dc67697ee33734ee243f86a878161335ef6298273e4041673b0544",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xmlspec.md",
+      "bytes": 2719
+    },
+    {
+      "sha256": "498a5fec63509a8f3949983bb6878ac5c95aaf1d5e3679272d93314371aa0211",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/java.xml/xmlxsd.md",
+      "bytes": 1951
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/jdk.crypto.ec/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/jdk.crypto.ec/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "7afb3a2dc57cb16223dddc970e0b464311e5311484c793abf9327a19ef629018",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/jdk.unsupported/COPYRIGHT",
+      "bytes": 35
+    },
+    {
+      "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+      "path": "entrega/Personal/Windows/Euskera/runtime/legal/jdk.unsupported/LICENSE",
+      "bytes": 33
+    },
+    {
+      "sha256": "e56b92a978c843ebd8a1ff8f906d19903480c7bf8f3dcdc32bdfcc432c049fa4",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/classlist",
+      "bytes": 87006
+    },
+    {
+      "sha256": "c7e2e76b908cb6330823e698889943c162e9861a4575501cbb59c9b830158ab0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/fontconfig.bfc",
+      "bytes": 4836
+    },
+    {
+      "sha256": "cb3cad9d445f4d8e70eea962ed5c63f510e3721305522e9fc275a7bff5086b17",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/fontconfig.properties.src",
+      "bytes": 11615
+    },
+    {
+      "sha256": "163220a0ca37814a50676294b8d1fe5079694aac27bb05d68b4c02fa011df1e1",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/jawt.lib",
+      "bytes": 1682
+    },
+    {
+      "sha256": "128728d47c9ee24ed705fbd9993e2fbca49de4ea3eae00978785521f37067600",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/jrt-fs.jar",
+      "bytes": 109839
+    },
+    {
+      "sha256": "aa9efb969444c1484e29adecab55a122458090616e766b2f1230ef05bc3867e0",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/jvm.cfg",
+      "bytes": 29
+    },
+    {
+      "sha256": "7e060d96d1b0965d881b651c8cbfb0fa95b1b27b5b291f0069c9100a6c8735ca",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/jvm.lib",
+      "bytes": 1131014
+    },
+    {
+      "sha256": "ceb60b3a74225ec9b548a3d420f7e6c48f1431c6d62fe42da7e62f33ee21145a",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/modules",
+      "bytes": 53105899
+    },
+    {
+      "sha256": "0c790de696536165913685785ea8cbe1ac64acf09e2c8d92d802083a6da09393",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/psfont.properties.ja",
+      "bytes": 2796
+    },
+    {
+      "sha256": "df8fd14f8930f93f174fa6f08f4d1d0e9aa3a60d17d4c0800c8feda4d4550ced",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/psfontj2d.properties",
+      "bytes": 10405
+    },
+    {
+      "sha256": "7be2a3adf10ff841579629f7725b15f0db41e8856527ec72847b5477073a3d29",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/tzdb.dat",
+      "bytes": 102492
+    },
+    {
+      "sha256": "3929ab1380771d0d542d91cfbae02ce519a76678f5f63813739a6c6b98dc6d72",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/tzmappings",
+      "bytes": 15933
+    },
+    {
+      "sha256": "583500b76965eb54b03493372989ab4d3426f85462d1db232c5ae6706a4d6c58",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/security/blocked.certs",
+      "bytes": 2527
+    },
+    {
+      "sha256": "707312d3e8018928f53d108e4534f628cbbfad18196df1a2e72884300be1a69f",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/security/cacerts",
+      "bytes": 132316
+    },
+    {
+      "sha256": "37e71e43c8605f29b9072f152d0ea4708735cdf335a5b68b2bc2f875760806c3",
+      "path": "entrega/Personal/Windows/Euskera/runtime/lib/security/public_suffix_list.dat",
+      "bytes": 229254
+    },
+    {
+      "sha256": "cfdd55d3439aff332d7a1ad820f4e4cf7119a8af58a609989f3c8d16c636525c",
+      "path": "entrega/Personal/Android/Euskera-0.2.0-personal-debug.apk",
+      "bytes": 17500473
+    }
+  ],
+  "sqlite_schema": 4,
+  "backup_zip_version": 2
+}

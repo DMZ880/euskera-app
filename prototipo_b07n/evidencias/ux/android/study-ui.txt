@@ -1,0 +1,65 @@
+PASS automatic personal catalog
+PASS both shipped units
+PASS click Abrir lección: Quién es quién en el taller · lectura inicial
+PASS click Continuar lección
+PASS input step
+PASS click Continuar lección
+PASS observation step
+PASS click Continuar lección
+PASS first task
+PASS empty answer disabled
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Ir a repaso
+PASS review navigation
+PASS click Ir a estudiar
+PASS draft survives navigation
+PASS click Enviar respuesta
+PASS correction with shipped sources
+PASS click Seleccionar palabra: Ni
+PASS click Elegir acepción: yo
+PASS click Añadir acepción al vocabulario
+PASS click Ver tarjetas guardadas
+PASS context card saved
+PASS click Iniciar repaso
+PASS recall question
+PASS click Revelar respuesta de repaso
+PASS click Valorar repaso: 3
+PASS rating saved
+PASS click Ir a estudiar
+PASS click Continuar lección
+PASS checkpoint saved
+
+PASS automatic personal catalog
+PASS both shipped units
+SCREENSHOT study-home.png
+PASS click Abrir lección: Quién es quién en el taller · lectura inicial
+PASS click Continuar lección
+PASS input step
+PASS click Continuar lección
+PASS observation step
+PASS click Continuar lección
+PASS first task
+PASS empty answer disabled
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Ir a repaso
+PASS review navigation
+PASS click Ir a estudiar
+PASS draft survives navigation
+PASS click Enviar respuesta
+PASS correction with shipped sources
+SCREENSHOT study-correction.png
+PASS click Seleccionar palabra: Ni
+PASS click Elegir acepción: yo
+PASS click Añadir acepción al vocabulario
+PASS click Ver tarjetas guardadas
+PASS context card saved
+PASS click Iniciar repaso
+PASS recall question
+PASS click Revelar respuesta de repaso
+PASS click Valorar repaso: 3
+PASS rating saved
+PASS click Ir a estudiar
+PASS click Continuar lección
+PASS checkpoint saved

@@ -1,5 +1,21 @@
 # Integración continua
 
+## Corrección de espera inicial del recorrido de estudio (07/12/2026)
+
+En el [PR #31, ejecución 47930892460](https://github.com/DMZ880/euskera/actions/runs/47930892460/job/147018692786),
+`Euskera CI` pasó y `Euskera UI Smoke (Windows)` falló en
+`:desktop:studyExperienceWindows`: `UI_ASSERT[AUTOMATIC_CATALOG]` agotó los
+20 segundos con `ComposeWindow(showing=false, displayable=true)`. El fallo
+`REOPEN_CARD` anterior en el log es la detección negativa esperada de `uiSmoke`.
+
+La primera lectura del catálogo automático permite ahora hasta 90 segundos,
+igual que la espera inicial existente de `WindowsUiSmoke`. Sigue consultando el
+control real cada 50 ms y continúa en cuanto aparece; las operaciones posteriores
+conservan sus 20 segundos y cada proceso su límite de 150 segundos. No se cambian
+las aserciones, el catálogo ni el workflow. Las comprobaciones quedan a cargo del
+usuario por petición expresa: no se han ejecutado pruebas, compilaciones ni
+reintentos de Actions para este arreglo; su resultado sigue pendiente.
+
 ## Corrección B26: rutas temporales Windows (06/12/2026)
 
 El [PR #25, ejecución 47691766129](https://github.com/DMZ880/euskera/actions/runs/47691766129/job/146215666397?pr=25)

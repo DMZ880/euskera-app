@@ -84,6 +84,7 @@ object WindowsUiSmoke {
             check(process.waitFor(150, TimeUnit.SECONDS)) { "UI_TIMEOUT[$mode]: process did not finish in 150s" }
             val text = log.readText(Charsets.UTF_8)
             print(text)
+            check(!text.contains("FocusRequester is not initialized")) { "UI_UNATTACHED_FOCUS:$mode" }
             return process.exitValue()
         } finally { if (process.isAlive) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS) } }
     }
@@ -265,7 +266,7 @@ object WindowsUiSmoke {
     }
 }
 
-internal class AccessibleUi {
+internal class AccessibleUi(private val autoRoute: Boolean = true) {
     private fun nodes(): List<AccessibleContext> {
         val result = mutableListOf<AccessibleContext>()
         fun visit(context: AccessibleContext) {
@@ -314,7 +315,51 @@ internal class AccessibleUi {
         println("PASS UI_ASSERT[$code]")
     }
 
-    fun click(selector: String) = await("ACTION:$selector", selector) { node ->
+    /** Explicit section routing shared by the old multi-feature regression journeys.
+     * Uses only the shipping navigation/disclosure buttons; never fills data or changes assertions.
+     * StudyExperienceWindowsCheck exercises navigation directly without this helper.
+     */
+    private var routing = false
+    private fun route(selector: String) {
+        if(routing || !autoRoute) return
+        fun present(label: String): Boolean {
+            val result=AtomicReference(false)
+            SwingUtilities.invokeAndWait { result.set(nodes().any { it.accessibleDescription==label || it.accessibleDescription?.startsWith("$label: ")==true }) }
+            return result.get()
+        }
+        if(present(selector) && !selector.startsWith("Abrir lección") && selector!="Actualizar lecciones") return
+        val destination = when {
+            selector=="Disponibilidad del estudio" || selector=="Estado de la copia" || selector in listOf("Importar copia local","Exportar copia local","Privacidad y datos") -> "Ir a ajustes"
+            selector=="Abrir evaluaciones" -> "Abrir progreso"
+            selector in listOf("Actividad del plan","Motivo del plan","Practicar recomendación","Actualizar plan") -> "Ir al plan"
+            selector.startsWith("Progreso ") || selector in listOf("Retención observada","Tiempo activo de progreso","Practicar desde progreso") -> "Abrir progreso"
+            selector in listOf("Estado de errores","Recuento de errores","Observación","Examinar propuesta","Confirmar error","Retirar error") ||
+                selector.startsWith("Fragmento B24") || selector.startsWith("Motivo B24") || selector.startsWith("Fuente B24") ||
+                selector.contains("B24") || selector in listOf("Forma de la tarjeta","Acepción de la tarjeta","Frase guardada de la tarjeta","Carga de repaso","Pregunta de repaso","Estado del repaso","Próxima fecha de tarjeta","Límite de tarjetas por sesión","Iniciar repaso","Revelar respuesta de repaso") ||
+                selector.startsWith("Revelar u ocultar tarjeta") || selector.startsWith("Editar tarjeta") || selector.startsWith("Valorar repaso") -> "Ir a repaso"
+            selector in listOf("Actualizar lecciones","Paso actual de la lección","Continuar lección","Enviar respuesta","Cambiar uso de ayudas","Estado de la lección","Estado de validación de la unidad","Abrir práctica por turnos","Consultar una duda") ||
+                selector.startsWith("Abrir lección") || selector.startsWith("Respuesta ") || selector.startsWith("Explicación de la corrección") || selector.startsWith("Fuente de la corrección") ||
+                selector.startsWith("Seleccionar palabra") || selector.startsWith("Elegir acepción") || selector=="Medición de estudio" || selector.startsWith("Repetir:") -> "Ir a estudiar"
+            else -> null
+        }
+        routing=true
+        try {
+            if(destination!=null) click(destination)
+            if(selector=="Actualizar lecciones" || selector.startsWith("Abrir lección")) {
+                if(present("Volver a lecciones")) click("Volver a lecciones")
+            }
+            if(selector=="Estado de validación de la unidad" && !present(selector)) click("Mostrar fuentes de la lectura")
+            if(selector in listOf("Abrir práctica por turnos","Consultar una duda") && !present(selector)) click("Mostrar ayuda de la lectura")
+            if(selector.startsWith("Repetir:") && !present(selector)) click("Mostrar ejercicios anteriores")
+        } finally { routing=false }
+    }
+    fun navigate(selector: String) {
+        routing=true
+        try { click(selector) } finally { routing=false }
+    }
+    fun click(selector: String) {
+        route(selector)
+        await("ACTION:$selector", selector) { node ->
         if (!node.accessibleStateSet.contains(AccessibleState.ENABLED)) false else {
             val action = node.accessibleAction ?: error("No accessible action for $selector")
             val click = (0 until action.accessibleActionCount).single { action.getAccessibleActionDescription(it) == AccessibleAction.CLICK }
@@ -322,7 +367,10 @@ internal class AccessibleUi {
         }
     }
 
+    }
+
     fun enter(selector: String, value: String) {
+        route(selector)
         await("EDIT:$selector", selector) { node ->
             if (!node.accessibleStateSet.contains(AccessibleState.ENABLED)) false else {
                 editable(node).setTextContents(value); true
@@ -330,13 +378,20 @@ internal class AccessibleUi {
         }
         text(selector, value, "ENTERED:$selector")
     }
-    fun text(selector: String, expected: String, code: String) = await(code, selector) { renderedText(it) == expected }
+    fun text(selector: String, expected: String, code: String) { route(selector); await(code, selector) { renderedText(it) == expected } }
     fun read(selector: String, code: String, timeoutSeconds: Long = 20, accept: (String) -> Boolean): String {
+        route(selector)
         val result = AtomicReference("")
         await(code,selector,timeoutSeconds) { node -> renderedText(node).let { text ->
             if (accept(text)) { result.set(text); true } else false
         } }
         return result.get()
+    }
+    fun enabled(selector: String, expected: Boolean, code: String) = await(code,selector) {
+        it.accessibleStateSet.contains(AccessibleState.ENABLED)==expected
+    }
+    fun selected(selector: String, code: String) = await(code,selector) {
+        it.accessibleStateSet.contains(AccessibleState.SELECTED)
     }
     fun absent(selector: String, code: String) {
         SwingUtilities.invokeAndWait {

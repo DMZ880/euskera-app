@@ -34,6 +34,10 @@ class BusA2Tests {
         val repo = PersonalPracticeCatalog.open(root)
         val original = PersonalPracticeCatalog.authority().current()
         assertEquals(2, repo.lessons().size)
+        val bus = repo.lessons().single { it.packageRef.id=="euskera.personal.autobus" }
+        assertEquals("A2",repo.level(bus))
+        assertTrue(repo.sourcePracticeNotice(bus)!!.contains("A2 propuesto"))
+        assertFalse(repo.sourcePracticeNotice(bus)!!.contains("A1 propuesto"))
         assertTrue(original.reviews.isEmpty() && original.definitions.isEmpty())
         for (grant in original.personalPractice) {
             for (replacement in listOf<PersonalPracticeGrant?>(null, grant.copy(manifestSha256 = "0".repeat(64)),

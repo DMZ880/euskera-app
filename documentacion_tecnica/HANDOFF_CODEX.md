@@ -1,5 +1,9 @@
 # Transferencia principal a Codex
 
+## Reanudación vigente después de la experiencia 0.2.0 · 07/12/2026
+
+Base `6fa0364`, rama `fix/experiencia-estudio-windows`, PR #31 en borrador al cierre anterior. [Informe y plan operativo solicitado por el usuario](INFORME_PLAN_DESARROLLO_2026-12-07.md): pendientes completos, D01–D18, cronograma del 08/12 y prueba estricta T01–T30. Continuar por su sección 7.2; conservar requisitos abiertos y resultados previos, sin repetir la revisión integral de ramas ni iniciar otro rediseño general. Las restricciones y estados de los encargos históricos de debajo se interpretan con sus fechas y con la autorización de desarrollo vigente.
+
 ## B26 · 06/12/2026
 
 Motor compartido de sincronización por eventos implementado y probado por separado del transporte: dos perfiles locales, intentos/checkpoints B12/B20, tarjetas B14, valoraciones/políticas B15; IDs persistentes, Lamport, lotes limitados, cursores contiguos, acuse tras commit, reintento/reapertura, ediciones deterministas y tombstones terminales. SQLite 4 con copia/migración/rollback; B16 permanece manual ZIP2/snapshot lógico3 y conserva borrados sin transportar pares. [Contrato](B26_SYNC_EVENTOS.md), [evidencia y recorrido corto](../prototipo_b07n/evidencias/b26/RESULTADOS.md). Rama preparada p4/b26-sync-eventos-lan, base exacta cde8cfce77746cc20bbd350998d6542bb6ea59d3, sin fetch/commit/push/PR/merge.

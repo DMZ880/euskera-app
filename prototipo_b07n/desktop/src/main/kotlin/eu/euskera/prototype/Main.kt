@@ -46,7 +46,7 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
         }
     }
     application {
-        Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · B07.N",state=rememberWindowState(width=900.dp,height=850.dp)) {
+        Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · Tu espacio de aprendizaje",state=rememberWindowState(width=1180.dp,height=820.dp)) {
             DisposableEffect(Unit) {
                 val listener=object: WindowAdapter() {
                     override fun windowIconified(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true) }

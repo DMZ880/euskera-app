@@ -1,0 +1,1762 @@
+Requested Gradle arguments: :desktop:test :desktop:studyExperienceWindows :desktop:busA2Windows :desktop:uiSmoke :desktop:personalPracticeWindows :desktop:guidedConsultationWindows :desktop:guidedTurnPracticeWindows :desktop:errorObservationWindows :desktop:createDistributable --rerun-tasks
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources
+> Task :desktop:processResources
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources
+> Task :desktop:processTestResources
+> Task :downloadWix SKIPPED
+> Task :unzipWix
+> Task :desktop:checkRuntime
+> Task :desktop:createRuntimeImage
+> Task :desktop:prepareAppResources NO-SOURCE
+> Task :desktop:unpackDefaultComposeDesktopJvmApplicationResources
+> Task :desktop:compileKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:39:12 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:39:18 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:40:15 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:40:21 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:85:33 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:85:63 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:112:17 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:112:48 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:119:33 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/DesktopAudio.kt:119:64 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt:39:21 Expression is unused.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/main/kotlin/eu/euskera/prototype/Main.kt:45:21 Expression is unused.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/AudioSession.kt:66:34 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:223:31 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:224:46 Unused return value of 'runCatching'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Backup.kt:229:9 Unused return value of 'runCatching'.
+
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes
+> Task :desktop:jar
+
+> Task :desktop:createDistributableImpl
+The distribution is written to C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\compose\binaries\main\app
+
+> Task :desktop:createDistributable
+
+> Task :desktop:compileTestKotlin
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:186:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:187:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:188:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+w: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PrivacyTests.kt:189:34 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Throwable'.
+
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses
+
+> Task :desktop:test
+
+AdaptivePlanTests > pendingHumanTaskDoesNotBlockJourneyOrCountAsTransfer PASSED
+
+AdaptivePlanTests > newConfirmedFailureCannotBeHiddenBehindOldPassingOccasions PASSED
+
+AdaptivePlanTests > decayFutureUnknownAndStableDeduplication PASSED
+
+AdaptivePlanTests > repeatsDoNotCreateOccasionsOrReplaceFirstFailure PASSED
+
+AdaptivePlanTests > planningMetadataIsHashBoundAndAbsentMetadataDoesNotDisablePractice PASSED
+
+AdaptivePlanTests > fsrsCannotAffectMasteryOrAbsorbPlanAndFocusKeepsAlternatives PASSED
+
+AdaptivePlanTests > pendingNearDayBoundaryDoesNotManufactureSeparatedSuccesses PASSED
+
+AdaptivePlanTests > thresholdNeedsTwoSeparatedOccasionsAndConfirmedNovelTransfer PASSED
+
+AdaptivePlanTests > graphsAreAdvisoryAndStableEvenWithMissingReferencesOrCycles PASSED
+
+AdaptivePlanTests > backupRoundtripRebuildsIdenticalPlanWithoutCatalogAndDoesNotInventAdmission PASSED
+
+AdaptivePlanTests > realAdapterReadsOnlyAdmittedContextAndKeepsHistoricalHelpUnknown PASSED
+
+AdaptivePlanTests > sameInstantUsesLogicalOrderForRepeatsAndChangingEvidenceChangesActivity PASSED
+
+AdaptivePlanTests > metadataParserRejectsUnknownVersionDuplicateTasksAndMissingSteps PASSED
+
+AdaptivePlanTests > assistedUnknownAndPendingNeverBecomeErrorsOrIndependentSuccess PASSED
+
+AdaptivePlanTests > missingMappingKeepsEvaluationOutcomesButCannotEstablishMastery PASSED
+
+AdaptivePlanTests > eightyPercentIsProvisionalAndAppliesPerSkill PASSED
+
+AssessmentTests > invalidDefinitionAndRightsCannotSelfApprove PASSED
+
+AssessmentTests > proposedLevelCannotPassEditorialGate PASSED
+
+AssessmentTests > defaultBankHasNoAuthorityAndNoProductEvaluation PASSED
+
+AssessmentTests > reversePartitionImportIsRejectedEvenWithReviewedPracticePackage PASSED
+
+AssessmentTests > reservedCapabilityNeverOffersKeysToPracticeOrLearner PASSED
+
+AssessmentTests > b16RestoresOnlyPersonalSummariesAndKnownItemHistoryOffline PASSED
+
+AssessmentTests > unsubmittedExposureHasDateAndPendingButIsNotAResponseSample PASSED
+
+AssessmentTests > closedAndOpenEvidenceIsSeparateAndNoMissingSkillIsInvented PASSED
+
+AssessmentTests > tamperingAndRevocationPreserveInstalledCatalog PASSED
+
+AssessmentTests > renamedIdenticalItemAcrossVersionsIsRejected PASSED
+
+AssessmentTests > resultAllowlistRejectsQuestionLeakAndTransactionDoesNotChangeHistory PASSED
+
+AssessmentTests > mixedPracticeUnitAndIncoherentReferencesRejectWholePackage PASSED
+
+AssessmentTests > duplicateItemsIncoherentReferencesAndUnsupportedOralSkillsReject PASSED
+
+AssessmentTests > authorityRemovedAfterExposurePreventsNewEvaluationAndKeepsExposure PASSED
+
+AssessmentTests > bankAbsenceAndPendingDoNotChangeB17PracticeChoicesOrInferLevel PASSED
+
+AssessmentTests > b16ReaderRejectsInjectedBankFieldsEvenWhenHashesAreUpdated PASSED
+
+AssessmentTests > assistedStaleAndFutureResultsNeverReachPlanEvidence PASSED
+
+AssessmentTests > normalizedPromptsDetectPracticeOverlapBeforeCatalogCommit PASSED
+
+AssessmentTests > repeatedKnownItemsAndAbandonedExposureNeverRegainNovelty PASSED
+
+AssessmentTests > multipleReviewedObjectivesForOneSkillDoNotDuplicateEvidence PASSED
+
+AssessmentTests > wrongClosedResponseIsRejectedWhileOpenMatchStaysPending PASSED
+
+AssessmentTests > sameItemInNewPackageVersionCannotBeNewAgain PASSED
+
+AudioSessionTests > errorsAndSilence PASSED
+
+AudioSessionTests > backupExcludesCapture PASSED
+
+AudioSessionTests > invalidWav PASSED
+
+AudioSessionTests > lateCallbacks PASSED
+
+AudioSessionTests > cancelCapturing PASSED
+
+AudioSessionTests > referenceRevocation PASSED
+
+AudioSessionTests > close PASSED
+
+AudioSessionTests > speedSelection PASSED
+
+AudioSessionTests > cancelPending PASSED
+
+AudioSessionTests > suspendAndResume PASSED
+
+AudioSessionTests > playbackErrors PASSED
+
+AudioSessionTests > startupCleanup PASSED
+
+AudioSessionTests > statesAndComparison PASSED
+
+AudioSignalTests > signedPcmAndWavRoundTrip PASSED
+
+AudioSignalTests > silenceLowLevelAndPartialBuffers PASSED
+
+BackupTests > rollbackSql PASSED
+
+BackupTests > future PASSED
+
+BackupTests > rollbackFiles PASSED
+
+BackupTests > limits PASSED
+
+BackupTests > publication PASSED
+
+BackupTests > recovery PASSED
+
+BackupTests > cardConflict PASSED
+
+BackupTests > roundtrip PASSED
+
+BackupTests > media PASSED
+
+BackupTests > historyConflict PASSED
+
+BackupTests > doubleImport PASSED
+
+BackupTests > corrupt PASSED
+
+BackupTests > references PASSED
+
+BackupTests > legacyV1 PASSED
+
+BackupTests > eventConflict PASSED
+
+BackupTests > identityConflict PASSED
+
+BusA2Tests > documentedAnswersUnknownVariantsAndFormalBoundaries PASSED
+
+BusA2Tests > independentPinsRejectOnlyAffectedPackageForEveryTamper STANDARD_ERROR
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:identity/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+    PERSONAL_PACKAGE_UNAVAILABLE:bus-a2/
+
+BusA2Tests > independentPinsRejectOnlyAffectedPackageForEveryTamper PASSED
+
+BusA2Tests > bothJourneysSurviveReopenWithoutCompetentEvidence PASSED
+
+BusA2Tests > missingOrAlteredGrantCannotAuthorizeOtherPackage PASSED
+
+CardReviewTests > allFiveOfficialLongTermVectors PASSED
+
+CardReviewTests > firstReviewAllGradesAndLateForgetting PASSED
+
+CardReviewTests > dstHasExplicitCivilDaysAndFixedFsrsElapsedTime PASSED
+
+CardReviewTests > unsupportedVersionsAndUnknownTimeBlockRatherThanInventDates PASSED
+
+CardReviewTests > sqliteOfflineReopenPoliciesLoadLimitAndB10B14Preservation PASSED
+
+CardReviewTests > replayDuplicatesTimestampTiesAndArrivalOrder PASSED
+
+ContentTests > definitionReview PASSED
+
+ContentTests > immutableVersions PASSED
+
+ContentTests > admissionAndSnapshot PASSED
+
+ContentTests > inventoryAndPaths PASSED
+
+ContentTests > missingAuthority PASSED
+
+ContentTests > revocation PASSED
+
+ContentTests > schemaAndVersions PASSED
+
+ContentTests > journeyAndReopen PASSED
+
+ContentTests > audioConsent PASSED
+
+ContentTests > bodySyntax PASSED
+
+ContentTests > pilotQuarantine PASSED
+
+ContentTests > hashAndSize PASSED
+
+ContentTests > b10RollbackAndBackup PASSED
+
+ContentTests > audioAdmission PASSED
+
+ContentTests > b11Unicode PASSED
+
+ContentTests > journeyGuards PASSED
+
+ContentTests > audioIntegrity PASSED
+
+ContentTests > pendingAndDenied PASSED
+
+ContentTests > reviewBinding PASSED
+
+ContentTests > deterministicEvaluation PASSED
+
+ContentTests > references PASSED
+
+ContentTests > checkpointReplay PASSED
+
+ContentTests > audioAuthority PASSED
+
+ContentTests > historyWithoutContent PASSED
+
+ContentTests > audioRevocation PASSED
+
+ContentTests > bodyLinksAndPhases PASSED
+
+ContentTests > audioFormats PASSED
+
+CoreTests > N04_wavFixturesAndIdleCancellationOnly PASSED
+
+CoreTests > N03_twentyFourUnicodeStringsRoundTrip PASSED
+
+CoreTests > N01_threeIndependentProcessCycles PASSED
+
+CoreTests > N02_eventsDuplicatesInvalidsAndCrashRecovery PASSED
+
+CoreTests > N02_migrationV0ToV1PreservesOriginals PASSED
+
+CoreTests > N05_twelveBackupScenarios PASSED
+
+DesktopAudioTests > unsupportedSpeedAndOutputFailure PASSED
+
+DesktopAudioTests > threeSpeedsRenderPcmAtOriginalRateAndReportOutputTimeline PASSED
+
+DesktopAudioTests > malformedMediaFailsBeforeOpeningOutputAtEverySpeed PASSED
+
+DesktopAudioTests > cancelReadDeletesPartialAndClosesInput PASSED
+
+DesktopAudioTests > digitalSilenceIsRejected PASSED
+
+DesktopAudioTests > pauseResumeCompletionAndRelease PASSED
+
+DesktopAudioTests > nearSilenceIsRejected PASSED
+
+DesktopAudioTests > revokedPermissionIsReportedAndCleaned PASSED
+
+DesktopAudioTests > stalledInputTimesOutAndReleases PASSED
+
+DesktopAudioTests > syntheticCaptureIsExactAndReleased PASSED
+
+ErrorObservationTests > explicitChoiceReviewReopenAndTerminalRetractionPreserveHistoryAndIndependentCard PASSED
+
+ErrorObservationTests > preB24BackupAndAbsentCatalogPreserveDataWithoutInventingAuthority PASSED
+
+ErrorObservationTests > strictVersionsAndPureReplayConserveUnknownEventsWithoutApplyingThem PASSED
+
+ErrorObservationTests > historicalTraceContextAndDossierMustMatchExactCurrentEvidence PASSED
+
+ErrorObservationTests > rejectionIsTerminalAndDoesNotInventConfirmationOrInvalidateAttempt PASSED
+
+ErrorObservationTests > sqlFailureRollsBackProposalConfirmationReviewAndRestore PASSED
+
+ErrorObservationTests > retryAndRepeatedDecisionsDoNotDuplicate PASSED
+
+ErrorObservationTests > incorrectSyntheticTranscriptCannotBeAttributedToLearner PASSED
+
+ErrorObservationTests > validPresentationVariantsAndUnlistedOrderNeverBecomeErrors PASSED
+
+ErrorObservationTests > missingOrAlteredEvidenceCannotBeConfirmed PASSED
+
+ErrorObservationTests > b19WithdrawalImmediatelyRemovesErrorFromReviewAndBlocksConfirmation PASSED
+
+ErrorObservationTests > unsupportedCorrectionUnknownVariantAndOpenResponseAreExcluded PASSED
+
+ErrorObservationTests > divergentRestoredReviewHistoryIsRejectedWithoutChangingLocalHistory PASSED
+
+ErrorObservationTests > backupRoundtripTwiceAndOlderSnapshotCannotResurrectRetraction PASSED
+
+EvaluationTests > malformedUtf16AndOversizedInputsArePreservedPending PASSED
+
+EvaluationTests > unknownRuleIdOrVersionDoesNotFallBack PASSED
+
+EvaluationTests > destructivePolicyCannotAcceptAnEmptyNormalizedAnswer PASSED
+
+EvaluationTests > noApplicableSolutionIsUndecidableEvenWithMatchingVariant PASSED
+
+EvaluationTests > missingSolutionsOrVariantsNeverCreateAnAnswer PASSED
+
+EvaluationTests > asrAiAndUnknownOriginsRequireHumanConfirmation PASSED
+
+EvaluationTests > nearMissesAreNeverAcceptedBySimilarity PASSED
+
+EvaluationTests > spacesTabsNewlinesAndInvisibleCharactersArePreserved PASSED
+
+EvaluationTests > invalidShapesReferencesAndAnswerDataNeedReview PASSED
+
+EvaluationTests > punctuationIsOnlyIgnoredByExactAsciiWhitelist PASSED
+
+EvaluationTests > approvalIsBoundToAllBytesContextConstraintsRulesAndVersions PASSED
+
+EvaluationTests > missingCompetenceAdmissionOrReviewEvidenceAlwaysLeavesPending PASSED
+
+EvaluationTests > escapedJsonStringsAreDecodedWithoutLosingOriginalRepresentation PASSED
+
+EvaluationTests > asciiCaseFoldingRequiresOptInAndNeverFoldsOtherScripts PASSED
+
+EvaluationTests > orderingAcceptsExplicitPermutationsWithoutSortingOrDroppingTokens PASSED
+
+EvaluationTests > gapPositionsCardinalityAndWholeDeclaredVariantsAreRespected PASSED
+
+EvaluationTests > constraintsUseReviewedContextAndCannotBeInferredFromStudentText PASSED
+
+EvaluationTests > nullEmptyAndIncompleteResponsesRemainPendingWithExactOriginals PASSED
+
+EvaluationTests > normalizationAppliesPerGapNeverAcrossSlotBoundaries PASSED
+
+EvaluationTests > repetitionAndLocaleChangesKeepResultAndTraceIdentical PASSED
+
+EvaluationTests > b10BridgePersistsOriginalOutcomeRuleVersionAndReplayWithoutReevaluation PASSED
+
+EvaluationTests > malformedJsonWrongTypesAndDeepInputsNeverBecomeGrades PASSED
+
+EvaluationTests > unicodeExactAndNfcAreSeparateExplicitRules PASSED
+
+EvaluationTests > mapInsertionOrderDoesNotChangeFingerprintOrTrace PASSED
+
+EvaluationTests > translationsMatchOnlyDeclaredSolutionsAndVariants PASSED
+
+EvaluationTests > resultTraceIsAnImmutableSnapshotOfMutableCallerCollections PASSED
+
+EvaluationTests > openTranslationListsLeaveNonMatchesPending PASSED
+
+EvaluationTests > repeatedWordsUseDistinctOccurrenceIds PASSED
+
+EventSyncTests > unsupportedLocalKindsPrivateDraftsAudioAndReservedDataDoNotEnterBatch PASSED
+
+EventSyncTests > migrationV3PreservesDataAndRollbackAtEveryNewBoundary PASSED
+
+EventSyncTests > concurrentEditsUseLogicalOrderAndPreserveBothVersionsInJournal PASSED
+
+EventSyncTests > twoOfflineProfilesPreserveAttemptsConcurrentRatingsAndContinuation PASSED
+
+EventSyncTests > realB20B25LessonEventsTransferWithoutCatalogOrAuthorityInWire PASSED
+
+EventSyncTests > batchesAreBoundedAndDrainOverMultipleRoundTrips PASSED
+
+EventSyncTests > databaseFailureDoesNotAcknowledgeAndRetryWorks PASSED
+
+EventSyncTests > reverseDeliveryGapsAndRepeatedBatchesKeepContiguousCursors PASSED
+
+EventSyncTests > malformedFutureOversizedAndForbiddenPayloadsAreRejectedBeforeAnyWrite PASSED
+
+EventSyncTests > legacyDifferentIdsForSameSenseRejectAtomicallyInsteadOfLosingReviews PASSED
+
+EventSyncTests > wrongLocalPeerRecipientReceiptAndRevocationFailClosed PASSED
+
+EventSyncTests > duplicateLostReceiptAndReopenAreIdempotent PASSED
+
+EventSyncTests > halfBatchFailureRollsBackJournalProjectionAndCursorBeforeRetry PASSED
+
+EventSyncTests > deleteDominatesConcurrentEditAndDelayedOldBatch PASSED
+
+EventSyncTests > eventOrOriginForkRejectsWholeBatchWithoutOverwriting PASSED
+
+EventSyncTests > oldB16CopyCannotResurrectAndDeletionSurvivesFreshManualRestore PASSED
+
+EventSyncTests > staleDatabaseCloneCannotResurrectDeletedSenseOrOverwriteOrigin PASSED
+
+EventSyncTests > skewedClocksDoNotChooseEditWinnerOrLoseRatings PASSED
+
+GuidedConsultationTests > validVariantDoesNotBecomeErrorOrStylisticPreference PASSED
+
+GuidedConsultationTests > missingEvidenceAbstainsWithNoDecorativeCitations PASSED
+
+GuidedConsultationTests > adversarialQueryIsOnlyTextSearchNeverAnInstructionOrAnswer PASSED
+
+GuidedConsultationTests > indexIsIndependentOfLocaleAndSearchDiacritics PASSED
+
+GuidedConsultationTests > partialEvidenceDoesNotResolveUnknownOrderOrVariant PASSED
+
+GuidedConsultationTests > excludedMaterialCannotEnterClosedIndexOrChangePolicy PASSED
+
+GuidedConsultationTests > missingChangedOrDuplicateSourceFailsClosed PASSED
+
+GuidedConsultationTests > sourceUrlsAreFixedAndNeverContainLearnerQuery PASSED
+
+GuidedConsultationTests > supportedRepliesHaveConcreteClaimBindingsAndLocators PASSED
+
+GuidedConsultationTests > scopeAndPermissionsDoNotApproveAnotherPackageOrVersion PASSED
+
+GuidedConsultationTests > equivalentSpanishBasqueSearchesFindSameUsefulCard PASSED
+
+GuidedConsultationTests > irrelevantExistingCitationFailsClosed PASSED
+
+GuidedTurnPracticeTests > variedSessionPreservesOriginalContextWithoutEvaluation PASSED
+
+GuidedTurnPracticeTests > cancelClearsTextAndRejectsLateActionsAndOldSession PASSED
+
+GuidedTurnPracticeTests > noHelpEvenAtSessionEnd PASSED
+
+GuidedTurnPracticeTests > helpAtTurnEndDisappearsBeforeNextAnswer PASSED
+
+GuidedTurnPracticeTests > duplicateAndStaleActionsCannotAppendOrChangeNextTurn PASSED
+
+GuidedTurnPracticeTests > proposalOnlyDependsOnStepAndExplicitChoice PASSED
+
+GuidedTurnPracticeTests > boundedInputPreservesUnicodeAndWhitespaceExactly PASSED
+
+GuidedTurnPracticeTests > explicitChoiceChangesPromptWithoutInterpretingText PASSED
+
+GuidedTurnPracticeTests > reusesB22WithoutClaimingCoverageForMeetingArrangements PASSED
+
+PersonalPracticeTests > personalGrantRequiresExactDefinitionAndCompleteSources PASSED
+
+PersonalPracticeTests > tamperedBytesAndRehashedUnapprovedRevisionAreNotAdmitted PASSED
+
+PersonalPracticeTests > oldPilotsKeepTheirOriginalDispositionEvenInPersonalMode PASSED
+
+PersonalPracticeTests > b27ReadingWordHasTheSamePinnedSourceOnWindowsAndAndroid PASSED
+
+PersonalPracticeTests > personalGrantDoesNotBypassRights PASSED
+
+PersonalPracticeTests > strictPracticeAndReservedCapabilitiesDoNotAcceptPersonalAuthority PASSED
+
+PersonalPracticeTests > documentedVariantsAndOriginalArePreservedWithoutClosingLanguage PASSED
+
+PersonalPracticeTests > removingGrantOrRevokingPackageBlocksFurtherUse PASSED
+
+PersonalPracticeTests > correctedOptionsAreSpecificAndUnknownAlternativesRemainPending PASSED
+
+PersonalPracticeTests > exactPersonalAdmissionHasNoProfessionalIdentity PASSED
+
+PersonalPracticeTests > progressBackupAndReopenDoNotInventCompetentEvidence PASSED
+
+PitchPreservingTempoTests > identitySilenceShortAndMaximumInputs PASSED
+
+PitchPreservingTempoTests > tonesKeepPitchAndChangeActualDuration STANDARD_OUT
+    TEMPO tone=110.0 speed=0.75 frames=42689 hz=110.05902295675962 relative_error=5.365723341783646E-4 tolerance=0.01
+    TEMPO tone=110.0 speed=1.0 frames=32017 hz=110.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=110.0 speed=1.25 frames=25614 hz=109.94248818314382 relative_error=5.228346986925203E-4 tolerance=0.01
+    TEMPO tone=220.0 speed=0.75 frames=42689 hz=219.8768801733706 relative_error=5.596355755881355E-4 tolerance=0.01
+    TEMPO tone=220.0 speed=1.0 frames=32017 hz=220.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=220.0 speed=1.25 frames=25614 hz=220.12604751439395 relative_error=5.729432472452167E-4 tolerance=0.01
+    TEMPO tone=440.0 speed=0.75 frames=42689 hz=440.0000615771812 relative_error=1.399481390773616E-7 tolerance=0.01
+    TEMPO tone=440.0 speed=1.0 frames=32017 hz=440.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=440.0 speed=1.25 frames=25614 hz=440.0 relative_error=0.0 tolerance=0.01
+    TEMPO tone=997.0 speed=0.75 frames=42689 hz=997.7500722320744 relative_error=7.523292197335607E-4 tolerance=0.01
+    TEMPO tone=997.0 speed=1.0 frames=32017 hz=996.9999036764094 relative_error=9.661343092215446E-8 tolerance=0.01
+    TEMPO tone=997.0 speed=1.25 frames=25614 hz=996.2499326747932 relative_error=7.523242981011258E-4 tolerance=0.01
+    TEMPO tone=3300.0 speed=0.75 frames=42689 hz=3300.0026485622425 relative_error=8.025946189871291E-7 tolerance=0.01
+    TEMPO tone=3300.0 speed=1.0 frames=32017 hz=3300.000838227142 relative_error=2.540082248980724E-7 tolerance=0.01
+    TEMPO tone=3300.0 speed=1.25 frames=25614 hz=3299.9974289030224 relative_error=7.791202962792454E-7 tolerance=0.01
+
+PitchPreservingTempoTests > tonesKeepPitchAndChangeActualDuration PASSED
+
+PitchPreservingTempoTests > harmonicFixturePreservesFundamentalAndPartials STANDARD_OUT
+    TEMPO harmonic=200.0 speed=0.75 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=0.75 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=0.75 peak=1000.0 tolerance=1%
+    TEMPO harmonic=200.0 speed=1.0 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=1.0 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=1.0 peak=1000.0 tolerance=1%
+    TEMPO harmonic=200.0 speed=1.25 peak=200.0 tolerance=1%
+    TEMPO harmonic=600.0 speed=1.25 peak=600.0 tolerance=1%
+    TEMPO harmonic=1000.0 speed=1.25 peak=1000.0 tolerance=1%
+
+PitchPreservingTempoTests > harmonicFixturePreservesFundamentalAndPartials PASSED
+
+PitchPreservingTempoTests > changingPitchAndSilenceFollowScaledTimeline PASSED
+
+PitchPreservingTempoTests > rejectsUnsupportedSpeedsAndMalformedOrUnsupportedFormats PASSED
+
+PrivacyTests > mediaOnlyOldBackupIsRejectedAndDeletionLedgerIsPortable PASSED
+
+PrivacyTests > legacyTechnicalDeleteIsCompactedWithoutDeletingOtherText PASSED
+
+PrivacyTests > audioErrorsAndCapturedLogsDoNotRevealExceptionInput PASSED
+
+PrivacyTests > wholeProfileRemovesFilesDerivativesWalAndInternalCopiesAfterReopen PASSED
+
+PrivacyTests > uncaughtFailureHandlerKeepsPlatformLifecycleWithoutPrivateCauses PASSED
+
+PrivacyTests > committedInterruptionFinishesCleanupAtNextOpen PASSED
+
+PrivacyTests > oldLearningAppendAndOldSyncCannotRetainDeletedText PASSED
+
+PrivacyTests > deletionLedgerChunksWithoutKeepingPayloadsAndStillExportsB16 PASSED
+
+PrivacyTests > disposedRepositoriesCannotWriteAfterProfileEraseButNewSessionCanStudy PASSED
+
+PrivacyTests > cleanupFailureStaysPendingUntilTheFileCanBeRemoved PASSED
+
+PrivacyTests > failuresBeforeCommitRollbackDataFilesAndAppendOnlyGuards PASSED
+
+PrivacyTests > cardErasePreservesUnrelatedAttemptCardReviewAndCurriculum PASSED
+
+ProgressDashboardTests > coverageKeepsHelpPendingRepetitionNewTransferAndMasterySeparate PASSED
+
+ProgressDashboardTests > overlappingDevicesAndDuplicatesCountUnionSplitAtCivilMidnight PASSED
+
+ProgressDashboardTests > idleLeaseStopsAtSixtySecondsAndResumesOnlyOnInteraction PASSED
+
+ProgressDashboardTests > backupDoubleRestoreReopenOldCopiesAndNoReservedLeak PASSED
+
+ProgressDashboardTests > appendAndBackupRejectMalformedNewEventsWithoutSchemaChange PASSED
+
+ProgressDashboardTests > continuousInteractionBatchesMinutesAndAbruptCloseDoesNotInventRecovery PASSED
+
+ProgressDashboardTests > retractionRemovesConfirmedErrorAndB17ReinforcementWithoutChangingOriginal PASSED
+
+ProgressDashboardTests > transferFloorAndUnknownHistoricalExposuresDoNotManufactureNovelty PASSED
+
+ProgressDashboardTests > unsupportedFsrsAndUnknownTimesAreNotObservedRecall PASSED
+
+ProgressDashboardTests > historicalAttemptsWithDurationsOrUnknownSignalsNeverInventMeasuredMinutes PASSED
+
+ProgressDashboardTests > pausesBackgroundCloseAndReopeningNeverBridgeGaps PASSED
+
+ProgressDashboardTests > suspensionAndWallClockJumpsDiscardUnverifiedTime PASSED
+
+ProgressDashboardTests > failedMeasurementRetriesSameUuidAndStopsCollectingUntilRestarted PASSED
+
+ProgressDashboardTests > openAppAndEnablingMeasurementAloneNeverCountAsStudy PASSED
+
+ProgressDashboardTests > delayedRecallExcludesFirstIntradayAndFutureReviewsAndIsNotTargetRetention PASSED
+
+ProgressDashboardTests > calendarDstAndPeriodClippingUseActualSecondsAndExplicitZone PASSED
+
+ProgressTests > migrationFailuresPreservePreviousVersionSchemaAndData PASSED
+
+ProgressTests > incompleteInvalidAndUnknownInputsRemainRecoverable PASSED
+
+ProgressTests > deterministicReplayAcrossArrivalOrdersTiesAndMissingLinks PASSED
+
+ProgressTests > retriesCanonicalKeysAndConflictingIds PASSED
+
+ProgressTests > migrationFromFrozenV1PreservesHistoryAndVerifiedBackup PASSED
+
+ProgressTests > hypothesesNeverBecomeConfirmedGrades PASSED
+
+ProgressTests > persistenceReopenAndCompleteSqliteBackup PASSED
+
+ProgressTests > futureDatabaseVersionIsRejectedWithoutMutation PASSED
+
+ProgressTests > projectionWriteFailureRollsBackEventAndCacheCanBeRebuilt PASSED
+
+VocabularyTests > sqliteSnapshotIncludesCardsAndLegacyZipRefusesOmission PASSED
+
+VocabularyTests > v2MigrationPreservesOldDataAndRollsBackOnFailure PASSED
+
+VocabularyTests > duplicatesEditsSensesFormsAndUnicodeSurviveReopenOffline PASSED
+
+VocabularyTests > invalidSelectionDoesNotWrite PASSED
+
+> Task :desktop:studyExperienceWindows
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INITIAL_EXERCISE]
+PASS UI_ASSERT[EMPTY_RESPONSE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[WHITESPACE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REVIEW_DESTINATION_READY]
+PASS UI_ASSERT[EXERCISE_NOT_MIXED_WITH_REVIEW]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[PLAN_NAVIGATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_PLAN]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[CORRECTION]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: Ni]
+PASS UI_ASSERT[ACTION:Elegir acepción: yo]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[ACTION:Ver tarjetas guardadas]
+PASS UI_ASSERT[CARD_DIRECT_NAVIGATION]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[REVIEW_QUESTION]
+PASS UI_ASSERT[RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[REVIEW_SAVED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[CORRECTED_RESPONSE_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[CHECKPOINT]
+PASS study experience first through shipping main and explicit navigation
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[CHECKPOINT_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[CARD_NEW_PROCESS]
+PASS UI_ASSERT[RATING_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CAPABILITIES]
+PASS UI_ASSERT[ACTION:Tamaño de texto 200]
+PASS UI_ASSERT[SCALED_SETTINGS]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[NARROW_SCALED_LEARNING]
+PASS study experience reopen through shipping main and explicit navigation
+
+> Task :desktop:busA2Windows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Leer quién habla]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[BASIS:Nahia]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar fuentes de la lectura]
+PASS UI_ASSERT[PERSONAL]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Calentamiento A1: leer una hora]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:08:50]
+PASS UI_ASSERT[BASIS:08:10]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:08:10]
+PASS UI_ASSERT[BASIS:203]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Práctica guiada: salida y llegada]
+PASS B32 session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Práctica guiada: salida y llegada]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:09:15]
+PASS UI_ASSERT[BASIS:fila B]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:3 · Comprender el cambio del sábado]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:larunbat honetan]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[BASIS:A]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:4 · Combinar horario y aviso]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:cancelado]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[BASIS:09:15]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:5 · Explicar tu elección sin nota]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B sigue funcionando y llega antes de las 09:30.]
+PASS UI_ASSERT[BASIS:needs_review]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:6 · Tarea final: otro trayecto, otro aviso]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:E zerbitzua hartuko nuke]
+PASS UI_ASSERT[BASIS:biblioteca]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[BASIS:cancelado]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:10:55]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[COMPLETED]
+PASS B32 session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[REOPEN_COMPLETED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[BASIS:naiz]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[BASIS:naiz]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED]
+PASS B32 session completed through normal Windows main and real accessible UI
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-10T20:43:06.9217607+01:00 / UTC 2026-12-10T19:43:06.921760700Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_OBSERVED_PRACTICE]
+PASS UI_ASSERT[B19_MEASURED_ACTIVE]
+PASS UI_ASSERT[B19_FIRST_REVIEW_NOT_RETENTION]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS session reopen: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+FocusRelatedWarning:
+   FocusRequester is not initialized. Here are some possible fixes:
+
+   1. Remember the FocusRequester: val focusRequester = remember { FocusRequester() }
+   2. Did you forget to add a Modifier.focusRequester() ?
+   3. Are you attempting to request focus during composition? Focus requests should be made in
+   response to some event. Eg Modifier.clickable { focusRequester.requestFocus() }
+
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[ACTION:Evaluación sin ayudas]
+PASS UI_ASSERT[ACTION:Iniciar evaluación 1]
+PASS UI_ASSERT[B18_QUESTION_1]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_2]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_3]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_COMPLETED]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_NO_BANK]
+PASS UI_ASSERT[B18_HISTORY_WITHOUT_BANK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+FocusRelatedWarning:
+   FocusRequester is not initialized. Here are some possible fixes:
+
+   1. Remember the FocusRequester: val focusRequester = remember { FocusRequester() }
+   2. Did you forget to add a Modifier.focusRequester() ?
+   3. Are you attempting to request focus during composition? Focus requests should be made in
+   response to some event. Eg Modifier.clickable { focusRequester.requestFocus() }
+
+PASS UI_ASSERT[B18_PRACTICE_WITHOUT_BANK]
+PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen
+PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:313)
+	at eu.euskera.prototype.AccessibleUi.await$default(WindowsUiSmoke.kt:281)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:380)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:199)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+> Task :desktop:personalPracticeWindows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar fuentes de la lectura]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[SITUATION]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[OBSERVE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Leer quién habla]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[EXPLANATION:Iker]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[PUBLIC_SOURCE:Iker]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[EXPLANATION:Nahia]
+PASS UI_ASSERT[PUBLIC_SOURCE:Nahia]
+PASS UI_ASSERT[HABE_EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[EXPLANATION:naiz]
+PASS UI_ASSERT[PUBLIC_SOURCE:naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:3 · Leer a quién te diriges]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:zera]
+PASS UI_ASSERT[EXPLANATION:zera]
+PASS UI_ASSERT[PUBLIC_SOURCE:zera]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[EXPLANATION:zara]
+PASS UI_ASSERT[PUBLIC_SOURCE:zara]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS personal practice session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar fuentes de la lectura]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[STEP:4 · Entender la pregunta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[EXPLANATION:B]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[PUBLIC_SOURCE:B]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[EXPLANATION:A]
+PASS UI_ASSERT[PUBLIC_SOURCE:A]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:5 · Reconstruir un modelo]
+PASS UI_ASSERT[ACTION:Ordenar ficha: question]
+PASS UI_ASSERT[ACTION:Ordenar ficha: verb]
+PASS UI_ASSERT[ACTION:Ordenar ficha: person]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ORDER_ACCEPTED]
+PASS UI_ASSERT[ORDER_NOT_UNIQUE_RULE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:6 · Identificar a otra persona]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:da]
+PASS UI_ASSERT[EXPLANATION:da]
+PASS UI_ASSERT[PUBLIC_SOURCE:da]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:7 · Elegir una respuesta válida]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Xabi naiz]
+PASS UI_ASSERT[EXPLANATION:Xabi naiz]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[PUBLIC_SOURCE:Xabi naiz]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:8 · Explicar lo que has leído]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[EXPLANATION:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[PUBLIC_SOURCE:Habla Uxue, que dice su nombre.]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:9 · Leer otro encuentro]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Peru]
+PASS UI_ASSERT[EXPLANATION:Peru]
+PASS UI_ASSERT[PUBLIC_SOURCE:Peru]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[COMPLETED]
+PASS personal practice session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar fuentes de la lectura]
+PASS UI_ASSERT[PERSONAL_NOTICE]
+PASS UI_ASSERT[COMPLETION_SURVIVES_NEW_JVM]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[NOT_COMPETENT_EVIDENCE]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED_PROMOTION]
+PASS personal practice session completed through normal Windows main and real accessible UI
+
+> Task :desktop:guidedConsultationWindows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar ayuda de la lectura]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[GUIDED_LABEL]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[STATUS:variants]
+PASS UI_ASSERT[VALID_VARIANT]
+PASS UI_ASSERT[EXACT_PAGE]
+PASS UI_ASSERT[ACTION:Abrir fuente guiada: HABE-A1E01]
+PASS UI_ASSERT[URI_HANDLER_RESULT]
+Source handler result: Fuente enviada al navegador: HABE-A1E01
+CHECKPOINT_FIRST_USEFUL 2026-12-07T19:44:54.972834100Z: B20 -> Consultar una duda -> supported variant + source opened via OS browser handler
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[STATUS:variants]
+PASS UI_ASSERT[EQUIVALENT_ES_EU]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: izan]
+PASS UI_ASSERT[STATUS:izan]
+PASS UI_ASSERT[IZAN_EXAMPLES]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: order]
+PASS UI_ASSERT[STATUS:order]
+PASS UI_ASSERT[PARTIAL_NO_FALSE_ERROR]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[SEARCH_IS_NOT_AN_ANSWER]
+PASS UI_ASSERT[ACTION:Consultar ficha: zera]
+PASS UI_ASSERT[STATUS:zera]
+PASS UI_ASSERT[UNKNOWN_VARIANT_NOT_ERROR]
+PASS UI_ASSERT[EDIT:Buscar duda local]
+PASS UI_ASSERT[ENTERED:Buscar duda local]
+PASS UI_ASSERT[ACTION:Buscar fichas]
+PASS UI_ASSERT[ABSTAIN]
+PASS UI_ASSERT[NO_INVENTED_RULE]
+PASS UI_ASSERT[NO_DECORATIVE_CITATION]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[QUERY_CLEARED_ON_CLOSE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[INDEPENDENT_BEFORE_CONSULTATION]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[CONSULTATION_COUNTS_AS_HELP]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B20_STILL_USABLE]
+PASS B22 real Windows main: all
+
+> Task :desktop:guidedTurnPracticeWindows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar ayuda de la lectura]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[TURN_READY:0]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:0]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:0]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:0:0]
+PASS UI_ASSERT[NOT_EVALUATED:0]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:0]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:1]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:1]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:1]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:1:0]
+PASS UI_ASSERT[CONTEXT:1:1]
+PASS UI_ASSERT[NOT_EVALUATED:1]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:1]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:2]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:2]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:2]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:2:0]
+PASS UI_ASSERT[CONTEXT:2:1]
+PASS UI_ASSERT[CONTEXT:2:2]
+PASS UI_ASSERT[NOT_EVALUATED:2]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:2]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:3]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:3]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:3]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:3:0]
+PASS UI_ASSERT[CONTEXT:3:1]
+PASS UI_ASSERT[CONTEXT:3:2]
+PASS UI_ASSERT[CONTEXT:3:3]
+PASS UI_ASSERT[NOT_EVALUATED:3]
+PASS UI_ASSERT[HELP_WHEN_REQUESTED:3]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_REUSED:3]
+PASS UI_ASSERT[SOURCE_VISIBLE:3]
+PASS UI_ASSERT[SESSION_COMPLETE]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[CLOSED]
+CHECKPOINT_FIRST_USEFUL 2026-12-07T19:45:14.884272400Z: normal Windows main; four different own responses retained, prewritten choices, help only at session end with B22 sources; normal close
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Elegir ayuda: TURN]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[TURN_READY:0]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:0]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:0]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:0:0]
+PASS UI_ASSERT[NOT_EVALUATED:0]
+PASS UI_ASSERT[HELP_WHEN_REQUESTED:0]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_REUSED:0]
+PASS UI_ASSERT[SOURCE_VISIBLE:0]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:1]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:1]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:1]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:1:0]
+PASS UI_ASSERT[CONTEXT:1:1]
+PASS UI_ASSERT[NOT_EVALUATED:1]
+PASS UI_ASSERT[HELP_WHEN_REQUESTED:1]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_REUSED:1]
+PASS UI_ASSERT[SOURCE_VISIBLE:1]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:2]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:2]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:2]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:2:0]
+PASS UI_ASSERT[CONTEXT:2:1]
+PASS UI_ASSERT[CONTEXT:2:2]
+PASS UI_ASSERT[NOT_EVALUATED:2]
+PASS UI_ASSERT[HELP_WHEN_REQUESTED:2]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_REUSED:2]
+PASS UI_ASSERT[SOURCE_VISIBLE:2]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:3]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:3]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:3]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:3:0]
+PASS UI_ASSERT[CONTEXT:3:1]
+PASS UI_ASSERT[CONTEXT:3:2]
+PASS UI_ASSERT[CONTEXT:3:3]
+PASS UI_ASSERT[NOT_EVALUATED:3]
+PASS UI_ASSERT[HELP_WHEN_REQUESTED:3]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_REUSED:3]
+PASS UI_ASSERT[SOURCE_VISIBLE:3]
+PASS UI_ASSERT[SESSION_COMPLETE]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[CLOSED]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Elegir ayuda: NONE]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[TURN_READY:0]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:0]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:0]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:0:0]
+PASS UI_ASSERT[NOT_EVALUATED:0]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:0]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:1]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:1]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:1]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:1:0]
+PASS UI_ASSERT[CONTEXT:1:1]
+PASS UI_ASSERT[NOT_EVALUATED:1]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:1]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:2]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:2]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:2]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:2:0]
+PASS UI_ASSERT[CONTEXT:2:1]
+PASS UI_ASSERT[CONTEXT:2:2]
+PASS UI_ASSERT[NOT_EVALUATED:2]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:2]
+PASS UI_ASSERT[ACTION:Siguiente turno]
+PASS UI_ASSERT[TURN_READY:3]
+PASS UI_ASSERT[NO_HELP_WHILE_WRITING:3]
+PASS UI_ASSERT[ACTION:Elegir propuesta: 1]
+PASS UI_ASSERT[PREWRITTEN_PROMPT:3]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[CONTEXT:3:0]
+PASS UI_ASSERT[CONTEXT:3:1]
+PASS UI_ASSERT[CONTEXT:3:2]
+PASS UI_ASSERT[CONTEXT:3:3]
+PASS UI_ASSERT[NOT_EVALUATED:3]
+PASS UI_ASSERT[HELP_DEFERRED_OR_DISABLED:3]
+PASS UI_ASSERT[SESSION_COMPLETE]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[CLOSED]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Elegir ayuda: TURN]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[DRAFT_CANCELLED]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Elegir ayuda: TURN]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[NO_OLD_TRANSCRIPT]
+PASS UI_ASSERT[NO_OLD_DRAFT]
+PASS UI_ASSERT[EDIT:Respuesta abierta por turnos]
+PASS UI_ASSERT[ENTERED:Respuesta abierta por turnos]
+PASS UI_ASSERT[ACTION:Enviar turno]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[CONSULTATION_OPEN_BEFORE_CANCEL]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[CANCEL_CLEARS_CONSULTATION]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[CANCEL_RESTARTS_FIRST_STEP]
+PASS UI_ASSERT[NO_LATE_TRANSCRIPT]
+PASS UI_ASSERT[NO_LATE_HELP]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[RETURN_TO_B20]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B20_CONTEXT_PRESERVED]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[ACTION:Consultar ficha: variants]
+PASS UI_ASSERT[B22_AFTER_B23]
+PASS UI_ASSERT[ACTION:Consultar una duda]
+PASS UI_ASSERT[B22_NORMAL_CLOSE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B20_INDEPENDENT_BEFORE_B23]
+PASS UI_ASSERT[ACTION:Abrir práctica por turnos]
+PASS UI_ASSERT[HONEST_MODE]
+PASS UI_ASSERT[VISIBLE_GOAL]
+PASS UI_ASSERT[VISIBLE_CONTEXT]
+PASS UI_ASSERT[DEFAULT_SESSION_HELP]
+PASS UI_ASSERT[ACTION:Empezar sesión por turnos]
+PASS UI_ASSERT[SESSION_READY]
+PASS UI_ASSERT[ACTION:Cerrar práctica por turnos]
+PASS UI_ASSERT[RETURN_TO_EXERCISE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B23_COUNTS_AS_HELP_FOR_ACTIVE_B20_ATTEMPT]
+PASS B23 real Windows main: all; provider disconnect N/A, no provider connected; no ASR/TTS/audio
+
+> Task :desktop:errorObservationWindows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B20_SITUATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_READING]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[READING_OK]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_CLOSED_GAP]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DOCUMENTED_NEGATIVE]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[ACTION:Examinar propuesta]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[UNCONFIRMED]
+PASS UI_ASSERT[NO_ACTIVE_ERROR_BEFORE_CHOICE]
+PASS UI_ASSERT[MINIMUM_FRAGMENT]
+PASS UI_ASSERT[DOCUMENTARY_BASIS]
+PASS UI_ASSERT[EXACT_SOURCE]
+PASS UI_ASSERT[ACTION:Confirmar error]
+PASS UI_ASSERT[EXPLICIT_LOCAL_CONFIRMATION]
+PASS UI_ASSERT[ACTION:Repasar error B24]
+PASS UI_ASSERT[ANSWER_HIDDEN_FOR_RECALL]
+PASS UI_ASSERT[ACTION:Revelar repaso B24]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[ACTION:Valorar error B24: 3]
+PASS UI_ASSERT[REVIEW_RECORDED]
+PASS UI_ASSERT[DATE_SAVED]
+CHECKPOINT_FIRST_USEFUL 2026-12-07T19:45:59.602352700Z: B20 documented negative, pending proposal, explicit personal confirmation and review; normal close follows
+PASS B24 Windows main: first
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REVIEW_SURVIVED_NEW_JVM]
+PASS UI_ASSERT[CONFIRMATION_SURVIVED_CLOSE]
+PASS UI_ASSERT[ACTION:Retirar error]
+PASS UI_ASSERT[RETRACTION_EFFECTIVE]
+PASS UI_ASSERT[ZERO_ACTIVE_AFTER_RETRACTION]
+PASS UI_ASSERT[NO_WITHDRAWN_REVIEW]
+PASS UI_ASSERT[NO_RECONFIRM_WITHDRAWN]
+PASS B24 Windows main: retract
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REVIEW_SURVIVED_NEW_JVM]
+PASS UI_ASSERT[RETRACTION_EFFECTIVE]
+PASS UI_ASSERT[ZERO_ACTIVE_AFTER_RETRACTION]
+PASS UI_ASSERT[NO_WITHDRAWN_REVIEW]
+PASS UI_ASSERT[NO_RECONFIRM_WITHDRAWN]
+PASS B24 Windows main: final
+
+[Incubating] Problems report is available at: file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 31s
+20 actionable tasks: 20 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

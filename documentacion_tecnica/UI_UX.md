@@ -1,5 +1,9 @@
 # Experiencia de usuario
 
+## Experiencia personal 0.2.0 · 07/12/2026
+
+Se sustituye la columna técnica por navegación Estudiar/Repaso/Progreso/Mi plan/Materiales/Audio/Ajustes. Catálogo automático y orden por nivel declarado, tarjetas con Empezar/Continuar y pasos recorridos; una actividad central con explicación, fuentes y acción siguiente. Ayuda/modelo y ejercicios anteriores consultables, tablas de horarios legibles y respuestas vacías bloqueadas. Borrador conservado al cambiar de sección, vocabulario→repaso directo; copias/privacidad/notas/licencias en Ajustes. Ventana amplia con sidebar y composición adaptable a ancho/escala. [Pruebas y alcance](../prototipo_b07n/evidencias/ux/RESULTADOS.md). No presenta recursos externos como lecciones integradas ni completa el curso pendiente.
+
 ## B27 — accesibilidad acotada — 06/12/2026
 
 Foco visible en controles y textos de lectura, entrada al paso/corrección, estados seleccionados y anuncios polite; privacidad/borrado con Cancelar inicial y retorno del foco. Texto 100/150/200 % de sesión y scroll, sin rediseño ni cambio global de navegación. La acepción de lectura sigue accesible después de responder con su origen real. [Contrato y evidencia](B27_ACCESIBILIDAD_PRIVACIDAD.md).

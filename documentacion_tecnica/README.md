@@ -1,5 +1,9 @@
 # Euskera: documentación para desarrollo posterior
 
+**Plan operativo solicitado el 07/12:** [informe de pendientes, mejoras, tareas, cronograma y aceptación estricta](INFORME_PLAN_DESARROLLO_2026-12-07.md). Parte del commit `6fa0364`; conserva como pendientes el contenido suficiente, tutor/voz/corrector reales, sync y aceptación física. El siguiente bloque de desarrollo está en su sección 7.2.
+
+**Estado actual 07/12:** [auditoría integral y pendientes](AUDITORIA_ENTREGA_2026-12-07.md), [entrada de la aplicación personal](../README.md) y [validación estricta](../prototipo_b07n/evidencias/ux/RESULTADOS.md). Los estados Bxx siguientes son históricos.
+
 **Uso y mantenimiento:** [Instalación en Windows/Android y copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md) · [Actualización, compatibilidad, backends y limitaciones](GUIA_MANTENIMIENTO.md) · [Historial de cambios](../CHANGELOG.md). [B29: checkpoint de las tandas 1 y 2](../prototipo_b07n/evidencias/b29/RESULTADOS.md); documentación preparada, aceptación independiente pendiente.
 
 Actualizado: 03/12/2026. **B07.N cerrado y mergeado; B08.N completado: continuar con alcance reducido; B09 completado en diseño y validación de referencia. B10 y B11 implementados en sus alcances técnicos con validación parcial JVM Windows y compilación Android.** [Resultados B11 y bloqueos de integración](B11_EVALUACION_DETERMINISTA.md), [resultados B10](B10_EVENTOS_MIGRACIONES.md), [dependencias y aceptación pendiente](BACKLOG.md#b11-motor-de-evaluación-determinista). Ejecución Android de B10/B11, R03 de producto, R07/NF02 y G7/G8 completos no se dan por cerrados. [Decisión B08.N](DECISION_B08_N.md), [manifiesto B09](CONTENT_MANIFEST.md): piloto propio en cuarentena, sin aprobación de unidad A1; las funciones IA conservan sus gates.

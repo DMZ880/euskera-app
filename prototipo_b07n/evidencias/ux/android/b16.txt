@@ -1,0 +1,18 @@
+
+PASS roundtrip
+PASS double-import
+PASS v1
+PASS corrupt
+PASS future
+PASS references
+PASS media
+PASS rollback-files
+PASS card-conflict
+PASS event-conflict
+PASS identity-conflict
+PASS history-conflict
+PASS limits
+PASS publication
+PASS recovery
+PASS rollback-sql
+B16 failures=0; SAF picker and physical Moto acceptance are separate

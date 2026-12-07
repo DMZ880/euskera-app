@@ -1,0 +1,1 @@
+PASS B32 Windows normal main: both personal units, six activities, accepted/rejected/pending feedback, independent B20/B32 progress after normal close in three JVMs.

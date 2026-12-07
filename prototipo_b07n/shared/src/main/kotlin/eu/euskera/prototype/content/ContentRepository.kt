@@ -41,6 +41,7 @@ interface ContentRepository {
     fun vocabulary(lesson: Lesson, stepId: String): List<VocabularyEntry> = emptyList()
     fun audio(lesson: Lesson): List<ContentRef> = emptyList()
     fun audioBytes(lesson: Lesson, media: ContentRef): ByteArray = error("UNSUPPORTED_MEDIA_PROFILE")
+    fun level(lesson: Lesson): String? = null
     fun sourcePracticeNotice(lesson: Lesson): String? = null
     fun correctionExplanation(lesson: Lesson, exercise: ContentRef): CorrectionExplanation? = null
     fun evaluate(lesson: Lesson, exercise: ContentRef, original: String?, origin: ResponseOrigin): EvaluationResult
@@ -351,8 +352,12 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
             return DeterministicEvaluator.evaluateSourcePractice(e.content, original, origin, p.personalPractice.corrections.getValue(exercise).evidence)
         return DeterministicEvaluator.evaluate(e.content, original, origin, if (e.humanReview) null else p.evidence.getValue(exercise))
     }
-    override fun sourcePracticeNotice(lesson: Lesson): String? = forLesson(lesson).personalPractice?.let {
-        "Práctica personal contrastada con fuentes · sin revisión profesional · nivel editorial A1 propuesto. No es una evaluación reservada."
+    override fun level(lesson: Lesson): String = forLesson(lesson).manifest.text("level")
+    override fun sourcePracticeNotice(lesson: Lesson): String? {
+        val snapshot = forLesson(lesson)
+        return snapshot.personalPractice?.let {
+            "Práctica personal contrastada con fuentes · sin revisión profesional · nivel editorial ${snapshot.manifest.text("level")} propuesto. No es una evaluación reservada."
+        }
     }
     override fun correctionExplanation(lesson: Lesson, exercise: ContentRef): CorrectionExplanation? =
         forLesson(lesson).personalPractice?.corrections?.get(exercise)?.let { CorrectionExplanation(it.explanationEs, it.evidence.references) }

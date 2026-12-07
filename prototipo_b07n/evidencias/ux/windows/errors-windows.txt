@@ -1,0 +1,1 @@
+PASS 2026-12-07T19:46:12.768648400Z Windows normal main: proposal/confirmation/review/close/new JVM/retract/close/third JVM; no gateway/ASR/audio.

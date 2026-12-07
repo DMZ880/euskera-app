@@ -1,0 +1,27 @@
+PASS automatic personal catalog
+PASS both shipped units
+PASS click Abrir lección: Quién es quién en el taller · lectura inicial
+PASS checkpoint after process restart
+PASS click Ir a repaso
+PASS card after process restart
+PASS schedule after process restart
+PASS click Ir a ajustes
+PASS click Tamaño de texto 200
+PASS settings at 200 percent
+PASS click Ir a estudiar
+PASS learning at 200 percent
+
+PASS automatic personal catalog
+PASS both shipped units
+SCREENSHOT study-reopened-home.png
+PASS click Abrir lección: Quién es quién en el taller · lectura inicial
+PASS checkpoint after process restart
+PASS click Ir a repaso
+PASS card after process restart
+PASS schedule after process restart
+PASS click Ir a ajustes
+PASS click Tamaño de texto 200
+PASS settings at 200 percent
+PASS click Ir a estudiar
+PASS learning at 200 percent
+SCREENSHOT study-text-200.png
