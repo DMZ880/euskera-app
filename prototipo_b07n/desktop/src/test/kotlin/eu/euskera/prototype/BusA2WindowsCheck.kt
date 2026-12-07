@@ -35,6 +35,7 @@ object BusA2WindowsCheck {
                 try {
                     check(process.waitFor(150, TimeUnit.SECONDS)) { "PERSONAL_UI_TIMEOUT:$mode" }
                     print(log.readText(Charsets.UTF_8))
+                    check(!log.readText(Charsets.UTF_8).contains("FocusRequester is not initialized")) { "B32_UNATTACHED_FOCUS:$mode" }
                     check(process.exitValue() == 0) { "PERSONAL_UI_FAILED:$mode; see $log" }
                 } finally { if (process.isAlive) { process.destroyForcibly(); process.waitFor(10, TimeUnit.SECONDS) } }
             }
@@ -71,6 +72,7 @@ object BusA2WindowsCheck {
                     step("2 · Completar mi presentación")
                     bus()
                     ui.read("Estado de validación de la unidad", "PERSONAL") { it.contains("sin revisión profesional") }
+                    ui.absent("Mostrar ayuda de la lectura","NO_UNAVAILABLE_A2_TOOLS")
                     next(); next()
                     step("1 · Calentamiento A1: leer una hora")
                     answer("08:50", rejected, "08:10")

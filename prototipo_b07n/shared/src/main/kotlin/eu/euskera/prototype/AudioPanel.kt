@@ -27,7 +27,7 @@ import kotlinx.coroutines.delay
     }
     DisposableEffect(session) { onDispose { session.cancel(suspended = true) } }
     val capturing = state.capture in setOf(CaptureState.RECORDING, CaptureState.AWAITING_PERMISSION)
-    Text("2. Audio local", style = MaterialTheme.typography.titleLarge)
+    Text("Audio local", style = MaterialTheme.typography.titleLarge)
     Text("WAV PCM16 mono · 16 kHz. Grabaciones temporales de 10 s, sin guardado ni envío. Usa un volumen moderado.")
     Text(state.message,Modifier.announced())
     state.playback.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }

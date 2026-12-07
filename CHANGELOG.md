@@ -2,6 +2,13 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Personal 0.2.0 · corrección de experiencia · 07/12/2026
+
+- Catálogo automático, navegación y tema propios, lectura central con progreso, tablas legibles, modelo consultable, bloqueo de respuestas vacías y vocabulario→repaso.
+- Corrige etiqueta A1 errónea de B32, navegación de Progreso y foco del repaso. Ajustes reúne copias, privacidad, texto y notas; Materiales enlaza recursos verificados.
+- Entrega Windows personal con runtime y APK Android personal; nuevas pruebas de navegación/reapertura/escala y Android aislado. [Resultados exactos](prototipo_b07n/evidencias/ux/RESULTADOS.md).
+- SQLite4/ZIP2/eventos/FSRS y bytes/permisos de las dos lecturas conservados. No completa curso A1–B2, IA/voz ni sync por red; no actualiza la prueba pública B28.
+
 ## Sin publicar · B29 · 07/12/2026
 
 - Tanda1: guía de instalación, primer uso y B16; entrada desde README. MSI/APK contrastados por SHA con B28. Windows aislado: copia/restauración/reapertura desde payload extraído; instalación nueva bloqueada por 1638.

@@ -2,6 +2,7 @@ package eu.euskera.prototype
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -22,8 +23,9 @@ import java.util.UUID
 
 /** Learner UI receives only admitted content. Operator approvals/import are a separate API. */
 @Composable fun LessonPanel(store: Store, content: ContentRepository, assessment: AssessmentService? = null,
-    assessmentRevision: Int = 0, onTurnPracticeOpen: () -> Unit = {},
-    onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
+assessmentRevision: Int = 0, destination: StudyDestination = StudyDestination.LEARN,
+onNavigate: (StudyDestination) -> Unit = {}, onTurnPracticeOpen: () -> Unit = {},
+onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val tracker = LocalStudyActivity.current
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
@@ -47,7 +49,12 @@ import java.util.UUID
     var attemptId by remember { mutableStateOf<String?>(null) }
     var pending by remember { mutableStateOf<Pair<String, EventStamp>?>(null) }
     var recovery by remember { mutableStateOf<String?>(null) }
-    var status by remember { mutableStateOf("Sin lecciones incluidas para esta copia. Actualiza el catálogo para consultar contenido admitido.") }
+    var status by remember { mutableStateOf("Cargando tus lecciones…") }
+    var catalogLoading by remember { mutableStateOf(true) }
+    var showSources by remember { mutableStateOf(false) }
+    var showTools by remember { mutableStateOf(false) }
+    var showReference by remember { mutableStateOf(false) }
+    var showVisited by remember { mutableStateOf(false) }
     var explanation by remember { mutableStateOf<CorrectionExplanation?>(null) }
     var busy by remember { mutableStateOf(false) }
     var planRevision by remember { mutableStateOf(0) }
@@ -66,10 +73,32 @@ import java.util.UUID
     var focusCards by remember { mutableStateOf(false) }
     val reviewStartFocus = remember { FocusRequester() }
     var focusReview by remember { mutableStateOf(false) }
-    LaunchedEffect(focusCorrection,busy) { if(focusCorrection && !busy) { correctionFocus.requestFocus(); focusCorrection=false } }
-    LaunchedEffect(focusStep,busy) { if(focusStep && !busy) { stepFocus.requestFocus(); focusStep=false } }
-    LaunchedEffect(focusCards,busy) { if(focusCards && !busy) { cardsHeadingFocus.requestFocus(); focusCards=false } }
-    LaunchedEffect(focusReview,busy) { if(focusReview && !busy) { reviewStartFocus.requestFocus(); focusReview=false } }
+    LaunchedEffect(focusCorrection,busy,destination,lesson,explanation) {
+        if(focusCorrection && !busy && destination==StudyDestination.LEARN && lesson!=null && explanation!=null) {
+            withFrameNanos { }
+            if(focusCorrection && !busy && destination==StudyDestination.LEARN && lesson!=null && explanation!=null) {
+                correctionFocus.requestFocus(); focusCorrection=false
+            }
+        }
+    }
+    LaunchedEffect(focusStep,busy,destination,lesson,state?.nextStep?.id,repeatedStep?.id) {
+        if(focusStep && !busy && destination==StudyDestination.LEARN && lesson!=null) {
+            withFrameNanos { }
+            if(focusStep && !busy && destination==StudyDestination.LEARN && lesson!=null) { stepFocus.requestFocus(); focusStep=false }
+        }
+    }
+    LaunchedEffect(focusCards,busy,destination) {
+        if(focusCards && !busy && destination==StudyDestination.REVIEW) {
+            withFrameNanos { }
+            if(focusCards && !busy && destination==StudyDestination.REVIEW) { cardsHeadingFocus.requestFocus(); focusCards=false }
+        }
+    }
+    LaunchedEffect(focusReview,busy,destination,lesson) {
+        if(focusReview && !busy && destination==StudyDestination.LEARN && lesson!=null) {
+            withFrameNanos { }
+            if(focusReview && !busy && destination==StudyDestination.LEARN && lesson!=null) { reviewStartFocus.requestFocus(); focusReview=false }
+        }
+    }
     // Installation-local producer identity; no hardware identifier or network service.
     val device = remember(store) { store.deviceId() }
     fun stamp(): EventStamp {
@@ -77,6 +106,7 @@ import java.util.UUID
         return EventStamp(uuid(), uuid(), device, (progress.events().maxOfOrNull { it.logicalTime } ?: -1) + 1, now, now)
     }
     fun work(action: () -> Unit) {
+        if(busy) return
         tracker?.signal()
         busy = true
         scope.launch {
@@ -90,7 +120,7 @@ import java.util.UUID
         }
     }
     fun refresh(selected: Lesson, repeat: LessonStep? = null) {
-        explanation = null
+        explanation = null; focusCorrection=false; focusReview=false
         val current = journey.state(selected)
         state = current
         focusStep = current.nextStep != null || repeat != null
@@ -101,169 +131,253 @@ import java.util.UUID
         exercise = activeStep?.exercise?.let { content.exercise(selected, it) }
         // Keep the reading's declared vocabulary available after the correction, with its real source.
         val source = activeStep?.takeIf { vocabulary.choices(selected,it.id).isNotEmpty() }
-            ?: selected.steps.takeWhile { it != activeStep }.lastOrNull { vocabulary.choices(selected,it.id).isNotEmpty() }
+        ?: selected.steps.takeWhile { it != activeStep }.lastOrNull { vocabulary.choices(selected,it.id).isNotEmpty() }
         vocabularyStep = source?.id ?: ""
         entries = source?.let { vocabulary.choices(selected,it.id) } ?: emptyList()
         chosen = null; chosenSense = null; sentence = ""
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
     }
-    ProgressPanel(store, content, assessment, planRevision + assessmentRevision, { planRevision++ }) { available -> work {
-        refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
-        lesson = available
+    LaunchedEffect(content) {
+        try {
+            lessons = withContext(Dispatchers.IO) { content.lessons().sortedBy { listOf("A1","A2","B1","B2","C1","C2").indexOf(content.level(it)).let { rank -> if(rank<0) 99 else rank } } }
+            status = if(lessons.isEmpty()) "Esta copia no incluye lecciones. Consulta los materiales y el tipo de entrega en Ajustes." else "Tu progreso se guarda automáticamente en este dispositivo."
+        } catch (_: Exception) { status = "No se pudo cargar el catálogo. Vuelve a intentarlo con Actualizar lecciones." }
+        finally { catalogLoading=false }
+    }
+    LaunchedEffect(destination) {
+        if(destination in setOf(StudyDestination.PROGRESS,StudyDestination.SETTINGS,StudyDestination.AUDIO,StudyDestination.MATERIALS)) tracker?.pause()
+    }
+    ProgressPanel(store, content, assessment, planRevision + assessmentRevision, { planRevision++ },
+    showDashboard=destination==StudyDestination.PROGRESS, showMeasurement=destination==StudyDestination.LEARN && lesson!=null) { available -> work {
+            refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
+            lesson = available; onNavigate(StudyDestination.LEARN)
     } }
+    if(destination==StudyDestination.PLAN) {
+        StudyHeading("Tu siguiente paso", "Un plan con sentido", "Elige qué practicar y consulta por qué se recomienda.")
+        StudyCard {
+            PlanPanel(store, content, planRevision + assessmentRevision, busy, assessment) { available -> work {
+                    refresh(available, if(journey.state(available).submitted) available.steps.firstOrNull { it.exercise!=null } else null)
+                    lesson=available; onNavigate(StudyDestination.LEARN)
+            } }
+        }
+    }
     Column(Modifier.studyActivity(tracker), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-    Text("Lecciones", style = MaterialTheme.typography.titleLarge)
-    PlanPanel(store, content, planRevision + assessmentRevision, busy, assessment) { available -> work {
-        refresh(available, if (journey.state(available).submitted) available.steps.firstOrNull { it.exercise != null } else null)
-        lesson = available
-    } }
-    Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" })
-    recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
-    FocusOutlinedButton(onClick = { work { lessons = content.lessons(); status = if (lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } }, modifier = Modifier.semantics { contentDescription = "Actualizar lecciones" }, enabled = !busy) { Text("Actualizar lecciones") }
-    lessons.forEach { available ->
-        FocusTextButton(onClick = { work { refresh(available); lesson = available } }, modifier = Modifier.semantics { contentDescription = "Abrir lección: ${available.titleEs}" }, enabled = !busy) { Text(available.titleEs) }
-    }
-    val selected = lesson
-    val step = repeatedStep ?: state?.nextStep
-    selected?.let { l ->
-        content.sourcePracticeNotice(l)?.let { notice -> Text(notice, Modifier.semantics { contentDescription = "Estado de validación de la unidad: $notice" }) }
-        if (GuidedConsultation.supports(l) && content.sourcePracticeNotice(l) != null) {
-            key(l.packageRef, l.manifestSha256) {
-                if (turnPracticeOpen) GuidedTurnPracticePanel(onClose = { turnPracticeOpen = false; returnTurn=true })
-                else {
-                    FocusOutlinedButton(onClick = { onTurnPracticeOpen(); independent = false; turnPracticeOpen = true; tracker?.signal() },
-                        modifier = Modifier.focusRequester(turnOpener).semantics { contentDescription = "Abrir práctica por turnos" }) { Text(GuidedTurnPractice.TITLE) }
-                    GuidedConsultationPanel(onConsulted = { independent = false })
+        if(destination==StudyDestination.LEARN) {
+            if(lesson==null) {
+                StudyHeading("Egun on · bienvenido", "Hoy es un buen día para aprender.", "Elige una lectura, practica y retoma donde lo dejaste.")
+                if(catalogLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" })
+                lessons.forEach { available ->
+                    val declaredLevel=remember(available,content) { content.level(available) }
+                    val checkpoint = remember(available, planRevision) { journey.state(available) }
+                    StudyCard {
+                        Text("LECTURA  /  ${declaredLevel?.let { "$it PROPUESTO" } ?: "PRÁCTICA"}", style=MaterialTheme.typography.labelLarge, color=MaterialTheme.colorScheme.primary)
+                        Text(available.titleEs.substringBefore(" · "), style=MaterialTheme.typography.headlineSmall)
+                        Text(available.steps.first().textEs, maxLines=3, overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                        val count=checkpoint.completedStepIds.size
+                        Text("${available.steps.count { it.exercise!=null }} actividades · ${count} de ${available.steps.size} pasos recorridos", style=MaterialTheme.typography.bodyMedium)
+                        LinearProgressIndicator(progress={ count.toFloat()/available.steps.size }, modifier=Modifier.fillMaxWidth())
+                        FocusButton(onClick={ work { refresh(available); lesson=available; showSources=false; showTools=false; showReference=false } },
+                        modifier=Modifier.semantics { contentDescription="Abrir lección: ${available.titleEs}" }, enabled=!busy) {
+                            Text(if(checkpoint.submitted) "Ver mi recorrido" else if(count>0) "Continuar lectura" else "Empezar lectura")
+                        }
+                    }
+                }
+                FocusTextButton(onClick = { work { lessons=content.lessons().sortedBy { listOf("A1","A2","B1","B2","C1","C2").indexOf(content.level(it)).let { rank -> if(rank<0) 99 else rank } }; status=if(lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } },
+                modifier=Modifier.semantics { contentDescription="Actualizar lecciones" },enabled=!busy) { Text("Actualizar lecciones") }
+                Text("Lecturas originales para práctica personal, contrastadas con fuentes. El catálogo actual es reducido; no cubre un curso completo.", style=MaterialTheme.typography.bodySmall, color=MaterialTheme.colorScheme.onSurfaceVariant)
+            } else {
+                FocusTextButton(onClick={ focusStep=false; focusCorrection=false; focusReview=false; lesson=null; showSources=false; showTools=false },enabled=!busy,
+                modifier=Modifier.semantics { contentDescription="Volver a lecciones" }) { Text("← Todas las lecturas") }
+            }
+            recovery?.let { raw -> OutlinedTextField(raw, {}, Modifier.fillMaxWidth(), readOnly = true, label = { Text("Respuesta sin confirmar; puedes copiarla") }) }
+            val selected = lesson
+            val step = repeatedStep ?: state?.nextStep
+            selected?.let { l ->
+                Text(l.titleEs.substringBefore(" · "),style=MaterialTheme.typography.headlineMedium)
+                Text("Paso ${(l.steps.indexOf(step).takeIf { it>=0 } ?: (l.steps.size-1))+1} de ${l.steps.size}",style=MaterialTheme.typography.labelLarge)
+                LinearProgressIndicator(progress={ state?.completedStepIds.orEmpty().size.toFloat()/l.steps.size },modifier=Modifier.fillMaxWidth())
+                FocusTextButton(onClick={ showReference=!showReference },modifier=Modifier.semantics { contentDescription="Consultar explicación inicial" }) {
+                    Text(if(showReference) "Ocultar explicación inicial" else "Consultar la explicación y el modelo")
+                }
+                if(showReference) StudyCard {
+                    SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                            l.steps.filter { it.phase==LessonPhase.INPUT }.forEach { input ->
+                                Text(input.textEs); input.textEu?.let { Text(it,style=MaterialTheme.typography.titleMedium) }
+                            }
+                    } }
+                }
+                FocusTextButton(onClick={ showVisited=!showVisited },enabled=!busy && l.steps.any { it.exercise!=null && it.id in state?.completedStepIds.orEmpty() },modifier=Modifier.semantics { contentDescription="Mostrar ejercicios anteriores" }) { Text(if(showVisited) "Ocultar pasos anteriores" else "Volver a un ejercicio anterior") }
+                if(showVisited) {
+                    l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
+                        FocusTextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
+                    }
                 }
             }
-        }
-        l.steps.filter { it.exercise != null && it.id in state?.completedStepIds.orEmpty() }.forEach { visited ->
-            FocusTextButton(onClick = { work { refresh(l, visited) } }, enabled = !busy) { Text("Repetir: ${visited.textEs}") }
-        }
-    }
-    if (selected != null && step != null) {
-        audioRefs.forEach { media -> FocusTextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
-        Text(step.phase.name, style = MaterialTheme.typography.labelLarge)
-        Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading()) }
-        exercise?.let { e ->
-            Text(e.promptEs)
-            e.criteriaEs.forEach { Text(it) }
-            FocusTextButton(onClick = { independent = !independent; attemptId = null; pending = null }, enabled = !busy,
-                modifier = Modifier.semantics { contentDescription = "Cambiar uso de ayudas"; stateDescription = if(independent) "Sin ayudas externas declarado" else "Con ayudas" }) {
-                Text(if (independent) "Sin ayudas externas ni consulta del modelo (declarado)" else "Con ayudas / consulta del modelo; pulsa para declarar intento independiente")
-            }
-            if (e.content.shape is ResponseShape.Ordering) {
-                e.tokens.forEach { (id, label) -> FocusTextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null },
-                    modifier = Modifier.semantics { contentDescription = "Ordenar ficha: $id" }, enabled = !busy && id !in tokenOrder) { Text(label) } }
-                Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
-                FocusTextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
-            } else parts.forEachIndexed { index, value ->
-                OutlinedTextField(value, { new -> if (new.length <= 4096) { parts = parts.toMutableList().also { it[index] = new }; attemptId = null } },
-                    Modifier.fillMaxWidth().semantics { contentDescription = "Respuesta ${index + 1} de la lección" }, enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") })
-            }
-            FocusButton(onClick = { work {
-                val raw = when (e.content.shape) {
-                    is ResponseShape.Ordering -> JsonArray(tokenOrder.map(::JsonPrimitive)).toString()
-                    is ResponseShape.Gap -> JsonArray(parts.map(::JsonPrimitive)).toString()
-                    ResponseShape.Translation -> parts.single()
+            if (selected != null && step != null) {
+                audioRefs.forEach { media -> FocusTextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
+                StudyCard {
+                    val phaseLabel = when(step.phase) { LessonPhase.SITUATION -> "Para empezar"; LessonPhase.INPUT -> "Lee con calma"; LessonPhase.PRACTICE -> "Ahora, practica"; LessonPhase.PRODUCTION -> "Con tus palabras"; LessonPhase.REVIEW -> "Ponlo en práctica" }
+                    Text(phaseLabel.uppercase(), style = MaterialTheme.typography.labelLarge, color=MaterialTheme.colorScheme.primary)
+                    SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                            Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading(),style=MaterialTheme.typography.titleLarge) }
+                    } }
+                    exercise?.let { e ->
+                        SelectionContainer { ReadingText(e.promptEs) }
+                        e.criteriaEs.forEach { Text(it) }
+                        FocusTextButton(onClick = { independent = !independent; attemptId = null; pending = null }, enabled = !busy,
+                        modifier = Modifier.semantics { contentDescription = "Cambiar uso de ayudas"; stateDescription = if(independent) "Sin ayudas externas declarado" else "Con ayudas" }) {
+                            Text(if (independent) "Sin ayudas · intento declarado" else "Con ayudas · cambiar a intento sin ayudas")
+                        }
+                        if (e.content.shape is ResponseShape.Ordering) {
+                            FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) { e.tokens.forEach { (id, label) -> FocusTextButton(onClick = { tokenOrder = tokenOrder + id; attemptId = null },
+                                    modifier = Modifier.semantics { contentDescription = "Ordenar ficha: $id" }, enabled = !busy && id !in tokenOrder) { Text(label) } } }
+                            Text(tokenOrder.joinToString(" ") { e.tokens.getValue(it) })
+                            FocusTextButton(onClick = { tokenOrder = emptyList(); attemptId = null }, enabled = !busy) { Text("Reordenar") }
+                        } else parts.forEachIndexed { index, value ->
+                            OutlinedTextField(value, { new -> if (new.length <= 4096) { parts = parts.toMutableList().also { it[index] = new }; attemptId = null } },
+                            Modifier.fillMaxWidth().semantics { contentDescription = "Respuesta ${index + 1} de la lección" }, enabled = !busy, label = { Text(if (parts.size == 1) "Tu respuesta" else "Hueco ${index + 1}") }, minLines=1)
+                        }
+                        FocusButton(onClick = { work {
+                                val raw = when (e.content.shape) {
+                                    is ResponseShape.Ordering -> JsonArray(tokenOrder.map(::JsonPrimitive)).toString()
+                                    is ResponseShape.Gap -> JsonArray(parts.map(::JsonPrimitive)).toString()
+                                    ResponseShape.Translation -> parts.single()
+                                }
+                                val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
+                                val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
+                                explanation = content.correctionExplanation(selected, step.exercise!!)
+                                focusCorrection = explanation != null
+                                attemptId = submission.second.entityId; pending = null; recovery = null
+                                status = when (result.outcome.wire) {
+                                    "accepted" -> if (explanation != null) "Respuesta respaldada por las fuentes de esta práctica personal." else "Coincide con una respuesta declarada para esta tarea."
+                                    "rejected" -> if (explanation != null) "Esta alternativa concreta no corresponde al texto o a la regla indicada. Consulta la explicación y vuelve a intentarlo." else "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
+                                    else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
+                                }
+                        } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy && (if(e.content.shape is ResponseShape.Ordering) tokenOrder.size==e.tokens.size else parts.all { it.isNotBlank() })) { Text("Comprobar respuesta") }
+                        if(attemptId!=null) Surface(color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.small) {
+                            Text(status,Modifier.focusRequester(correctionFocus).reading().padding(16.dp).announced().semantics { contentDescription="Estado de la lección: $status" })
+                        }
+                        explanation?.let { correction ->
+                            androidx.compose.foundation.text.selection.SelectionContainer {
+                                Column {
+                                    Text(correction.textEs, Modifier.reading().announced().semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
+                                    correction.references.forEachIndexed { index, reference ->
+                                        Text(reference, Modifier.reading().semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (entries.isNotEmpty()) {
+                        Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
+                        entries.forEach { entry -> FocusTextButton(onClick = {
+                                chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
+                            }, modifier = Modifier.semantics { contentDescription = "Seleccionar palabra: ${entry.form}" }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
+                        chosen?.let { entry ->
+                            Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
+                            entry.senses.forEach { sense -> FocusTextButton(onClick = { chosenSense = sense }, modifier = Modifier.semantics { contentDescription = "Elegir acepción: ${sense.meaningEs}"; this.selected = chosenSense == sense; stateDescription = if(chosenSense == sense) "Seleccionada" else "Sin seleccionar" }, enabled = !busy) {
+                                    Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
+                            } }
+                            chosenSense?.let { sense ->
+                                OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase personal de la tarjeta" },
+                                label = { Text("Frase personal editable") })
+                                FocusButton(onClick = { work {
+                                        val saved = vocabulary.add(selected, vocabularyStep, entry.id, sense.id, sentence)
+                                        cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
+                                        focusReview = true
+                                } }, modifier = Modifier.semantics { contentDescription = "Añadir acepción al vocabulario" }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
+                            }
+                        }
+                    }
+                    FocusTextButton(onClick={ onNavigate(StudyDestination.REVIEW) },modifier=Modifier.focusRequester(reviewStartFocus).semantics { contentDescription="Ver tarjetas guardadas" }) { Text("Ver mi vocabulario →") }
+                    FocusButton(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
+                    modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text(if(step.exercise==null) "Continuar →" else "Siguiente paso →") }
                 }
-                val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
-                val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
-                explanation = content.correctionExplanation(selected, step.exercise!!)
-                focusCorrection = explanation != null
-                attemptId = submission.second.entityId; pending = null; recovery = null
-                status = when (result.outcome.wire) {
-                    "accepted" -> if (explanation != null) "Respuesta respaldada por las fuentes de esta práctica personal." else "Coincide con una respuesta declarada para esta tarea."
-                    "rejected" -> if (explanation != null) "Esta alternativa concreta no corresponde al texto o a la regla indicada. Consulta la explicación y vuelve a intentarlo." else "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
-                    else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
+            }
+            if (state?.submitted == true && selected != null && !busy) {
+                val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel."
+                Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
+            }
+            selected?.let { l ->
+                FocusTextButton(onClick={ showSources=!showSources },modifier=Modifier.semantics { contentDescription="Mostrar fuentes de la lectura" }) { Text(if(showSources) "Ocultar fuentes y alcance" else "Fuentes y alcance de esta lectura") }
+                if(showSources) {
+                    content.sourcePracticeNotice(l)?.let { notice -> Text(notice,Modifier.semantics { contentDescription="Estado de validación de la unidad: $notice" }) }
+                    Text("Las explicaciones se basan en las referencias que acompañan cada corrección. Abrir una fuente externa necesita conexión; estudiar funciona offline.")
                 }
-            } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy) { Text("Enviar respuesta") }
-            explanation?.let { correction ->
-                androidx.compose.foundation.text.selection.SelectionContainer {
-                    Column {
-                        Text(correction.textEs, Modifier.focusRequester(correctionFocus).reading().announced().semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
-                        correction.references.forEachIndexed { index, reference ->
-                            Text(reference, Modifier.reading().semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
+                if (GuidedConsultation.supports(l) && content.sourcePracticeNotice(l) != null) {
+                    FocusTextButton(onClick={ showTools=!showTools },modifier=Modifier.semantics { contentDescription="Mostrar ayuda de la lectura" }) { Text(if(showTools) "Ocultar ayuda y práctica adicional" else "Consultar dudas y practicar por turnos") }
+                    if(showTools) {
+                        key(l.packageRef, l.manifestSha256) {
+                            if (turnPracticeOpen) GuidedTurnPracticePanel(onClose = { turnPracticeOpen = false; returnTurn=true })
+                            else {
+                                FocusOutlinedButton(onClick = { onTurnPracticeOpen(); independent = false; turnPracticeOpen = true; tracker?.signal() },
+                                modifier = Modifier.focusRequester(turnOpener).semantics { contentDescription = "Abrir práctica por turnos" }) { Text(GuidedTurnPractice.TITLE) }
+                                GuidedConsultationPanel(onConsulted = { independent = false })
+                            }
                         }
                     }
                 }
             }
         }
-        if (entries.isNotEmpty()) {
-            Text("Vocabulario de este paso", style = MaterialTheme.typography.titleMedium)
-            entries.forEach { entry -> FocusTextButton(onClick = {
-                chosen = entry; chosenSense = null; sentence = step.textEu ?: ""
-            }, modifier = Modifier.semantics { contentDescription = "Seleccionar palabra: ${entry.form}" }, enabled = !busy) { Text("Seleccionar: ${entry.form}") } }
-            chosen?.let { entry ->
-                Text("${entry.form} · ${entry.lemma ?: "sin lema"} · ${entry.category ?: "sin categoría"}")
-                entry.senses.forEach { sense -> FocusTextButton(onClick = { chosenSense = sense }, modifier = Modifier.semantics { contentDescription = "Elegir acepción: ${sense.meaningEs}"; this.selected = chosenSense == sense; stateDescription = if(chosenSense == sense) "Seleccionada" else "Sin seleccionar" }, enabled = !busy) {
-                    Text("${sense.meaningEs}${if (chosenSense == sense) " ✓" else ""}")
-                } }
-                chosenSense?.let { sense ->
-                    OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase personal de la tarjeta" },
-                        label = { Text("Frase personal editable") })
-                    FocusButton(onClick = { work {
-                        val saved = vocabulary.add(selected, vocabularyStep, entry.id, sense.id, sentence)
-                        cards = vocabulary.cards(); status = "Tarjeta ${saved.id} guardada. Un duplicado conserva tus ediciones."
-                        focusReview = true
-                    } }, modifier = Modifier.semantics { contentDescription = "Añadir acepción al vocabulario" }, enabled = !busy) { Text("Añadir acepción al vocabulario") }
-                }
+        if(destination==StudyDestination.REVIEW) {
+            StudyHeading("Recuperar para recordar", "Tu vocabulario, cada vez más cerca.", "Intenta recordar antes de revelar. Elige cómo te ha ido y volveremos a programarlo.")
+            LaunchedEffect(destination, planRevision) { cards = withContext(Dispatchers.IO) { vocabulary.cards() } }
+            Text(status,Modifier.announced().semantics { contentDescription="Estado de la lección: $status" })
+            if(cards.isEmpty()) StudyCard {
+                Text("Todavía no tienes tarjetas",style=MaterialTheme.typography.titleLarge)
+                Text("En una lectura, elige una palabra y su significado y guárdala. Después aparecerá aquí para repasarla.")
+                FocusButton(onClick={ onNavigate(StudyDestination.LEARN) }) { Text("Elegir una lectura") }
             }
-        }
-        FocusButton(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
-            modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text("Continuar") }
-    }
-    if (state?.submitted == true) {
-        val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel."
-        Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
-    }
-    ErrorObservationPanel(store, content, planRevision) { planRevision++ }
-    ReviewPanel(store, content, cards, reviewStartFocus)
-    Text("Tarjetas personales (${cards.size})", Modifier.focusRequester(cardsHeadingFocus).reading(), style = MaterialTheme.typography.titleLarge)
-    val cardDeleteFocus = remember { mutableMapOf<String,FocusRequester>() }
-    var returnToCard by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(returnToCard) { returnToCard?.let { cardDeleteFocus[it]?.requestFocus() }; returnToCard=null }
-    var deletingCard by remember { mutableStateOf<String?>(null) }
-    cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
-        val admitted = runCatching {
-            val current = content.open(PackageRef(card.packageId, card.packageVersion),
-                eu.euskera.prototype.evaluation.ContentRef(card.unitId, card.unitVersion))
-            require(current.manifestSha256 == card.manifestSha256)
-            require(content.vocabulary(current, card.stepId).any { entry ->
-                entry.id == card.entryId && entry.form == card.form && entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
-            })
-        }.isSuccess
-        val cardText = if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible"
-        Text(cardText, Modifier.semantics { contentDescription = "Forma de la tarjeta: $cardText" })
-        if (admitted) {
-            Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
-            FocusTextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
-            if (revealed == card.id) { Text(card.meaningEs, Modifier.semantics { contentDescription = "Acepción de la tarjeta: ${card.meaningEs}" }); Text(card.context) }
-        }
-        FocusTextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }, modifier = Modifier.semantics { contentDescription = "Editar tarjeta: ${card.form}" }) { Text("Editar frase y nota") }
-        FocusTextButton(onClick = { deletingCard=card.id }, modifier=Modifier.focusRequester(cardDeleteFocus.getOrPut(card.id) { FocusRequester() }), enabled=!busy) { Text("Borrar tarjeta y sus repasos") }
-        if (editing == card.id) {
-            OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase guardada de la tarjeta" }, label = { Text("Frase") })
-            OutlinedTextField(personalNote, { if (it.length <= 4096) personalNote = it }, Modifier.fillMaxWidth(), label = { Text("Nota personal") })
-            FocusButton(onClick = { work {
-                vocabulary.edit(card.id, sentence, personalNote)
-                cards = vocabulary.cards(); editing = null; status = "Texto personal actualizado."
-            } }, enabled = !busy) { Text("Guardar edición") }
-        }
-    } } }
-    deletingCard?.let { id ->
-        val cancel = remember { FocusRequester() }
-        LaunchedEffect(id) { cancel.requestFocus() }
-        fun dismiss() { deletingCard=null; returnToCard=id }
-        AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar tarjeta y sus repasos") },
-            text={ Text("Elimina frase, nota e historial de esta tarjeta del perfil y de los diarios/copia automática internos. Ocultar o pausar conserva esos datos. Los ZIP anteriores siguen existiendo. Se retiran los pares locales B26 para limpiar su diario.",Modifier.reading()) },
-            confirmButton={ FocusTextButton(onClick={ deletingCard=null; work {
-                PrivacyData.erase(store,id); cards=vocabulary.cards(); editing=null; personalNote=""; sentence=""; chosen=null; chosenSense=null
-                status="Tarjeta y repasos borrados; los ZIP externos siguen existiendo."; focusCards=true
-            } }) { Text("Confirmar borrado de tarjeta") } },
-            dismissButton={ FocusTextButton(onClick=::dismiss,Modifier.focusRequester(cancel)) { Text("Cancelar") } })
-    }
+            ReviewPanel(store, content, cards, reviewStartFocus)
+            Text("Tarjetas personales (${cards.size})", Modifier.focusRequester(cardsHeadingFocus).reading(), style = MaterialTheme.typography.titleLarge)
+            val cardDeleteFocus = remember { mutableMapOf<String,FocusRequester>() }
+            var returnToCard by remember { mutableStateOf<String?>(null) }
+            LaunchedEffect(returnToCard) { returnToCard?.let { cardDeleteFocus[it]?.requestFocus() }; returnToCard=null }
+            var deletingCard by remember { mutableStateOf<String?>(null) }
+            cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
+                        val admitted = runCatching {
+                            val current = content.open(PackageRef(card.packageId, card.packageVersion),
+                            eu.euskera.prototype.evaluation.ContentRef(card.unitId, card.unitVersion))
+                            require(current.manifestSha256 == card.manifestSha256)
+                            require(content.vocabulary(current, card.stepId).any { entry ->
+                                entry.id == card.entryId && entry.form == card.form && entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
+                            })
+                        }.isSuccess
+                        val cardText = if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible"
+                        Text(cardText, Modifier.semantics { contentDescription = "Forma de la tarjeta: $cardText" })
+                        if (admitted) {
+                            Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
+                            FocusTextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
+                            if (revealed == card.id) { Text(card.meaningEs, Modifier.semantics { contentDescription = "Acepción de la tarjeta: ${card.meaningEs}" }); Text(card.context) }
+                        }
+                        FocusTextButton(onClick = { editing = card.id; sentence = card.sentence; personalNote = card.note }, modifier = Modifier.semantics { contentDescription = "Editar tarjeta: ${card.form}" }) { Text("Editar frase y nota") }
+                        FocusTextButton(onClick = { deletingCard=card.id }, modifier=Modifier.focusRequester(cardDeleteFocus.getOrPut(card.id) { FocusRequester() }), enabled=!busy) { Text("Borrar tarjeta y sus repasos") }
+                        if (editing == card.id) {
+                            OutlinedTextField(sentence, { if (it.length <= 4096) sentence = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Frase guardada de la tarjeta" }, label = { Text("Frase") })
+                            OutlinedTextField(personalNote, { if (it.length <= 4096) personalNote = it }, Modifier.fillMaxWidth(), label = { Text("Nota personal") })
+                            FocusButton(onClick = { work {
+                                    vocabulary.edit(card.id, sentence, personalNote)
+                                    cards = vocabulary.cards(); editing = null; status = "Texto personal actualizado."
+                            } }, enabled = !busy) { Text("Guardar edición") }
+                        }
+            } } }
+            HorizontalDivider()
+            ErrorObservationPanel(store, content, planRevision) { planRevision++ }
+            deletingCard?.let { id ->
+                val cancel = remember { FocusRequester() }
+                LaunchedEffect(id) { cancel.requestFocus() }
+                fun dismiss() { deletingCard=null; returnToCard=id }
+                AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar tarjeta y sus repasos") },
+                text={ Text("Elimina frase, nota e historial de esta tarjeta del perfil y de los diarios/copia automática internos. Ocultar o pausar conserva esos datos. Los ZIP anteriores siguen existiendo. Se retiran los pares locales B26 para limpiar su diario.",Modifier.reading()) },
+                confirmButton={ FocusTextButton(onClick={ deletingCard=null; work {
+                            PrivacyData.erase(store,id); cards=vocabulary.cards(); editing=null; personalNote=""; sentence=""; chosen=null; chosenSense=null
+                            status="Tarjeta y repasos borrados; los ZIP externos siguen existiendo."; focusCards=true
+                    } }) { Text("Confirmar borrado de tarjeta") } },
+                dismissButton={ FocusTextButton(onClick=::dismiss,Modifier.focusRequester(cancel)) { Text("Cancelar") } })
+            }
 
-}
+        }
+    }
 }

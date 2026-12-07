@@ -1,5 +1,9 @@
 # Validación técnica, lingüística y pedagógica
 
+## Verificación estricta de experiencia · 07/12/2026
+
+Nuevo `:desktop:studyExperienceWindows`: abre el main personal sin Actualizar lecciones, bloquea vacío/blancos, cambia secciones conservando borrador, responde, guarda vocabulario, recuerda/revela/valora, cierra/reabre y comprueba mismo paso/fecha, ventana estrecha y texto 200 %. Usa navegación explícita con `AccessibleUi(autoRoute=false)` y rechaza avisos de foco sin inicializar. Los recorridos existentes conservan sus aserciones/fallo controlado y usan las nuevas secciones/disclosures mediante botones reales. CI incorpora el nuevo recorrido junto al smoke original. Android añade modos `study-ui` y `study-ui-reopen` con AccessibilityNodeInfo del Activity real en APK `.uxtest`, sin autoridad/repositorio de test ni permisos de audio. [Comandos reales, fallos y resultados por plataforma](../prototipo_b07n/evidencias/ux/RESULTADOS.md).
+
 ## B27 — validación parcial y último foco pendiente — 07/12/2026
 
 256/256 JVM estándar PASS y compilación/lint Android aislados PASS, 0 errores/sin NewApi. Smoke Windows anterior a los últimos ajustes PASS con negativo controlado; después del último foco, NOT_RUN por disponibilidad del ordenador. Teclado parcialmente observado, sin aprobación de Narrador/TalkBack, semántica/escala en emulador o Moto. G7/G8 y 57 físicos B13 abiertos. [Resultados exactos y siguiente comprobación](../prototipo_b07n/evidencias/b27/RESULTADOS.md).

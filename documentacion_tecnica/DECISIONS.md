@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## Experiencia personal y auditoría integral · 07/12/2026
+
+El usuario autoriza revisión integral y correcciones efectivas de uso/interfaz, con fecha objetivo 08/12 por la tarde. Se conserva Kotlin/Compose, contratos, originales, SQLite4 y ZIP2, y se prioriza el flujo real de estudio. Navegación y estado de la sesión se separan de diagnósticos; las fuentes públicas se enlazan, sin incorporarlas automáticamente como curso. Versión personal 0.2.0 y entrega con runtime se distinguen de B28/0.28.1 vacío. No hay motivo técnico para simular tutor/voz/sync ni cerrar R15. [Auditoría](AUDITORIA_ENTREGA_2026-12-07.md) · [validación](../prototipo_b07n/evidencias/ux/RESULTADOS.md).
+
 ## B30 — NO-GO de diagnóstico automático de pronunciación (07/12/2026)
 
 Se resuelve la investigación CAPT eu por la salida NO-GO del backlog. [Evidencia, comparación local priorizada, protocolo y reapertura](B30_CAPT_EU.md). Alineamiento/ASR y reconocimiento de phones no acreditan errores lingüísticos; los resultados publicados inspeccionados no permiten validar ningún contraste conforme a G6. Prueba acústica local NOT_RUN por falta del conjunto admisible de datos/etiquetas/modelo; R16/F43–F46 siguen abiertos. No se contratan evaluadores, inventan anotaciones ni se amplía la excepción personal B20 a voz. Se conserva referencia, grabación y comparación sin nota/diagnóstico, con límites existentes. Sin funciones nuevas, cambios de CI/UI ni inicio de B31/B32.

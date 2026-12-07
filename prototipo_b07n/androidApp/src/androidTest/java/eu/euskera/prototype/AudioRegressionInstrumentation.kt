@@ -39,6 +39,7 @@ class AudioRegressionInstrumentation : Instrumentation() {
         override val description = "entrada sintética de prueba"
     }
     override fun onStart() {
+        if (mode == "study-ui" || mode=="study-ui-reopen") { StudyUiRegression.run(this,mode=="study-ui-reopen"); return }
         if (mode == "b27") { PrivacyRegression.run(this); return }
         if (mode == "b16") { BackupRegression.run(this); return }
         if (mode == "b13") { B13AudioRegression.run(this); return }

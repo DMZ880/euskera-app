@@ -1,5 +1,9 @@
 # Backlog concreto para desarrollo posterior
 
+## Prioridad de producto vigente · 07/12/2026
+
+El encargo actual exige una entrega utilizable y comprobada para el 08/12 por la tarde. Se trabaja en la rama `fix/experiencia-estudio-windows`, con el árbol de B32 ya integrado en main, sobre catálogo/navegación/interfaz/entrega personal y validación estricta. [Auditoría y prioridades concretas](AUDITORIA_ENTREGA_2026-12-07.md) · [resultados](../prototipo_b07n/evidencias/ux/RESULTADOS.md). No declarar terminado el conjunto por tener Bxx integrados: siguen abiertos la suficiencia de contenido R15, tutor/voz/corrección libre, sync por red y aceptación física/lectores. Las restricciones de encargos anteriores se conservan como historia, sin frenar este encargo autorizado.
+
 **Seguimiento B13 · 04/12/2026, cierre técnico:** Windows implementa 0,75×/1×/1,25× con altura fija mediante WSOLA; PASS digital de duración/tono. Instrumentación Android y aceptación física siguen BLOCKED. [B13](B13_AUDIO.md).
 
 **Actualización 04/12/2026:** B12 parcialmente implementado; integración técnica de contenido y recorrido disponibles, piloto A1 en cuarentena y aceptación pedagógica bloqueada. Los resultados del 03/12 que siguen son históricos; estado y límites actuales en [B12](B12_LECCION_A1.md).

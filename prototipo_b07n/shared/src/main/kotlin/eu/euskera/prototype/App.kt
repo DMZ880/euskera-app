@@ -12,6 +12,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Alignment
 import kotlinx.coroutines.*
 import java.io.File
 
@@ -21,8 +22,8 @@ interface FilePort {
     fun clearPrivateCaches() {}
 }
 @Composable fun PrototypeApp(store: Store, audio: AudioPort, files: FilePort, platform: String,
-    content: eu.euskera.prototype.content.ContentRepository? = null, audioSession: AudioSession? = null,
-    assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, studyActivity: StudyActivityTracker? = null) {
+content: eu.euskera.prototype.content.ContentRepository? = null, audioSession: AudioSession? = null,
+assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, studyActivity: StudyActivityTracker? = null) {
     val tracker = remember(store, studyActivity) { studyActivity ?: StudyActivityTracker(SqliteProgressRepository(store)) }
     LaunchedEffect(tracker) { while (isActive) { delay(1000); withContext(Dispatchers.IO) { tracker.tick() } } }
     DisposableEffect(tracker) { onDispose { tracker.pause() } }
@@ -31,6 +32,8 @@ interface FilePort {
         File(store.directory, "reserved-assessments"), File(store.directory, "content-catalog")) }
     val assessment = remember(store, bank) { AssessmentService(bank, SqliteProgressRepository(store)) }
     var assessmentRevision by remember { mutableIntStateOf(0) }
+    var destination by remember { mutableStateOf(StudyDestination.LEARN) }
+    var technicalNotes by remember { mutableStateOf(false) }
     var text by remember { mutableStateOf("") }
     var items by remember { mutableStateOf(store.attempts()) }
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
@@ -65,69 +68,125 @@ interface FilePort {
     }
     val density = androidx.compose.ui.platform.LocalDensity.current
     CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density,density.fontScale*fontMultiplier)) {
-    MaterialTheme(colorScheme=lightColorScheme()) {
-        Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.keyboardTraversal().padding(24.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                Text("Euskera · prototipo B07.N",style=MaterialTheme.typography.headlineMedium)
-                Text("$platform · datos locales · sin evaluación lingüística")
-                LicenseNoticesPanel()
-                Text("Lecciones, vocabulario y repaso funcionan sin gateway. La IA del PC es opcional; no hay modelos conectados.",
-                    Modifier.semantics { contentDescription="Disponibilidad del estudio" })
-                Text(status,Modifier.announced().semantics { contentDescription="Estado de la copia: $status" },style=MaterialTheme.typography.bodyLarge)
-                PrivacyPanel(store,enabled=!busy,clearCaches={ files.clearPrivateCaches() },onPrepare={
-                    tracker.pause(); session.cancel(); reference=null; preview=null; text=""; deleting=true; busy=true
-
-                },onFinished={ message ->
-                    tracker.resetAfterDeletion(SqliteProgressRepository(store))
-                    status=message; restored++; items=store.attempts(); deleting=false; busy=false
-                })
-                Text("Tamaño de texto · sesión actual")
-                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    listOf(1f,1.5f,2f).forEach { scale -> FocusTextButton(onClick={ fontMultiplier=scale },
-                        modifier=Modifier.semantics { stateDescription=if(fontMultiplier==scale) "Seleccionado" else "Sin seleccionar" }) { Text("${(scale*100).toInt()} %") } }
+        StudyTheme {
+            Surface(Modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
+                BoxWithConstraints(Modifier.fillMaxSize()) {
+                    val wide = maxWidth >= 1000.dp && fontMultiplier < 1.5f
+                    Row(Modifier.fillMaxSize().keyboardTraversal()) {
+                        if (wide) Surface(Modifier.width(232.dp).fillMaxHeight(), color=MaterialTheme.colorScheme.surface) {
+                            Column(Modifier.padding(24.dp), verticalArrangement=Arrangement.spacedBy(24.dp)) {
+                                Column {
+                                    Text("euskera", style=MaterialTheme.typography.headlineMedium, color=MaterialTheme.colorScheme.primary)
+                                    Text("Un paso cada día", style=MaterialTheme.typography.bodyMedium)
+                                }
+                                StudyNavigation(destination, true, !busy) { next ->
+                                    destination=next
+                                }
+                                Spacer(Modifier.weight(1f))
+                                Text("Tu espacio de aprendizaje", style=MaterialTheme.typography.labelLarge)
+                                Text("Local · sin cuenta", color=MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                        Column(Modifier.weight(1f).fillMaxHeight()) {
+                            if (!wide) Surface(color=MaterialTheme.colorScheme.surface) {
+                                Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                                    Text("euskera", style=MaterialTheme.typography.titleLarge, color=MaterialTheme.colorScheme.primary)
+                                    StudyNavigation(destination, false, !busy) { next ->
+                                        destination=next
+                                    }
+                                }
+                            }
+                            val scroll = remember(destination) { androidx.compose.foundation.ScrollState(0) }
+                            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(if(wide) 32.dp else 16.dp),
+                            verticalArrangement=Arrangement.spacedBy(12.dp)) {
+                                Text("TU ESPACIO  /  ${destination.title.uppercase()}", style=MaterialTheme.typography.labelMedium,
+                                color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                if(!deleting) {
+                                    CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
+                                            LessonPanel(store, lessonContent, assessment, assessmentRevision,
+                                            destination=destination, onNavigate={ destination=it },
+                                            onTurnPracticeOpen = { session.cancel(); reference = null }) { lesson, media ->
+                                                reference = media.id to { lessonContent.audioBytes(lesson, media) }; destination=StudyDestination.AUDIO
+                                            }
+                                            if(destination==StudyDestination.PROGRESS) StudyCard {
+                                                Column(Modifier.studyActivity(tracker)) { AssessmentPanel(assessment) { assessmentRevision++ } }
+                                            }
+                                    } }
+                                } else Text("Borrado en curso. No cierres hasta recibir el resultado.",Modifier.announced())
+                                if(destination==StudyDestination.MATERIALS) StudyResourcesPanel()
+                                if(destination==StudyDestination.AUDIO) {
+                                    StudyHeading("Práctica oral", "Escucha. Graba. Compara.", "Practica a tu ritmo. Tus grabaciones temporales permanecen en este dispositivo.")
+                                    StudyCard { AudioPanel(session, reference) }
+                                }
+                                if(destination==StudyDestination.SETTINGS) {
+                                    StudyHeading("A tu medida", "Ajustes y datos", "Cambia el tamaño de lectura y gestiona tus copias personales.")
+                                    StudyCard {
+                                        Text("Tamaño de texto", style=MaterialTheme.typography.titleLarge)
+                                        Text("Se aplica a esta sesión.")
+                                        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                            listOf(1f,1.5f,2f).forEach { scale -> FocusOutlinedButton(onClick={ fontMultiplier=scale },
+                                                modifier=Modifier.semantics { contentDescription="Tamaño de texto ${(scale*100).toInt()}"; stateDescription=if(fontMultiplier==scale) "Seleccionado" else "Sin seleccionar" }) { Text("${(scale*100).toInt()} %") } }
+                                        }
+                                    }
+                                    StudyCard {
+                                        FocusTextButton(onClick={ technicalNotes=!technicalNotes }) { Text(if(technicalNotes) "Ocultar notas personales" else "Notas personales y diagnóstico") }
+                                        if(technicalNotes) {
+                                            Text("Notas personales",Modifier.focusRequester(textHeading).reading(),style=MaterialTheme.typography.titleLarge)
+                                            OutlinedTextField(text,{ if(it.length<=4096) text=it },Modifier.fillMaxWidth(),label={ Text("Texto original (se conserva exactamente)") },minLines=2)
+                                            FocusButton(onClick={ work { store.save(text); "Guardado en SQLite. Cierra y abre para comprobarlo." } },enabled=!busy && text.isNotEmpty()) { Text("Guardar texto") }
+                                            Text("${items.size} textos guardados. La clave de comparación usa NFC; el original no se modifica.")
+                                            items.takeLast(8).reversed().forEach { row ->
+                                                Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
+                                                        Text(row[1]); Text("ID: ${row[0]}",style=MaterialTheme.typography.labelSmall)
+                                                        FocusTextButton(onClick={ pendingTextDelete=row[0] },enabled=!busy) { Text("Borrar este texto") }
+                                                } }
+                                            }
+                                            HorizontalDivider()
+                                        }
+                                    }
+                                    StudyCard {
+                                        Text("Copias de seguridad",style=MaterialTheme.typography.titleLarge)
+                                        Text("Copia personal v2 sin cifrar ni firma: progreso, vocabulario, historial de repaso y todos los medios locales guardados del prototipo. No incluye catálogo curricular, aprobaciones, credenciales, modelos ni grabaciones efímeras. Guarda el ZIP en un lugar privado; sus hashes solo verifican integridad.")
+                                        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                                            FocusButton(onClick={ busy=true; files.export(true,::update) },Modifier.semantics { contentDescription="Exportar copia local" },enabled=!busy) { Text("Exportar ZIP…") }
+                                            FocusOutlinedButton(onClick={ busy=true; files.importPreview { p,message -> scope.launch {
+                                                        incompatibility=p?.let { withContext(Dispatchers.IO) { ProductBackup.incompatibility(store,it) } }
+                                                        preview=p; status=incompatibility ?: message; busy=false
+                                            } } },Modifier.focusRequester(importFocus).semantics { contentDescription="Importar copia local" },enabled=!busy) { Text("Importar ZIP…") }
+                                        }
+                                        Text("Límites de la copia: 16 MiB por ZIP y total descomprimido, 4 MiB por archivo, 100 entradas; hasta 1.000 eventos técnicos, 1.000 educativos y 1.000 tarjetas. No es sincronización entre dispositivos.")
+                                        Text(status,Modifier.announced().semantics { contentDescription="Estado de la copia: $status" })
+                                    }
+                                    StudyCard {
+                                        PrivacyPanel(store,enabled=!busy,clearCaches={ files.clearPrivateCaches() },onPrepare={
+                                            tracker.pause(); session.cancel(); reference=null; preview=null; text=""; deleting=true; busy=true
+                                        },onFinished={ message ->
+                                            tracker.resetAfterDeletion(SqliteProgressRepository(store))
+                                            status=message; restored++; items=store.attempts(); deleting=false; busy=false
+                                        })
+                                    }
+                                    StudyCard {
+                                        Text("Acerca de este espacio",style=MaterialTheme.typography.titleLarge)
+                                        Text("Lecciones, vocabulario y repaso funcionan sin gateway. La IA del PC es opcional; no hay modelos conectados.",
+                                        Modifier.semantics { contentDescription="Disponibilidad del estudio" })
+                                        Text("El catálogo disponible se muestra en Estudiar. Consulta su alcance en cada lectura. Tutor: fichas locales de consulta. Conversación: práctica escrita guiada. Sincronización automática entre dispositivos: pendiente.")
+                                        Text("$platform · almacenamiento: ${store.directory.absolutePath}",style=MaterialTheme.typography.labelSmall)
+                                        LicenseNoticesPanel()
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
-                if(!deleting) {
-                CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
-                    LessonPanel(store, lessonContent, assessment, assessmentRevision,
-                        onTurnPracticeOpen = { session.cancel(); reference = null }) { lesson, media -> reference = media.id to { lessonContent.audioBytes(lesson, media) } }
-                    Column(Modifier.studyActivity(tracker)) { AssessmentPanel(assessment) { assessmentRevision++ } }
-                } }
-                HorizontalDivider()
-                Text("1. Texto y SQLite",Modifier.focusRequester(textHeading).reading(),style=MaterialTheme.typography.titleLarge)
-                OutlinedTextField(text,{ if(it.length<=4096) text=it },Modifier.fillMaxWidth(),label={ Text("Texto original (se conserva exactamente)") },minLines=2)
-                FocusButton(onClick={ work { store.save(text); "Guardado en SQLite. Cierra y abre para comprobarlo." } },enabled=!busy && text.isNotEmpty()) { Text("Guardar texto") }
-                Text("${items.size} textos guardados. La clave de comparación usa NFC; el original no se modifica.")
-                items.takeLast(8).reversed().forEach { row ->
-                    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
-                        Text(row[1]); Text("ID: ${row[0]}",style=MaterialTheme.typography.labelSmall)
-                        FocusTextButton(onClick={ pendingTextDelete=row[0] },enabled=!busy) { Text("Borrar este texto") }
-                    } }
-                }
-                HorizontalDivider()
-                AudioPanel(session, reference)
-                HorizontalDivider()
-                Text("3. Copia de seguridad",style=MaterialTheme.typography.titleLarge)
-                Text("Copia personal v2 sin cifrar ni firma: progreso, vocabulario, historial de repaso y todos los medios locales guardados del prototipo. No incluye catálogo curricular, aprobaciones, credenciales, modelos ni grabaciones efímeras. Guarda el ZIP en un lugar privado; sus hashes solo verifican integridad.")
-                FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    FocusButton(onClick={ busy=true; files.export(true,::update) },Modifier.semantics { contentDescription="Exportar copia local" },enabled=!busy) { Text("Exportar ZIP…") }
-                    FocusOutlinedButton(onClick={ busy=true; files.importPreview { p,message -> scope.launch {
-                        incompatibility=p?.let { withContext(Dispatchers.IO) { ProductBackup.incompatibility(store,it) } }
-                        preview=p; status=incompatibility ?: message; busy=false
-                    } } },Modifier.focusRequester(importFocus).semantics { contentDescription="Importar copia local" },enabled=!busy) { Text("Importar ZIP…") }
-                }
-                Text("Límites de la copia: 16 MiB por ZIP y total descomprimido, 4 MiB por archivo, 100 entradas; hasta 1.000 eventos técnicos, 1.000 educativos y 1.000 tarjetas. No es sincronización entre dispositivos.")
-                } else Text("Borrado en curso. No cierres hasta recibir el resultado.",Modifier.announced())
-                Text("Almacenamiento: ${store.directory.absolutePath}",style=MaterialTheme.typography.labelSmall)
-            }
-            pendingTextDelete?.let { id ->
-                fun dismiss() { pendingTextDelete=null; returnText=true }
-                AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar este texto") },
+                pendingTextDelete?.let { id ->
+                    fun dismiss() { pendingTextDelete=null; returnText=true }
+                    AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar este texto") },
                     text={ Text("Se borrará del perfil, SQLite y copias automáticas internas. Los ZIP ya exportados siguen existiendo.",Modifier.reading()) },
                     confirmButton={ FocusTextButton(onClick={ dismiss(); work { store.delete(id); PrivacyData.cleanTechnicalDeletion(store); "Texto borrado y almacenamiento compactado. Las copias externas siguen existiendo." } }) { Text("Confirmar borrado de texto") } },
                     dismissButton={ FocusTextButton(onClick=::dismiss,Modifier.focusRequester(textDeleteCancel)) { Text("Cancelar") } })
+                }
+                preview?.let { p -> AlertDialog(onDismissRequest={ preview=null; returnImport=true },title={ Text("Revisar antes de importar") },text={ Text((incompatibility ?: "Compatible con este destino. No habilita contenido en cuarentena.")+"\n"+p.description+"\nSe rechazan conflictos de UUID y se conservan los borrados locales. Confirma solo una copia propia de confianza. En un equipo nuevo esta copia no permite conocer borrados posteriores.") },confirmButton={ FocusTextButton(onClick={ preview=null; returnImport=true; work { Backup.restore(store,p); restored++; "Importación completada sin duplicar UUID. Puedes repetirla para comprobarlo." } },Modifier.semantics { contentDescription="Confirmar importación local" },enabled=incompatibility==null) { Text("Confirmar importación") } },dismissButton={ FocusTextButton(onClick={ preview=null; returnImport=true; update("Importación cancelada; datos anteriores conservados.") },Modifier.focusRequester(importCancel)) { Text("Cancelar") } }) }
             }
-            preview?.let { p -> AlertDialog(onDismissRequest={ preview=null; returnImport=true },title={ Text("Revisar antes de importar") },text={ Text((incompatibility ?: "Compatible con este destino. No habilita contenido en cuarentena.")+"\n"+p.description+"\nSe rechazan conflictos de UUID y se conservan los borrados locales. Confirma solo una copia propia de confianza. En un equipo nuevo esta copia no permite conocer borrados posteriores.") },confirmButton={ FocusTextButton(onClick={ preview=null; returnImport=true; work { Backup.restore(store,p); restored++; "Importación completada sin duplicar UUID. Puedes repetirla para comprobarlo." } },Modifier.semantics { contentDescription="Confirmar importación local" },enabled=incompatibility==null) { Text("Confirmar importación") } },dismissButton={ FocusTextButton(onClick={ preview=null; returnImport=true; update("Importación cancelada; datos anteriores conservados.") },Modifier.focusRequester(importCancel)) { Text("Cancelar") } }) }
         }
     }
-}
 }

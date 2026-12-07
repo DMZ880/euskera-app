@@ -1,0 +1,70 @@
+{
+  "baseline_head": "5e0f97accc6bfbcc07c0f105a8efa5be86666ece",
+  "branch": "fix/experiencia-estudio-windows",
+  "jvm": {
+    "tests": 260,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "windows": [
+    {
+      "task_report": "study-experience-windows",
+      "result": "PASS normal Windows main: automatic catalog, empty-answer prevention, navigation preserves draft, correction, word/card/review, checkpoint and reopen, narrow window and 200 percent text. No auto-routing.",
+      "sha256": "50ab88018ad234f75abe22fa1aaa40198d31eb97ad9257f8d55f8d86038fa974"
+    },
+    {
+      "task_report": "b32-windows",
+      "result": "PASS B32 Windows normal main: both personal units, six activities, accepted/rejected/pending feedback, independent B20/B32 progress after normal close in three JVMs.",
+      "sha256": "1e7f55d1da017177f34dc1a2a931995f0a4be811bd8bd0217a4f5f67763289f4"
+    },
+    {
+      "task_report": "ui-smoke",
+      "result": "PASS real Windows UI journey\nPASS controlled missing-card detection",
+      "sha256": "f68c45ccad9252b5474871b02a4b12234365f0271dd5ad0c6cf9950f9b28b900"
+    },
+    {
+      "task_report": "personal-practice-windows",
+      "result": "PASS Windows normal main: original source-checked unit, varied exercises, visible explanations/sources, pending unknown variants, normal close and progress in two new JVMs.",
+      "sha256": "dee1ee1de2a33ff3cc74115ec5ede3d1e9ccd0624325f90378b001b9c4cf8777"
+    },
+    {
+      "task_report": "guided-consultation-windows",
+      "result": "PASS 2026-12-07T19:53:40.004290600Z Windows normal main: all; B20 guided cards and source URI handoff, gateway not used. Browser page loading is a separate observation.",
+      "sha256": "b16a765cb7c6db69bad30191d325c4c27407874fc8a16e02e9dce6e3f72000b6"
+    },
+    {
+      "task_report": "guided-turn-practice-windows",
+      "result": "PASS 2026-12-07T19:45:33.268817500Z Windows normal main: all; B23 guided turns with own text, context and scheduled B22 help; no provider/audio.",
+      "sha256": "b748612a376ecf7c8329234e058b9c585cf974ad4959af59955befb04854b697"
+    },
+    {
+      "task_report": "errors-windows",
+      "result": "PASS 2026-12-07T19:46:12.768648400Z Windows normal main: proposal/confirmation/review/close/new JVM/retract/close/third JVM; no gateway/ASR/audio.",
+      "sha256": "c0df895e274da114a46265f225f38041fb92216add173ddf69ebe8a6c8649a95"
+    }
+  ],
+  "android": {
+    "learning": {
+      "passed": 27,
+      "failures": 0
+    },
+    "b16": {
+      "passed": 16,
+      "failures": 0
+    },
+    "study-ui": "PASS in API36.1 emulator, isolated uxtest APK",
+    "study-ui-reopen": "PASS in API36.1 emulator, isolated uxtest APK"
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 4,
+    "hints": 4
+  },
+  "packaged_project_jar_matches_compiled": true,
+  "compiled_project_jar_sha256": "f38a9064596c4dc737c0e71ac01d632b3123c918c3a04157b52d4e0d7af8c456",
+  "manual_packaged_windows": "Actual delivered exe and bundled runtime; isolated profile; automatic A1/A2 catalog and first step to next input observed using Computer Use; normal close.",
+  "physical_moto": "NOT_RUN",
+  "physical_audio": "NOT_RUN",
+  "spoken_screen_readers": "NOT_RUN"
+}

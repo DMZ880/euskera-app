@@ -18,10 +18,10 @@ import java.util.Locale
 val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null }
 
 @Composable fun ProgressPanel(store: Store, content: ContentRepository, assessment: AssessmentService?, revision: Int,
-    onChanged: () -> Unit, onPractice: (Lesson) -> Unit) {
+    onChanged: () -> Unit, showDashboard: Boolean = false, showMeasurement: Boolean = true, onPractice: (Lesson) -> Unit) {
     val service = remember(store, content, assessment) { ProgressDashboardService(SqliteProgressRepository(store),
         AdaptivePlanService(content, SqliteProgressRepository(store), assessment), assessment) }
-    var open by remember { mutableStateOf(false) }
+    val open = showDashboard
     var report by remember { mutableStateOf<Pair<ProgressDashboard, AvailablePlan>?>(null) }
     var status by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
@@ -38,14 +38,15 @@ val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null 
         }
     }
     LaunchedEffect(open, revision) { if (open) load() }
-    FocusTextButton(onClick = { tracker?.pause(); measuring = false; open = !open },
-        Modifier.semantics { contentDescription = "Abrir progreso" }) { Text(if (open) "Cerrar progreso" else "Progreso") }
+    LaunchedEffect(showDashboard) { if(showDashboard) { tracker?.pause(); measuring=false } }
+    if(showMeasurement) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FocusOutlinedButton(onClick = { if (measuring) tracker?.pause() else tracker?.start(); measuring = !measuring },
             Modifier.semantics { contentDescription = "Medición de estudio" }) { Text(if (measuring) "Pausar medición" else "Iniciar medición de estudio") }
     }
-    Text("Medición local opcional: solo interacción en lecciones, tarjetas o evaluaciones, en primer plano; se corta tras 60 s sin actividad. Pausa al dejar de estudiar. No mide comprensión ni lectura pasiva prolongada.")
+    }
     if (open) {
+        StudyHeading("Tu evolución", "Cada práctica cuenta.", "Consulta tus muestras de trabajo y decide qué reforzar. Sin nivel ni certificado automático.")
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Progreso", style = MaterialTheme.typography.titleLarge)
             FocusTextButton(onClick = { load() }, enabled = !busy) { Text("Actualizar progreso") }
@@ -84,7 +85,7 @@ val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null 
                 Text("Sigue faltando un banco A1 real autorizado y revisado. La ausencia de banco o evidencia no impide estudiar. El panel solo usa resúmenes personales por destreza.")
                 available.plan.choices.firstOrNull()?.let { choice ->
                     Text("Conviene practicar: ${choice.title}. ${choice.reason}", label("Refuerzo de progreso"))
-                    FocusTextButton(onClick = { available.lessons[choice.activityId]?.let { open = false; onPractice(it) } },
+                    FocusTextButton(onClick = { available.lessons[choice.activityId]?.let { onPractice(it) } },
                         Modifier.semantics { contentDescription = "Practicar desde progreso" }) { Text("Practicar esta recomendación") }
                 } ?: Text("Sin práctica admitida disponible. Puedes volver a consultar el panel sin banco.")
                 available.observations.filter { it.confirmed && !it.retracted && it.outcome == "rejected" && it.at <= d.at }.forEach { e ->

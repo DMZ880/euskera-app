@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## Corrección de experiencia · 07/12/2026
+
+El encargo integral actual autoriza corregir producto e interfaz. R01/R02/R05/R07/R09/NF05 reciben catálogo automático, navegación por tareas, continuidad al cambiar de sección, lectura/respuesta/repaso accesibles y controles técnicos separados. R15 continúa incompleto, igual que tutor real, conversación oral, corrección libre y sync segura. [Auditoría actual](AUDITORIA_ENTREGA_2026-12-07.md) y [resultados estrictos por plataforma](../prototipo_b07n/evidencias/ux/RESULTADOS.md) prevalecen para conocer el estado actual; los apartados Bxx conservan su evidencia histórica.
+
 ## B27 — NF03/NF05, aceptación abierta — 07/12/2026
 
 NF03: borrado de perfil/tarjeta y derivados con recuperación, marcas mínimas, control de copias internas y límites externos visibles; 12 pruebas de privacidad PASS dentro de las 256 JVM. NF05: correcciones incrementales de teclado, foco, semántica y escala; el último retorno Guardar→Repaso y su smoke, lector real, TalkBack y Moto siguen pendientes. No se cierran NF03/NF05 ni G7/G8 de forma global. [Mapa](B27_ACCESIBILIDAD_PRIVACIDAD.md), [evidencia y límites](../prototipo_b07n/evidencias/b27/RESULTADOS.md).

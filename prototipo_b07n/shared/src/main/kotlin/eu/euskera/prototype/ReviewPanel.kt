@@ -40,7 +40,16 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     var queue by remember { mutableStateOf<List<VocabularyCard>>(emptyList()) }
     var revealed by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(requestedFocus,busy) { if(!busy) requestedFocus?.let { it.requestFocus(); requestedFocus=null } }
+    LaunchedEffect(requestedFocus,busy,queue.firstOrNull()?.id,revealed) {
+        if(!busy) requestedFocus?.let { requested ->
+            // Wait for the newly revealed/queued control to be attached in the next layout frame.
+            // IO may publish queue and focus state before that control has entered the focus tree.
+            val target = if((requested==revealRequester && queue.isEmpty()) ||
+                (requested==answerRequester && (!revealed || queue.isEmpty()))) startRequester else requested
+            withFrameNanos { }
+            target.requestFocus(); requestedFocus=null
+        }
+    }
     var message by remember { mutableStateOf("Intenta recordar antes de revelar. FSRS programa memoria de tarjetas; no mide dominio lingüístico.") }
     var retry by remember { mutableStateOf<Pair<String,EventStamp>?>(null) }
     val scope = rememberCoroutineScope()
@@ -52,6 +61,7 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     }
     fun refresh() { projection = review.projection(); pendingCount = review.session(Instant.now(),1).pending }
     fun work(action: () -> Unit) {
+        if(busy) return
         tracker?.signal()
         busy = true
         scope.launch {

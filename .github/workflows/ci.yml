@@ -127,7 +127,7 @@ jobs:
 
       - name: Recorrido real de interfaz, reapertura y fallo controlado
         working-directory: prototipo_b07n
-        run: .\gradlew.bat :desktop:uiSmoke --rerun-tasks --console=plain
+        run: .\gradlew.bat :desktop:uiSmoke :desktop:studyExperienceWindows --rerun-tasks --console=plain
 
       - name: Comprobar integridad del checkout
         if: ${{ always() }}

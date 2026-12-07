@@ -1,0 +1,627 @@
+{
+  "main": "2fcf57f4861430271a488313fd6bdbb6038b77a1",
+  "work_base": "5e0f97accc6bfbcc07c0f105a8efa5be86666ece",
+  "same_base_tree_as_main": true,
+  "branches": [
+    {
+      "branch": "origin/b32/primera-unidad-a2",
+      "head": "5e0f97a",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa primera unidad A2 de B32"
+    },
+    {
+      "branch": "origin/ci/check-interfaz-windows",
+      "head": "095cab0",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Add Windows UI smoke regression check"
+    },
+    {
+      "branch": "origin/ci/integracion-continua",
+      "head": "d6f9992",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "fix: verify missing Gradle BOM metadata"
+    },
+    {
+      "branch": "origin/feat/prototipo-b07n",
+      "head": "d4136c3",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "fix: improve Android audio capture diagnostics"
+    },
+    {
+      "branch": "origin/fix/b13-cierre-audio",
+      "head": "b7798f0",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Merge branch 'main' into fix/b13-cierre-audio"
+    },
+    {
+      "branch": "origin/main",
+      "head": "2fcf57f",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Merge pull request #30 from DMZ880/b32/primera-unidad-a2"
+    },
+    {
+      "branch": "origin/p0/b08n-decision-nucleo",
+      "head": "fb23ad3",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "docs: decide B08.N offline core continuity and next B09"
+    },
+    {
+      "branch": "origin/p1/b09-manifiesto-contenido",
+      "head": "7e963fd",
+      "ancestor_of_main": false,
+      "unique_non_merge_commits": [],
+      "subject": "Merge pull request #4 from DMZ880/p1/b10-eventos-migraciones"
+    },
+    {
+      "branch": "origin/p1/b10-eventos-migraciones",
+      "head": "bd448e0",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "feat: persist B10 progress events and migrations"
+    },
+    {
+      "branch": "origin/p1/b11-evaluacion-determinista",
+      "head": "5c2439a",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Merge branch 'main' into p1/b11-evaluacion-determinista"
+    },
+    {
+      "branch": "origin/p1/b12-leccion-a1",
+      "head": "c8f8372",
+      "ancestor_of_main": false,
+      "unique_non_merge_commits": [],
+      "subject": "Merge pull request #10 from DMZ880/p1/b13-audio-reproductor-grabadora"
+    },
+    {
+      "branch": "origin/p1/b13-audio-reproductor-grabadora",
+      "head": "135de65",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "feat: add B13 local audio player and recorder"
+    },
+    {
+      "branch": "origin/p1/b14-vocabulario-tarjetas",
+      "head": "606015b",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implement B14 vocabulary and flashcards"
+    },
+    {
+      "branch": "origin/p1/b15-repaso-fsrs",
+      "head": "dc7bd80",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implement B15 FSRS spaced review"
+    },
+    {
+      "branch": "origin/p1/b16-exportacion-importacion",
+      "head": "2872743",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B16: exportación e importación local"
+    },
+    {
+      "branch": "origin/p2/b17-plan-adaptativo",
+      "head": "649f78b",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B17: plan adaptativo"
+    },
+    {
+      "branch": "origin/p2/b18-banco-a1-evaluaciones-reservadas",
+      "head": "37bb5d9",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B18: banco A1 y evaluaciones reservadas"
+    },
+    {
+      "branch": "origin/p2/b19-panel-progreso",
+      "head": "b87ff17",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B19: panel de progreso"
+    },
+    {
+      "branch": "origin/p2/b20-piloto-cuatro-semanas",
+      "head": "1a74513",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Añade práctica personal B20 contrastada"
+    },
+    {
+      "branch": "origin/p3/b21-gateway-personal",
+      "head": "d9e8ae9",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B21: gateway personal localhost"
+    },
+    {
+      "branch": "origin/p3/b22-tutor-citas-abstencion",
+      "head": "c912ca0",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B22: consulta guiada con citas y abstención"
+    },
+    {
+      "branch": "origin/p3/b23-conversacion-por-turnos",
+      "head": "f014532",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B23: práctica guiada por turnos"
+    },
+    {
+      "branch": "origin/p3/b24-errores-confirmados",
+      "head": "7ba4c03",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Stabilize Windows UI smoke startup on CI"
+    },
+    {
+      "branch": "origin/p4/b25-paridad-android-offline",
+      "head": "852eac0",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Implementa B25: paridad Android offline"
+    },
+    {
+      "branch": "origin/p4/b26-sync-eventos-lan",
+      "head": "dc4c6db",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Corrige rutas temporales canónicas en las pruebas B26"
+    },
+    {
+      "branch": "origin/p4/b27-accesibilidad-seguridad",
+      "head": "754310b",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "feat: improve accessibility and privacy controls"
+    },
+    {
+      "branch": "origin/p5/b28-licencias-instaladores",
+      "head": "81fb064",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "feat(b28): prepare local trial installers"
+    },
+    {
+      "branch": "origin/p5/b29-documentacion-mantenimiento",
+      "head": "f410d66",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Documenta mantenimiento e instalación"
+    },
+    {
+      "branch": "origin/px/b30-investigacion-capt-eu",
+      "head": "7d6c79a",
+      "ancestor_of_main": true,
+      "unique_non_merge_commits": [],
+      "subject": "Documenta B30: decisión sobre pronunciación automática en euskera"
+    }
+  ],
+  "documents": [
+    {
+      "path": "contenido_personal_b20/ORIGEN_PERSONAL.md",
+      "bytes": 4373,
+      "sha256": "50cf0d45da7e69bfc979ebfb567ae96346ca5279276219d64b228295d4bffa40"
+    },
+    {
+      "path": "contenido_personal_b20/README.md",
+      "bytes": 2376,
+      "sha256": "3ca3d0714dd3d9df3b3372998478cebfd3acdb752571214476181b19441409ba"
+    },
+    {
+      "path": "contenido_personal_b20/REFERENCIAS.md",
+      "bytes": 4417,
+      "sha256": "d15a396b8eb01185fd167d83ee884a55144ba56410256c237d9b8649b8a1cc76"
+    },
+    {
+      "path": "contenido_personal_b32/ORIGEN_PERSONAL.md",
+      "bytes": 1439,
+      "sha256": "b1f52960694109c9784f70b864597bba466612a61539ff040210327f49c94c69"
+    },
+    {
+      "path": "contenido_personal_b32/README.md",
+      "bytes": 1873,
+      "sha256": "2aa3d8a5f10ec32bb9b783e27aa21ae58e356a69d9f25117a8c8a0c2ace23aaf"
+    },
+    {
+      "path": "contenido_personal_b32/REFERENCIAS.md",
+      "bytes": 4058,
+      "sha256": "7d2e480ce777cf74c75d9adfbb75dd00cea80a338788049ec136d4352d8656dd"
+    },
+    {
+      "path": "documentacion_tecnica/AI_AND_VOICE.md",
+      "bytes": 8757,
+      "sha256": "42fd80a1dc35814ddb5954ec76f6fc0616f785022b465925d95a5e9f3f00f917"
+    },
+    {
+      "path": "documentacion_tecnica/ARCHITECTURE.md",
+      "bytes": 18133,
+      "sha256": "7061ce148f4520cf296f1878d95c6de1bc4df5638c9b46f2454e1cc339cb0ea2"
+    },
+    {
+      "path": "documentacion_tecnica/B10_EVENTOS_MIGRACIONES.md",
+      "bytes": 9237,
+      "sha256": "ed6c88d4f974360222c1352d4ff390020d3e9ce389d7819ea7beed713cdf5712"
+    },
+    {
+      "path": "documentacion_tecnica/B11_EVALUACION_DETERMINISTA.md",
+      "bytes": 18158,
+      "sha256": "b763f8856c9808c81199296e1b45ad8f9bed829f80d5d81ac836bc6ee7ee2980"
+    },
+    {
+      "path": "documentacion_tecnica/B12_LECCION_A1.md",
+      "bytes": 17238,
+      "sha256": "6762620c14843d1bab11480aa04adc5b5723411ac2a97adfc4371de93a51e694"
+    },
+    {
+      "path": "documentacion_tecnica/B13_AUDIO.md",
+      "bytes": 16527,
+      "sha256": "17be644a3d5ce8550ba861554418bfda21ddaf282bb7adf65d495fee3c009163"
+    },
+    {
+      "path": "documentacion_tecnica/B14_VOCABULARIO.md",
+      "bytes": 5019,
+      "sha256": "b0da907dd198c6bf6422b3a51195c94756253ed158ff163d4303d40b8c2cf865"
+    },
+    {
+      "path": "documentacion_tecnica/B15_REPASO_FSRS.md",
+      "bytes": 14377,
+      "sha256": "f687aa1669a37a4b7963a8d221b4ecf5d85a711ba1b69d8f0bed82ee0694ce29"
+    },
+    {
+      "path": "documentacion_tecnica/B16_EXPORTACION_IMPORTACION.md",
+      "bytes": 14303,
+      "sha256": "8a891c936cc48da9ef1b860b7162118d0af7d346b36c8884ece88e4468787463"
+    },
+    {
+      "path": "documentacion_tecnica/B17_PLAN_ADAPTATIVO.md",
+      "bytes": 12350,
+      "sha256": "37483de7574a8f3caa951cd3602c8c8629808a64728da476fe7c0e5e5016c52b"
+    },
+    {
+      "path": "documentacion_tecnica/B18_EVALUACIONES_RESERVADAS.md",
+      "bytes": 12999,
+      "sha256": "da0cb4136a88b895d5656881a79113270ada869b211d3ef4f989e26c0fa36635"
+    },
+    {
+      "path": "documentacion_tecnica/B19_PANEL_PROGRESO.md",
+      "bytes": 12669,
+      "sha256": "3b394dd78d3b5dba2b670fcd1f773b0a94c0b73d14d7d168eee948875755a416"
+    },
+    {
+      "path": "documentacion_tecnica/B22_CONSULTA_GUIADA.md",
+      "bytes": 4906,
+      "sha256": "781ae99c3cf6247d7fc910d68227ae46cbc44194b33a1894874b7a81db6a7592"
+    },
+    {
+      "path": "documentacion_tecnica/B23_PRACTICA_POR_TURNOS.md",
+      "bytes": 5127,
+      "sha256": "510c36f7eea9fc92fad739f14defe991282302c74eb95853080afe17628ee70a"
+    },
+    {
+      "path": "documentacion_tecnica/B24_ERRORES_CONFIRMADOS.md",
+      "bytes": 8181,
+      "sha256": "76f59a8f6d85b0d7b015f71656d3d0bd800fa1cb43844cb2822ec2e51001c2fc"
+    },
+    {
+      "path": "documentacion_tecnica/B26_SYNC_EVENTOS.md",
+      "bytes": 11624,
+      "sha256": "5afdd82c78517556426abee642c547fdb1fcab427c18d312665d349d1f82d995"
+    },
+    {
+      "path": "documentacion_tecnica/B27_ACCESIBILIDAD_PRIVACIDAD.md",
+      "bytes": 9962,
+      "sha256": "5865749af738cf78a3ce559b8c8cd3e2d51740aae9b1d28a7f184ce6f4777f56"
+    },
+    {
+      "path": "documentacion_tecnica/B28_LICENCIAS_INSTALADORES.md",
+      "bytes": 1680,
+      "sha256": "c68ea69160f15e93b86735904fd249f8fb645ab2ecec9868c08d0d03bd3ec7fc"
+    },
+    {
+      "path": "documentacion_tecnica/B30_CAPT_EU.md",
+      "bytes": 34949,
+      "sha256": "d9cf2c7b2f215e27574ef8f39bc43c88c78a573227ed1593e083d018b780c2b7"
+    },
+    {
+      "path": "documentacion_tecnica/BACKLOG.md",
+      "bytes": 56960,
+      "sha256": "f0133d78e312faca3796340b498c19614884ba4949788d2e2ad861f041bfadeb"
+    },
+    {
+      "path": "documentacion_tecnica/CI.md",
+      "bytes": 20447,
+      "sha256": "7ada4933f0ced8174afb2385b3086d7cf90bad530829b4074f20c097d560b1b8"
+    },
+    {
+      "path": "documentacion_tecnica/CONTENT_MANIFEST.md",
+      "bytes": 26688,
+      "sha256": "2bc3c9a142641484faa2c5bc4ca4ce874194754437f89e22fed94f7a0863e1f1"
+    },
+    {
+      "path": "documentacion_tecnica/DATA_MODEL.md",
+      "bytes": 25901,
+      "sha256": "8984cefd415a5a9c2fe8539f8ffac3aa667d9034c51d82d35361f86fd1e6665f"
+    },
+    {
+      "path": "documentacion_tecnica/DECISION_B08_N.md",
+      "bytes": 15190,
+      "sha256": "c5fe31e81760475ac326305711a0e08f6ec60d1e2c4fcb61530fee96db8979c0"
+    },
+    {
+      "path": "documentacion_tecnica/DECISIONS.md",
+      "bytes": 29464,
+      "sha256": "8f1c6951f9820b9548cd809cf533e75dacbdc0cd5e40bc8f2a52a88fd8c66117"
+    },
+    {
+      "path": "documentacion_tecnica/EDUCATIONAL_RESOURCES.md",
+      "bytes": 8593,
+      "sha256": "d75da79e8537369fcf4e61053c18a4dfda111bb7426110fa2f2a4ada19602d52"
+    },
+    {
+      "path": "documentacion_tecnica/GUIA_INSTALACION_PRIMER_USO_COPIAS.md",
+      "bytes": 9989,
+      "sha256": "b1c24dfa8c9b91b4a6f5255eca8f2ac2bfc6e23ab8c3a1d59675021fe54c8c5a"
+    },
+    {
+      "path": "documentacion_tecnica/GUIA_MANTENIMIENTO.md",
+      "bytes": 15219,
+      "sha256": "709f7fb16a96f77eade2031b57a497fac1d85f8507efb92cab88b79ba6c15226"
+    },
+    {
+      "path": "documentacion_tecnica/HANDOFF_CODEX.md",
+      "bytes": 13160,
+      "sha256": "505063b4f6647b6f40c6f4bcbe9be496c85622982ec8b5925e9445b0f93340c2"
+    },
+    {
+      "path": "documentacion_tecnica/PEDAGOGY.md",
+      "bytes": 14683,
+      "sha256": "5e4facc1e3880982c0c76d10e06e0d43ced03ad58e93271870e04cb1e9d3b411"
+    },
+    {
+      "path": "documentacion_tecnica/README.md",
+      "bytes": 3302,
+      "sha256": "2440c1ed00350a9b56b6765bdf62b6468d195695bae1e201d7574391d512119a"
+    },
+    {
+      "path": "documentacion_tecnica/REQUIREMENTS.md",
+      "bytes": 20766,
+      "sha256": "8b85cb444f9e2bba52827b02bb573f77aa2c17ac6c92ab172fcd8992bb572564"
+    },
+    {
+      "path": "documentacion_tecnica/RISKS.md",
+      "bytes": 26152,
+      "sha256": "b95214fb7b08e002a903870a188ff5a9e1ef6f7ee6277a0195e6088d246587da"
+    },
+    {
+      "path": "documentacion_tecnica/ROADMAP.md",
+      "bytes": 6942,
+      "sha256": "d42d815cf6a3f8f530dfbe004a74f2190e824b5c41d84a156c09fcca99b2569a"
+    },
+    {
+      "path": "documentacion_tecnica/SECURITY_AND_PRIVACY.md",
+      "bytes": 20270,
+      "sha256": "5ac5ef48db53701e7a080cc69b9342aecfdfae21cb213994ce24846eac2a9a9f"
+    },
+    {
+      "path": "documentacion_tecnica/TECH_STACK.md",
+      "bytes": 5220,
+      "sha256": "90a40a456c7fe08127bcf0868062bef99b3cfc3678185663ffd6597d59b35476"
+    },
+    {
+      "path": "documentacion_tecnica/TESTING.md",
+      "bytes": 39200,
+      "sha256": "fa9a8177889288a6ca59a40f66cf355983cf2edb6f10043c1abca40dcd53d0ad"
+    },
+    {
+      "path": "documentacion_tecnica/UI_SMOKE_WINDOWS.md",
+      "bytes": 14132,
+      "sha256": "7b9e9f1fe95817379f3c87e6f55b6656641a5f04cb624473b5d2145e8666698e"
+    },
+    {
+      "path": "documentacion_tecnica/UI_UX.md",
+      "bytes": 6283,
+      "sha256": "1197e606aee2ef3785fe5403cb2af9efdd4226b5e69ae40aa4da75d469632a97"
+    },
+    {
+      "path": "fuentes_previas/PROMPT_ORIGINAL.md",
+      "bytes": 41937,
+      "sha256": "78bf293b3be3ac4a066770abc42a7359c87090aadfa084ba98f3364a6e7792c2"
+    },
+    {
+      "path": "INFORME_VIABILIDAD.md",
+      "bytes": 28287,
+      "sha256": "3026dca627d1cfd09b7e8a676efea46008d2a4fe306c6a6d587ac3d71f474979"
+    },
+    {
+      "path": "MATRIZ_VIABILIDAD.md",
+      "bytes": 20107,
+      "sha256": "c5fc8eeb120e49c3f4d3f5754c3448c26d28bca969693e52f9d4ad6442069ac2"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b13/cierre/RESULTADOS.md",
+      "bytes": 10766,
+      "sha256": "2fe728df519ab1a40224af7778d567c9c0dce2d69576da40b0a45083b0e2ab2e"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b13/MATRIZ_MANUAL.md",
+      "bytes": 10142,
+      "sha256": "da8e2e7f9bb754579b22339f3950e5c9596e0e9015e146d5aef21b28d354125a"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b15/RESULTADOS.md",
+      "bytes": 4692,
+      "sha256": "42524ab81429a6ced3edc746bae626e090a4a0b1379a323a44e9a12e43df68eb"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b16/RESULTADOS.md",
+      "bytes": 9009,
+      "sha256": "c00432d881d1bd8e0c2a026d04ceb6e325338f28cf149ba7881964db60288832"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b17/RESULTADOS.md",
+      "bytes": 8887,
+      "sha256": "2fd169d94c6b75a968dc32fe2a7cb856ec7b94605567e372c1a64ce91f69dee9"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b18/RESULTADOS.md",
+      "bytes": 8651,
+      "sha256": "c536ad9abc09b23e085da640add84f34d70ecb044e7fcbcd510304cb05fa80b6"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b19/RESULTADOS.md",
+      "bytes": 7188,
+      "sha256": "d6673f16bcd353001b4349c3fac69ba76ea88106c66b587e5f6716fc612dd68e"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b20/INFORME.md",
+      "bytes": 8703,
+      "sha256": "01b4869701036bfda785c9290f2a8862462ccd71f9ec82873280072580896522"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b20/practica_personal/RESULTADOS.md",
+      "bytes": 9539,
+      "sha256": "923e18996b9d8ec748292714a56dadfd5e6e08b5dc4c311d8bcc298707f51673"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b20/PROTOCOLO.md",
+      "bytes": 8710,
+      "sha256": "f5cc88596847fd0ca2fd0c830af8f94e583b39f4fb705176fb27408ae524a0cc"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b20/REGISTRO.md",
+      "bytes": 4141,
+      "sha256": "2f07db258b87fc6bc625f5017793f7b1ec7454aef7062020c6fc3c5c12d53ded"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b20/RESPALDO.md",
+      "bytes": 4500,
+      "sha256": "539ead1b2b7040f89b656462161ff2ed3b36fad4b7281aae05069856eddb3380"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b21/REANUDAR.md",
+      "bytes": 4410,
+      "sha256": "1b7094567861ac709ee050867437e5f916bc6038fda2c7cf41d63b2caa568688"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b21/RESULTADOS.md",
+      "bytes": 9734,
+      "sha256": "b84248cbebb3e7208e9c33a9f5935ccf9d39a044c9a678b61f79447a7dac7325"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b22/FUENTES.md",
+      "bytes": 5954,
+      "sha256": "0a9a5da6afe3497e9284bb738c391c91540915d274be88ab7f99232c431164a6"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b22/OBSERVACION_WINDOWS.md",
+      "bytes": 2318,
+      "sha256": "1aae0d4618affd2945f90ccb5c8d49cdf612e260c8c468c26c756bb0e09ae921"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b22/REANUDAR.md",
+      "bytes": 2777,
+      "sha256": "649e24a2b2a99b57d8828e23105cb783975d8813cb2b3062c2552d489cfb9067"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b22/RESULTADOS.md",
+      "bytes": 11427,
+      "sha256": "78f0bf8bb2d46f4741dcaa1ed42a15e7f98ef15535cc1afb01856fe7b3b69292"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/OBSERVACION_WINDOWS.md",
+      "bytes": 2318,
+      "sha256": "7e43a6e3d6e5e18b9ef155a372eda9bcf7ffe6a20a0b537618df95ff294533e0"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/REANUDAR.md",
+      "bytes": 2579,
+      "sha256": "516c762b9bba6c9bdf122088046207697df7ff0fb85de08017188f2e91a4fe2a"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b23/RESULTADOS.md",
+      "bytes": 7838,
+      "sha256": "2f525e34e6753a7d15b73f2867e9fa5f3a0514cdf6e85d837830732e8e00cd8d"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b24/FUENTES.md",
+      "bytes": 2846,
+      "sha256": "6d1e891062118795e7a1b2ac6aaef707de77f306bbc552050e7dcfdf19d9b9ac"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b24/REANUDAR.md",
+      "bytes": 2247,
+      "sha256": "7a48184471be8c719aade0cb9774700ab66cf25f4c8044efb65808821ef015e6"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b24/RESULTADOS.md",
+      "bytes": 10537,
+      "sha256": "116473262a2eb4a2deccb9b065f8319b4abf9f490f3caad7bd73e0c2c8793515"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b25/REANUDAR.md",
+      "bytes": 1695,
+      "sha256": "7fabc243f14f5a15fbbe312ba11e6e959fa77ac1a22274249933cbebeff1c426"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b25/RESULTADOS.md",
+      "bytes": 9423,
+      "sha256": "fafca069f55caa2b51d0edebf10e8adc5110eca0c24066a598a00d8a2c48d66d"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b26/RESULTADOS.md",
+      "bytes": 9907,
+      "sha256": "7dd55c39b8330517fed01c74f17f3a4c9cac2d5d8e3fd9ef29e6459d13f5fe3e"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b27/RESULTADOS.md",
+      "bytes": 12774,
+      "sha256": "28d5bdbd73496b9838ef014a599646795b0749cc69b289ed8557a9b5d426f84b"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b28/RESULTADOS.md",
+      "bytes": 12272,
+      "sha256": "7c16d6b939dc0a9ca648faed56f6968cdd95054f983d2aed7a5ebea19c01e06b"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b29/RECORRIDO_WINDOWS.md",
+      "bytes": 8353,
+      "sha256": "e8061b208391e06df2d0b5a4d37c882176700aa892c45e26e0af89c0909ae4a6"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b29/RESULTADOS.md",
+      "bytes": 7180,
+      "sha256": "5cf2529b7e01072ee0c36aceddd273b29db731dae6b68baac6519d7ba2c8bb37"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b29/TANDA2.md",
+      "bytes": 6706,
+      "sha256": "d0b0a3028e4f1b123a4d61fd95532d83e523de7fba16160de3028a9dab4e48b4"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/b32/RESULTADOS.md",
+      "bytes": 9431,
+      "sha256": "f5b661daf9e108aa252d5fc0d1a51ca8d85653c58258639e76848e361d287dbe"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/MATRIZ_MANUAL.md",
+      "bytes": 2909,
+      "sha256": "93edd3f79e8a74a18a5ed52edf1af341291504d7842fc6f1f1937d7e2e89afad"
+    },
+    {
+      "path": "SOURCES.md",
+      "bytes": 12709,
+      "sha256": "a8e297cb16ac15b30da2fe132e13081799c1ec05a875d6d2d42ee7cf0d8edd10"
+    }
+  ]
+}

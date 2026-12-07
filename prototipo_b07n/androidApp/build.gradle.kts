@@ -15,13 +15,14 @@ android {
     defaultConfig {
         applicationId = "eu.euskera.prototype"
         // Isolated B27 emulator package; never replaces the learner's installed profile.
+        if (providers.gradleProperty("uxTestProfile").isPresent) applicationIdSuffix = ".uxtest"
         if (providers.gradleProperty("b27TestProfile").isPresent) applicationIdSuffix = ".b27test"
         if (publicTrial) applicationIdSuffix = ".b28trial"
-        manifestPlaceholders["appLabel"] = if (publicTrial) "Euskera B28 · prueba local" else "Euskera · B07.N"
+        manifestPlaceholders["appLabel"] = if (publicTrial) "Euskera B28 · prueba local" else "Euskera"
         minSdk = 23
         targetSdk = 36
-        versionCode = if (publicTrial) 281 else 3
-        versionName = if (publicTrial) "0.28.1-local-trial" else "0.1.2"
+        versionCode = if (publicTrial) 281 else 4
+        versionName = if (publicTrial) "0.28.1-local-trial" else "0.2.0"
         testInstrumentationRunner = "eu.euskera.prototype.AudioRegressionInstrumentation"
     }
     buildFeatures { compose = true; buildConfig = true }

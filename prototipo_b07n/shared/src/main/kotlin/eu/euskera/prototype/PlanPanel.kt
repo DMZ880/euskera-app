@@ -13,6 +13,7 @@ import java.time.Instant
 @Composable fun PlanPanel(store: Store, content: ContentRepository, revision: Int, busy: Boolean, assessment: AssessmentService? = null, onChoose: (Lesson) -> Unit) {
     val progress = remember(store) { SqliteProgressRepository(store) }
     val service = remember(content, progress, assessment) { AdaptivePlanService(content, progress, assessment) }
+    var details by remember { mutableStateOf(false) }
     var available by remember { mutableStateOf<AvailablePlan?>(null) }
     var message by remember { mutableStateOf("Calculando el plan local…") }
     var focus by remember { mutableStateOf<String?>(null) }
@@ -41,9 +42,9 @@ import java.time.Instant
             Text(choice.title, Modifier.semantics { contentDescription = "Actividad del plan: ${choice.title}" })
             Text(choice.reason, Modifier.semantics { contentDescription = "Motivo del plan: ${choice.reason}" })
             FocusButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy,
-                modifier = Modifier.semantics { contentDescription = "Practicar recomendación" }) { Text("Practicar recomendación") }
+            modifier = Modifier.semantics { contentDescription = "Practicar recomendación" }) { Text("Practicar recomendación") }
         }
-        Text("Alternativa: puedes elegir cualquier lección de la lista, repetir una tarea visitada o ajustar la destreza de esta sesión. El progreso se conserva.")
+        Text("También puedes elegir otra lectura o priorizar una destreza. Tu progreso se conserva.")
         plan.choices.drop(1).forEach { choice ->
             FocusTextButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy) { Text("Otra actividad: ${choice.title}") }
         }
@@ -52,16 +53,19 @@ import java.time.Instant
         result.lessons.values.flatMap { it.skillsByStep.values.flatten() }.distinct().sorted().forEach { skill ->
             FocusTextButton(onClick = { focus = skill }, enabled = !busy) { Text("Priorizar ${labels[skill] ?: skill}${if (focus == skill) " ✓" else ""}") }
         }
-        Text("Ajuste solo para esta sesión. Referencia: ${plan.at}")
-        plan.choices.forEach { choice ->
-            Text(choice.title, style = MaterialTheme.typography.labelLarge)
-            plan.evidence[choice.activityId].orEmpty().forEach { s ->
-                Text("${labels[s.skill] ?: s.skill}: ${s.accepted} aceptados, ${s.rejected} rechazados, ${s.pending} pendientes; ${s.assistedOrUnknown} con ayudas o ayudas desconocidas. Ocasiones ≥80 %: ${s.occasions}. ${if (s.ready) "Umbral provisional alcanzado" else "Evidencia insuficiente para avance recomendado"}.")
+        FocusTextButton(onClick={ details=!details }) { Text(if(details) "Ocultar fundamento del plan" else "Ver en qué se basa el plan") }
+        if(details) {
+            Text("Ajuste solo para esta sesión. Referencia: ${plan.at}")
+            plan.choices.forEach { choice ->
+                Text(choice.title, style = MaterialTheme.typography.labelLarge)
+                plan.evidence[choice.activityId].orEmpty().forEach { s ->
+                    Text("${labels[s.skill] ?: s.skill}: ${s.accepted} aceptados, ${s.rejected} rechazados, ${s.pending} pendientes; ${s.assistedOrUnknown} con ayudas o ayudas desconocidas. Ocasiones ≥80 %: ${s.occasions}. ${if (s.ready) "Umbral provisional alcanzado" else "Evidencia insuficiente para avance recomendado"}.")
+                }
             }
+            plan.diagnostics.forEach { Text(it) }
         }
-        plan.diagnostics.forEach { Text(it) }
         Text(plan.levelMessage)
-        Text("Complemento opcional: ${plan.dueCards} tarjetas pendientes al calcular; su fuente debe estar disponible para repasarlas. Usa el repaso de abajo y combina con práctica; FSRS no mide dominio lingüístico.")
+        Text("Complemento opcional: ${plan.dueCards} tarjetas pendientes al calcular; su fuente debe estar disponible para repasarlas. Abre Repaso y combina con práctica; FSRS no mide dominio lingüístico.")
     }
     FocusTextButton(onClick = { refresh++ }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Actualizar plan" }) { Text("Actualizar plan") }
 }
