@@ -168,6 +168,9 @@ Metas iniciales: fin de voz del usuario→primer audio p50≤3 s y p95≤5 s en 
 Medir RAM/VRAM pico, GPU offload, uso CPU, contexto 2k/4k y generación sostenida. No comparar solo latencia aislada ASR con UX completa. Si los modelos caben separados pero no juntos, el gate integrado falla hasta probar estrategia alternativa.
 
 ## G6: pronunciación experimental
+
+**Resultado B30 — 07/12/2026:** [NO-GO documentado](B30_CAPT_EU.md), sin prueba acústica local (**NOT_RUN**) ni contraste aprobado. El reanálisis aritmético de tablas publicadas no es ejecución de G6; sus intervalos exploratorios por tokens no reemplazan intervalos por hablante ni falsos rechazos por variedad. Se conserva el protocolo/umbrales originales siguientes; las propuestas adicionales de seguridad del informe B30 no se declaran requisitos ya superados ni modifican este gate.
+
 No desbloquear con G1. Preparar palabras/frases con contrastes y anotaciones de error por fonema; más de una referencia válida. Separar hablantes de calibración/test y variedades; los mínimos pares artificiales no reemplazan errores reales de aprendices.
 
 Dos evaluadores anotan de forma ciega, tercero resuelve desacuerdos. Reportar acuerdo; si no es suficiente, redefinir rúbrica. Cribado propuesto: acuerdo κ≥0,7; precisión de diagnóstico ≥90% y sensibilidad ≥80% por contraste soportado, con intervalos y falsos rechazos de variantes legítimas. Se necesitan suficientes positivos/negativos por contraste para estimarlos; 30 casos por clase/contraste es solo piloto inicial, no validación pública definitiva.

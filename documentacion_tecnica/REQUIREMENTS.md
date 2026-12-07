@@ -63,6 +63,9 @@ Avance B22 (06/12/2026) para R11/R13: [consulta guiada local](B22_CONSULTA_GUIAD
 
 ## Experimentales
 R16: diagnóstico por fonema, sílaba, ritmo/entonación, articulación y registro de evolución calibrado. F43–F46.
+
+**B30 — 07/12/2026:** [investigación resuelta con NO-GO para el diagnóstico automático](B30_CAPT_EU.md). R16/F43–F46 no se declaran cumplidos; ningún contraste validado y G6 local NOT_RUN. Los modelos ASR/alineadores eu y el reanálisis de resultados publicados no sustituyen voces L2 permitidas, anotación/acuerdo, variantes e intervalos por hablante. Se conserva la práctica de escuchar/grabarse/compararse sin nota ni diagnóstico, bajo los controles existentes.
+
 R17: streaming con interrupción natural y eco. F23–F24.
 R18: modelos autónomos en Moto sin PC. F50.
 R19: estimación automática integral de nivel. F40.

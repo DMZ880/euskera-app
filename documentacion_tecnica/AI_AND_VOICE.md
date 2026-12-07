@@ -47,6 +47,9 @@ GPU observada: 8.188 MiB. RAM PC no verificada; Moto no inspeccionado. 16 GB de 
 LLM y ASR pueden serializarse dentro de un turno, pero si hay que cargar pesos cada vez empeora latencia. Priorizar ASR CPU/small o Conformer exportado si funciona, TTS CPU y contexto limitado. No entrenar modelos grandes de cero.
 
 ## Pronunciación
+
+**B30 — 07/12/2026: NO-GO para diagnóstico automático; investigación resuelta.** [Expediente, protocolo, fuentes y condiciones de reapertura](B30_CAPT_EU.md). Se verificó documentalmente la existencia del modelo acústico/diccionario MFA `basque_cv` v2.0.0, antes no verificados en el estudio inicial, y evidencia eu de reconocimiento fonético. Esto no valida detección de errores reales: ningún contraste aprobado, G6 local NOT_RUN y R16 abierto. No se conectan modelos ni se añaden notas/consejos fonéticos. Se mantiene escuchar, grabarse y compararse sin diagnóstico, con permisos y límites físicos existentes.
+
 Tres productos distintos:
 1. Práctica válida ahora: referencia humana, discriminación, grabación, reproducción, autoevaluación y explicación revisada.
 2. Experimento: G2P eu con variantes, alineamiento, posterior acústico/GOP, umbrales por fonema y calibración con evaluadores.

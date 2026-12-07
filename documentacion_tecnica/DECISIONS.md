@@ -1,5 +1,9 @@
 # Registro de decisiones
 
+## B30 — NO-GO de diagnóstico automático de pronunciación (07/12/2026)
+
+Se resuelve la investigación CAPT eu por la salida NO-GO del backlog. [Evidencia, comparación local priorizada, protocolo y reapertura](B30_CAPT_EU.md). Alineamiento/ASR y reconocimiento de phones no acreditan errores lingüísticos; los resultados publicados inspeccionados no permiten validar ningún contraste conforme a G6. Prueba acústica local NOT_RUN por falta del conjunto admisible de datos/etiquetas/modelo; R16/F43–F46 siguen abiertos. No se contratan evaluadores, inventan anotaciones ni se amplía la excepción personal B20 a voz. Se conserva referencia, grabación y comparación sin nota/diagnóstico, con límites existentes. Sin funciones nuevas, cambios de CI/UI ni inicio de B31/B32.
+
 ## D38 — B27: purga recuperable y accesibilidad incremental — 06/12/2026
 
 Se mantiene SQLite4/ZIP2. La eliminación explícita suspende guards de borrado dentro de una transacción, conserva marcadores mínimos y reconstruye proyección; solo después limpia archivos y compacta. Ante fallo no se restaura texto desde una copia. Retirar cuerpos inmutables de B26 exige retirar pares/cursores y renovar origen; no se inventa una operación de redacción incompatible dentro del protocolo existente. B16 conserva las marcas opacas y B27 rechaza copias antiguas conocidas. Correcciones de foco/semántica/escala sobre la UI actual. [Tradeoffs y mapa](B27_ACCESIBILIDAD_PRIVACIDAD.md).
