@@ -1,12 +1,12 @@
 # Instalación, primer uso y copias
 
-## Copia personal 0.2.0 · actualización del 07/12
+## Copia personal 0.3.0 · actualización del 08/12
 
-Para estudiar en Windows, ejecuta [Abrir-Euskera.cmd](../Abrir-Euskera.cmd), que abre la entrega personal con runtime en `prototipo_b07n/entrega/Personal/Windows/Euskera/`. Las lecturas aparecen automáticamente: pulsa Empezar lectura o Continuar lectura. Usa Comprobar respuesta y Siguiente paso. Puedes consultar de nuevo la explicación inicial, guardar Ni→yo y abrir Repaso. El cierre conserva el último paso confirmado; un borrador no enviado solo se conserva durante la sesión. Los contadores indican recorrido, no nivel.
+Para estudiar en Windows, ejecuta [Abrir-Euskera.cmd](../Abrir-Euskera.cmd), que abre la entrega personal con runtime en `prototipo_b07n/entrega/Personal-0.3.0/Windows/Euskera/`. Las tres unidades aparecen automáticamente en orden: presentación, Nombre y residencia y autobús. Pulsa Empezar lectura o Continuar lectura. Usa Comprobar respuesta y Siguiente paso. Puedes consultar la explicación inicial, guardar expresiones de la lectura y abrir Repaso. Cada corrección permite abrir sus fuentes. El cierre conserva el último paso confirmado; un borrador no enviado solo se conserva durante la sesión. Los contadores indican recorrido, no nivel.
 
-En Ajustes y datos están tamaño de texto, Exportar ZIP/Importar ZIP, privacidad y notas. Conservan los límites y la confirmación de copia B16 descritos abajo. El perfil Windows habitual sigue siendo `%LOCALAPPDATA%\EuskeraB07N`; no es el perfil B28. El APK personal local se entrega en `prototipo_b07n/entrega/Personal/Android/`; es Debug, no una publicación de tienda. Usa un perfil de prueba para aceptar instalación/actualización y conserva antes tu copia personal.
+En Ajustes y datos están tamaño de texto, Exportar ZIP/Importar ZIP, privacidad y notas. Conservan los límites y la confirmación de copia B16 descritos abajo. El perfil Windows habitual sigue siendo `%LOCALAPPDATA%\EuskeraB07N`; no es el perfil B28. El APK personal local se entrega en `prototipo_b07n/entrega/Personal-0.3.0/Android/Euskera-0.3.0-personal-debug.apk`; es Debug, no una publicación de tienda. Usa un perfil de prueba para aceptar instalación/actualización y conserva antes tu copia personal.
 
-[Pruebas ejecutadas y limitaciones](../prototipo_b07n/evidencias/ux/RESULTADOS.md). Los apartados históricos siguientes describen B28/0.28.1, cuyo catálogo vacío es deliberado y no corresponde a esta entrega personal.
+[Pruebas ejecutadas y limitaciones](../prototipo_b07n/evidencias/d05/RESULTADOS.md). La entrega personal 0.2.0 se conserva aparte. Los apartados históricos siguientes describen B28/0.28.1, cuyo catálogo vacío es deliberado y no corresponde a esta entrega personal.
 
 07/12/2026 · B29, **tanda 1 de 2**. Entrega local B28 **0.28.1** y copia manual B16. [Comprobaciones y pendientes](../prototipo_b07n/evidencias/b29/RESULTADOS.md). La tanda2 está en [Actualización, compatibilidad, backends y limitaciones](GUIA_MANTENIMIENTO.md), con [historial de cambios](../CHANGELOG.md).
 

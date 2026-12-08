@@ -1,0 +1,131 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Nombre y residencia · práctica A1 propuesta",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Nombre y residencia · Objetivo: pedir datos sencillos y completar una ficha de otra persona. A1 propuesto; práctica personal sin revisión profesional. Antes: la presentación inicial. Después: lugares y necesidades cotidianas. Nombres y datos ficticios. Trabajaremos lectura, modelos escritos y una producción pendiente; no hay audio ni evaluación oral.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Lee el diálogo. Nola duzu izena?: ¿cómo te llamas? Nombre + dut izena: me llamo… Non bizi zara?: ¿dónde vives? Lugar + bizi naiz: vivo en… Gasteizen corresponde a Gasteiz; Zarautzen, a Zarautz. Aprende estas formas dentro de la frase; no añadas -n automáticamente a cualquier palabra. Eta zu?: ¿y tú? No confundas dónde vive alguien con de dónde es. Puedes guardar las expresiones como tarjetas.",
+      "text_eu": "Leire: Kaixo! Nola duzu izena?\nIker: Iker dut izena. Eta zu?\nLeire: Leire dut izena. Non bizi zara?\nIker: Gasteizen bizi naiz. Eta zu?\nLeire: Zarautzen bizi naiz.",
+      "exercise": null
+    },
+    {
+      "id": "name",
+      "phase": "PRACTICE",
+      "text_es": "1 · Reconocer la pregunta del nombre",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.name",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "person",
+      "phase": "PRACTICE",
+      "text_es": "2 · Identificar a quien responde",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.person",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "place",
+      "phase": "PRACTICE",
+      "text_es": "3 · Distinguir las dos residencias",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.place",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "question",
+      "phase": "PRACTICE",
+      "text_es": "4 · Pedir el dato que falta",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.question",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "reply",
+      "phase": "PRACTICE",
+      "text_es": "5 · Responder con un modelo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.reply",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write",
+      "phase": "PRODUCTION",
+      "text_es": "6 · Tu intercambio escrito",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.write",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "transfer",
+      "phase": "REVIEW",
+      "text_es": "7 · Otra pareja, datos nuevos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d05.personal.data.transfer",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "name",
+      "step_id": "input",
+      "form": "izena",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "name",
+          "meaning_es": "el nombre; en Nola duzu izena?, pregunta cómo te llamas"
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "step_id": "input",
+      "form": "Non",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "where",
+          "meaning_es": "dónde; en Non bizi zara?, pregunta dónde vives"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "step_id": "input",
+      "form": "bizi naiz",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "live",
+          "meaning_es": "vivo; primera persona en Gasteizen bizi naiz"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+Requested Gradle arguments: :desktop:test --tests eu.euskera.prototype.PersonalPracticeTests :desktop:personalDataWindows :desktop:studyExperienceWindows :desktop:busA2Windows :desktop:uiSmoke :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :androidApp:lintDebug --init-script evidencias/b32/android-local.init.gradle
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :androidApp:compileDebugKotlin UP-TO-DATE
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets
+> Task :androidApp:compressDebugAssets
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :androidApp:l8DexDesugarLibDebug UP-TO-DATE
+> Task :androidApp:processDebugJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksDebug UP-TO-DATE
+> Task :androidApp:processDebugMainManifest
+> Task :androidApp:processDebugManifest
+> Task :androidApp:processDebugManifestForPackage
+> Task :androidApp:processDebugResources
+> Task :desktop:compileTestKotlin
+> Task :androidApp:dexBuilderDebug
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:test
+
+PersonalPracticeTests > personalGrantRequiresExactDefinitionAndCompleteSources PASSED
+
+PersonalPracticeTests > tamperedBytesAndRehashedUnapprovedRevisionAreNotAdmitted PASSED
+
+PersonalPracticeTests > oldPilotsKeepTheirOriginalDispositionEvenInPersonalMode PASSED
+
+PersonalPracticeTests > b27ReadingWordHasTheSamePinnedSourceOnWindowsAndAndroid PASSED
+
+PersonalPracticeTests > personalGrantDoesNotBypassRights PASSED
+
+PersonalPracticeTests > strictPracticeAndReservedCapabilitiesDoNotAcceptPersonalAuthority PASSED
+
+PersonalPracticeTests > documentedVariantsAndOriginalArePreservedWithoutClosingLanguage PASSED
+
+PersonalPracticeTests > removingGrantOrRevokingPackageBlocksFurtherUse PASSED
+
+PersonalPracticeTests > correctedOptionsAreSpecificAndUnknownAlternativesRemainPending PASSED
+
+PersonalPracticeTests > exactPersonalAdmissionHasNoProfessionalIdentity PASSED
+
+PersonalPracticeTests > progressBackupAndReopenDoNotInventCompetentEvidence PASSED
+
+> Task :desktop:personalDataWindows
+java.lang.IllegalStateException: UI_ASSERT[D05_AUTOMATIC_CATALOG]: Abrir lecci?n: Nombre y residencia ? pr?ctica A1 propuesta; last observed: Abrir lecci?n: Nombre y residencia ? pr?ctica A1 propuesta; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:314)
+	at eu.euskera.prototype.AccessibleUi.read(WindowsUiSmoke.kt:385)
+	at eu.euskera.prototype.PersonalDataWindowsCheck.session$lambda$0(PersonalDataWindowsCheck.kt:52)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+
+> Task :desktop:personalDataWindows FAILED
+Exception in thread "main" java.lang.IllegalStateException: D05_UI_FAILED:first; see C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\reports\d05-windows\first.log
+	at eu.euskera.prototype.PersonalDataWindowsCheck.main(PersonalDataWindowsCheck.kt:38)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':desktop:personalDataWindows' (registered in build file 'desktop\build.gradle.kts').
+> Process 'command 'C:\Program Files\Android\Android Studio\jbr\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 15s
+39 actionable tasks: 12 executed, 27 up-to-date

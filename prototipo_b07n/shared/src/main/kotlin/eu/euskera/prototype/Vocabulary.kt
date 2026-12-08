@@ -17,6 +17,17 @@ interface VocabularyRepository {
     fun cards(): List<VocabularyCard>
 }
 
+/** Renew admission, identity and the declared sense before presenting or rating a saved card. */
+internal fun hasCurrentCardSource(content: ContentRepository, card: VocabularyCard): Boolean = runCatching {
+    val lesson = content.open(PackageRef(card.packageId,card.packageVersion),
+        eu.euskera.prototype.evaluation.ContentRef(card.unitId,card.unitVersion))
+    require(lesson.manifestSha256 == card.manifestSha256)
+    require(content.vocabulary(lesson,card.stepId).any { entry ->
+        entry.id == card.entryId && entry.form == card.form &&
+            entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
+    })
+}.isSuccess
+
 /** Domain boundary: a caller cannot supply a made-up meaning or bypass current admission. */
 class VocabularyService(private val content: ContentRepository, private val repository: VocabularyRepository) {
     fun choices(lesson: Lesson, stepId: String): List<VocabularyEntry> = content.vocabulary(lesson, stepId)

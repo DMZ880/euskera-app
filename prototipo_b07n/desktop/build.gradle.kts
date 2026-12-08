@@ -38,7 +38,7 @@ compose.desktop { application {
     javaHome = System.getenv("EUSKERA_PACKAGE_JAVA") ?: "C:/Program Files/Java/jdk-25"
     nativeDistributions {
         packageName = if (publicTrial) "EuskeraB28Trial" else "Euskera"
-        packageVersion = if (publicTrial) "0.28.1" else "0.2.0"
+        packageVersion = if (publicTrial) "0.28.1" else "0.3.0"
         modules("java.sql", "java.desktop", "java.management", "jdk.unsupported")
     }
 } }
@@ -134,4 +134,15 @@ tasks.register<JavaExec>("studyExperienceWindows") {
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("experience.ui.output", layout.buildDirectory.dir("reports/study-experience-windows").get().asFile.absolutePath)
+}
+
+tasks.register<JavaExec>("personalDataWindows") {
+    group = "verification"
+    description = "D05 personal data unit through shipping main, source feedback, vocabulary and three-process reopen"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.PersonalDataWindowsCheck")
+    javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
+    jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=false")
+    systemProperty("d05.ui.output", layout.buildDirectory.dir("reports/d05-windows").get().asFile.absolutePath)
 }

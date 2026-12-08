@@ -1,5 +1,9 @@
 # Transferencia principal a Codex
 
+## Desarrollo D04/D05 · 08/12/2026
+
+Se retoma el informe de la conversación «Auditar y finalizar la aplicación» desde `a900ec5`, rama `fix/experiencia-estudio-windows`. Unidad original **Nombre y residencia**, siete actividades y tres expresiones de vocabulario, integrada mediante pin independiente en Windows/Android. B20/B32 y datos SQLite4/ZIP2 permanecen compatibles. [Secuencia y límites](../contenido_personal_d05/SECUENCIA.md), [pruebas/paquetes y siguiente acción](../prototipo_b07n/evidencias/d05/RESULTADOS.md). Entrega personal 0.3.0. No reiniciar auditoría general; continuar D06/D07 y siguientes unidades de D10 sin presentar tutor, voz o LAN como implementados.
+
 ## Reanudación vigente después de la experiencia 0.2.0 · 07/12/2026
 
 Base `6fa0364`, rama `fix/experiencia-estudio-windows`, PR #31 en borrador al cierre anterior. [Informe y plan operativo solicitado por el usuario](INFORME_PLAN_DESARROLLO_2026-12-07.md): pendientes completos, D01–D18, cronograma del 08/12 y prueba estricta T01–T30. Continuar por su sección 7.2; conservar requisitos abiertos y resultados previos, sin repetir la revisión integral de ramas ni iniciar otro rediseño general. Las restricciones y estados de los encargos históricos de debajo se interpretan con sus fechas y con la autorización de desarrollo vigente.

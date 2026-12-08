@@ -22,7 +22,7 @@ private val studyResources = listOf(
         "Consulta palabras y significados en el diccionario externo. Las tarjetas de la aplicación se crean desde el vocabulario de cada lectura.",
         "https://hiztegiak.elhuyar.eus/"),
     StudyResource("HABE · mapa de objetivos", "CURRÍCULO DE ADULTOS · HEOC",
-        "Consulta los objetivos y destrezas que orientan el itinerario. El currículo es una referencia; las dos lecturas actuales cubren solo una parte pequeña.",
+        "Consulta los objetivos y destrezas que orientan el itinerario. El currículo es una referencia; las unidades actuales cubren solo una parte pequeña.",
         "https://www.euskadi.eus/helduen-euskalduntzearen-oinarrizko-curriculuma-heoc/web01-s2oga/eu/"),
     StudyResource("Euskaltzaindia · números y horas", "REFERENCIA · NORMA 203",
         "Fuente de la notación horaria usada en la lectura del autobús. El apartado 14 comienza en la página 48 del PDF.",

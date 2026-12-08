@@ -1,0 +1,108 @@
+PASS D05 automatic catalog
+PASS click Abrir lección: Nombre y residencia · práctica A1 propuesta
+PASS D05 step 4 · Pedir el dato que falta
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Non bizi zara
+PASS D05 explanation signo final
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 5 · Responder con un modelo
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Gasteizen bizi naiz
+PASS D05 explanation vivo
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 6 · Tu intercambio escrito
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz.
+PASS D05 explanation needs_review
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 7 · Otra pareja, datos nuevos
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer B
+PASS D05 explanation June
+PASS D05 source action available
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer C
+PASS D05 explanation Unai
+PASS D05 source action available
+PASS D05 transfer ready for capture
+PASS click Seleccionar palabra: bizi naiz
+PASS click Elegir acepción: vivo; primera persona en Gasteizen bizi naiz
+PASS click Añadir acepción al vocabulario
+PASS click Ver tarjetas guardadas
+PASS D05 saved card ready
+PASS click Iniciar repaso
+PASS click Revelar respuesta de repaso
+PASS click Valorar repaso: 3
+PASS D05 card rated
+PASS click Ir a estudiar
+PASS click Continuar lección
+PASS D05 completed checkpoint
+
+PASS D05 automatic catalog
+PASS click Abrir lección: Nombre y residencia · práctica A1 propuesta
+PASS D05 step 4 · Pedir el dato que falta
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Non bizi zara
+PASS D05 explanation signo final
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 5 · Responder con un modelo
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Gasteizen bizi naiz
+PASS D05 explanation vivo
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 6 · Tu intercambio escrito
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz.
+PASS D05 explanation needs_review
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 7 · Otra pareja, datos nuevos
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer B
+PASS D05 explanation June
+PASS D05 source action available
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer C
+PASS D05 explanation Unai
+PASS D05 source action available
+PASS D05 transfer ready for capture
+SCREENSHOT study-d05-transfer.png
+PASS click Seleccionar palabra: bizi naiz
+PASS click Elegir acepción: vivo; primera persona en Gasteizen bizi naiz
+PASS click Añadir acepción al vocabulario
+PASS click Ver tarjetas guardadas
+PASS D05 saved card ready
+PASS click Iniciar repaso
+PASS click Revelar respuesta de repaso
+PASS click Valorar repaso: 3
+PASS D05 card rated
+PASS click Ir a estudiar
+PASS click Continuar lección
+PASS D05 completed checkpoint
+PASS D05 completed checkpoint
+

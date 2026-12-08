@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "June: Kaixo! Nola duzu izena?\nUnai: Unai dut izena. Eta zu?\nJune: June dut izena. Non bizi zara?\nUnai: Zarautzen bizi naiz. Eta zu?\nJune: Gasteizen bizi naiz.\n\nDebes preparar una ficha para UNAI. Elige la única ficha que conserva su nombre y residencia. Escribe una letra.\nA: June · Gasteiz\nB: Unai · Gasteiz\nC: Unai · Zarautz",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d05.personal.data.transfer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d05.personal.data.transfer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d05.personal.data.transfer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,5 +1,9 @@
 # Backlog concreto para desarrollo posterior
 
+## Delta D04/D05 · 08/12/2026
+
+Mapa inicial y unidad **Nombre y residencia** incorporados: [cobertura, prerrequisitos y siguiente candidata](../contenido_personal_d05/SECUENCIA.md). Siete actividades, tres expresiones para repaso y producción/transferencia con límites visibles; A1 propuesto. [Resultados y defectos abiertos](../prototipo_b07n/evidencias/d05/RESULTADOS.md). La admisión personal y los recorridos no cierran revisión pedagógica independiente ni aceptación física. Siguiente trabajo: D06 físico cuando esté disponible, D07 copias nativas/actualización y D10 lugares con input contrastado; D13–D16 conservan sus salidas del informe original.
+
 ## Plan operativo vigente solicitado el 07/12/2026
 
 Usar [INFORME_PLAN_DESARROLLO](INFORME_PLAN_DESARROLLO_2026-12-07.md): tareas D01–D18, secuencia de trabajo, cronograma del 08/12 y aceptación T01–T30. Siguiente bloque: baseline, mapa de primera secuencia y una unidad nueva contrastada e integrada, corrigiendo los bloqueos de uso que aparezcan. La navegación 0.2.0 ya está implementada; no reiniciar otro rediseño general. Las entradas Bxx siguientes conservan el historial y sus evidencias; no equivalen a producto terminado.

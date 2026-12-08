@@ -1,0 +1,32 @@
+{
+  "version": "0.3.0-personal",
+  "base_commit": "a900ec50eaefa6f5e977d66700490f679a025b18",
+  "source_tree": "working-tree-d05",
+  "windows_jar": {
+    "path": "entrega\\Personal-0.3.0\\Windows\\Euskera\\app\\desktop-2751a06872aba7f6d02bb7409aa78bcb.jar",
+    "sha256": "17ea947befc8f855f034ef5139008a9b9aaf83482338d4d2730c1f70509afc9a"
+  },
+  "android_apk": {
+    "path": "entrega\\Personal-0.3.0\\Android\\Euskera-0.3.0-personal-debug.apk",
+    "sha256": "47aac3232a713d4619f7ec7e192ac0a6d137744209a20a1140ec2406537d35b3"
+  },
+  "packages": [
+    {
+      "package_id": "euskera.personal.identidad",
+      "files": 39,
+      "status": "PASS"
+    },
+    {
+      "package_id": "euskera.personal.autobus",
+      "files": 27,
+      "status": "PASS"
+    },
+    {
+      "package_id": "euskera.personal.datos",
+      "files": 31,
+      "status": "PASS"
+    }
+  ],
+  "sqlite_schema": 4,
+  "backup_zip_version": 2
+}

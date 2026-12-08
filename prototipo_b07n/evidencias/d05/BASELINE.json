@@ -1,0 +1,15 @@
+{
+  "base_commit": "a900ec50eaefa6f5e977d66700490f679a025b18",
+  "old_delivery": "0.2.0-personal",
+  "preserved": true,
+  "files": [
+    {
+      "path": "entrega/Personal/Windows/Euskera/Euskera.exe",
+      "sha256": "2574b0d63a791eba63eb85483ace1e54b26618845df178e13ba2232d06c9cd38"
+    },
+    {
+      "path": "entrega/Personal/Windows/Euskera/app/desktop-c779a381b8518d6038e5527dc4b93.jar",
+      "sha256": "f38a9064596c4dc737c0e71ac01d632b3123c918c3a04157b52d4e0d7af8c456"
+    }
+  ]
+}

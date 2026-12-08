@@ -58,7 +58,11 @@ object StudyExperienceWindowsCheck {
                 ui.absent("Exportar copia local","BACKUPS_IN_SETTINGS")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 if(mode=="first") {
-                    repeat(3) { ui.click("Continuar lección") }
+                    ui.click("Continuar lección")
+                    ui.read("Paso actual de la lección","B20_INPUT_READY") { it.startsWith("Lee este primer encuentro") }
+                    ui.click("Continuar lección")
+                    ui.read("Paso actual de la lección","B20_OBSERVATION_READY") { it.startsWith("Para estas identificaciones") }
+                    ui.click("Continuar lección")
                     ui.text("Paso actual de la lección","1 · Leer quién habla","INITIAL_EXERCISE")
                     ui.enabled("Enviar respuesta",false,"EMPTY_RESPONSE_DISABLED")
                     ui.enter("Respuesta 1 de la lección","   ")

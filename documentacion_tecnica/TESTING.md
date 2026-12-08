@@ -1,5 +1,11 @@
 # Validación técnica, lingüística y pedagógica
 
+## Unidad D05 · 08/12/2026
+
+`./evidencias/d05/run-checks.ps1 -Block Logic/Windows/Android/Package/Emulator` (un valor por ejecución, desde `prototipo_b07n`). D05 añade pruebas de todas las soluciones/variantes, negativas justificadas, desconocidos/producción pendientes, actualización desde catálogo anterior y preservación de tarjetas/checkpoints. `:desktop:personalDataWindows` usa main normal, navegación explícita y tres JVMs; Android añade `d05-ui`/`d05-ui-reopen` sobre `.uxtest`. El smoke mantiene su negativo controlado. [Comandos ejecutados, resultados y límites](../prototipo_b07n/evidencias/d05/RESULTADOS.md).
+
+Aceptación final: 263 pruebas lógicas PASS, cuatro recorridos Windows PASS, cuatro modos Android PASS y comparación de 97 archivos JAR/APK PASS. Android final: AVD propio API36, x86_64, páginas 4 KB, RAM4 GB; `start-emulator.ps1` usa solo la imagen SDK existente y `.tools/d05-avds/`. El AVD anterior API36.1/16 KB sufrió ANR de sistema y cierres por LMKD; no se considera aceptado. Moto, audio y lectores hablados permanecen NOT_RUN. Lint final: 0 errores, 4 advertencias y 5 hints.
+
 ## Verificación estricta de experiencia · 07/12/2026
 
 Nuevo `:desktop:studyExperienceWindows`: abre el main personal sin Actualizar lecciones, bloquea vacío/blancos, cambia secciones conservando borrador, responde, guarda vocabulario, recuerda/revela/valora, cierra/reabre y comprueba mismo paso/fecha, ventana estrecha y texto 200 %. Usa navegación explícita con `AccessibleUi(autoRoute=false)` y rechaza avisos de foco sin inicializar. Los recorridos existentes conservan sus aserciones/fallo controlado y usan las nuevas secciones/disclosures mediante botones reales. CI incorpora el nuevo recorrido junto al smoke original. Android añade modos `study-ui` y `study-ui-reopen` con AccessibilityNodeInfo del Activity real en APK `.uxtest`, sin autoridad/repositorio de test ni permisos de audio. [Comandos reales, fallos y resultados por plataforma](../prototipo_b07n/evidencias/ux/RESULTADOS.md).

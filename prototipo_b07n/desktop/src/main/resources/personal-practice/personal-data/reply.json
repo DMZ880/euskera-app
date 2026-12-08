@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Representas a Iker y vives en Gasteiz. Responde a Non bizi zara? usando el modelo Gasteizen bizi naiz.\nEscribe la frase; el punto final es opcional.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d05.personal.data.reply-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d05.personal.data.reply-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d05.personal.data.reply-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz."
+      ],
+      "required_context": {}
+    }
+  ]
+}

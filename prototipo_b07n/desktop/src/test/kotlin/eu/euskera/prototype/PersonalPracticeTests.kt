@@ -120,12 +120,13 @@ class PersonalPracticeTests {
     @Test fun removingGrantOrRevokingPackageBlocksFurtherUse() {
         var snapshot = PersonalPracticeCatalog.authority().current()
         val renewable = DirectoryContentRepository.personalPractice(File(home, "content-catalog"), ContentAuthority { snapshot })
-        assertEquals(2, renewable.lessons().size)
+        val packages = snapshot.personalPractice.map { it.packageRef }.toSet()
+        assertEquals(packages, renewable.lessons().map { it.packageRef }.toSet())
         snapshot = snapshot.copy(personalPractice = emptyList())
         assertTrue(renewable.lessons().isEmpty())
         assertFails { renewable.evaluate(lesson, exercise("read-name"), "Nahia", ResponseOrigin.USER) }
         snapshot = PersonalPracticeCatalog.authority().current().copy(revokedPackages = setOf(lesson.packageRef))
-        assertEquals(listOf("euskera.personal.autobus"), renewable.lessons().map { it.packageRef.id })
+        assertEquals(packages - lesson.packageRef, renewable.lessons().map { it.packageRef }.toSet())
     }
     @Test fun personalGrantDoesNotBypassRights() {
         val snapshot = PersonalPracticeCatalog.authority().current().copy(rights = emptyList())

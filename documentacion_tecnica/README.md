@@ -1,5 +1,7 @@
 # Euskera: documentación para desarrollo posterior
 
+**Incremento 08/12 · personal 0.3.0:** [Nombre y residencia, fuentes y cobertura](../contenido_personal_d05/README.md); [resultados por plataforma y paquetes](../prototipo_b07n/evidencias/d05/RESULTADOS.md). Ejecuta D04/D05 del informe, manteniendo las carencias generales abiertas.
+
 **Plan operativo solicitado el 07/12:** [informe de pendientes, mejoras, tareas, cronograma y aceptación estricta](INFORME_PLAN_DESARROLLO_2026-12-07.md). Parte del commit `6fa0364`; conserva como pendientes el contenido suficiente, tutor/voz/corrector reales, sync y aceptación física. El siguiente bloque de desarrollo está en su sección 7.2.
 
 **Estado actual 07/12:** [auditoría integral y pendientes](AUDITORIA_ENTREGA_2026-12-07.md), [entrada de la aplicación personal](../README.md) y [validación estricta](../prototipo_b07n/evidencias/ux/RESULTADOS.md). Los estados Bxx siguientes son históricos.

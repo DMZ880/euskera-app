@@ -21,8 +21,8 @@ android {
         manifestPlaceholders["appLabel"] = if (publicTrial) "Euskera B28 · prueba local" else "Euskera"
         minSdk = 23
         targetSdk = 36
-        versionCode = if (publicTrial) 281 else 4
-        versionName = if (publicTrial) "0.28.1-local-trial" else "0.2.0"
+        versionCode = if (publicTrial) 281 else 5
+        versionName = if (publicTrial) "0.28.1-local-trial" else "0.3.0"
         testInstrumentationRunner = "eu.euskera.prototype.AudioRegressionInstrumentation"
     }
     buildFeatures { compose = true; buildConfig = true }
