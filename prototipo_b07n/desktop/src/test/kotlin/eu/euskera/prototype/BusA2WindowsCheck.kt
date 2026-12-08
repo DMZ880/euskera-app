@@ -66,14 +66,20 @@ object BusA2WindowsCheck {
                 }
                 if(mode == "first") {
                     b20()
-                    repeat(3) { next() }
+                    next()
+                    ui.read("Paso actual de la lección","B20_INPUT_READY") { it.startsWith("Lee este primer encuentro") }
+                    next()
+                    ui.read("Paso actual de la lección","B20_OBSERVATION_READY") { it.startsWith("Para estas identificaciones") }
+                    next()
                     step("1 · Leer quién habla")
                     answer("Nahia", accepted, "Nahia"); next()
                     step("2 · Completar mi presentación")
                     bus()
                     ui.read("Estado de validación de la unidad", "PERSONAL") { it.contains("sin revisión profesional") }
                     ui.absent("Mostrar ayuda de la lectura","NO_UNAVAILABLE_A2_TOOLS")
-                    next(); next()
+                    next()
+                    ui.read("Paso actual de la lección","B32_INPUT_READY") { it.startsWith("Observa la tabla y el aviso") }
+                    next()
                     step("1 · Calentamiento A1: leer una hora")
                     answer("08:50", rejected, "08:10")
                     answer("08:10", accepted, "203"); next()

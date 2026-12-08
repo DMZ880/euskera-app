@@ -2,6 +2,14 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Personal 0.3.0 · D04/D05 · 08/12/2026
+
+- Unidad original Nombre y residencia: siete actividades, variantes contrastadas, producción abierta pendiente, ficha nueva de transferencia y tres expresiones guardables en FSRS.
+- Catálogo en orden educativo y botón para abrir cada fuente de una corrección, con respuesta conservada y aviso si el navegador no puede abrirla.
+- Comprobación de origen de tarjetas en segundo plano: evita leer y verificar paquetes durante el dibujado del repaso. Estado de espera, revalidación al revelar y comprobación actual antes de valorar.
+- Catálogo compartido Windows/Android, autorización por huellas independiente y pruebas de actualización desde catálogo anterior, reapertura y conservación de tarjetas/progreso. SQLite4 y ZIP2 se mantienen; B20/B32 no cambian de bytes ni versión.
+- [Fuentes, procedencia, cobertura y límites](contenido_personal_d05/README.md); [resultados y paquetes](prototipo_b07n/evidencias/d05/RESULTADOS.md). El proyecto completo y la aceptación física siguen pendientes.
+
 ## Personal 0.2.0 · corrección de experiencia · 07/12/2026
 
 - Catálogo automático, navegación y tema propios, lectura central con progreso, tablas legibles, modelo consultable, bloqueo de respuestas vacías y vocabulario→repaso.

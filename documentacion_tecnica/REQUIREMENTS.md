@@ -1,5 +1,11 @@
 # Requisitos y trazabilidad
 
+## Incremento educativo D05 · 08/12/2026
+
+R02/R03/R05/R08/R09/R15 avanzan con una tercera unidad personal: datos sencillos, repertorio contrastado/variantes, pendientes sin penalización, tres expresiones guardables y nueva ficha de transferencia. R01 comparte los mismos artefactos en Windows/Android. [Alcance y fuentes](../contenido_personal_d05/README.md), [cobertura real por destreza](../contenido_personal_d05/SECUENCIA.md) y [validación](../prototipo_b07n/evidencias/d05/RESULTADOS.md). No se cierran R15 ni R11–R14; escuchar, oral, revisión profesional y aceptación física permanecen pendientes.
+
+R05/NF04: el origen de las tarjetas se comprueba fuera del hilo de UI, con espera explícita y revalidación al usarlo. La validación global de rendimiento/volumen y dispositivos sigue abierta; no se declara una medición p95 a partir de este arreglo.
+
 ## Corrección de experiencia · 07/12/2026
 
 El encargo integral actual autoriza corregir producto e interfaz. R01/R02/R05/R07/R09/NF05 reciben catálogo automático, navegación por tareas, continuidad al cambiar de sección, lectura/respuesta/repaso accesibles y controles técnicos separados. R15 continúa incompleto, igual que tutor real, conversación oral, corrección libre y sync segura. [Auditoría actual](AUDITORIA_ENTREGA_2026-12-07.md) y [resultados estrictos por plataforma](../prototipo_b07n/evidencias/ux/RESULTADOS.md) prevalecen para conocer el estado actual; los apartados Bxx conservan su evidencia histórica.

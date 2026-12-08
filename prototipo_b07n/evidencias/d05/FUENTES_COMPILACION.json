@@ -1,0 +1,227 @@
+{
+  "base_commit": "a900ec50eaefa6f5e977d66700490f679a025b18",
+  "source_state": "working-tree-d05",
+  "recorded_utc": "2026-12-08T02:39:19.785616+00:00",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "24ba336d6eba6684a2404c3b0f45fcf7fa948e1d0465273601176753853154e2"
+    },
+    {
+      "path": "Abrir-Euskera.cmd",
+      "sha256": "5f8ef4c27e150b6e8c0f014bd694e02a91545d5cfe688450bcb6661f0adb061c"
+    },
+    {
+      "path": "prototipo_b07n/androidApp/build.gradle.kts",
+      "sha256": "b934e63af7a9c66d23b3f67ba9fc02d55d9c87c45ee6348220e1493245f5e57c"
+    },
+    {
+      "path": "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/AudioRegressionInstrumentation.kt",
+      "sha256": "5945a3828e6b4d29154ab5ac43ddf46e785d8b52c16f8fe91401055f424dc83e"
+    },
+    {
+      "path": "prototipo_b07n/androidApp/src/androidTest/java/eu/euskera/prototype/StudyUiRegression.kt",
+      "sha256": "ddda925dafac9f7d08e8ba678ca303d6119ddb511b2db95fcac92f5ba9186af5"
+    },
+    {
+      "path": "prototipo_b07n/desktop/build.gradle.kts",
+      "sha256": "644f8670bd3949851931c174a50f3c5ff87396974766b736ea770025d0b31f81"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data-checks.json",
+      "sha256": "dbcb5db72f7cac8d21f6e91ae53934de184003727a125852db94e763b562b60c"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/manifest.json",
+      "sha256": "da161b13bda4a9dd71481e8c72271ffd8d74c66af2a05158437c4056adcbd3ad"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/name-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/name-solution.json",
+      "sha256": "08c495a4230fe2040fb02f15fbf67bd22ffc836199a5c8e1e59d075af82192e0"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/name-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/name.json",
+      "sha256": "f6417142b195b4209d84e8cf15ad1fbb8ff13c8ea6e9864067186a8261a9e193"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/person-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/person-solution.json",
+      "sha256": "c4399430df6e3b0bac468dff6219e1a39a398e21b5d74503d25dd124d6704519"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/person-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/person.json",
+      "sha256": "216f7cbbba27a3b24ac90f80915cb753f391e5ea5d15b4b9e25c8a73570886f1"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/place-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/place-solution.json",
+      "sha256": "8a206a27f38e60c9f75ee9c6721f51433a2343c5aca8e3bbbbefee8e3ebeb610"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/place-variant.json",
+      "sha256": "9463528e0eaec26b7a199125c56279b3d6a728b2edbc14058601bda10ce6fb72"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/place.json",
+      "sha256": "3458112ca1382929129597a20c0a810f4a4b4951e5657a11ec6c791e7f64e296"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/question-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/question-solution.json",
+      "sha256": "f123ccd05d9b8f8c5e83ae3c8e73ae30649420ca332d89f326563f46865eba90"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/question-variant.json",
+      "sha256": "dbee003cbfb20628d62cabd3456b0957bba5265e2d59f77a0051bcccf99ec3ae"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/question.json",
+      "sha256": "b29522ff6a7239ec1f6b19b944e3a79bedf14954bc142bbe2bb62fd188be4fe6"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/reply-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/reply-solution.json",
+      "sha256": "234fc1b8dbfa9484e6acea35faf2fb57f0ee8b927740437b8b5b5b48a6be46cc"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/reply-variant.json",
+      "sha256": "e33b54e2307eac865767fc31cff98253219365640396e8a916027c1dd310e916"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/reply.json",
+      "sha256": "1cb026187df64336265b763f6817484b91ce344d1a22e03cdc56f5be03b4708f"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/transfer-rubric.json",
+      "sha256": "1ee72b4ad69204650f780606c859d78a7a57e2140eca5e4fa9113e5849ba6932"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/transfer-solution.json",
+      "sha256": "13de79f343b66aa4dbc7849725bcf73e848660c4ac27d918c63c719c13958a09"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/transfer-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/transfer.json",
+      "sha256": "96166d39c828daf66029a5cb11a7b359ee20e2e3a3cc0271dfa823925451ba22"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/unit.json",
+      "sha256": "144ee8f1bde491308a374bd4823ed8d65eb18d408b6b0f2358f7186ae4332770"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/write-rubric.json",
+      "sha256": "a3cedf6929a7988ce3cc5ea00e7cb16757a7939e4d937fc2eef89811fc484f0e"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/write-solution.json",
+      "sha256": "cf8f51eec37c32fe190c5151394f0d292a7cab8c63e330df834f0bb571de2ea6"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/write-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/main/resources/personal-practice/personal-data/write.json",
+      "sha256": "3d33e4a765deb7aa2db6fd9e485d1db6293295a18a57e56a9337ef331d665bd2"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/BusA2Tests.kt",
+      "sha256": "b0717e3e7778a6018509c56af5fc1cdf484cb9f5716c523619b4bca9115026ed"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/BusA2WindowsCheck.kt",
+      "sha256": "bee70f1c3f1b92792530b16e6a45bf697f3f624d350668cac94b86f85128a514"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalDataTests.kt",
+      "sha256": "00557c55cceb91d6d378ab0b8837f5670210c6963ab47e029d19eb9b94e6a822"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalDataWindowsCheck.kt",
+      "sha256": "682b31094188444767b4989c90d8f2c5c1e04b3144ea704fdfd358b6e141edb9"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/PersonalPracticeTests.kt",
+      "sha256": "97cc737a6477b69801e91094541d2fe6f0390faf428230e3e447a96cfb8aad68"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/StudyExperienceWindowsCheck.kt",
+      "sha256": "0d21cf0859001ed37ffcf040eaf0f1797313222cc33c2dd0f6f723926c986ccb"
+    },
+    {
+      "path": "prototipo_b07n/desktop/src/test/kotlin/eu/euskera/prototype/WindowsUiSmoke.kt",
+      "sha256": "d3d3ee66be391df7473d97f5c6e0b6d1a449fbd5070076d50f8ce0589a7dd040"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/audit-delivery.py",
+      "sha256": "2ca7c24b8b578eed4fe5938b4595988f3e7b52de2abc9ecfc2d78dbd427167b5"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/capture-android.py",
+      "sha256": "9a55295ae3a4c61445969d2c84d70a4366b4d5b2108db8f2da28534574b68ac1"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/create-unit.py",
+      "sha256": "da0e3db471ec21f995725c87de624543bedb236b71f7c94ece579b332a120b7d"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/run-android-ui.py",
+      "sha256": "b49d121282620ba441ad3d0006cc5e74ce271fab1ce52e0865fba72c3bdb27fb"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/run-checks.ps1",
+      "sha256": "8cdef6b4678c30e1ca6465e2d891b8d665b7d969dc267d8aa9d52e9b85d8c5aa"
+    },
+    {
+      "path": "prototipo_b07n/evidencias/d05/start-emulator.ps1",
+      "sha256": "74744c7cd983137c6922dc00ee8c3d3bf589c994826b92c8114a7b10bf76875d"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/LessonPanel.kt",
+      "sha256": "38ce12146e440b14fd48d559bab1cb39d48c7ad259b5e517b5df60349bae7bb4"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/PersonalPracticePackages.kt",
+      "sha256": "962823550e1720ae34b7732eb9f3854daca995d505c17980ca5d2bb41d1c3f71"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/ReviewPanel.kt",
+      "sha256": "2e601b5a0535522196ff08f19d8712053442ab44857a49a8558773a5b109364d"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/StudyResourcesPanel.kt",
+      "sha256": "9f014d764fa4cad14c45c5759ad21e2e6a66d02036f76e9544024250ce8a584b"
+    },
+    {
+      "path": "prototipo_b07n/shared/src/main/kotlin/eu/euskera/prototype/Vocabulary.kt",
+      "sha256": "1cab7beb2ae0dd678d3c7a52de9e336dcb873c444f8c5dda7bab036ad75adc06"
+    }
+  ]
+}

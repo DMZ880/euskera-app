@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Gasteizen bizi naiz."
+      ],
+      "required_context": {}
+    }
+  ]
+}

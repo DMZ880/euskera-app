@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.selected
@@ -27,6 +28,8 @@ assessmentRevision: Int = 0, destination: StudyDestination = StudyDestination.LE
 onNavigate: (StudyDestination) -> Unit = {}, onTurnPracticeOpen: () -> Unit = {},
 onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val tracker = LocalStudyActivity.current
+    val uriHandler = LocalUriHandler.current
+    var sourceOpening by remember { mutableStateOf("") }
     val progress = remember(store) { SqliteProgressRepository(store) }
     val journey = remember(content, progress) { LessonJourney(content, progress) }
     val vocabulary = remember(store, content) { VocabularyService(content, SqliteVocabularyRepository(store)) }
@@ -120,6 +123,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         }
     }
     fun refresh(selected: Lesson, repeat: LessonStep? = null) {
+        sourceOpening = ""
         explanation = null; focusCorrection=false; focusReview=false
         val current = journey.state(selected)
         state = current
@@ -265,7 +269,14 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                                     Text(correction.textEs, Modifier.reading().announced().semantics { contentDescription = "Explicación de la corrección: ${correction.textEs}" })
                                     correction.references.forEachIndexed { index, reference ->
                                         Text(reference, Modifier.reading().semantics { contentDescription = "Fuente de la corrección ${index + 1}: $reference" })
+                                        FocusTextButton(onClick = {
+                                            sourceOpening = runCatching { uriHandler.openUri(reference); "Fuente abierta en el navegador; puedes volver a tu respuesta." }
+                                                .getOrElse { "No se pudo abrir la fuente. Puedes copiar el enlace; tu respuesta se conserva." }
+                                        }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Abrir fuente de la corrección ${index + 1}" }) {
+                                            Text("Abrir fuente ${index + 1} ↗")
+                                        }
                                     }
+                                    if(sourceOpening.isNotEmpty()) Text(sourceOpening,Modifier.announced().semantics { contentDescription="Apertura de fuente: $sourceOpening" })
                                 }
                             }
                         }
@@ -337,17 +348,14 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
             LaunchedEffect(returnToCard) { returnToCard?.let { cardDeleteFocus[it]?.requestFocus() }; returnToCard=null }
             var deletingCard by remember { mutableStateOf<String?>(null) }
             cards.forEach { card -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
-                        val admitted = runCatching {
-                            val current = content.open(PackageRef(card.packageId, card.packageVersion),
-                            eu.euskera.prototype.evaluation.ContentRef(card.unitId, card.unitVersion))
-                            require(current.manifestSha256 == card.manifestSha256)
-                            require(content.vocabulary(current, card.stepId).any { entry ->
-                                entry.id == card.entryId && entry.form == card.form && entry.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs }
-                            })
-                        }.isSuccess
-                        val cardText = if (admitted) "Recuerda: ${card.form}" else "Tarjeta guardada: origen no disponible"
+                        val admitted = rememberCardSourceAvailability(content,card,planRevision to (revealed==card.id))
+                        val cardText = when(admitted) {
+                            true -> "Recuerda: ${card.form}"
+                            false -> "Tarjeta guardada: origen no disponible"
+                            null -> "Comprobando origen de la tarjeta…"
+                        }
                         Text(cardText, Modifier.semantics { contentDescription = "Forma de la tarjeta: $cardText" })
-                        if (admitted) {
+                        if (admitted == true) {
                             Text("Origen: ${card.packageId} / ${card.stepId}", style = MaterialTheme.typography.labelSmall)
                             FocusTextButton(onClick = { revealed = if (revealed == card.id) null else card.id }, modifier = Modifier.semantics { contentDescription = "Revelar u ocultar tarjeta: ${card.form}" }) { Text(if (revealed == card.id) "Ocultar" else "Revelar") }
                             if (revealed == card.id) { Text(card.meaningEs, Modifier.semantics { contentDescription = "Acepción de la tarjeta: ${card.meaningEs}" }); Text(card.context) }

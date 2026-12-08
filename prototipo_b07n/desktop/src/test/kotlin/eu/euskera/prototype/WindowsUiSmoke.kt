@@ -311,6 +311,9 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
             })
         }
         failure.get()?.let { throw AssertionError("UI_ASSERT[$code]: $selector", it) }
+        if (!ready) SwingUtilities.invokeAndWait {
+            nodes().forEach { node -> println("A11Y_TIMEOUT role=${node.accessibleRole} label=${node.accessibleDescription} name=${node.accessibleName} states=${node.accessibleStateSet}") }
+        }
         check(ready) { "UI_ASSERT[$code]: $selector; last observed: ${last.get()}; windows: ${windows.get()}" }
         println("PASS UI_ASSERT[$code]")
     }

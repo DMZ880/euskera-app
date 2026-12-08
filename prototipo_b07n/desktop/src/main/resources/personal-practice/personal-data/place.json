@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Leire: Kaixo! Nola duzu izena?\nIker: Iker dut izena. Eta zu?\nLeire: Leire dut izena. Non bizi zara?\nIker: Gasteizen bizi naiz. Eta zu?\nLeire: Zarautzen bizi naiz.\n\n¿Dónde vive Iker? Escribe el nombre de la ciudad, solo o con la terminación que aparece en el texto.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d05.personal.data.place-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d05.personal.data.place-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d05.personal.data.place-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,0 +1,278 @@
+Requested Gradle arguments: :desktop:personalDataWindows :desktop:studyExperienceWindows :desktop:createDistributable :androidApp:assembleDebug :androidApp:lintDebug --continue --init-script evidencias/b32/android-local.init.gradle
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :downloadWix SKIPPED
+> Task :unzipWix UP-TO-DATE
+> Task :desktop:checkRuntime UP-TO-DATE
+> Task :desktop:createRuntimeImage UP-TO-DATE
+> Task :desktop:prepareAppResources NO-SOURCE
+> Task :desktop:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :desktop:compileKotlin
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:classes UP-TO-DATE
+> Task :androidApp:compileDebugKotlin
+> Task :desktop:jar
+> Task :desktop:compileTestKotlin
+
+> Task :desktop:createDistributableImpl
+The distribution is written to C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\compose\binaries\main\app
+
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+
+> Task :desktop:personalDataWindows
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[D05_INPUT]
+PASS UI_ASSERT[D05_SCREENSHOT_READY]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:1 � Reconocer la pregunta del nombre]
+PASS UI_ASSERT[D05_EMPTY_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:residencia]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[BASIS:nombre]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:2 � Identificar a quien responde]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[BASIS:Iker]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:3 � Distinguir las dos residencias]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Gasteizen]
+PASS UI_ASSERT[BASIS:Gasteiz]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:4 � Pedir el dato que falta]
+PASS D05 session first through shipping main and explicit navigation
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[STEP:4 � Pedir el dato que falta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Non bizi zara]
+PASS UI_ASSERT[BASIS:signo final]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:5 � Responder con un modelo]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Gasteizen bizi naiz]
+PASS UI_ASSERT[BASIS:vivo]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:6 � Tu intercambio escrito]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz.]
+PASS UI_ASSERT[BASIS:needs_review]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:7 � Otra pareja, datos nuevos]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Zarautzen bizi naiz]
+PASS UI_ASSERT[BASIS:Unai]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:June]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:C]
+PASS UI_ASSERT[BASIS:Unai]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[D05_OPEN_SOURCE_AVAILABLE]
+PASS UI_ASSERT[D05_SCREENSHOT_READY]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: bizi naiz]
+PASS UI_ASSERT[ACTION:Elegir acepci�n: vivo; primera persona en Gasteizen bizi naiz]
+PASS UI_ASSERT[ACTION:A�adir acepci�n al vocabulario]
+PASS UI_ASSERT[ACTION:Ver tarjetas guardadas]
+PASS UI_ASSERT[D05_SAVED_CARD_READY]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[D05_SESSION_READY]
+PASS UI_ASSERT[D05_RECALL_QUESTION]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[D05_RATING]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[D05_COMPLETED]
+PASS D05 session resume through shipping main and explicit navigation
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[D05_REOPEN_COMPLETED]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[D05_REOPEN_CARD]
+PASS UI_ASSERT[D05_REOPEN_RATING]
+PASS D05 session completed through shipping main and explicit navigation
+
+> Task :desktop:studyExperienceWindows
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_INPUT_READY]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B20_OBSERVATION_READY]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INITIAL_EXERCISE]
+PASS UI_ASSERT[EMPTY_RESPONSE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[WHITESPACE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REVIEW_DESTINATION_READY]
+PASS UI_ASSERT[EXERCISE_NOT_MIXED_WITH_REVIEW]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[PLAN_NAVIGATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_PLAN]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[CORRECTION]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: Ni]
+PASS UI_ASSERT[ACTION:Elegir acepción: yo]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[ACTION:Ver tarjetas guardadas]
+PASS UI_ASSERT[CARD_DIRECT_NAVIGATION]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[REVIEW_QUESTION]
+PASS UI_ASSERT[RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[REVIEW_SAVED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[CORRECTED_RESPONSE_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[CHECKPOINT]
+PASS study experience first through shipping main and explicit navigation
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[CHECKPOINT_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[CARD_NEW_PROCESS]
+PASS UI_ASSERT[RATING_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CAPABILITIES]
+PASS UI_ASSERT[ACTION:Tamaño de texto 200]
+PASS UI_ASSERT[SCALED_SETTINGS]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[NARROW_SCALED_LEARNING]
+PASS study experience reopen through shipping main and explicit navigation
+
+> Task :desktop:createDistributable
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets UP-TO-DATE
+> Task :androidApp:compressDebugAssets UP-TO-DATE
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :androidApp:l8DexDesugarLibDebug UP-TO-DATE
+> Task :androidApp:processDebugJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests
+> Task :androidApp:extractDeepLinksDebug
+> Task :androidApp:processDebugMainManifest
+> Task :androidApp:processDebugManifest
+> Task :androidApp:mergeDebugJniLibFolders UP-TO-DATE
+> Task :androidApp:mergeDebugNativeLibs UP-TO-DATE
+> Task :androidApp:processDebugManifestForPackage
+> Task :androidApp:stripDebugDebugSymbols UP-TO-DATE
+> Task :androidApp:validateSigningDebug UP-TO-DATE
+> Task :androidApp:writeDebugAppMetadata UP-TO-DATE
+> Task :androidApp:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :androidApp:preDebugAndroidTestBuild SKIPPED
+> Task :androidApp:extractProguardFiles UP-TO-DATE
+> Task :androidApp:generateDebugLintReportModel
+> Task :androidApp:preDebugUnitTestBuild UP-TO-DATE
+> Task :androidApp:processDebugResources
+> Task :androidApp:dexBuilderDebug
+> Task :androidApp:mergeProjectDexDebug
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect
+> Task :androidApp:assembleDebug
+> Task :androidApp:bundleDebugClassesToCompileJar
+> Task :androidApp:generateDebugAndroidTestLintModel
+> Task :androidApp:generateDebugUnitTestLintModel
+> Task :androidApp:lintAnalyzeDebug
+> Task :androidApp:lintAnalyzeDebugAndroidTest
+> Task :androidApp:lintAnalyzeDebugUnitTest
+
+> Task :androidApp:lintReportDebug
+Wrote HTML report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.sarif
+
+> Task :androidApp:lintDebug
+
+BUILD SUCCESSFUL in 3m 7s
+63 actionable tasks: 29 executed, 34 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

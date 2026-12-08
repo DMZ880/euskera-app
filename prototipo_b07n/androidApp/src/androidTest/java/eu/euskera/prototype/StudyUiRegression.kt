@@ -12,7 +12,7 @@ import java.io.File
  * No content fixtures, injected approvals, repository assertions, network or audio permissions.
  */
 object StudyUiRegression {
-    fun run(instrumentation: Instrumentation, reopen: Boolean) {
+    fun run(instrumentation: Instrumentation, reopen: Boolean, personalData: Boolean = false) {
         val report=StringBuilder()
         var host: Activity?=null
         try {
@@ -98,6 +98,58 @@ object StudyUiRegression {
                     file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG,100,it) }; bitmap.recycle()
                     report.appendLine("SCREENSHOT ${file.name}")
                 } ?: error("Android screenshot unavailable")
+            }
+            if(personalData) {
+                val title="Abrir lección: Nombre y residencia · práctica A1 propuesta"
+                awaitNode(title,"D05 automatic catalog") { it.isEnabled }
+                click(title)
+                fun next()=click("Continuar lección")
+                fun step(label: String)=read("Paso actual de la lección",label,"D05 step $label")
+                fun answer(raw: String, status: String, basis: String) {
+                    enter("Respuesta 1 de la lección",raw); click("Enviar respuesta")
+                    read("Estado de la lección",status,"D05 answer $raw")
+                    read("Explicación de la corrección",basis,"D05 explanation $basis")
+                    awaitNode("Abrir fuente de la corrección 1","D05 source action available") { actionTarget(it,AccessibilityNodeInfo.ACTION_CLICK)?.isEnabled==true }
+                }
+                if(!reopen) {
+                    next()
+                    step("Lee el diálogo.")
+                    awaitNode("Continuar lección","D05 input ready for capture") { actionTarget(it,AccessibilityNodeInfo.ACTION_CLICK)?.isEnabled==true }
+                    screenshot("d05-input"); next()
+                    step("1 · Reconocer la pregunta del nombre")
+                    answer("B","Esta alternativa concreta no corresponde","residencia")
+                    answer("A","Respuesta respaldada","nombre"); next()
+                    step("2 · Identificar a quien responde")
+                    answer("Iker","Respuesta respaldada","Iker"); next()
+                    step("3 · Distinguir las dos residencias")
+                    answer("Gasteizen","Respuesta respaldada","Gasteiz"); next()
+                    step("4 · Pedir el dato que falta")
+                } else {
+                    step("4 · Pedir el dato que falta")
+                    answer("Non bizi zara","Respuesta respaldada","signo final"); next()
+                    step("5 · Responder con un modelo")
+                    answer("Gasteizen bizi naiz","Respuesta respaldada","vivo"); next()
+                    step("6 · Tu intercambio escrito")
+                    answer("Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz.","Pendiente de revisión","needs_review"); next()
+                    step("7 · Otra pareja, datos nuevos")
+                    answer("B","Esta alternativa concreta no corresponde","June")
+                    answer("C","Respuesta respaldada","Unai")
+                    awaitNode("Continuar lección","D05 transfer ready for capture") { actionTarget(it,AccessibilityNodeInfo.ACTION_CLICK)?.isEnabled==true }
+                    screenshot("d05-transfer")
+                    click("Seleccionar palabra: bizi naiz")
+                    click("Elegir acepción: vivo; primera persona en Gasteizen bizi naiz")
+                    click("Añadir acepción al vocabulario"); click("Ver tarjetas guardadas")
+                    read("Forma de la tarjeta","Recuerda: bizi naiz","D05 saved card ready")
+                    click("Iniciar repaso"); click("Revelar respuesta de repaso"); click("Valorar repaso: 3")
+                    read("Estado del repaso","Valoración guardada","D05 card rated")
+                    click("Ir a estudiar"); next()
+                    read("Recorrido de la lección","Recorrido enviado.","D05 completed checkpoint")
+                }
+                report.appendLine("PASS D05 ${if(reopen) "completed" else "saved"} checkpoint")
+                val activity=host
+                instrumentation.runOnMainSync { activity.finish() }
+                instrumentation.finish(Activity.RESULT_OK,Bundle().apply { putString("stream","\n$report") })
+                return
             }
             val b20="Abrir lección: Quién es quién en el taller · lectura inicial"
             awaitNode(b20,"automatic personal catalog") { it.isEnabled }

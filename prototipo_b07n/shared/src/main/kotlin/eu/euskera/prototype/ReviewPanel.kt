@@ -17,12 +17,15 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.util.UUID
 
-private fun available(content: ContentRepository, card: VocabularyCard): Boolean = runCatching {
-    val lesson = content.open(PackageRef(card.packageId,card.packageVersion),ContentRef(card.unitId,card.unitVersion))
-    require(lesson.manifestSha256 == card.manifestSha256)
-    require(content.vocabulary(lesson,card.stepId).any { e -> e.id == card.entryId && e.form == card.form &&
-        e.senses.any { it.id == card.senseId && it.meaningEs == card.meaningEs } })
-}.isSuccess
+/** Validation reads and hashes package files. Never perform it during main-thread composition.
+ * Loading reveals no source content; actions still renew admission on the IO dispatcher. */
+@Composable internal fun rememberCardSourceAvailability(content: ContentRepository, card: VocabularyCard, revision: Any): Boolean? {
+    var admitted by remember(content,card,revision) { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(content,card,revision) {
+        admitted = withContext(Dispatchers.IO) { hasCurrentCardSource(content,card) }
+    }
+    return admitted
+}
 
 /** Small addition to the existing lesson screen, same controls/theme; no test-only product path. */
 @Composable fun ReviewPanel(store: Store, content: ContentRepository, cards: List<VocabularyCard>, startFocus: FocusRequester? = null) {
@@ -40,12 +43,15 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     var queue by remember { mutableStateOf<List<VocabularyCard>>(emptyList()) }
     var revealed by remember { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(requestedFocus,busy,queue.firstOrNull()?.id,revealed) {
-        if(!busy) requestedFocus?.let { requested ->
+    var sourceRevision by remember { mutableStateOf(0) }
+    val activeCard = queue.firstOrNull()
+    val activeAdmitted = activeCard?.let { rememberCardSourceAvailability(content,it,sourceRevision to revealed) }
+    LaunchedEffect(requestedFocus,busy,activeCard?.id,revealed,activeAdmitted) {
+        if(!busy && (activeCard==null || activeAdmitted!=null)) requestedFocus?.let { requested ->
             // Wait for the newly revealed/queued control to be attached in the next layout frame.
             // IO may publish queue and focus state before that control has entered the focus tree.
-            val target = if((requested==revealRequester && queue.isEmpty()) ||
-                (requested==answerRequester && (!revealed || queue.isEmpty()))) startRequester else requested
+            val target = if((requested==revealRequester && (queue.isEmpty() || activeAdmitted!=true)) ||
+                (requested==answerRequester && (!revealed || queue.isEmpty() || activeAdmitted!=true))) startRequester else requested
             withFrameNanos { }
             target.requestFocus(); requestedFocus=null
         }
@@ -67,12 +73,12 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
         scope.launch {
             try { withContext(Dispatchers.IO) { action(); refresh() } }
             catch (e: Exception) { message = "No se pudo confirmar la operación: operación no disponible. Puedes reintentar con la misma valoración." }
-            finally { busy = false }
+            finally { busy = false; sourceRevision++ }
         }
     }
     LaunchedEffect(cards) {
         queue=queue.filter { c -> cards.any { it.id==c.id } }
-        try { withContext(Dispatchers.IO) { refresh() } }
+        try { withContext(Dispatchers.IO) { refresh() }; sourceRevision++ }
         catch(e: CancellationException) { throw e }
         catch(_: Exception) { message="No se pudo actualizar el repaso. Vuelve a abrir la sesión." }
     }
@@ -83,15 +89,16 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     OutlinedTextField(limit,{ if (it.length <= 3 && it.all(Char::isDigit)) limit = it },
         Modifier.semantics { contentDescription = "Límite de tarjetas por sesión" },label = { Text("Máximo por sesión (1–100)") },enabled = !busy)
     FocusButton(onClick = { work {
-        queue = review.session(Instant.now(),limit.toInt()) { available(content,it) }.cards
+        queue = review.session(Instant.now(),limit.toInt()) { hasCurrentCardSource(content,it) }.cards
         revealed = false; retry = null
         message = if (queue.isEmpty()) "No hay tarjetas disponibles para esta sesión. El resto de pendientes se conserva." else "Recuerda antes de revelar."
         requestedFocus = if(queue.isEmpty()) startRequester else revealRequester
     } },Modifier.focusRequester(startRequester).semantics { contentDescription = "Iniciar repaso" },enabled = !busy && (limit.toIntOrNull() ?: 0) in 1..100) { Text("Iniciar repaso") }
     FocusTextButton(onClick = { work { } },enabled = !busy) { Text("Actualizar pendientes") }
     queue.firstOrNull()?.let { card ->
-        val admitted = available(content,card)
-        if (!admitted) Text("Origen no disponible: no se muestra ni se valora la tarjeta.")
+        val admitted = activeAdmitted
+        if (admitted == null) Text("Comprobando el origen de la tarjeta…")
+        else if (!admitted) Text("Origen no disponible: no se muestra ni se valora la tarjeta.")
         else Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp)) {
             Text("Recuerda: ${card.form}",Modifier.semantics { contentDescription = "Pregunta de repaso: ${card.form}" })
             FocusButton(onClick = { revealed = true; requestedFocus=answerRequester },Modifier.focusRequester(revealRequester).semantics { contentDescription = "Revelar respuesta de repaso" },enabled = !busy && !revealed) { Text("Revelar respuesta") }
@@ -99,7 +106,7 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
                 Text(card.meaningEs,Modifier.focusRequester(answerRequester).reading().announced()); Text(card.context,Modifier.reading()); Text(card.sentence,Modifier.reading())
                 listOf("Otra vez (olvido)","Difícil","Bien","Fácil").forEachIndexed { index,label ->
                     FocusTextButton(onClick = { work {
-                        require(available(content,card)) { "REVIEW_SOURCE_UNAVAILABLE" }
+                        require(hasCurrentCardSource(content,card)) { "REVIEW_SOURCE_UNAVAILABLE" }
                         review.rate(card.id,index+1,stamp("${card.id}:grade:$index"))
                         refresh()
                         val due = requireNotNull(projection.cards[card.id]?.memory?.due)
@@ -121,7 +128,9 @@ private fun available(content: ContentRepository, card: VocabularyCard): Boolean
     cards.forEach { card ->
         val s = projection.cards[card.id] ?: CardSchedule()
         val due = s.due?.let { DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(it.atZone(ReviewCalendar.zone))+" / UTC $it" } ?: "pendiente de primer repaso"
-        Text("${if (available(content,card)) card.form else "Origen no disponible"}: ${if (s.paused) "pausada; " else ""}$due",
+        val admitted = rememberCardSourceAvailability(content,card,sourceRevision)
+        val sourceLabel = when(admitted) { true -> card.form; false -> "Origen no disponible"; null -> "Comprobando origen" }
+        Text("$sourceLabel: ${if (s.paused) "pausada; " else ""}$due",
             Modifier.semantics { contentDescription = "Próxima fecha de tarjeta: ${card.id}: $due; pausada=${s.paused}" })
         FocusTextButton(onClick = { work {
             val op = if (s.paused) "resume" else "pause"

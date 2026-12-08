@@ -23,17 +23,16 @@ class BusA2Tests {
             for (file in listOf(pin.dossier, pin.folder + "manifest.json", pin.folder + "unit.json")) {
                 val read: (String) -> ByteArray = { path -> resources(path).let { if (path == file) it + 32.toByte() else it } }
                 val trust = PersonalPracticePackages.authority(read).current()
-                assertEquals(1, trust.personalPractice.size, file)
+                assertEquals(PersonalPracticePackages.pins.size - 1, trust.personalPractice.size, file)
                 val repo = PersonalPracticePackages.open(File(root, file.replace('/', '-')), root, read)
-                assertEquals(1, repo.lessons().size, file)
-                assertEquals(trust.personalPractice.single().packageRef, repo.lessons().single().packageRef)
+                assertEquals(trust.personalPractice.map { it.packageRef }.toSet(), repo.lessons().map { it.packageRef }.toSet(), file)
             }
         }
     }
     @Test fun missingOrAlteredGrantCannotAuthorizeOtherPackage() = isolated { root ->
         val repo = PersonalPracticeCatalog.open(root)
         val original = PersonalPracticeCatalog.authority().current()
-        assertEquals(2, repo.lessons().size)
+        assertEquals(PersonalPracticePackages.pins.size, repo.lessons().size)
         val bus = repo.lessons().single { it.packageRef.id=="euskera.personal.autobus" }
         assertEquals("A2",repo.level(bus))
         assertTrue(repo.sourcePracticeNotice(bus)!!.contains("A2 propuesto"))
@@ -44,7 +43,7 @@ class BusA2Tests {
                 grant.copy(corrections = grant.corrections.mapValues { (_, c) -> c.copy(evidence = c.evidence.copy(dossierSha256 = "invalid")) }))) {
                 val trust = original.copy(personalPractice = original.personalPractice.filter { it != grant } + listOfNotNull(replacement))
                 val checked = DirectoryContentRepository.personalPractice(File(root, "content-catalog"), ContentAuthority { trust })
-                assertEquals(original.personalPractice.filter { it != grant }.map { it.packageRef }, checked.lessons().map { it.packageRef })
+                assertEquals(original.personalPractice.filter { it != grant }.map { it.packageRef }.toSet(), checked.lessons().map { it.packageRef }.toSet())
             }
         }
     }

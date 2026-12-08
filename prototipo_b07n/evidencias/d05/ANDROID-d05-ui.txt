@@ -1,0 +1,78 @@
+PASS D05 automatic catalog
+PASS click Abrir lección: Nombre y residencia · práctica A1 propuesta
+PASS click Continuar lección
+PASS D05 step Lee el diálogo.
+PASS D05 input ready for capture
+PASS click Continuar lección
+PASS D05 step 1 · Reconocer la pregunta del nombre
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer B
+PASS D05 explanation residencia
+PASS D05 source action available
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer A
+PASS D05 explanation nombre
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 2 · Identificar a quien responde
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Iker
+PASS D05 explanation Iker
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 3 · Distinguir las dos residencias
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Gasteizen
+PASS D05 explanation Gasteiz
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 4 · Pedir el dato que falta
+
+PASS D05 automatic catalog
+PASS click Abrir lección: Nombre y residencia · práctica A1 propuesta
+PASS click Continuar lección
+PASS D05 step Lee el diálogo.
+PASS D05 input ready for capture
+SCREENSHOT study-d05-input.png
+PASS click Continuar lección
+PASS D05 step 1 · Reconocer la pregunta del nombre
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer B
+PASS D05 explanation residencia
+PASS D05 source action available
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer A
+PASS D05 explanation nombre
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 2 · Identificar a quien responde
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Iker
+PASS D05 explanation Iker
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 3 · Distinguir las dos residencias
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Enviar respuesta
+PASS D05 answer Gasteizen
+PASS D05 explanation Gasteiz
+PASS D05 source action available
+PASS click Continuar lección
+PASS D05 step 4 · Pedir el dato que falta
+PASS D05 saved checkpoint
+

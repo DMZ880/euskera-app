@@ -1,5 +1,11 @@
 # Registro de riesgos
 
+## Cobertura después de D05 · 08/12/2026
+
+Tres unidades personales siguen siendo insuficientes para un curso A1–B2. D05 amplía datos personales y repertorio escrito, sin escucha/oral ni revisión profesional. La nueva tarea es práctica visible, no banco reservado ni prueba de retención. [Mapa de huecos](../contenido_personal_d05/SECUENCIA.md). Mantener D06/audio/lectores y funciones IA/sync abiertas; [resultados por plataforma](../prototipo_b07n/evidencias/d05/RESULTADOS.md).
+
+La validación de tarjetas ya no lee y verifica paquetes durante la composición de UI. El AVD anterior de 16 KB presentó además ANR de sistema y terminaciones por LMKD; los recorridos finales pasan en un AVD propio API36/4 KB/4 GB. Esta diferencia de entorno limita la aceptación: no se extrapola a Moto, dispositivos de 16 KB ni volumen grande de tarjetas.
+
 ## Riesgo de entrega aparente · 07/12/2026
 
 Una sucesión de hitos técnicos integrados no acredita un producto educativo terminado. Dos lecturas y fichas locales no satisfacen un curso A1–B2, y el instalador B28 vacío no sirve para estudiar. Mitigación actual: [auditoría explícita](AUDITORIA_ENTREGA_2026-12-07.md), entrega personal diferenciada, navegación que permita usar lo existente y prueba estricta con resultados separados por plataforma. Los enlaces de Materiales dependen de Internet y pueden pedir acceso; no se atribuye progreso ni disponibilidad offline a esos portales. La aceptación Moto/audio físico, lector/TalkBack y calidad/suficiencia pedagógica permanecen abiertas.

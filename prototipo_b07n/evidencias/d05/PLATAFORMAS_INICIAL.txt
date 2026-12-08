@@ -1,0 +1,751 @@
+Requested Gradle arguments: :desktop:personalDataWindows :desktop:studyExperienceWindows :desktop:busA2Windows :desktop:uiSmoke :androidApp:assembleDebug :androidApp:assembleDebugAndroidTest :androidApp:lintDebug :desktop:createDistributable --continue --init-script evidencias/b32/android-local.init.gradle
+> Task :desktop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :desktop:convertXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForMain NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForMain NO-SOURCE
+> Task :desktop:generateResourceAccessorsForMain SKIPPED
+> Task :desktop:generateActualResourceCollectorsForMain SKIPPED
+> Task :desktop:generateComposeResClass SKIPPED
+> Task :desktop:compileKotlin UP-TO-DATE
+> Task :desktop:compileJava NO-SOURCE
+> Task :desktop:assembleMainResources UP-TO-DATE
+> Task :desktop:processResources UP-TO-DATE
+> Task :desktop:classes UP-TO-DATE
+> Task :desktop:convertXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:copyNonXmlValueResourcesForTest NO-SOURCE
+> Task :desktop:prepareComposeResourcesTaskForTest NO-SOURCE
+> Task :desktop:generateResourceAccessorsForTest SKIPPED
+> Task :desktop:jar UP-TO-DATE
+> Task :desktop:assembleTestResources UP-TO-DATE
+> Task :desktop:processTestResources UP-TO-DATE
+> Task :androidApp:preBuild UP-TO-DATE
+> Task :androidApp:preDebugBuild UP-TO-DATE
+> Task :androidApp:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :androidApp:generateDebugBuildConfig UP-TO-DATE
+> Task :androidApp:generateDebugResources UP-TO-DATE
+> Task :androidApp:packageDebugResources UP-TO-DATE
+> Task :androidApp:processDebugNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugRFile UP-TO-DATE
+> Task :androidApp:compileDebugKotlin UP-TO-DATE
+> Task :androidApp:javaPreCompileDebug UP-TO-DATE
+> Task :androidApp:compileDebugJavaWithJavac UP-TO-DATE
+> Task :androidApp:generateDebugAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAssets UP-TO-DATE
+> Task :androidApp:compressDebugAssets UP-TO-DATE
+> Task :androidApp:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :androidApp:l8DexDesugarLibDebug UP-TO-DATE
+> Task :androidApp:processDebugJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebug UP-TO-DATE
+> Task :androidApp:mergeLibDexDebug UP-TO-DATE
+> Task :androidApp:checkDebugAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugResources UP-TO-DATE
+> Task :androidApp:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :androidApp:extractDeepLinksDebug UP-TO-DATE
+> Task :androidApp:processDebugMainManifest UP-TO-DATE
+> Task :androidApp:processDebugManifest UP-TO-DATE
+> Task :androidApp:processDebugManifestForPackage UP-TO-DATE
+> Task :androidApp:processDebugResources UP-TO-DATE
+> Task :androidApp:dexBuilderDebug UP-TO-DATE
+> Task :androidApp:mergeProjectDexDebug
+> Task :androidApp:mergeDebugJniLibFolders UP-TO-DATE
+> Task :androidApp:mergeDebugNativeLibs UP-TO-DATE
+> Task :androidApp:stripDebugDebugSymbols UP-TO-DATE
+> Task :androidApp:validateSigningDebug UP-TO-DATE
+> Task :androidApp:writeDebugAppMetadata UP-TO-DATE
+> Task :androidApp:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :androidApp:packageDebug
+> Task :androidApp:createDebugApkListingFileRedirect
+> Task :androidApp:assembleDebug
+> Task :androidApp:bundleDebugClassesToCompileJar
+> Task :androidApp:preDebugAndroidTestBuild SKIPPED
+> Task :androidApp:mergeDebugAndroidTestManifest
+> Task :androidApp:processDebugAndroidTestManifest
+> Task :androidApp:generateDebugAndroidTestBuildConfig
+> Task :androidApp:generateDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:packageDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :androidApp:parseDebugAndroidTestLocalResources UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestRFile UP-TO-DATE
+> Task :desktop:compileTestKotlin
+> Task :desktop:compileTestJava NO-SOURCE
+> Task :desktop:testClasses UP-TO-DATE
+> Task :androidApp:compileDebugAndroidTestKotlin
+
+> Task :desktop:personalDataWindows
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[D05_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:1 � Reconocer la pregunta del nombre]
+PASS UI_ASSERT[D05_EMPTY_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:residencia]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[BASIS:nombre]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:2 � Identificar a quien responde]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Iker]
+PASS UI_ASSERT[BASIS:Iker]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:3 � Distinguir las dos residencias]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Gasteizen]
+PASS UI_ASSERT[BASIS:Gasteiz]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:4 � Pedir el dato que falta]
+PASS D05 session first through shipping main and explicit navigation
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[STEP:4 � Pedir el dato que falta]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Non bizi zara]
+PASS UI_ASSERT[BASIS:signo final]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:5 � Responder con un modelo]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Gasteizen bizi naiz]
+PASS UI_ASSERT[BASIS:vivo]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:6 � Tu intercambio escrito]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz.]
+PASS UI_ASSERT[BASIS:needs_review]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[STEP:7 � Otra pareja, datos nuevos]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:Zarautzen bizi naiz]
+PASS UI_ASSERT[BASIS:Unai]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[BASIS:June]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lecci�n]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ANSWER:C]
+PASS UI_ASSERT[BASIS:Unai]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: bizi naiz]
+PASS UI_ASSERT[ACTION:Elegir acepci�n: vivo; primera persona en Gasteizen bizi naiz]
+PASS UI_ASSERT[ACTION:A�adir acepci�n al vocabulario]
+PASS UI_ASSERT[ACTION:Ver tarjetas guardadas]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[D05_RATING]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lecci�n]
+PASS UI_ASSERT[D05_COMPLETED]
+PASS D05 session resume through shipping main and explicit navigation
+PASS UI_ASSERT[D05_AUTOMATIC_CATALOG]
+PASS UI_ASSERT[ACTION:Abrir lecci�n: Nombre y residencia � pr�ctica A1 propuesta]
+PASS UI_ASSERT[D05_REOPEN_COMPLETED]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[D05_REOPEN_CARD]
+PASS UI_ASSERT[D05_REOPEN_RATING]
+PASS D05 session completed through shipping main and explicit navigation
+
+> Task :desktop:studyExperienceWindows
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INITIAL_EXERCISE]
+PASS UI_ASSERT[EMPTY_RESPONSE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[WHITESPACE_DISABLED]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REVIEW_DESTINATION_READY]
+PASS UI_ASSERT[EXERCISE_NOT_MIXED_WITH_REVIEW]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[PLAN_NAVIGATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[DRAFT_SURVIVES_PLAN]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[CORRECTION]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: Ni]
+PASS UI_ASSERT[ACTION:Elegir acepción: yo]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[ACTION:Ver tarjetas guardadas]
+PASS UI_ASSERT[CARD_DIRECT_NAVIGATION]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[REVIEW_QUESTION]
+PASS UI_ASSERT[RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[REVIEW_SAVED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[CORRECTED_RESPONSE_SURVIVES_REVIEW]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[CHECKPOINT]
+PASS study experience first through shipping main and explicit navigation
+PASS UI_ASSERT[AUTOMATIC_CATALOG]
+PASS UI_ASSERT[NO_TECHNICAL_CONTROLS_ON_HOME]
+PASS UI_ASSERT[BACKUPS_IN_SETTINGS]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[CHECKPOINT_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[CARD_NEW_PROCESS]
+PASS UI_ASSERT[RATING_NEW_PROCESS]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE_CAPABILITIES]
+PASS UI_ASSERT[ACTION:Tamaño de texto 200]
+PASS UI_ASSERT[SCALED_SETTINGS]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[NARROW_SCALED_LEARNING]
+PASS study experience reopen through shipping main and explicit navigation
+
+> Task :desktop:busA2Windows
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Leer quién habla]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:Nahia]
+PASS UI_ASSERT[BASIS:Nahia]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Mostrar fuentes de la lectura]
+PASS UI_ASSERT[PERSONAL]
+PASS UI_ASSERT[NO_UNAVAILABLE_A2_TOOLS]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:1 · Calentamiento A1: leer una hora]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:08:50]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:08:10]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:08:10]
+PASS UI_ASSERT[BASIS:203]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:2 · Práctica guiada: salida y llegada]
+PASS B32 session first through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Práctica guiada: salida y llegada]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:09:15]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:fila B]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:3 · Comprender el cambio del sábado]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:larunbat honetan]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:A]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:4 · Combinar horario y aviso]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:cancelado]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:09:15]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:5 · Explicar tu elección sin nota]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B sigue funcionando y llega antes de las 09:30.]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:needs_review]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[STEP:6 · Tarea final: otro trayecto, otro aviso]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:E zerbitzua hartuko nuke]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:biblioteca]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:A]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:cancelado]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:B]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[BASIS:10:55]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[COMPLETED]
+PASS B32 session resume through normal Windows main and real accessible UI
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[OFFLINE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta]
+PASS UI_ASSERT[REOPEN_COMPLETED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Volver a lecciones]
+PASS UI_ASSERT[ACTION:Abrir lección: Quién es quién en el taller · lectura inicial]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[STEP:2 · Completar mi presentación]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:zara]
+PASS UI_ASSERT[BASIS:naiz]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ANSWER:naiz]
+PASS UI_ASSERT[BASIS:naiz]
+PASS UI_ASSERT[SOURCE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[NO_RESERVED]
+PASS B32 session completed through normal Windows main and real accessible UI
+
+> Task :desktop:uiSmoke
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_NO_MEASUREMENT]
+PASS UI_ASSERT[B19_INSUFFICIENT_RECALL]
+PASS UI_ASSERT[B19_NO_SAMPLES]
+PASS UI_ASSERT[B19_NO_RESERVED_BANK]
+PASS UI_ASSERT[ACTION:Practicar desde progreso]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B19_NO_DATA_PRACTICE]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[OPEN_LESSON]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[PRACTICE]
+PASS UI_ASSERT[ACTION:Medición de estudio]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_NO_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REJECTED_FEEDBACK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_REJECTED_RECOMMENDATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACCEPTED_FEEDBACK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_ACCEPTED_RECOMMENDATION_CHANGED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Seleccionar palabra: kaixo]
+PASS UI_ASSERT[ACTION:Elegir acepción: Acepción sintética de prueba]
+PASS UI_ASSERT[EDIT:Frase personal de la tarjeta]
+PASS UI_ASSERT[ENTERED:Frase personal de la tarjeta]
+PASS UI_ASSERT[ACTION:Añadir acepción al vocabulario]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[SAVE_CARD]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[EDIT:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ENTERED:Límite de tarjetas por sesión]
+PASS UI_ASSERT[ACTION:Iniciar repaso]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[FSRS_QUESTION]
+PASS UI_ASSERT[FSRS_RECALL_BEFORE_REVEAL]
+PASS UI_ASSERT[ACTION:Revelar respuesta de repaso]
+PASS UI_ASSERT[ACTION:Valorar repaso: 3]
+PASS UI_ASSERT[FSRS_RATING_SAVED]
+PASS UI_ASSERT[FSRS_NEXT_DATE]
+PASS FSRS UI next date: kaixo: 2026-12-11T02:12:59.6445792+01:00 / UTC 2026-12-11T01:12:59.644579200Z
+PASS UI_ASSERT[FSRS_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_OBSERVED_PRACTICE]
+PASS UI_ASSERT[B19_MEASURED_ACTIVE]
+PASS UI_ASSERT[B19_FIRST_REVIEW_NOT_RETENTION]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Exportar copia local]
+PASS UI_ASSERT[B16_EXPORT_COMPLETE]
+PASS session create: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS session reopen: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+TEST_FILE_SELECTION: isolated portable.zip
+PASS UI_ASSERT[ACTION:Importar copia local]
+PASS UI_ASSERT[ACTION:Confirmar importación local]
+PASS UI_ASSERT[B16_IMPORT_COMMITTED]
+PASS session restore: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_CARD]
+PASS UI_ASSERT[ACTION:Revelar u ocultar tarjeta: kaixo]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+PASS UI_ASSERT[REOPEN_SENSE]
+PASS UI_ASSERT[ACTION:Editar tarjeta: kaixo]
+PASS UI_ASSERT[REOPEN_SENTENCE]
+PASS UI_ASSERT[FSRS_REOPEN_EXACT_DATE]
+PASS UI_ASSERT[FSRS_REOPEN_NO_LONGER_DUE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_ACTIVE]
+PASS UI_ASSERT[B19_REOPEN_RESTORED_SAMPLES]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_RESTORED_RECOMMENDATION]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_BLOCK_NEXT]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_PENDING_DID_NOT_PENALIZE]
+PASS session restored-reopen: all assertions through real window accessibility
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_INITIAL_ACTIVITY]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_INPUT]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Cambiar uso de ayudas]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_VALID_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[EDIT:Respuesta 1 de la lección]
+PASS UI_ASSERT[ENTERED:Respuesta 1 de la lección]
+PASS UI_ASSERT[ACTION:Enviar respuesta]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_HUMAN_PENDING]
+PASS UI_ASSERT[ACTION:Continuar lección]
+PASS UI_ASSERT[B17_NEXT_AFTER_PENDING]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[B17_ALTERNATIVE_STILL_AVAILABLE]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B17_CHOSE_ALTERNATIVE]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[ACTION:Evaluación sin ayudas]
+PASS UI_ASSERT[ACTION:Iniciar evaluación 1]
+PASS UI_ASSERT[B18_QUESTION_1]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_2]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_QUESTION_3]
+PASS UI_ASSERT[EDIT:Respuesta de evaluación 1]
+PASS UI_ASSERT[ENTERED:Respuesta de evaluación 1]
+PASS UI_ASSERT[ACTION:Enviar tarea de evaluación]
+PASS UI_ASSERT[B18_COMPLETED]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_READING]
+PASS UI_ASSERT[B18_WRITING_PENDING]
+PASS UI_ASSERT[B18_ABSENT_listening]
+PASS UI_ASSERT[B18_ABSENT_speaking]
+PASS UI_ASSERT[B18_ABSENT_interaction]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[B19_RESERVED_SUMMARY_ONLY]
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Abrir progreso]
+PASS UI_ASSERT[ACTION:Abrir evaluaciones]
+PASS UI_ASSERT[B18_NO_BANK]
+PASS UI_ASSERT[B18_HISTORY_WITHOUT_BANK]
+PASS UI_ASSERT[ACTION:Ir al plan]
+PASS UI_ASSERT[ACTION:Practicar recomendación]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[B18_PRACTICE_WITHOUT_BANK]
+PASS B19 real UI: empty/data panels, measured activity, summaries, practice navigation, restore and offline reopen
+PASS B18 real UI: isolated reserved tasks, per-skill pending/absent coverage, offline reopen and missing bank
+PASS B17 real UI: valid evidence changes recommended activity; pending human task permits next activity
+PASS B16 portable ZIP: real export/import/confirmation, empty target, double import, new JVM, exact UI date/progress/card
+PASS UI journey: answer/feedback, word/card, normal close, new JVM, progress/card restored
+PASS UI_ASSERT[ACTION:Ir a ajustes]
+PASS UI_ASSERT[B21_OFFLINE_CORE]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Actualizar lecciones]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[ACTION:Abrir lección: Recorrido exclusivo de prueba UI]
+PASS UI_ASSERT[ACTION:Ir a estudiar]
+PASS UI_ASSERT[REOPEN_PROGRESS]
+PASS UI_ASSERT[ACTION:Ir a repaso]
+java.lang.IllegalStateException: UI_ASSERT[REOPEN_CARD]: Forma de la tarjeta; last observed: control absent; windows: ComposeWindow(showing=true, displayable=true)
+	at eu.euskera.prototype.AccessibleUi.await(WindowsUiSmoke.kt:314)
+	at eu.euskera.prototype.AccessibleUi.await$default(WindowsUiSmoke.kt:282)
+	at eu.euskera.prototype.AccessibleUi.text(WindowsUiSmoke.kt:381)
+	at eu.euskera.prototype.WindowsUiSmoke.session$lambda$4(WindowsUiSmoke.kt:200)
+	at kotlin.concurrent.ThreadsKt$thread$thread$1.run(Thread.kt:32)
+PASS controlled failure: same reopen verifier rejected a missing persisted card (expected FAIL)
+
+> Task :androidApp:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :androidApp:compileDebugAndroidTestJavaWithJavac
+> Task :androidApp:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestJavaRes UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :androidApp:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :androidApp:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :androidApp:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :androidApp:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :androidApp:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :androidApp:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :androidApp:compileDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :androidApp:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :androidApp:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :androidApp:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :androidApp:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :androidApp:generateDebugAndroidTestLintModel
+> Task :androidApp:extractProguardFiles UP-TO-DATE
+> Task :androidApp:generateDebugLintReportModel
+> Task :androidApp:preDebugUnitTestBuild UP-TO-DATE
+> Task :androidApp:processDebugAndroidTestResources
+> Task :androidApp:generateDebugUnitTestLintModel
+> Task :androidApp:dexBuilderDebugAndroidTest
+> Task :androidApp:mergeProjectDexDebugAndroidTest
+> Task :androidApp:packageDebugAndroidTest
+> Task :androidApp:createDebugAndroidTestApkListingFileRedirect
+> Task :androidApp:assembleDebugAndroidTest
+> Task :androidApp:lintAnalyzeDebugAndroidTest
+> Task :androidApp:lintAnalyzeDebugUnitTest
+> Task :downloadWix SKIPPED
+> Task :unzipWix UP-TO-DATE
+> Task :desktop:checkRuntime UP-TO-DATE
+> Task :desktop:createRuntimeImage UP-TO-DATE
+> Task :desktop:prepareAppResources NO-SOURCE
+> Task :desktop:unpackDefaultComposeDesktopJvmApplicationResources UP-TO-DATE
+
+> Task :desktop:createDistributableImpl
+The distribution is written to C:\Users\USUARIO\Documents\Euskera\EUSKERA_PAQUETE_REVISADO_CODEX\prototipo_b07n\desktop\build\compose\binaries\main\app
+
+> Task :desktop:createDistributable
+> Task :androidApp:lintAnalyzeDebug
+
+> Task :androidApp:lintReportDebug
+Wrote HTML report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///C:/Users/USUARIO/Documents/Euskera/EUSKERA_PAQUETE_REVISADO_CODEX/prototipo_b07n/androidApp/build/reports/lint-results-debug.sarif
+
+> Task :androidApp:lintDebug
+
+BUILD SUCCESSFUL in 3m 32s
+97 actionable tasks: 28 executed, 69 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.0/userguide/configuration_cache_enabling.html

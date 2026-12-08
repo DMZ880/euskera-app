@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Imagina que conoces a alguien en un grupo nuevo. Escribe un intercambio breve: pregunta su nombre, responde con un nombre inventado, pregunta dónde vive y responde. Puedes usar los modelos anteriores. No incluyas domicilio ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿hay pregunta y respuesta de nombre? ¿hay pregunta y respuesta de residencia?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d05.personal.data.write-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d05.personal.data.write-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d05.personal.data.write-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

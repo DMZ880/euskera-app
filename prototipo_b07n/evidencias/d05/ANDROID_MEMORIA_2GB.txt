@@ -1,0 +1,12 @@
+
+12-08 02:08:07.438   249   249 I lowmemorykiller: Kill 'eu.euskera.prototype.uxtest' (25144), uid 10227, oom_score_adj 0 to free 213816kB rss, 49716kB swap, 0kB dmabuf_pss, 0kB dmabuf_rss; reason: min watermark is breached even after kill
+12-08 02:08:07.474   743  1310 I ActivityManager: Process eu.euskera.prototype.uxtest (pid 25144) has died: fg  TOP 
+12-08 02:08:07.478   534   534 I Zygote  : Process 25144 exited due to signal 9 (Killed)
+
+MemTotal:        2013620 kB
+MemFree:          172200 kB
+MemAvailable:    1037308 kB
+Buffers:            8844 kB
+Cached:           888020 kB
+SwapCached:         9260 kB
+Active:           646456 kB

@@ -1,0 +1,291 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.datos",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "da161b13bda4a9dd71481e8c72271ffd8d74c66af2a05158437c4056adcbd3ad",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por Codex, familia GPT-6 (revisión no expuesta), por encargo del 08/12/2026 de continuar el informe, D04/D05. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo para crear e integrar la siguiente unidad original de uso personal según el informe. Diálogos ficticios, tareas y explicaciones originales; fuentes consultadas/enlazadas, sin incorporar PDF, audio, imágenes o cursos externos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "NAME",
+      "url": "https://www.ikasbil.eus/documents/20928/15491399/4-%20Bai%2C%20esan-%20-%20Ikaslearena.pdf#page=28",
+      "title": "HABE · Bai, esan? · datos del cliente",
+      "locator": "p.128, PDF28, Unitatearen laburpena: IZENA GALDETZEKO / HELBIDEA GALDETZEKO",
+      "checked_on": "2026-12-08",
+      "finding_es": "Tabla bilingüe: distingue la pregunta del nombre de la pregunta de residencia. Consulta de texto; render PDF de esta fuente no disponible en la herramienta. No se incorpora la hoja."
+    },
+    {
+      "id": "PHRASES",
+      "url": "https://www.euskadi.eus/appcont/hiztegiaeusale/aa18a/laguntza/hizketan.pdf#page=2",
+      "title": "Eusko Jaurlaritza · Hizketan",
+      "locator": "PDF2, 1) ELKAR EZAGUTZEA, filas del nombre y residencia",
+      "checked_on": "2026-12-08",
+      "finding_es": "Documenta las preguntas y los patrones nombre + dut izena y lugar + (-n) bizi naiz; también Eta zu? No valida cualquier sustitución o flexión. Consulta de texto; render no disponible."
+    },
+    {
+      "id": "AISA",
+      "url": "https://www.ikasbil.eus/documents/20928/15578219/2-IKASLE_2.pdf#page=3",
+      "title": "HABE · AISA 2 · Lehen eskola eguna",
+      "locator": "p.34, PDF3: LAN-EGITASMOA; p.35/PDF4: itinerario",
+      "checked_on": "2026-12-08",
+      "finding_es": "Explicación bilingüe de presentación, Gasteizen bizi naiz y residencia de Juliana en Zarautz. El itinerario incluye relacionar preguntas y respuestas. Respalda esos lugares y la tarea comunicativa, no un curso completo ni corrección libre."
+    },
+    {
+      "id": "BAGOAZ",
+      "url": "https://www.ikasbil.eus/documents/20928/15578709/A1E01i.pdf/0502112b-830e-4207-b1af-ea4a53bfd4bb#page=2",
+      "title": "HABE · Bagoaz A1E01 · guía",
+      "locator": "PDF1 objetivos y PDF2, §3.1–3.3",
+      "checked_on": "2026-12-08",
+      "finding_es": "Referencia A1 para presentarse, preguntar identidad/residencia y practicar intercambios. Texto y render PDF2 consultados. Orienta nivel propuesto; no aporta revisión profesional de esta unidad."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d05.personal.data.name",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "3f660aa1ab300fbbda3f61bee4b09370f22be914b38ff275767d0b075b4b5cc3",
+      "explanation_es": "A pregunta el nombre; B pregunta el lugar de residencia. Bai, esan?, p.128, separa ambas funciones. No son preguntas intercambiables.",
+      "source_ids": [
+        "NAME"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "NAME"
+          ],
+          "basis_es": "A pregunta el nombre; B pregunta el lugar de residencia. Bai, esan?, p.128, separa ambas funciones. No son preguntas intercambiables."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ]
+      ],
+      "negative_basis_es": "A pregunta el nombre; B pregunta el lugar de residencia. Bai, esan?, p.128, separa ambas funciones. No son preguntas intercambiables.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.person",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "fffae9630e81c07ee7e9b1efacd07d64af44ded0385c92d3bb40dbf1d8e0d6c3",
+      "explanation_es": "Iker es quien contesta a la primera pregunta en el diálogo original. Leire es quien la formula. Los nombres y los turnos son datos ficticios del texto.",
+      "source_ids": [
+        "NAME",
+        "BAGOAZ"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Iker"
+          ],
+          "source_ids": [
+            "NAME",
+            "BAGOAZ"
+          ],
+          "basis_es": "Iker es quien contesta a la primera pregunta en el diálogo original. Leire es quien la formula. Los nombres y los turnos son datos ficticios del texto."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Leire"
+        ]
+      ],
+      "negative_basis_es": "Iker es quien contesta a la primera pregunta en el diálogo original. Leire es quien la formula. Los nombres y los turnos son datos ficticios del texto.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.place",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "22a75697641ca2f91becd92db7f0b79e2e41d34ea7083a48347a8c10c511f8f4",
+      "explanation_es": "Iker dice Gasteizen bizi naiz. Se admite Gasteiz como nombre de ciudad y Gasteizen como forma contextual. Zarautz es la residencia de Leire. AISA, p.34, documenta Gasteizen y Zarautzen con bizi naiz/bizi da. No se generaliza una regla de sufijos a cualquier topónimo.",
+      "source_ids": [
+        "AISA",
+        "PHRASES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Gasteiz"
+          ],
+          "source_ids": [
+            "AISA",
+            "PHRASES"
+          ],
+          "basis_es": "Iker dice Gasteizen bizi naiz. Se admite Gasteiz como nombre de ciudad y Gasteizen como forma contextual. Zarautz es la residencia de Leire. AISA, p.34, documenta Gasteizen y Zarautzen con bizi naiz/bizi da. No se generaliza una regla de sufijos a cualquier topónimo."
+        },
+        {
+          "parts": [
+            "Gasteizen"
+          ],
+          "source_ids": [
+            "AISA",
+            "PHRASES"
+          ],
+          "basis_es": "Iker dice Gasteizen bizi naiz. Se admite Gasteiz como nombre de ciudad y Gasteizen como forma contextual. Zarautz es la residencia de Leire. AISA, p.34, documenta Gasteizen y Zarautzen con bizi naiz/bizi da. No se generaliza una regla de sufijos a cualquier topónimo."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zarautz"
+        ],
+        [
+          "Zarautzen"
+        ]
+      ],
+      "negative_basis_es": "Iker dice Gasteizen bizi naiz. Se admite Gasteiz como nombre de ciudad y Gasteizen como forma contextual. Zarautz es la residencia de Leire. AISA, p.34, documenta Gasteizen y Zarautzen con bizi naiz/bizi da. No se generaliza una regla de sufijos a cualquier topónimo.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.question",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "7975afe4e65805f99c37e7cd5fd0c1c12fe9259b63659f239657f6453674d43a",
+      "explanation_es": "El modelo Non bizi zara? solicita la residencia (Bai, esan?, p.128). La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas.",
+      "source_ids": [
+        "NAME",
+        "PHRASES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non bizi zara?"
+          ],
+          "source_ids": [
+            "NAME",
+            "PHRASES"
+          ],
+          "basis_es": "El modelo Non bizi zara? solicita la residencia (Bai, esan?, p.128). La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas."
+        },
+        {
+          "parts": [
+            "Non bizi zara"
+          ],
+          "source_ids": [
+            "NAME",
+            "PHRASES"
+          ],
+          "basis_es": "El modelo Non bizi zara? solicita la residencia (Bai, esan?, p.128). La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "El modelo Non bizi zara? solicita la residencia (Bai, esan?, p.128). La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.reply",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e9c3f562ba22d7ccb8b088164a3c8d767d094f2b32ec0c6dd102c9aef5c146b5",
+      "explanation_es": "Gasteizen bizi naiz expresa que yo vivo en Gasteiz. AISA, p.34, presenta este modelo con traducción española. Solo se contrasta este repertorio; otras respuestas quedan pendientes, sin penalización.",
+      "source_ids": [
+        "AISA",
+        "PHRASES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Gasteizen bizi naiz."
+          ],
+          "source_ids": [
+            "AISA",
+            "PHRASES"
+          ],
+          "basis_es": "Gasteizen bizi naiz expresa que yo vivo en Gasteiz. AISA, p.34, presenta este modelo con traducción española. Solo se contrasta este repertorio; otras respuestas quedan pendientes, sin penalización."
+        },
+        {
+          "parts": [
+            "Gasteizen bizi naiz"
+          ],
+          "source_ids": [
+            "AISA",
+            "PHRASES"
+          ],
+          "basis_es": "Gasteizen bizi naiz expresa que yo vivo en Gasteiz. AISA, p.34, presenta este modelo con traducción española. Solo se contrasta este repertorio; otras respuestas quedan pendientes, sin penalización."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Gasteizen bizi naiz expresa que yo vivo en Gasteiz. AISA, p.34, presenta este modelo con traducción española. Solo se contrasta este repertorio; otras respuestas quedan pendientes, sin penalización.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.write",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ed7e0167daa869d3de79bd360f9e07ba3fba14f17dc116dc5885cac6f9117c64",
+      "explanation_es": "Modelo de comparación, no solución única: Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "NAME",
+        "PHRASES",
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz."
+          ],
+          "source_ids": [
+            "NAME",
+            "PHRASES",
+            "AISA"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Modelo de comparación, no solución única: Nola duzu izena? Maialen dut izena. Non bizi zara? Gasteizen bizi naiz. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d05.personal.data.transfer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "6f2e90ac268b3b09902a1d3f87ff738a36e52c863bb8054a624bfbb43513c8ad",
+      "explanation_es": "C corresponde a Unai: responde Unai dut izena y Zarautzen bizi naiz. A pertenece a June; B mezcla el nombre de Unai con la residencia de June. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "NAME",
+        "PHRASES",
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "C"
+          ],
+          "source_ids": [
+            "NAME",
+            "PHRASES",
+            "AISA"
+          ],
+          "basis_es": "C corresponde a Unai: responde Unai dut izena y Zarautzen bizi naiz. A pertenece a June; B mezcla el nombre de Unai con la residencia de June. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "negative_basis_es": "C corresponde a Unai: responde Unai dut izena y Zarautzen bizi naiz. A pertenece a June; B mezcla el nombre de Unai con la residencia de June. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

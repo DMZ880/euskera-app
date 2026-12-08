@@ -1,0 +1,1 @@
+PASS D05 normal Windows main: automatic three-unit catalog, all activities, source feedback, declared variants, pending production, card/review, completion and reopen in three JVMs; explicit navigation.

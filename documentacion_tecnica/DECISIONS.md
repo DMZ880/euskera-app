@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## Unidad personal D05 · 08/12/2026
+
+Seguir §7.2 del informe: ampliar práctica comunicativa antes de otro rediseño. D05 reutiliza admisión `source_checked_personal`, huellas del anfitrión y vocabulario nativo del cuerpo de unidad, sin nuevos adaptadores, permisos de red ni esquema. Diálogo/tareas originales y fuentes por respuesta; las variantes desconocidas y producción libre siguen pendientes. Se incrementa entrega personal a 0.3.0 y Android a versionCode 5, conservando applicationId/perfil y binarios 0.2.0 aparte. [Procedencia](../contenido_personal_d05/ORIGEN_PERSONAL.md) · [validación](../prototipo_b07n/evidencias/d05/RESULTADOS.md).
+
+La aceptación detecta un ANR al abrir repaso: verificación de paquetes dentro de la composición. Se ejecuta en `Dispatchers.IO` y se presenta un estado de espera; cambios de tarjeta/proyección/revelado renuevan el estado. La selección de sesión y cada valoración mantienen su comprobación actual de integridad, admisión y acepción antes de escribir. Una prueba con paquete alterado comprueba que la tarjeta personal se conserva y el origen deja de admitirse. El runner Android limita cada recorrido a 180 s y trata ANR/timeout como FAIL.
+
 ## Experiencia personal y auditoría integral · 07/12/2026
 
 El usuario autoriza revisión integral y correcciones efectivas de uso/interfaz, con fecha objetivo 08/12 por la tarde. Se conserva Kotlin/Compose, contratos, originales, SQLite4 y ZIP2, y se prioriza el flujo real de estudio. Navegación y estado de la sesión se separan de diagnósticos; las fuentes públicas se enlazan, sin incorporarlas automáticamente como curso. Versión personal 0.2.0 y entrega con runtime se distinguen de B28/0.28.1 vacío. No hay motivo técnico para simular tutor/voz/sync ni cerrar R15. [Auditoría](AUDITORIA_ENTREGA_2026-12-07.md) · [validación](../prototipo_b07n/evidencias/ux/RESULTADOS.md).

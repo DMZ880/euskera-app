@@ -1,5 +1,7 @@
 # Actualización, compatibilidad y backends
 
+**Entrega personal vigente: 0.3.0, 08/12/2026.** [Apertura y copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md) · [Resultados y hashes](../prototipo_b07n/evidencias/d05/RESULTADOS.md). Añade Nombre y residencia, orden educativo y fuentes abribles; el origen de las tarjetas se comprueba en segundo plano y antes de valorar. Conserva el perfil personal, SQLite4 y ZIP2. Antes de actualizar, exporta y conserva una copia privada. El resto del documento mantiene el contexto histórico B28 y los contratos de mantenimiento aplicables.
+
 07/12/2026 · B29, tanda 2. Para la entrega local **0.28.1**, sin publicación final. [Instalación y copias](GUIA_INSTALACION_PRIMER_USO_COPIAS.md) · [Historial de cambios](../CHANGELOG.md) · [Evidencia y pendientes B29](../prototipo_b07n/evidencias/b29/RESULTADOS.md).
 
 ## 1. Antes de actualizar

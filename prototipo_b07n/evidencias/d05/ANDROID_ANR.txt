@@ -1,0 +1,26 @@
+PASS automatic personal catalog
+PASS both shipped units
+PASS click Abrir lección: Quién es quién en el taller · lectura inicial
+PASS click Continuar lección
+PASS input step
+PASS click Continuar lección
+PASS observation step
+PASS click Continuar lección
+PASS first task
+PASS empty answer disabled
+PASS edit Respuesta 1 de la lección
+PASS entered Respuesta 1 de la lección
+PASS click Ir a repaso
+PASS review navigation
+PASS click Ir a estudiar
+PASS draft survives navigation
+PASS click Enviar respuesta
+PASS correction with shipped sources
+PASS click Seleccionar palabra: Ni
+PASS click Elegir acepción: yo
+PASS click Añadir acepción al vocabulario
+PASS click Ver tarjetas guardadas
+INSTRUMENTATION_RESULT: longMsg=Input dispatching timed out (78a7334 eu.euskera.prototype.uxtest/eu.euskera.prototype.MainActivity is not responding. Waited 5012ms for FocusEvent(hasFocus=false)).
+INSTRUMENTATION_RESULT: shortMsg=keyDispatchingTimedOut
+INSTRUMENTATION_CODE: 0
+
