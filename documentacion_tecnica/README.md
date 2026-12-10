@@ -1,5 +1,7 @@
 # Euskera: documentación para desarrollo posterior
 
+**Entrada vigente, 08/12:** [informe completo de continuidad y cierre efectivo](INFORME_CONTINUIDAD_CIERRE_2026-12-08.md). Estado real de 0.3.0 en `ac3bc01`, requisitos pendientes, secuencia C01–C12, condiciones de cierre y reglas contra desarrollo sin uso. Actualiza el orden del plan anterior: D05 ya está entregada; no repetirla ni iniciar otra auditoría general.
+
 **Incremento 08/12 · personal 0.3.0:** [Nombre y residencia, fuentes y cobertura](../contenido_personal_d05/README.md); [resultados por plataforma y paquetes](../prototipo_b07n/evidencias/d05/RESULTADOS.md). Ejecuta D04/D05 del informe, manteniendo las carencias generales abiertas.
 
 **Plan operativo solicitado el 07/12:** [informe de pendientes, mejoras, tareas, cronograma y aceptación estricta](INFORME_PLAN_DESARROLLO_2026-12-07.md). Parte del commit `6fa0364`; conserva como pendientes el contenido suficiente, tutor/voz/corrector reales, sync y aceptación física. El siguiente bloque de desarrollo está en su sección 7.2.

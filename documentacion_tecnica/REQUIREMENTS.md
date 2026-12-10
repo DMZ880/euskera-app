@@ -1,5 +1,9 @@
 # Requisitos y trazabilidad
 
+## Alcance actual decidido por el usuario · 08/12/2026
+
+R11 (tutor), R12 (conversación IA), R14 (sync), ASR/TTS y requisitos experimentales asociados quedan **fuera de esta versión**, no cumplidos ni pendientes de cierre. R13 se limita a correcciones fiables de ejercicios contrastados y modelos/autoobservación para producción libre; no se promete corrector general. R15 pasa a curso A1 y después A2; B1/B2 fuera de esta entrega. R01 mantiene la base Windows/Android, con comprobación acotada al entorno de entrega, sin aceptación en muchos dispositivos. NF06/NF07 y gates exclusivamente IA/sync no generan trabajo actual. Continúan contenido, fuentes/permisos, progreso, vocabulario/repaso, copias, privacidad y uso offline. La escucha humana permanece como hueco educativo; una actividad sin revisar no obtiene aprobación por esta decisión. [Decisión y estimación](DECISIONS.md#cambio-de-rumbo-personal-a1--a2--08122026). Las entradas inferiores conservan la trazabilidad histórica.
+
 ## Incremento educativo D05 · 08/12/2026
 
 R02/R03/R05/R08/R09/R15 avanzan con una tercera unidad personal: datos sencillos, repertorio contrastado/variantes, pendientes sin penalización, tres expresiones guardables y nueva ficha de transferencia. R01 comparte los mismos artefactos en Windows/Android. [Alcance y fuentes](../contenido_personal_d05/README.md), [cobertura real por destreza](../contenido_personal_d05/SECUENCIA.md) y [validación](../prototipo_b07n/evidencias/d05/RESULTADOS.md). No se cierran R15 ni R11–R14; escuchar, oral, revisión profesional y aceptación física permanecen pendientes.

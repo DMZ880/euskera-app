@@ -1,5 +1,13 @@
 # Transferencia principal a Codex
 
+## Prioridad vigente: curso personal A1 → A2 · 08/12/2026
+
+La petición posterior del usuario sustituye el orden C01–C12 y la meta B1/B2 para esta versión. Tutor IA, conversación IA, ASR/TTS, sincronización y aceptación multidispositivo salen del alcance y no bloquean el cierre. Reutilizar la base; siguiente incremento: **Lugares y servicios**, con correcciones contrastadas, vocabulario, transferencia y progreso. [Decisión, supuestos y estimación](DECISIONS.md#cambio-de-rumbo-personal-a1--a2--08122026). Los apartados siguientes son antecedentes: no reactivar sus tareas excluidas ni repetir la auditoría.
+
+## Continuidad vigente y cierre efectivo · 08/12/2026
+
+Leer primero el [informe de continuidad y cierre](INFORME_CONTINUIDAD_CIERRE_2026-12-08.md). Base local comprobada `ac3bc01`, entrega personal 0.3.0; D05 ya está en commit. El informe actualiza el orden de trabajo, conserva D01–D18/T01–T30 y fija C01–C12 con salidas verificables. Siguiente tarea: **C01, copias nativas y actualización**; activar C02 físico cuando haya equipo y continuar C03/C04 para conectar un tutor real sin encadenar más infraestructura o lecturas. Una sola tarea activa, recorrido normal, recuperación, prueba pertinente y paquete identificado. No repetir auditoría general ni desarrollar D05 otra vez. El proyecto completo sigue pendiente; los apartados siguientes son el historial y sus evidencias.
+
 ## Desarrollo D04/D05 · 08/12/2026
 
 Se retoma el informe de la conversación «Auditar y finalizar la aplicación» desde `a900ec5`, rama `fix/experiencia-estudio-windows`. Unidad original **Nombre y residencia**, siete actividades y tres expresiones de vocabulario, integrada mediante pin independiente en Windows/Android. B20/B32 y datos SQLite4/ZIP2 permanecen compatibles. [Secuencia y límites](../contenido_personal_d05/SECUENCIA.md), [pruebas/paquetes y siguiente acción](../prototipo_b07n/evidencias/d05/RESULTADOS.md). Entrega personal 0.3.0. No reiniciar auditoría general; continuar D06/D07 y siguientes unidades de D10 sin presentar tutor, voz o LAN como implementados.

@@ -1,5 +1,27 @@
 # Registro de decisiones
 
+## Cambio de rumbo personal A1 → A2 · 08/12/2026
+
+Decisión expresa del usuario: aplicación personal, curso coherente A1 y después A2; sin tutor IA, conversación IA, ASR/TTS, sync PC–móvil ni aceptación multidispositivo. Estos elementos salen del cierre actual: no se dan por implementados ni se conservan como obligaciones. B1/B2, publicación y experimentales quedan fuera de esta versión. La escucha con referencias humanas y la práctica oral personal no equivalen a esas funciones eliminadas.
+
+Revisión enfocada sobre `ac3bc01`, con modificaciones documentales previas conservadas: ejecutable personal 0.3.0 presente; tres paquetes normales, 22 actividades (B20: 9, D05: 7, B32: 6), sin audio educativo incorporado en esos paquetes. Los 263 casos y recorridos Windows/Android son evidencia histórica D05, no pruebas repetidas hoy. Reutilizables: Kotlin/Compose, catálogo y evaluación determinista, SQLite4, ZIP2, vocabulario, FSRS, progreso y empaquetado. Reconstruir no resuelve la falta de contenido.
+
+Recomendación técnica: continuar con la base. Retirar del texto del producto las promesas de IA/sync y conservar solo las ayudas locales que enseñen algo; B21, LAN/B26 y baterías de funciones excluidas no generan trabajo nuevo. Preservar datos/eventos y compatibilidad: quitar sincronización del alcance no autoriza a eliminar su esquema. No borrar archivos, ramas ni entregas.
+
+Estimación provisional de esfuerzo activo, no calendario ni horas de estudio:
+
+| Trabajo | Continuar | Reconstruir Windows/Android con alcance equivalente |
+|---|---|---|
+| A1 con contenido, escucha y cierre local | 90–150 h | 140–240 h |
+| A2 posterior, adicionales | 100–170 h | 100–170 h |
+| Total hasta A2 | 190–320 h | 240–410 h |
+
+A1 reutilizando: ajuste del producto 3–5 h; autoría y contraste 65–100 h; escucha/práctica oral con material permitido 15–30 h; comprobación y entrega 7–12 h (90–147 h, redondeado a 90–150). Supuestos: alrededor de 16 unidades por nivel, 8–12 actividades por unidad y consolidaciones; B20/D05 reutilizados y B32 adaptado cuando existan sus prerrequisitos; sin modelo, framework ni banco profesional nuevo. Ese volumen es una hipótesis de coste, no prueba de cobertura. Recalcular con el tiempo real de las dos próximas unidades. El cierre exige mapear objetivos/destrezas A1/A2, resolver los huecos y comprobar tareas nuevas; no basta contar unidades.
+
+Riesgos materiales: contraste de variantes, disponibilidad y permiso de audio humano, fallos reales de copias/actualización y revisión de producción abierta. Los rangos no incluyen esperas de terceros ni contratación de docente/locutor. Sin audio permitido no se da la escucha por cubierta; sin evaluación competente no se declara un nivel logrado. Si hace falta grabar y revisar audio desde cero, reestimar antes de comprometer ese bloque.
+
+Propuesta de entrega reducida, sin sustituir el objetivo A1→A2: primer incremento Lugares y servicios, 6–10 h estimadas, lectura/ubicación/petición sencilla, 8–10 actividades contrastadas, vocabulario y transferencia con datos nuevos; completado y repaso conservados al reabrir. Es práctica inicial escrita A1, no A1 completo. Primer lote de tres unidades nuevas (lugares, números/horas y compra sencilla): 16–24 h estimadas, dependiente del coste real del primer incremento. Cada bloque debe entregar una unidad utilizable, tiempo real y comprobación proporcionada; no abrir una nueva fase documental.
+
 ## Unidad personal D05 · 08/12/2026
 
 Seguir §7.2 del informe: ampliar práctica comunicativa antes de otro rediseño. D05 reutiliza admisión `source_checked_personal`, huellas del anfitrión y vocabulario nativo del cuerpo de unidad, sin nuevos adaptadores, permisos de red ni esquema. Diálogo/tareas originales y fuentes por respuesta; las variantes desconocidas y producción libre siguen pendientes. Se incrementa entrega personal a 0.3.0 y Android a versionCode 5, conservando applicationId/perfil y binarios 0.2.0 aparte. [Procedencia](../contenido_personal_d05/ORIGEN_PERSONAL.md) · [validación](../prototipo_b07n/evidencias/d05/RESULTADOS.md).

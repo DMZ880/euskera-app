@@ -1,5 +1,13 @@
 # Backlog concreto para desarrollo posterior
 
+## Orden vigente: contenido personal A1 → A2 · 08/12/2026
+
+Primero **Lugares y servicios** (6–10 h estimadas); después números/horas y compra sencilla, reajustando por tiempo real. Cada bloque deja una unidad estudiable con soluciones contrastadas, transferencia, vocabulario y progreso recuperable. Corregir fallos de estudio/datos cuando se reproduzcan. Se retiran del trabajo actual C03–C08/D13–D16 y los gates exclusivos de IA, voz generada, sync o aceptación multidispositivo. C01/copias se conserva acotado a la entrega usada; no constituye una fase general previa a ampliar el curso. [Decisión vigente](DECISIONS.md#cambio-de-rumbo-personal-a1--a2--08122026). El orden de abajo es histórico y no prevalece.
+
+## Orden vigente para terminar · 08/12/2026
+
+Ejecutar el [informe de continuidad y cierre, C01–C12](INFORME_CONTINUIDAD_CIERRE_2026-12-08.md#7-línea-de-desarrollo-hasta-el-cierre). Primero C01 copias nativas/actualización y aceptación física C02 cuando sea posible; después conectar tutor real C03/C04, voz C05/C06 y PC–Moto seguro C07/C08, con contenido/cobertura y aceptación final C09–C12. Una tarea activa; no contar contratos, simuladores o compilaciones como prestaciones terminadas. D04/D05 ya están integrados en `ac3bc01`. Este orden prevalece sobre los «siguientes bloques» históricos de debajo, sin eliminar requisitos ni gates pendientes.
+
 ## Delta D04/D05 · 08/12/2026
 
 Mapa inicial y unidad **Nombre y residencia** incorporados: [cobertura, prerrequisitos y siguiente candidata](../contenido_personal_d05/SECUENCIA.md). Siete actividades, tres expresiones para repaso y producción/transferencia con límites visibles; A1 propuesto. [Resultados y defectos abiertos](../prototipo_b07n/evidencias/d05/RESULTADOS.md). La admisión personal y los recorridos no cierran revisión pedagógica independiente ni aceptación física. Siguiente trabajo: D06 físico cuando esté disponible, D07 copias nativas/actualización y D10 lugares con input contrastado; D13–D16 conservan sus salidas del informe original.
