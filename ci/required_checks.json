@@ -1,0 +1,196 @@
+{
+  "schema": "euskera-required-checks/1",
+  "description": "Inventario de suites obligatorias por trabajo. Quitar o renombrar una suite, bajar min_tests o añadir una excepción exige cambiar este archivo en el mismo commit, a la vista en la revisión. Las tareas de hardware/modelo real (tutorRealCheck, ttsRealCheck, UI Windows, Android) NO están aquí: tienen su propio circuito.",
+  "jobs": {
+    "euskera-ci": {
+      "jvm_suites": [
+        "eu.euskera.prototype.AdaptivePlanTests",
+        "eu.euskera.prototype.AssessmentTests",
+        "eu.euskera.prototype.AudioSessionTests",
+        "eu.euskera.prototype.AudioSignalTests",
+        "eu.euskera.prototype.BackupTests",
+        "eu.euskera.prototype.BusA2Tests",
+        "eu.euskera.prototype.CardReviewTests",
+        "eu.euskera.prototype.ContentTests",
+        "eu.euskera.prototype.CoreTests",
+        "eu.euskera.prototype.DesktopAudioTests",
+        "eu.euskera.prototype.ErrorObservationTests",
+        "eu.euskera.prototype.EvaluationTests",
+        "eu.euskera.prototype.EventSyncTests",
+        "eu.euskera.prototype.GuidedConsultationTests",
+        "eu.euskera.prototype.GuidedTurnPracticeTests",
+        "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalPracticeTests",
+        "eu.euskera.prototype.PitchPreservingTempoTests",
+        "eu.euskera.prototype.PrivacyTests",
+        "eu.euskera.prototype.ProgressDashboardTests",
+        "eu.euskera.prototype.ProgressTests",
+        "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.TutorTests",
+        "eu.euskera.prototype.VocabularyTests"
+      ],
+      "python_suites": [
+        "contenido_b09",
+        "gateway_b21",
+        "ci_verifier"
+      ]
+    },
+    "logic-local": {
+      "jvm_suites": [
+        "eu.euskera.prototype.AdaptivePlanTests",
+        "eu.euskera.prototype.AssessmentTests",
+        "eu.euskera.prototype.AudioSessionTests",
+        "eu.euskera.prototype.AudioSignalTests",
+        "eu.euskera.prototype.BackupTests",
+        "eu.euskera.prototype.BusA2Tests",
+        "eu.euskera.prototype.CardReviewTests",
+        "eu.euskera.prototype.ContentTests",
+        "eu.euskera.prototype.CoreTests",
+        "eu.euskera.prototype.DesktopAudioTests",
+        "eu.euskera.prototype.ErrorObservationTests",
+        "eu.euskera.prototype.EvaluationTests",
+        "eu.euskera.prototype.EventSyncTests",
+        "eu.euskera.prototype.GuidedConsultationTests",
+        "eu.euskera.prototype.GuidedTurnPracticeTests",
+        "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalPracticeTests",
+        "eu.euskera.prototype.PitchPreservingTempoTests",
+        "eu.euskera.prototype.PrivacyTests",
+        "eu.euskera.prototype.ProgressDashboardTests",
+        "eu.euskera.prototype.ProgressTests",
+        "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.TutorTests",
+        "eu.euskera.prototype.VocabularyTests"
+      ],
+      "python_suites": []
+    }
+  },
+  "jvm_suites": {
+    "eu.euskera.prototype.AdaptivePlanTests": {
+      "covers": "B17 plan adaptativo",
+      "min_tests": 16
+    },
+    "eu.euskera.prototype.AssessmentTests": {
+      "covers": "B18 evaluaciones reservadas",
+      "min_tests": 22
+    },
+    "eu.euskera.prototype.AudioSessionTests": {
+      "covers": "B13 sesión de audio",
+      "min_tests": 13
+    },
+    "eu.euskera.prototype.AudioSignalTests": {
+      "covers": "B13 señal de audio",
+      "min_tests": 2
+    },
+    "eu.euskera.prototype.BackupTests": {
+      "covers": "B16 copia/restauración, doble importación, conflictos, rollback y legado v1",
+      "min_tests": 16,
+      "required_cases": [
+        "doubleImport",
+        "corrupt",
+        "rollbackSql",
+        "rollbackFiles",
+        "legacyV1"
+      ]
+    },
+    "eu.euskera.prototype.BusA2Tests": {
+      "covers": "B32 unidad del autobús A2",
+      "min_tests": 4
+    },
+    "eu.euskera.prototype.CardReviewTests": {
+      "covers": "tarjetas y repaso con origen vigente",
+      "min_tests": 6
+    },
+    "eu.euskera.prototype.ContentTests": {
+      "covers": "contenido, manifiestos y hashes",
+      "min_tests": 27
+    },
+    "eu.euskera.prototype.CoreTests": {
+      "covers": "B10 eventos, migraciones y sondas de proceso",
+      "min_tests": 6
+    },
+    "eu.euskera.prototype.DesktopAudioTests": {
+      "covers": "audio de escritorio",
+      "min_tests": 10
+    },
+    "eu.euskera.prototype.ErrorObservationTests": {
+      "covers": "B24 errores confirmados",
+      "min_tests": 14
+    },
+    "eu.euskera.prototype.EvaluationTests": {
+      "covers": "B11 evaluación determinista y variantes",
+      "min_tests": 28
+    },
+    "eu.euskera.prototype.EventSyncTests": {
+      "covers": "B26 sincronización de eventos entre perfiles",
+      "min_tests": 18
+    },
+    "eu.euskera.prototype.GuidedConsultationTests": {
+      "covers": "B22 consulta guiada",
+      "min_tests": 12
+    },
+    "eu.euskera.prototype.GuidedTurnPracticeTests": {
+      "covers": "B23 práctica por turnos",
+      "min_tests": 9
+    },
+    "eu.euskera.prototype.PersonalDataTests": {
+      "covers": "D05 Nombre y residencia",
+      "min_tests": 3
+    },
+    "eu.euskera.prototype.PersonalPracticeTests": {
+      "covers": "B20 lectura personal contrastada",
+      "min_tests": 11
+    },
+    "eu.euskera.prototype.PitchPreservingTempoTests": {
+      "covers": "B13 tempo sin cambio de tono",
+      "min_tests": 5
+    },
+    "eu.euskera.prototype.PrivacyTests": {
+      "covers": "B27 privacidad",
+      "min_tests": 12
+    },
+    "eu.euskera.prototype.ProgressDashboardTests": {
+      "covers": "B19 panel de progreso",
+      "min_tests": 16
+    },
+    "eu.euskera.prototype.ProgressTests": {
+      "covers": "progreso y reapertura",
+      "min_tests": 9
+    },
+    "eu.euskera.prototype.SpeechTests": {
+      "covers": "voz piper: normalización y adaptador",
+      "min_tests": 11
+    },
+    "eu.euskera.prototype.TutorTests": {
+      "covers": "tutor local: contexto, citas comprobadas, SSE, cancelación, servidor",
+      "min_tests": 20,
+      "required_cases": [
+        "cancellationClosesTheHttpRequest",
+        "noFreeModelOutputReachesTheScreenInAskOrExplain",
+        "appStartsServerOnLoopbackAndStopsOnlyWhatItLaunched"
+      ]
+    },
+    "eu.euskera.prototype.VocabularyTests": {
+      "covers": "B14 vocabulario y FSRS",
+      "min_tests": 4
+    }
+  },
+  "python_suites": {
+    "contenido_b09": {
+      "covers": "contrato de manifiestos B09: licencias, revisor, hashes, rutas, cuarentena",
+      "min_tests": 28,
+      "required_cases": [
+        "test_manifest.ManifestTests.test_pilot_shape_valid_but_quarantined"
+      ]
+    },
+    "gateway_b21": {
+      "covers": "gateway B21 simulado: autenticación, transporte localhost y DPAPI; ResourceWarning como error",
+      "min_tests": 20
+    },
+    "ci_verifier": {
+      "covers": "este verificador: reportes ausentes, viejos, vacíos, con fallos, skips y suites ausentes",
+      "min_tests": 34
+    }
+  },
+  "allowed_skips": []
+}

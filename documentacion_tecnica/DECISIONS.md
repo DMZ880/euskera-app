@@ -1,5 +1,13 @@
 # Registro de decisiones
 
+
+## Personal 0.4.0 y gate de resultados · 11/12/2026
+
+- **0.4.0 solo Windows.** `packageVersion` de escritorio pasa a 0.4.0 (tutor y voz locales). Android conserva 0.3.0/versionCode 5: fuera de alcance, sin nueva entrega. Sin cambio de esquema SQLite (4) ni ZIP (2); la base de 0.3.0 se abre sin migración.
+- **Entrega separada.** `evidencias/personal_0.4.0/package-windows.ps1` escribe `entrega/Personal-0.4.0` y su inventario; `run-checks.ps1 -Block Package` lo usa y ya no puede reemplazar `entrega/Personal-0.3.0`.
+- **Gate de resultados.** `ci/verify_test_results.py` + `ci/required_checks.json`: resultados nuevos, no vacíos, todas las suites obligatorias con su mínimo, sin fallos ni skips sin excepción versionada. Mínimos = recuento actual (294 JVM, 28 B09, 20 gateway); bajar uno es un cambio de cobertura visible.
+- **Android en CI se mantiene** (lint y compilación): el código compartido sigue compilándose para Android y se conserva; retirarlo ocultaría roturas. Revisable si su coste o mantenimiento estorba al MVP Windows.
+
 ## Cambio de rumbo personal A1 → A2 · 08/12/2026
 
 Decisión expresa del usuario: aplicación personal, curso coherente A1 y después A2; sin tutor IA, conversación IA, ASR/TTS, sync PC–móvil ni aceptación multidispositivo. Estos elementos salen del cierre actual: no se dan por implementados ni se conservan como obligaciones. B1/B2, publicación y experimentales quedan fuera de esta versión. La escucha con referencias humanas y la práctica oral personal no equivalen a esas funciones eliminadas.

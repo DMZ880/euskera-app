@@ -32,8 +32,9 @@ try {
 
     $env:JAVA_HOME = $buildJava
     $env:EUSKERA_PACKAGE_JAVA = $packageJava
-    $env:GRADLE_USER_HOME = Join-Path $PSScriptRoot '.tools\gradle-home'
-    $env:ANDROID_USER_HOME = Join-Path $PSScriptRoot '.tools\android-user'
+    # Caches fuera del repositorio; sobreescribibles con EUSKERA_GRADLE_USER_HOME / EUSKERA_ANDROID_USER_HOME.
+    $env:GRADLE_USER_HOME = if ($env:EUSKERA_GRADLE_USER_HOME) { $env:EUSKERA_GRADLE_USER_HOME } else { Join-Path $PSScriptRoot '.tools\gradle-home' }
+    $env:ANDROID_USER_HOME = if ($env:EUSKERA_ANDROID_USER_HOME) { $env:EUSKERA_ANDROID_USER_HOME } else { Join-Path $PSScriptRoot '.tools\android-user' }
     $env:ANDROID_HOME = $androidSdk
     $env:ANDROID_SDK_ROOT = $androidSdk
 
