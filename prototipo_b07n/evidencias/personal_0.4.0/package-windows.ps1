@@ -12,7 +12,7 @@ try {
         & ./evidencias/b13/run-checks.ps1 -Tasks @(':desktop:createDistributable', '--rerun-tasks')
         if ($LASTEXITCODE) { throw "Gradle falló: $LASTEXITCODE" }
     }
-    $built = [IO.Path]::GetFullPath('desktop/build/compose/binaries/main/app/Euskera')
+    $built = [IO.Path]::GetFullPath((Join-Path $root 'desktop/build/compose/binaries/main/app/Euskera'))
     $cfg = Get-Content -LiteralPath (Join-Path $built 'app/Euskera.cfg') -Raw
     if ($cfg -notmatch "-Djpackage\.app-version=$([regex]::Escape($version))\r?\n") { throw "La imagen construida no es $version" }
     $release = Get-Content -LiteralPath (Join-Path $built 'runtime/release') -Raw
@@ -20,7 +20,7 @@ try {
     foreach ($m in @('java.base', 'java.desktop', 'java.sql', 'java.net.http')) { if ($modules -notcontains $m) { throw "Falta el módulo $m en el runtime empaquetado" } }
     $javaVersion = if ($release -match 'JAVA_VERSION="([^"]+)"') { $Matches[1] } else { 'desconocida' }
 
-    $entrega = [IO.Path]::GetFullPath('entrega')
+    $entrega = [IO.Path]::GetFullPath((Join-Path $root 'entrega'))
     $delivery = Join-Path $entrega "Personal-$version"
     $windowsRoot = Join-Path $delivery 'Windows'
     $image = Join-Path $windowsRoot 'Euskera'
