@@ -295,10 +295,10 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                         if (attemptId != null && tried != null) {
                             FocusOutlinedButton(onClick = {
                                 val context = TutorContextBuilder.build(content, selected, step, tried)
-                                tutor.run(TutorMode.EXPLAIN, TutorPrompts.explain(context), context.sources, grounding = context)
+                                tutor.select(TutorMode.EXPLAIN, TutorPrompts.explain(context), context)
                             }, enabled = !busy && tutorAvailability == TutorAvailability.Ready && tutorView.phase != TutorPhase.GENERATING,
                             modifier = Modifier.semantics { contentDescription = "Explícame esto con el tutor local" }) {
-                                Text(if (tried.outcome == "accepted") "Explícame esto (tutor IA)" else "Explícame esto · ¿por qué? (tutor IA)")
+                                Text(if (tried.outcome == "accepted") "Explícame esto (material del curso)" else "Explícame esto · ¿por qué? (material del curso)")
                             }
                             if (tutorAvailability != TutorAvailability.Ready) Text("Para usar «Explícame esto», inicia el tutor local en la tarjeta «Tutor local (IA)» de esta lección.", style = MaterialTheme.typography.bodySmall)
                             TutorOutput(tutor, setOf(TutorMode.EXPLAIN))

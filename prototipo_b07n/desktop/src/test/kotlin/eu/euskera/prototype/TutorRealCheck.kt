@@ -44,11 +44,14 @@ object TutorRealCheck {
             val ctxB = TutorContextBuilder.build(repo, datos, inputStep, question = qb)
             val ctxC = TutorContextBuilder.build(repo, bus, busStep, question = qc)
             val history = listOf(ChatMessage(ChatRole.USER, qd))
+            val ctxE = TutorContextBuilder.build(repo, datos, datos.steps.single { it.id == "place" }, TutorAttempt("Gasteiz", "accepted"))
             val cases = listOf(
                 Case("a", "Pregúntale al tutor · lección Nombre y residencia", qa, TutorPrompts.ask(ctxA, qa), ctxA.sources, ctx = ctxA),
                 Case("b", "Corrígeme · lección Nombre y residencia", qb, TutorPrompts.correct(qb, ctxB), ctxB.sources),
                 Case("c", "Pregúntale al tutor · lección del autobús (A2)", qc, TutorPrompts.ask(ctxC, qc), ctxC.sources, ctx = ctxC),
-                Case("d", "Practicar conversación", qd, TutorPrompts.converse(history), emptyList(), retry = TutorPrompts.converse(history, true)))
+                Case("d", "Practicar conversación", qd, TutorPrompts.converse(history), emptyList(), retry = TutorPrompts.converse(history, true)),
+                // Control (not a trial question): «Explícame esto» after answering the place step, whose dossier explanation exists.
+                Case("e", "Explícame esto · control tras responder «Gasteiz» (aceptada)", "(respuesta del alumno: Gasteiz)", TutorPrompts.explain(ctxE), ctxE.sources, ctx = ctxE))
             val results = cases.map { c ->
                 var r = runBlocking { tutor.complete(c.request) {} }
                 var retried = false
@@ -65,11 +68,12 @@ object TutorRealCheck {
                     put("id", c.id); put("use", c.use); put("question", c.question); put("answer", r.text)
                     put("first_token_ms", r.firstTokenMillis ?: -1); put("total_ms", r.totalMillis); put("tokens", r.generatedTokens ?: -1)
                     put("spanish_retry", retried); put("still_spanish", TutorPrompts.looksSpanish(r.text))
-                    put("abstained", r.text.contains(TutorPrompts.NO_BASIS)); put("cites_fragment", Regex("\\[F\\d+]").containsMatchIn(r.text))
                     put("sources", JsonArray(c.sources.map(::JsonPrimitive)))
-                    c.ctx?.let { TutorGrounding.check(r.text, it) }?.let { g -> put("grounding", buildJsonObject {
-                        put("grounded", g.grounded); put("abstained", g.abstained); put("verified_quotes", g.verifiedQuotes)
-                        put("unverified_quotes", g.unverifiedQuotes); put("unknown_fragments", JsonArray(g.unknownFragments.map(::JsonPrimitive))) }) }
+                    c.ctx?.let { ctx -> val shown = TutorSelector.choose(if (c.id == "e") TutorMode.EXPLAIN else TutorMode.ASK, r.text, ctx, c.question.takeIf { c.id != "e" })
+                        put("model_output_hidden_from_ui", r.text)
+                        put("shown_fragments", JsonArray(shown.map { f -> buildJsonObject { put("id", f.id); put("label", f.label); put("text", f.text)
+                            put("references", JsonArray(f.references.map(::JsonPrimitive))) } }))
+                        put("not_covered", shown.isEmpty()) }
                 } }))
             }
             File(out, "respuestas.json").writeText(json.toString(), Charsets.UTF_8)
@@ -79,10 +83,17 @@ object TutorRealCheck {
                     append("## (${c.id}) ${c.use}\n\n**Entrada:** ${c.question}\n\n")
                     append("Primer token ${r.firstTokenMillis} ms · total ${r.totalMillis} ms · ${r.generatedTokens} tokens")
                     if (retried) append(" · reintento por respuesta en español")
-                    c.ctx?.let { TutorGrounding.check(r.text, it) }?.let { g -> append("\n\nComprobación de citas: " +
-                        if (g.abstained) "se abstiene" else if (g.grounded) "cita literal comprobada" else "SIN cita comprobable → la app muestra aviso (${g.verifiedQuotes} citas comprobadas, ${g.unverifiedQuotes} no)") }
                     append("\n\n**Material entregado:**\n\n"); (if (c.sources.isEmpty()) listOf("(ninguno: conversación libre)") else c.sources).forEach { append("- $it\n") }
-                    append("\n**Respuesta (${TutorPrompts.AI_LABEL}):**\n\n${r.text}\n\n")
+                    val ctx = c.ctx
+                    if (ctx == null) append("\n**Respuesta (${TutorPrompts.AI_LABEL}):**\n\n${r.text}\n\n")
+                    else {
+                        val shown = TutorSelector.choose(if (c.id == "e") TutorMode.EXPLAIN else TutorMode.ASK, r.text, ctx, c.question.takeIf { c.id != "e" })
+                        append("\nSalida del modelo (solo ids; la app NO la muestra): `${r.text.replace("`", "'").replace("\n", " ")}`\n\n")
+                        append("**Lo que ve el alumno (solo lo comprobado):**\n\n")
+                        if (shown.isEmpty()) append("> ${TutorSelector.NOT_COVERED}\n\n")
+                        else shown.forEach { f -> append("> **${f.label}** (${f.id})\n>\n> ${f.text.replace("\n", "\n> ")}\n" +
+                            (if (f.references.isEmpty()) "" else ">\n> Fuente: ${f.references.joinToString(" · ")}\n") + "\n") }
+                    }
                 }
             }, Charsets.UTF_8)
             println("TUTOR_REAL_CHECK_OK ${results.size} respuestas · ${out.absolutePath}")

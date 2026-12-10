@@ -72,29 +72,103 @@ class TutorTests {
             assertEquals(ctx.fragments.indices.map { "F${it + 1}" }, ctx.fragments.map { it.id })
         }
         val ctx = TutorContextBuilder.build(repo, lesson, lesson.steps.single { it.id == "place" }, TutorAttempt("Gasteiz", "needs_review"))
-        val system = TutorPrompts.explain(ctx).messages.first().content
-        assertContains(system, TutorPrompts.NO_BASIS); assertContains(system, "[F1]"); assertContains(system, "NO es un error confirmado")
+        val explain = TutorPrompts.explain(ctx)
+        val system = explain.messages.first().content
+        assertContains(system, TutorSelector.NONE); assertContains(system, "[F1]"); assertContains(system, "NO es un error confirmado")
+        assertContains(system, "NO expliques nada"); assertTrue(explain.maxTokens <= 32); assertEquals(0.0, explain.temperature)
         val ask = TutorPrompts.ask(ctx, "¿Por qué Bilbon?")
-        assertEquals(ChatRole.USER, ask.messages.last().role); assertEquals("¿Por qué Bilbon?", ask.messages.last().content)
+        assertEquals(ChatRole.USER, ask.messages.last().role); assertEquals("Duda: ¿Por qué Bilbon?", ask.messages.last().content)
         val converse = TutorPrompts.converse(listOf(ChatMessage(ChatRole.USER, "Kaixo, zer moduz zaude?")), reminder = true)
         assertContains(converse.messages.first().content, "erantzun beti euskaraz")
         assertTrue(converse.messages.last().content.endsWith(TutorPrompts.BASQUE_REMINDER))
         assertContains(TutorPrompts.correct("Ni Ane naiz eta Donostia bizi naiz.", ctx).messages.first().content, "sin base en el curso")
     }
 
-    @Test fun groundingCheckAcceptsOnlyVerbatimQuotesFromCitedFragments() {
-        val ctx = TutorContext("L", listOf(TutorFragment("F1", "Explicación", "Gasteizen corresponde a Gasteiz; Zarautzen, a Zarautz."),
-            TutorFragment("F2", "Enunciado", "¿Dónde vive Iker?")), null)
-        assertTrue(TutorGrounding.check("Cita: «Gasteizen corresponde a Gasteiz» [F1]\nExplicación: es la forma del texto.", ctx).grounded)
-        assertFalse(TutorGrounding.check("Cita: «Gasteizen corresponde a Gasteiz» [F2]", ctx).grounded, "quote attributed to the wrong fragment")
-        assertFalse(TutorGrounding.check("Cita: «-n es el caso posesivo» [F1]", ctx).grounded, "invented quote")
-        assertFalse(TutorGrounding.check("Porque se usa sin preposición. [F1]", ctx).grounded, "citation without quote")
-        assertFalse(TutorGrounding.check("Cita: «Gasteizen corresponde a Gasteiz» [F9]", ctx).grounded, "unknown fragment")
-        val abstained = TutorGrounding.check("${TutorPrompts.NO_BASIS}\nRelee: [F1]", ctx)
-        assertTrue(abstained.grounded); assertTrue(abstained.abstained); assertNull(abstained.warning)
-        assertNotNull(TutorGrounding.check("Bilbon es un posesivo.", ctx).warning)
-        assertEquals(listOf("Gasteizen corresponde a Gasteiz"), TutorGrounding.check(
-            "Cita: «Gasteizen corresponde a Gasteiz» [F1]\nExplicación: se dice \"Gasteizen corresponde a Gasteiz\" porque \"Gasteiz\" es la ciudad.", ctx).quotes)
+    // ---------- "Solo lo comprobado" ----------
+    private val twoFragments = TutorContext("L", listOf(TutorFragment("F1", "Explicación", "Gasteizen corresponde a Gasteiz; Zarautzen, a Zarautz.", listOf("Fuente A")),
+        TutorFragment("F2", "Enunciado", "¿Dónde vive Iker?")), null)
+
+    @Test fun selectorAcceptsOnlyBareListsOfKnownFragmentIds() {
+        fun ids(out: String) = TutorSelector.parse(out, twoFragments).map { it.id }
+        assertEquals(listOf("F1"), ids("F1")); assertEquals(listOf("F1"), ids(" [F1]. ")); assertEquals(listOf("F2", "F1"), ids("F2, F1"))
+        assertEquals(listOf("F1", "F2"), ids("F1 y F2")); assertEquals(listOf("F1"), ids("f1"))
+        assertEquals(emptyList(), ids(TutorSelector.NONE)); assertEquals(emptyList(), ids(""))
+        assertEquals(emptyList(), ids("F3"), "unknown id"); assertEquals(emptyList(), ids("F1, F9"), "one unknown id voids the selection")
+        assertEquals(emptyList(), ids("Cita: «Gasteizen corresponde a Gasteiz» [F1]"), "any prose voids the selection")
+        assertEquals(emptyList(), ids("F1: la -n es el caso posesivo"))
+        // The shown fragment is the repository object itself, not text rebuilt from the model.
+        assertSame(twoFragments.fragments[0], TutorSelector.parse("F1", twoFragments).single())
+    }
+
+    /** Decision 10/12 (Juan): a fake llama-server answers with an INVENTED explanation (the trial's "posesivo" error)
+     * in the ASK and EXPLAIN uses. Nothing written by the model may reach the screen state. */
+    @Test fun noFreeModelOutputReachesTheScreenInAskOrExplain() = personal("euskera.personal.datos") { repo, lesson ->
+        val invented = "Cita: «Bilbon es un posesivo» [F1]\nExplicación: la -n indica posesión, como en Bilboko."
+        for (reply in listOf(invented, "F1 porque la -n es posesiva", "F2\nExplicación: Bilbon es una contracción")) fakeServer({ ex ->
+            ex.sendResponseHeaders(200, 0)
+            ex.responseBody.use { out -> reply.chunked(7).forEach { out.write(chunk(it.replace("\n", "\\n")).toByteArray()); out.flush() }
+                out.write("data: [DONE]\n\n".toByteArray()) }
+        }) { config, _ ->
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+            try {
+                val c = TutorController(LlamaServerTutor(config), scope, Dispatchers.IO)
+                val step = lesson.steps.single { it.id == "place" }
+                val seen = java.util.Collections.synchronizedList(mutableListOf<TutorView>())
+                val watcher = scope.launch { c.view.collect { seen += it } }
+                for ((mode, ctx) in listOf(TutorMode.ASK to TutorContextBuilder.build(repo, lesson, step, question = "¿Por qué Bilbon?"),
+                    TutorMode.EXPLAIN to TutorContextBuilder.build(repo, lesson, step, TutorAttempt("Bilbo", "rejected")))) {
+                    val request = if (mode == TutorMode.ASK) TutorPrompts.ask(ctx, "¿Por qué Bilbon?") else TutorPrompts.explain(ctx)
+                    val turn = c.select(mode, request, ctx, "¿Por qué Bilbon?".takeIf { mode == TutorMode.ASK })
+                    eventually { c.view.value.turn == turn && c.view.value.phase == TutorPhase.DONE }
+                    val v = c.view.value
+                    assertEquals("", v.text)
+                    if (mode == TutorMode.ASK) { assertEquals(emptyList(), v.selection); assertEquals(TutorSelector.NOT_COVERED, v.message) }
+                    // «Explícame esto» still shows the exercise's dossier explanation, verbatim, whatever the model says.
+                    else assertEquals(listOf(repo.correctionExplanation(lesson, step.exercise!!)!!.textEs), v.selection!!.map { it.text })
+                }
+                Thread.sleep(100); watcher.cancel()
+                for (v in synchronized(seen) { seen.toList() }) {
+                    val screen = v.toString()
+                    for (marker in listOf("posesiv", "Bilboko", "contracción", "Explicación:", "Cita:")) assertFalse(marker in screen, "$marker reached the UI state: $screen")
+                }
+            } finally { scope.cancel() }
+        }
+    }
+
+    @Test fun questionsKeepOnlyChosenFragmentsThatShareAWordWithTheDoubt() {
+        assertTrue(TutorSelector.overlaps("¿Por qué Bilbon bizi naiz?", "Lugar + bizi naiz: vivo en…"))
+        assertFalse(TutorSelector.overlaps("¿Cómo digo \"mi autobús sale a las ocho y media\"?", "Irteera: 08:10. ¿Qué hora de salida aparece?"))
+        assertTrue(TutorSelector.overlaps("¿Qué significa Gasteizen?", "Gasteizen corresponde a Gasteiz"))
+        assertEquals(emptyList(), TutorSelector.choose(TutorMode.ASK, "F2", twoFragments, "¿Cómo se dice autobús?"))
+        assertEquals(listOf("F1"), TutorSelector.choose(TutorMode.ASK, "F1, F2", twoFragments, "¿Por qué Zarautzen?").map { it.id })
+    }
+
+    @Test fun validSelectionShowsFragmentsVerbatimWithTheirSources() = personal("euskera.personal.datos") { repo, lesson ->
+        val step = lesson.steps.single { it.id == "place" }
+        val ctx = TutorContextBuilder.build(repo, lesson, step, TutorAttempt("Gasteiz", "accepted"))
+        val dossier = ctx.fragments.single { it.label.startsWith("Explicación del dossier") }
+        fakeServer({ ex -> ex.sendResponseHeaders(200, 0); ex.responseBody.use { it.write((chunk(dossier.id) + "data: [DONE]\n\n").toByteArray()) } }) { config, _ ->
+            val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+            try {
+                val c = TutorController(LlamaServerTutor(config), scope, Dispatchers.IO)
+                c.select(TutorMode.EXPLAIN, TutorPrompts.explain(ctx), ctx)
+                eventually { c.view.value.phase == TutorPhase.DONE }
+                val shown = c.view.value.selection!!.single()
+                assertEquals(repo.correctionExplanation(lesson, step.exercise!!)!!.textEs, shown.text)
+                assertEquals(dossier.references, shown.references); assertTrue(shown.references.isNotEmpty()); assertEquals("", c.view.value.text)
+            } finally { scope.cancel() }
+        }
+        // No material at all: the model is not even asked.
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            val c = TutorController(object : TutorService by UnavailableTutor {
+                override suspend fun complete(request: TutorRequest, onDelta: (String) -> Unit): TutorCompletion = error("must not be called")
+            }, scope, Dispatchers.Default)
+            c.select(TutorMode.ASK, TutorRequest(emptyList()), TutorContext("L", emptyList(), null))
+            eventually { c.view.value.phase == TutorPhase.DONE }
+            assertEquals(TutorSelector.NOT_COVERED, c.view.value.message)
+            assertFailsWith<IllegalArgumentException> { c.run(TutorMode.ASK, TutorRequest(emptyList())) }
+        } finally { scope.cancel() }
     }
 
     @Test fun languageHeuristicCatchesTheTrialSpanishReply() {
@@ -253,7 +327,7 @@ class TutorTests {
             val c = TutorController(fake, scope, Dispatchers.Default)
             val late = CompletableDeferred<Unit>(); fake.replies.put(late to listOf("Bilbon ", "posesiboa"))
             var done = 0
-            c.run(TutorMode.ASK, TutorRequest(emptyList()), listOf("[F1] x")) { done++ }
+            c.run(TutorMode.CORRECT, TutorRequest(emptyList()), listOf("[F1] x")) { done++ }
             assertEquals(TutorPhase.GENERATING, c.view.value.phase)
             c.cancel()
             assertEquals(TutorPhase.CANCELLED, c.view.value.phase)
@@ -305,7 +379,7 @@ class TutorTests {
             val c = TutorController(UnavailableTutor, scope, Dispatchers.Default)
             runBlocking { c.refresh().join() }
             assertIs<TutorAvailability.Unavailable>(c.availability.value)
-            c.run(TutorMode.ASK, TutorRequest(emptyList()))
+            c.run(TutorMode.CORRECT, TutorRequest(emptyList()))
             eventually { c.view.value.phase == TutorPhase.ERROR }
             assertEquals(UnavailableTutor.REASON, c.view.value.message)
             runBlocking { c.startRuntime().join() }

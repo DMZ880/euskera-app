@@ -10,7 +10,9 @@ enum class TutorMode { EXPLAIN, ASK, CONVERSE, CORRECT }
 
 data class TutorView(val phase: TutorPhase = TutorPhase.IDLE, val mode: TutorMode? = null, val text: String = "",
     val sources: List<String> = emptyList(), val message: String = "", val latency: String? = null,
-    val warning: String? = null, val turn: Long = 0, val grounding: GroundingCheck? = null)
+    val warning: String? = null, val turn: Long = 0,
+    /** ASK/EXPLAIN only: verbatim course fragments chosen for the doubt; empty = not covered. [text] stays empty. */
+    val selection: List<TutorFragment>? = null)
 
 /** UI-independent state machine for one screen. Memory only: no SQLite, no evaluation, no logs.
  * Every request gets a turn id; deltas and results of a turn that is no longer current are dropped.
@@ -47,19 +49,48 @@ class TutorController(private val service: TutorService, private val scope: Coro
     }
 
     /** Starts a new turn, superseding any running one. [onDone] runs only if the turn is still current. */
+    /** Free generated text: only for CONVERSE and CORRECT, which the UI labels as AI output. */
     fun run(mode: TutorMode, request: TutorRequest, sources: List<String> = emptyList(),
-        retryIfSpanish: ((Boolean) -> TutorRequest)? = null, grounding: TutorContext? = null, onDone: (String) -> Unit = {}): Long {
+        retryIfSpanish: ((Boolean) -> TutorRequest)? = null, onDone: (String) -> Unit = {}): Long {
+        require(mode == TutorMode.CONVERSE || mode == TutorMode.CORRECT) { "ASK/EXPLAIN only show course fragments: use select()" }
         synchronized(lock) {
             job?.cancel()
             val turn = gate.next()
             _view.value = TutorView(TutorPhase.GENERATING, mode, sources = sources, message = "Generando…", turn = turn)
-            job = launchTurn(turn, request, retryIfSpanish, grounding, onDone)
+            job = launchTurn(turn, request, retryIfSpanish, onDone)
+            return turn
+        }
+    }
+
+    /** "Solo lo comprobado": the model output is parsed into fragment ids and then discarded. Neither its deltas
+     * nor its final text are ever written to the view; only fragments of [context] can appear. */
+    fun select(mode: TutorMode, request: TutorRequest, context: TutorContext, question: String? = null): Long {
+        require(mode == TutorMode.ASK || mode == TutorMode.EXPLAIN)
+        synchronized(lock) {
+            job?.cancel()
+            val turn = gate.next()
+            _view.value = TutorView(TutorPhase.GENERATING, mode, message = "Buscando en el material del curso…", turn = turn)
+            job = scope.launch {
+                try {
+                    val result = if (context.fragments.isEmpty()) null else withContext(io) { service.complete(request) { } }
+                    val chosen = TutorSelector.choose(mode, result?.text, context, question)
+                    synchronized(lock) {
+                        if (gate.isCurrent(turn)) _view.value = TutorView(TutorPhase.DONE, mode, turn = turn, selection = chosen,
+                            message = if (chosen.isEmpty()) TutorSelector.NOT_COVERED else "Fragmentos del curso encontrados.",
+                            latency = result?.let(::latency))
+                    }
+                } catch (e: CancellationException) { throw e
+                } catch (e: Exception) {
+                    val message = (e as? TutorFailure)?.userMessage ?: "El tutor no respondió. Puedes reintentar."
+                    synchronized(lock) { if (gate.isCurrent(turn)) _view.value = TutorView(TutorPhase.ERROR, mode, message = message, turn = turn) }
+                }
+            }
             return turn
         }
     }
 
     private fun launchTurn(turn: Long, request: TutorRequest, retryIfSpanish: ((Boolean) -> TutorRequest)?,
-        grounding: TutorContext?, onDone: (String) -> Unit): Job = scope.launch {
+        onDone: (String) -> Unit): Job = scope.launch {
             try {
                 var result = withContext(io) { service.complete(request) { delta -> append(turn, delta) } }
                 var warning: String? = null
@@ -68,12 +99,10 @@ class TutorController(private val service: TutorService, private val scope: Coro
                     result = withContext(io) { service.complete(retryIfSpanish(true)) { delta -> append(turn, delta) } }
                     if (TutorPrompts.looksSpanish(result.text)) warning = "El tutor ha respondido en español aunque se le pidió euskera."
                 }
-                val check = grounding?.let { TutorGrounding.check(result.text, it) }
-                warning = warning ?: check?.warning
                 val finished = synchronized(lock) {
                     if (!gate.isCurrent(turn)) false else {
                         _view.value = _view.value.copy(phase = TutorPhase.DONE, text = result.text, message = "Respuesta terminada.",
-                            latency = latency(result), warning = warning, grounding = check); true
+                            latency = latency(result), warning = warning); true
                     }
                 }
                 if (finished) onDone(result.text)

@@ -46,48 +46,66 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
     }
 }
 
-/** Generated text with its label, sources, cancel button and state. Shown for one mode or all. */
+/** Output for one mode or several. ASK/EXPLAIN show only verbatim course fragments ("solo lo comprobado");
+ * CONVERSE/CORRECT show generated text labelled as AI output. */
 @Composable fun TutorOutput(controller: TutorController, modes: Set<TutorMode>) {
     val view by controller.view.collectAsState()
     if (view.mode !in modes || view.phase == TutorPhase.IDLE) {
         if (view.phase == TutorPhase.ERROR && view.mode == null && modes.size > 1) Text(view.message, Modifier.announced())
         return
     }
+    val checkedOnly = view.mode == TutorMode.ASK || view.mode == TutorMode.EXPLAIN
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.small, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(TutorPrompts.AI_LABEL, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.semantics { contentDescription = "Aviso: ${TutorPrompts.AI_LABEL}" })
-            val checked = view.grounding?.quotes.orEmpty()
-            if (view.phase == TutorPhase.DONE && checked.isNotEmpty()) {
-                Text("Lo que dice el curso (cita comprobada en el material):", style = MaterialTheme.typography.labelMedium)
-                SelectionContainer { Column { checked.forEach { Text("«$it»", Modifier.semantics { contentDescription = "Cita comprobada: $it" }) } } }
-                Text("Explicación de la IA (no comprobada; puede añadir cosas que el curso no dice):", style = MaterialTheme.typography.labelMedium)
-            }
-            if (view.text.isNotEmpty() && !(view.mode == TutorMode.CONVERSE && view.phase == TutorPhase.DONE)) SelectionContainer {
-                Text(view.text, Modifier.reading().semantics { contentDescription = "Respuesta del tutor: ${view.text}" })
+            if (checkedOnly) CheckedFragments(view)
+            else {
+                Text(TutorPrompts.AI_LABEL, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.semantics { contentDescription = "Aviso: ${TutorPrompts.AI_LABEL}" })
+                if (view.text.isNotEmpty() && !(view.mode == TutorMode.CONVERSE && view.phase == TutorPhase.DONE)) SelectionContainer {
+                    Text(view.text, Modifier.reading().semantics { contentDescription = "Respuesta del tutor: ${view.text}" })
+                }
             }
             val state = when (view.phase) {
-                TutorPhase.GENERATING -> if (view.text.isEmpty()) "Pensando…" else "Escribiendo…"
-                TutorPhase.DONE -> "Terminado" + (view.latency?.let { " · $it" } ?: "")
+                TutorPhase.GENERATING -> if (checkedOnly) view.message else if (view.text.isEmpty()) "Pensando…" else "Escribiendo…"
+                TutorPhase.DONE -> (if (checkedOnly) view.message else "Terminado") + (view.latency?.let { " · $it" } ?: "")
                 TutorPhase.CANCELLED, TutorPhase.ERROR, TutorPhase.LOADING_MODEL -> view.message
                 TutorPhase.IDLE -> ""
             }
             Text(state, Modifier.announced().semantics { contentDescription = "Estado de la respuesta del tutor: $state" },
                 style = MaterialTheme.typography.bodySmall)
             view.warning?.let { Text(it, Modifier.semantics { contentDescription = "Aviso del tutor: $it" }, color = MaterialTheme.colorScheme.error) }
-            view.grounding?.takeIf { it.grounded && view.phase == TutorPhase.DONE }?.let { g ->
-                if (g.abstained) Text("El tutor indica que el curso no cubre esta duda.", style = MaterialTheme.typography.bodySmall)
-            }
             if (view.phase == TutorPhase.GENERATING) {
                 LinearProgressIndicator(Modifier.fillMaxWidth())
                 FocusOutlinedButton(onClick = { controller.cancel() }, modifier = Modifier.semantics { contentDescription = "Cancelar respuesta del tutor" }) { Text("Cancelar") }
             }
-            if (view.sources.isNotEmpty()) {
+            if (!checkedOnly && view.sources.isNotEmpty()) {
                 Text("Material del curso entregado al tutor:", style = MaterialTheme.typography.labelMedium)
                 SelectionContainer { Column { view.sources.forEach { Text(it, style = MaterialTheme.typography.bodySmall) } } }
             } else if (view.mode == TutorMode.CONVERSE) Text("Conversación libre: no usa material del curso. No se guarda.", style = MaterialTheme.typography.bodySmall)
         }
     }
+}
+
+@Composable private fun CheckedFragments(view: TutorView) {
+    val selection = view.selection ?: return
+    if (view.phase != TutorPhase.DONE) return
+    if (selection.isEmpty()) {
+        Text(TutorSelector.NOT_COVERED, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { contentDescription = "Resultado: ${TutorSelector.NOT_COVERED}" })
+        Text("Solo se muestra material comprobado del curso; para esta duda no hay ninguno. Puedes consultar la explicación inicial o las fuentes de la corrección.",
+            style = MaterialTheme.typography.bodySmall)
+        return
+    }
+    Text("Lo que dice el curso (texto literal del material):", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    SelectionContainer { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        selection.forEach { f ->
+            Column(Modifier.semantics { contentDescription = "Fragmento del curso ${f.label}: ${f.text}" }) {
+                Text(f.label, style = MaterialTheme.typography.labelMedium)
+                Text(f.text + if (f.complete) "" else " […]", Modifier.reading())
+                if (f.references.isNotEmpty()) Text("Fuente: " + f.references.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
+            }
+        }
+    } }
+    Text("La IA local solo ha elegido qué fragmentos mostrar; no ha escrito ninguna explicación.", style = MaterialTheme.typography.bodySmall)
 }
 
 /** "Pregúntale al tutor" and "Practicar conversación" inside a lesson. Memory only, nothing is stored. */
@@ -100,14 +118,14 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
     var conversation by remember(lesson) { mutableStateOf(false) }
     StudyCard {
         Text("Tutor local (IA)", style = MaterialTheme.typography.titleLarge)
-        Text("Explica solo con el material de esta lección y dice cuándo no tiene base. No corrige ni guarda nada: lo que escribas aquí se descarta al salir.",
+        Text("Tus dudas se responden solo con fragmentos comprobados del material de esta lección (la IA solo los busca). La conversación y «Corrígeme» sí son texto generado por IA. No se guarda nada: lo que escribas aquí se descarta al salir.",
             style = MaterialTheme.typography.bodySmall)
         TutorRuntimeStatus(controller)
         OutlinedTextField(question, { if (it.length <= 600) question = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Pregunta para el tutor" },
             label = { Text("Pregúntale al tutor sobre esta lección") }, enabled = ready, minLines = 1)
         FocusButton(onClick = {
             val context = TutorContextBuilder.build(content, lesson, step, attempt, question)
-            controller.run(TutorMode.ASK, TutorPrompts.ask(context, question), context.sources, grounding = context)
+            controller.select(TutorMode.ASK, TutorPrompts.ask(context, question), context, question)
         }, enabled = ready && !generating && question.isNotBlank(), modifier = Modifier.semantics { contentDescription = "Preguntar al tutor" }) { Text("Preguntar") }
         TutorOutput(controller, setOf(TutorMode.ASK))
         HorizontalDivider()

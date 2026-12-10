@@ -5,8 +5,10 @@ import eu.euskera.prototype.content.Lesson
 import eu.euskera.prototype.content.LessonPhase
 import eu.euskera.prototype.content.LessonStep
 
-/** One citable piece of course material handed to the model. */
-data class TutorFragment(val id: String, val label: String, val text: String, val references: List<String> = emptyList())
+/** One piece of course material, copied verbatim from the content repository. [complete] is false when
+ * [text] is a literal prefix cut at [TutorContextBuilder.MAX_FRAGMENT_CHARS]. */
+data class TutorFragment(val id: String, val label: String, val text: String, val references: List<String> = emptyList(),
+    val complete: Boolean = true)
 /** The learner's own answer and the deterministic evaluator's outcome. Never material, never persisted. */
 data class TutorAttempt(val answer: String, val outcome: String)
 
@@ -34,13 +36,14 @@ object TutorContextBuilder {
     const val MAX_FRAGMENT_CHARS = 1200
     const val MAX_TOTAL_CHARS = 5000
     const val MAX_GUIDED_CARDS = 2
+    const val DOSSIER_LABEL = "Explicación del dossier de fuentes para este ejercicio"
 
     fun build(content: ContentRepository, lesson: Lesson, step: LessonStep?, attempt: TutorAttempt? = null,
         question: String? = null): TutorContext {
-        val raw = mutableListOf<Pair<String, Pair<String, List<String>>>>()
+        val raw = mutableListOf<TutorFragment>()
         fun add(label: String, text: String?, refs: List<String> = emptyList()) {
             val clean = text?.trim().orEmpty()
-            if (clean.isNotEmpty()) raw += label to (clean.take(MAX_FRAGMENT_CHARS) to refs)
+            if (clean.isNotEmpty()) raw += TutorFragment("", label, clean.take(MAX_FRAGMENT_CHARS), refs, clean.length <= MAX_FRAGMENT_CHARS)
         }
         if (step != null) add("Paso actual de la lección", listOfNotNull(step.textEs, step.textEu).joinToString("\n"))
         lesson.steps.filter { it.phase == LessonPhase.INPUT && it != step }.forEach { input ->
@@ -52,14 +55,14 @@ object TutorContextBuilder {
                 add("Enunciado del ejercicio", (listOf(e.promptEs) + e.criteriaEs).joinToString("\n"))
             }
             if (attempt != null) runCatching { content.correctionExplanation(lesson, exerciseRef) }.getOrNull()?.let { c ->
-                add("Explicación del dossier de fuentes para este ejercicio", c.textEs, c.references)
+                add(DOSSIER_LABEL, c.textEs, c.references)
             }
         }
         // B22 cards declare their scope as the B20 identity reading; outside it they only add noise.
         if (GuidedConsultation.supports(lesson)) guidedCards(listOfNotNull(question, step?.textEu, attempt?.answer)).forEach { (label, text, refs) -> add(label, text, refs) }
         var total = 0
-        val fragments = raw.takeWhile { (label, body) -> total += label.length + body.first.length; total <= MAX_TOTAL_CHARS }
-            .mapIndexed { index, (label, body) -> TutorFragment("F${index + 1}", label, body.first, body.second) }
+        val fragments = raw.takeWhile { f -> total += f.label.length + f.text.length; total <= MAX_TOTAL_CHARS }
+            .mapIndexed { index, f -> f.copy(id = "F${index + 1}") }
         return TutorContext(lesson.titleEs.substringBefore(" · "), fragments, attempt?.copy(answer = attempt.answer.take(600)))
     }
 
@@ -75,8 +78,48 @@ object TutorContextBuilder {
         }
 }
 
+/** "Solo lo comprobado" (decisión de Juan, 10/12/2026): for doubts and «Explícame esto» the model only CHOOSES
+ * fragment ids; the screen shows those fragments verbatim with their sources. No model-written text reaches the UI
+ * in these two uses. An empty, malformed or unknown selection means "the course does not cover this yet".
+ */
+object TutorSelector {
+    const val NONE = "NINGUNO"
+    const val NOT_COVERED = "El curso no cubre esta duda todavía."
+    const val MAX_SELECTED = 3
+    private val grammar = Regex("^\\[?F\\d+]?(\\s*(,|;|\\s|\\sy\\s)\\s*\\[?F\\d+]?)*$", RegexOption.IGNORE_CASE)
+    private val id = Regex("F\\d+", RegexOption.IGNORE_CASE)
+
+    /** Fragments to show, in the model's order, or empty. Anything but a bare list of known ids (or NINGUNO) is rejected. */
+    fun parse(output: String, context: TutorContext): List<TutorFragment> {
+        val clean = output.trim().removeSuffix(".").trim()
+        if (clean.isEmpty() || clean.equals(NONE, ignoreCase = true) || clean.length > 40 || !grammar.matches(clean)) return emptyList()
+        val ids = id.findAll(clean).map { it.value.uppercase() }.distinct().toList()
+        val known = context.fragments.associateBy { it.id }
+        if (ids.size > MAX_SELECTED || ids.any { it !in known }) return emptyList()
+        return ids.map { known.getValue(it) }
+    }
+
+    /** What the screen shows. «Explícame esto» always starts with the exercise's dossier explanation (deterministic);
+     * for a question, a fragment the model chose must also share a content word with it (filter only removes). */
+    fun choose(mode: TutorMode, output: String?, context: TutorContext, question: String?): List<TutorFragment> {
+        val anchored = if (mode == TutorMode.EXPLAIN) context.fragments.filter { it.label == TutorContextBuilder.DOSSIER_LABEL } else emptyList()
+        val picked = output?.let { parse(it, context) }.orEmpty().filter { question == null || overlaps(question, it.text + " " + it.label) }
+        return (anchored + picked).distinct().take(MAX_SELECTED)
+    }
+
+    private val stop = setOf("como", "digo", "decir", "dice", "dices", "porque", "para", "esta", "este", "esto", "estas", "estos", "cuando",
+        "donde", "significa", "quiere", "puedo", "puede", "sobre", "entre", "tiene", "tengo", "hace", "hacer", "pero", "todo", "cual",
+        "algo", "bien", "leccion", "frase", "palabra", "euskera", "vasco", "ejercicio", "respuesta", "diferencia", "usar", "uso")
+    private fun tokens(s: String) = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD)
+        .replace(Regex("\\p{M}+"), "").split(Regex("[^\\p{L}]+")).filter { it.length >= 4 && it !in stop }
+    /** Shared stem (first 5 letters, or the whole word if shorter) between the question and the fragment. */
+    fun overlaps(question: String, text: String): Boolean {
+        val stems = tokens(text).map { it.take(5) }.toSet()
+        return tokens(question).any { it.take(5) in stems }
+    }
+}
+
 object TutorPrompts {
-    const val NO_BASIS = "No tengo base en el curso para explicarlo con seguridad."
     const val AI_LABEL = "Generado por IA local; puede equivocarse"
     const val MAX_HISTORY = 8
 
@@ -86,33 +129,27 @@ object TutorPrompts {
         else -> "needs_review · pendiente de revisión; NO es un error confirmado"
     }
 
-    private fun groundedSystem(context: TutorContext) = """
-        Eres el tutor de euskera de una aplicación de estudio. El alumno es hispanohablante de nivel A1–A2.
-        Responde en español y en este formato exacto:
-        Cita: «<frase copiada LITERALMENTE del material>» [Fn]
-        Explicación: <2 a 4 frases cortas que expliquen la cita, sin añadir nada que no esté en el material>
-        Reglas obligatorias:
-        1. Explica SOLO con el MATERIAL DEL CURSO de abajo. No uses conocimientos propios de gramática vasca: ni reglas, ni nombres de casos, ni sufijos, ni etimologías que no aparezcan en el material.
-        2. La cita debe copiarse letra por letra de un fragmento; la app la comprobará.
-        3. Si ningún fragmento responde directamente a la pregunta, o solo en parte, responde SOLO: «$NO_BASIS» y, en otra línea, «Relee: [Fn]» con el fragmento más cercano.
-        4. Si el resultado es needs_review, no digas que la respuesta es incorrecta.
-        5. No inventes ejemplos nuevos en euskera; usa solo los que aparecen en el material.
-        6. No reveles la solución de un ejercicio que el alumno todavía no ha respondido.
-        Ejemplo, con un material donde [F1] dice «Kaixo: hola.»:
-        Pregunta: ¿Qué significa kaixo? → Cita: «Kaixo: hola.» [F1]
-        Explicación: Kaixo es un saludo que equivale a hola.
-        Pregunta: ¿Cómo se forma el pasado? → $NO_BASIS
-        Relee: [F1]
+    private fun selectorSystem(context: TutorContext) = """
+        Tarea: decidir si el material de un curso de euskera responde a la duda de un alumno. NO expliques nada, NO escribas frases.
+        Un fragmento vale SOLO si contiene la respuesta a esa duda concreta (la regla, la forma o la traducción que pide). Que hable del mismo tema o tenga palabras parecidas NO basta.
+        Responde SOLO con los identificadores de los fragmentos que la responden (como mucho ${TutorSelector.MAX_SELECTED}), separados por comas, por ejemplo: F2
+        Si ninguno la responde, o si dudas, responde exactamente: ${TutorSelector.NONE}
+        Ejemplo: material [F1] «Kaixo: hola.» [F2] «Horario: salida 08:10.»
+        Duda: ¿Qué significa kaixo? → F1
+        Duda: ¿Cómo digo "salgo a las nueve"? → ${TutorSelector.NONE}
+        Duda: ¿Cómo se forma el pasado? → ${TutorSelector.NONE}
 
     """.trimIndent() + "\n" + context.materialBlock()
 
+    /** «Explícame esto»: which fragments explain the result of the learner's answer. */
     fun explain(context: TutorContext) = TutorRequest(listOf(
-        ChatMessage(ChatRole.SYSTEM, groundedSystem(context)),
-        ChatMessage(ChatRole.USER, "Explícame el resultado de mi respuesta en este ejercicio, citando el material.")))
+        ChatMessage(ChatRole.SYSTEM, selectorSystem(context)),
+        ChatMessage(ChatRole.USER, "Duda: ¿por qué mi respuesta a este ejercicio tiene ese resultado?")), maxTokens = 24, temperature = 0.0)
 
+    /** «Pregúntale al tutor»: which fragments answer the question. */
     fun ask(context: TutorContext, question: String) = TutorRequest(listOf(
-        ChatMessage(ChatRole.SYSTEM, groundedSystem(context)),
-        ChatMessage(ChatRole.USER, question.trim().take(600))))
+        ChatMessage(ChatRole.SYSTEM, selectorSystem(context)),
+        ChatMessage(ChatRole.USER, "Duda: " + question.trim().take(600))), maxTokens = 24, temperature = 0.0)
 
     /** Basque-only conversation. The model answered in Spanish in the 10/12 trial, hence the Basque
      * instructions, a short worked example and [looksSpanish] with one retry. */
@@ -155,35 +192,5 @@ object TutorPrompts {
         val es = words.count { it in spanishWords } + text.count { it == '¿' || it == '¡' } * 2
         val eu = words.count { it in basqueWords }
         return es >= 2 && es > eu
-    }
-}
-
-/** Deterministic check of the model's citations against the material actually delivered.
- * A quote counts only if it appears verbatim (ignoring case and spacing) in the fragment it cites. */
-data class GroundingCheck(val abstained: Boolean, val quotes: List<String>, val unverifiedQuotes: Int, val unknownFragments: Set<String>) {
-    val verifiedQuotes get() = quotes.size
-    val grounded get() = abstained || (verifiedQuotes > 0 && unverifiedQuotes == 0 && unknownFragments.isEmpty())
-    val warning: String? get() = if (grounded) null else
-        "No he podido comprobar que esta explicación salga del material del curso. Tómala con cautela."
-}
-object TutorGrounding {
-    private val quote = Regex("[«\"“]([^»\"”]{4,400})[»\"”]\\s*((?:\\[F\\d+]\\s*)*)")
-    private val ref = Regex("\\[(F\\d+)]")
-    private fun norm(s: String) = s.lowercase().replace(Regex("\\s+"), " ").trim().trimEnd('.', ',', ';', ':')
-    fun check(answer: String, context: TutorContext): GroundingCheck {
-        val known = context.fragments.associateBy { it.id }
-        val abstained = answer.contains(TutorPrompts.NO_BASIS.removeSuffix("."))
-        val ok = mutableListOf<String>(); var bad = 0
-        quote.findAll(answer).forEach { m ->
-            val text = norm(m.groupValues[1])
-            if (text == norm(TutorPrompts.NO_BASIS)) return@forEach
-            val cited = ref.findAll(m.groupValues[2]).map { it.groupValues[1] }.toList()
-            val pool = if (cited.isEmpty()) known.values.toList() else cited.mapNotNull { known[it] }
-            if (pool.any { norm(it.text).contains(text) }) ok += m.groupValues[1].trim() else bad++
-        }
-        val unknown = ref.findAll(answer).map { it.groupValues[1] }.filter { it !in known }.toSet()
-        // The same quote may appear twice (nested quotes in the explanation); keep the longest distinct ones.
-        val quotes = ok.distinctBy(::norm).let { all -> all.filter { q -> all.none { it != q && norm(it).contains(norm(q)) } } }
-        return GroundingCheck(abstained, quotes, bad, unknown)
     }
 }
