@@ -1,5 +1,9 @@
 # Instrucciones para agentes (Codex y Claude)
 
+## Ajuste de alcance del usuario · 10/12/2026 (prevalece sobre el apartado siguiente)
+
+Aplicación personal **solo para Windows**. Android, la compatibilidad con móvil, la sincronización PC–móvil y su canal seguro quedan fuera del proyecto: el código existente se conserva en el repositorio pero no se desarrolla ni se mantiene. La IA se implementa en versión mínima para ayudar al usuario (tutor local y, según la opción que elija el usuario, voz); conversación hablada, corrector por categorías, B1/B2, CAPT y publicación quedan aplazados hasta que el MVP personal demuestre que funciona. Objetivo: un MVP personal usable lo antes posible (estimación en el documento de análisis del 10/12).
+
 ## Alcance vigente por petición expresa del usuario · 10/12/2026
 
 Esta decisión prevalece sobre la reducción del 08/12/2026 (que se conserva abajo solo como historia) y sobre las reservas de reutilización anteriores. El objetivo es la aplicación original completa: Windows y Android, lecciones y correcciones fiables, progreso, vocabulario/FSRS, copias, tutor real con fuentes, STT/ASR de euskera, modelo conversacional, TTS, conversación libre por voz por turnos y sincronización PC–móvil segura. Prioridad: cerrar pronto un recorrido real de voz de extremo a extremo desde la UI normal. B1 es la meta de aprendizaje; B2, CAPT, streaming/dúplex, IA autónoma en el móvil y publicación se presupuestan aparte, sin prometerlos ni descartarlos.
