@@ -39,7 +39,7 @@ compose.desktop { application {
     nativeDistributions {
         packageName = if (publicTrial) "EuskeraB28Trial" else "Euskera"
         packageVersion = if (publicTrial) "0.28.1" else "0.3.0"
-        modules("java.sql", "java.desktop", "java.management", "jdk.unsupported")
+        modules("java.sql", "java.desktop", "java.management", "jdk.unsupported", "java.net.http")
     }
 } }
 tasks.test {
@@ -145,4 +145,16 @@ tasks.register<JavaExec>("personalDataWindows") {
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("d05.ui.output", layout.buildDirectory.dir("reports/d05-windows").get().asFile.absolutePath)
+}
+
+// Bloque 2: real local tutor. Needs llama-server running on 127.0.0.1:8080 with the Latxa model; not part of CI.
+tasks.register<JavaExec>("tutorRealCheck") {
+    group = "verification"
+    description = "Sends the 10/12 trial questions to the REAL local llama-server; fails if it is absent or not the real model"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.TutorRealCheck")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    systemProperty("tutor.real.output", layout.buildDirectory.dir("reports/tutor-real").get().asFile.absolutePath)
+    providers.systemProperty("euskera.ia.port").orNull?.let { systemProperty("euskera.ia.port", it) }
 }
