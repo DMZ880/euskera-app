@@ -69,6 +69,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     var turnPracticeOpen by remember { mutableStateOf(false) }
     // Optional local AI tutor: memory only, never stored as attempt, evaluation or confirmed error.
     val tutor = rememberTutorController()
+    val speech = LocalSpeech.current
     val tutorAvailability by tutor.availability.collectAsState()
     val tutorView by tutor.view.collectAsState()
     var tutorAttempt by remember { mutableStateOf<TutorAttempt?>(null) }
@@ -214,7 +215,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                 if(showReference) StudyCard {
                     SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
                             l.steps.filter { it.phase==LessonPhase.INPUT }.forEach { input ->
-                                Text(input.textEs); input.textEu?.let { Text(it,style=MaterialTheme.typography.titleMedium) }
+                                Text(input.textEs); input.textEu?.let { Text(it,style=MaterialTheme.typography.titleMedium); SpeakButton(speech, it, "el texto en euskera") }
                             }
                     } }
                 }
@@ -233,6 +234,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                     SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
                             Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading(),style=MaterialTheme.typography.titleLarge) }
                     } }
+                    step.textEu?.let { SpeakButton(speech, it, "el texto en euskera de este paso") }
                     exercise?.let { e ->
                         SelectionContainer { ReadingText(e.promptEs) }
                         e.criteriaEs.forEach { Text(it) }

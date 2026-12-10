@@ -158,3 +158,15 @@ tasks.register<JavaExec>("tutorRealCheck") {
     systemProperty("tutor.real.output", layout.buildDirectory.dir("reports/tutor-real").get().asFile.absolutePath)
     providers.systemProperty("euskera.ia.port").orNull?.let { systemProperty("euskera.ia.port", it) }
 }
+
+// Bloque 3: real Basque voice. Needs piper + eu-antton-medium in the IA folder; not part of CI.
+tasks.register<JavaExec>("ttsRealCheck") {
+    group = "verification"
+    description = "Synthesizes the 10/12 trial phrases with the REAL piper and Antton voice; checks non-empty, plausible WAVs"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.TtsRealCheck")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    systemProperty("tts.real.output", layout.buildDirectory.dir("reports/tts-real").get().asFile.absolutePath)
+    providers.gradleProperty("tts.evidence").orNull?.let { systemProperty("tts.evidence", rootProject.file(it).absolutePath) }
+}

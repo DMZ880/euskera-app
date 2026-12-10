@@ -48,7 +48,7 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
 
 /** Output for one mode or several. ASK/EXPLAIN show only verbatim course fragments ("solo lo comprobado");
  * CONVERSE/CORRECT show generated text labelled as AI output. */
-@Composable fun TutorOutput(controller: TutorController, modes: Set<TutorMode>) {
+@Composable fun TutorOutput(controller: TutorController, modes: Set<TutorMode>, speech: SpeechController? = null) {
     val view by controller.view.collectAsState()
     if (view.mode !in modes || view.phase == TutorPhase.IDLE) {
         if (view.phase == TutorPhase.ERROR && view.mode == null && modes.size > 1) Text(view.message, Modifier.announced())
@@ -64,6 +64,8 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
                 if (view.text.isNotEmpty() && !(view.mode == TutorMode.CONVERSE && view.phase == TutorPhase.DONE)) SelectionContainer {
                     Text(view.text, Modifier.reading().semantics { contentDescription = "Respuesta del tutor: ${view.text}" })
                 }
+                if (view.mode == TutorMode.CORRECT && view.phase == TutorPhase.DONE && speech != null)
+                    correctedSentence(view.text)?.let { SpeakButton(speech, it, "frase corregida") }
             }
             val state = when (view.phase) {
                 TutorPhase.GENERATING -> if (checkedOnly) view.message else if (view.text.isEmpty()) "Pensando…" else "Escribiendo…"
@@ -108,6 +110,11 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
     Text("La IA local solo ha elegido qué fragmentos mostrar; no ha escrito ninguna explicación.", style = MaterialTheme.typography.bodySmall)
 }
 
+/** "Frase corregida: …" line of a CORRECT reply, unless the model says it is already correct. */
+internal fun correctedSentence(reply: String): String? = reply.lineSequence()
+    .map { it.trim() }.firstOrNull { it.startsWith("Frase corregida:", ignoreCase = true) }
+    ?.substringAfter(':')?.trim()?.trim('«', '»', '"')?.takeIf { it.isNotBlank() && !it.contains("ya es correcta", ignoreCase = true) }
+
 /** "Pregúntale al tutor" and "Practicar conversación" inside a lesson. Memory only, nothing is stored. */
 @Composable fun TutorLessonCard(controller: TutorController, content: ContentRepository, lesson: Lesson, step: LessonStep?, attempt: TutorAttempt?) {
     val availability by controller.availability.collectAsState()
@@ -139,6 +146,7 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
 
 @Composable private fun TutorConversation(controller: TutorController, ready: Boolean, content: ContentRepository, lesson: Lesson, step: LessonStep?) {
     val view by controller.view.collectAsState()
+    val speech = LocalSpeech.current
     var history by remember { mutableStateOf<List<ChatMessage>>(emptyList()) }
     var draft by remember { mutableStateOf("") }
     val generating = view.phase == TutorPhase.GENERATING
@@ -147,6 +155,7 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
     SelectionContainer { Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         history.forEach { m -> Text((if (m.role == ChatRole.USER) "Tú: " else "Tutor (IA): ") + m.content) }
     } }
+    history.lastOrNull()?.takeIf { it.role == ChatRole.ASSISTANT }?.let { SpeakButton(speech, it.content, "la respuesta del tutor") }
     OutlinedTextField(draft, { if (it.length <= 600) draft = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Mensaje para la conversación" },
         label = { Text("Tu mensaje en euskera") }, enabled = ready)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -165,5 +174,5 @@ val LocalTutor = staticCompositionLocalOf<TutorService> { UnavailableTutor }
         }, enabled = ready && !generating && last != null, modifier = Modifier.semantics { contentDescription = "Corregir mi último mensaje" }) { Text("Corrígeme") }
         FocusTextButton(onClick = { controller.clear(); history = emptyList(); draft = "" }, enabled = history.isNotEmpty()) { Text("Empezar de nuevo") }
     }
-    TutorOutput(controller, setOf(TutorMode.CONVERSE, TutorMode.CORRECT))
+    TutorOutput(controller, setOf(TutorMode.CONVERSE, TutorMode.CORRECT), speech)
 }
