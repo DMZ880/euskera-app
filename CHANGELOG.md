@@ -2,6 +2,12 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Personal 0.4.0 · tutor y voz locales · 11/12/2026
+
+- Solo Windows (Android fuera de alcance desde el 10/12). Tutor de texto local (Latxa con llama.cpp; citas solo de fragmentos comprobados del curso) y voz de lectura en euskera (piper, voz Antton), ambos en el PC y sin nube. Requieren la carpeta `_ia`; sin ella, el estudio funciona igual.
+- Runtime empaquetado con `java.net.http`. Mismo perfil y base que 0.3.0 (SQLite4, ZIP2): se abre sin migración. Entrega en `prototipo_b07n/entrega/Personal-0.4.0`; la 0.3.0 se conserva. [Paquete, hashes y pruebas](prototipo_b07n/evidencias/personal_0.4.0/README.md).
+- CI: verificador de resultados por ejecución (`ci/`), artefactos de diagnóstico y bloque `Logic` local que ya no puede dar verde sin ejecutar. [Detalle](documentacion_tecnica/CI.md).
+
 ## Personal 0.3.0 · D04/D05 · 08/12/2026
 
 - Unidad original Nombre y residencia: siete actividades, variantes contrastadas, producción abierta pendiente, ficha nueva de transferencia y tres expresiones guardables en FSRS.
