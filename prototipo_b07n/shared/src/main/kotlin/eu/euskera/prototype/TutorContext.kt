@@ -182,6 +182,8 @@ object TutorGrounding {
             if (pool.any { norm(it.text).contains(text) }) ok += m.groupValues[1].trim() else bad++
         }
         val unknown = ref.findAll(answer).map { it.groupValues[1] }.filter { it !in known }.toSet()
-        return GroundingCheck(abstained, ok, bad, unknown)
+        // The same quote may appear twice (nested quotes in the explanation); keep the longest distinct ones.
+        val quotes = ok.distinctBy(::norm).let { all -> all.filter { q -> all.none { it != q && norm(it).contains(norm(q)) } } }
+        return GroundingCheck(abstained, quotes, bad, unknown)
     }
 }

@@ -93,6 +93,8 @@ class TutorTests {
         val abstained = TutorGrounding.check("${TutorPrompts.NO_BASIS}\nRelee: [F1]", ctx)
         assertTrue(abstained.grounded); assertTrue(abstained.abstained); assertNull(abstained.warning)
         assertNotNull(TutorGrounding.check("Bilbon es un posesivo.", ctx).warning)
+        assertEquals(listOf("Gasteizen corresponde a Gasteiz"), TutorGrounding.check(
+            "Cita: «Gasteizen corresponde a Gasteiz» [F1]\nExplicación: se dice \"Gasteizen corresponde a Gasteiz\" porque \"Gasteiz\" es la ciudad.", ctx).quotes)
     }
 
     @Test fun languageHeuristicCatchesTheTrialSpanishReply() {
