@@ -1,10 +1,13 @@
 # Euskera · tu espacio de aprendizaje
 
+**Alcance vigente (08/12/2026):** aplicación personal para estudiar A1 y después A2, reutilizando la base y priorizando contenido, correcciones, progreso, vocabulario y repaso. Sin nueva fase de IA, sync ni aceptación multidispositivo. [Decisión y estimación](documentacion_tecnica/DECISIONS.md#cambio-de-rumbo-personal-a1--a2--08122026). Siguiente incremento educativo: Lugares y servicios.
+
 Para usar la copia personal Windows, abre **[Abrir-Euskera.cmd](Abrir-Euskera.cmd)**. La entrega local está en `prototipo_b07n/entrega/Personal-0.3.0/Windows/Euskera/`, con runtime incluido: no necesita Gradle, Android Studio ni una cuenta para estudiar. Los binarios se generan localmente y no están en Git.
 
-La versión personal **0.3.0** añade **Nombre y residencia**: siete actividades, tres expresiones para repasar, producción escrita pendiente y una ficha final con datos nuevos. [Unidad, fuentes y secuencia](contenido_personal_d05/README.md). Carga automáticamente tres unidades personales (A1/A2 propuestos), conserva progreso y permite guardar vocabulario, repasar y hacer copias. **El proyecto completo sigue pendiente**: tres unidades no son un curso A1–B2; tutor/voz generativos y sincronización PC–móvil no están conectados.
+La versión personal **0.3.0** añade **Nombre y residencia**: siete actividades, tres expresiones para repasar, producción escrita pendiente y una ficha final con datos nuevos. [Unidad, fuentes y secuencia](contenido_personal_d05/README.md). Carga automáticamente tres unidades personales (A1/A2 propuestos), conserva progreso y permite guardar vocabulario, repasar y hacer copias. **El curso A1 → A2 sigue incompleto**: tres unidades no cubren esos niveles. Tutor IA, conversación IA, reconocimiento/síntesis de voz y sincronización PC–móvil quedan fuera de esta versión personal; no son requisitos pendientes de cierre.
 
-- [Informe completo de pendientes, mejoras, plan de desarrollo y prueba estricta](documentacion_tecnica/INFORME_PLAN_DESARROLLO_2026-12-07.md).
+- [Informe anterior de continuidad: antecedentes C01–C12, subordinados al alcance actual](documentacion_tecnica/INFORME_CONTINUIDAD_CIERRE_2026-12-08.md).
+- [Plan anterior: pendientes originales y matriz de prueba estricta T01–T30](documentacion_tecnica/INFORME_PLAN_DESARROLLO_2026-12-07.md).
 - [Desarrollo D04/D05 y resultados 0.3.0 por plataforma](prototipo_b07n/evidencias/d05/RESULTADOS.md).
 - [Auditoría de todas las ramas, documentación, fuentes y carencias](documentacion_tecnica/AUDITORIA_ENTREGA_2026-12-07.md).
 - [Pruebas funcionales estrictas y resultados de esta corrección](prototipo_b07n/evidencias/ux/RESULTADOS.md).

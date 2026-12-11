@@ -167,9 +167,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     }
                                     StudyCard {
                                         Text("Acerca de este espacio",style=MaterialTheme.typography.titleLarge)
-                                        Text("Lecciones, vocabulario y repaso funcionan sin gateway. La IA del PC es opcional; no hay modelos conectados.",
+                                        Text("Lecciones, vocabulario y repaso funcionan sin gateway y sin IA. El tutor local (IA) es opcional: se inicia desde una lección, funciona en este PC y no guarda conversaciones.",
                                         Modifier.semantics { contentDescription="Disponibilidad del estudio" })
-                                        Text("El catálogo disponible se muestra en Estudiar. Consulta su alcance en cada lectura. Tutor: fichas locales de consulta. Conversación: práctica escrita guiada. Sincronización automática entre dispositivos: pendiente.")
+                                        Text("El catálogo disponible se muestra en Estudiar. Consulta su alcance en cada lectura. Consulta: fichas locales B22. Tutor IA: local y opcional, con material de la lección. Conversación: práctica guiada por turnos o con el tutor. Sincronización automática entre dispositivos: pendiente.")
                                         Text("$platform · almacenamiento: ${store.directory.absolutePath}",style=MaterialTheme.typography.labelSmall)
                                         LicenseNoticesPanel()
                                     }

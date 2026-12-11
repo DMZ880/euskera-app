@@ -1,0 +1,20 @@
+### positivo (copia intacta)
+VERIFY_TEST_RESULTS PASS job=logic-local tests=294 failures=0 errors=0 skipped=0 suites=24
+exit=0
+### sin XML
+VERIFY_TEST_RESULTS FAIL job=logic-local tests=0 failures=0 errors=0 skipped=0 suites=24
+  - RESULTS_MISSING: no hay reportes TEST-*.xml en <temp>
+  - REQUIRED_SUITE_MISSING: la suite obligatoria jvm eu.euskera.prototype.TutorTests no se ejecutó (tutor local: contexto, citas comprobadas, SSE, cancelación, servidor)
+exit=1
+### con un failure
+VERIFY_TEST_RESULTS FAIL job=logic-local tests=294 failures=1 errors=0 skipped=0 suites=24
+  - TEST_FAILED: eu.euskera.prototype.VocabularyTests.sqliteSnapshotIncludesCardsAndLegacyZipRefusesOmission -> failed
+exit=1
+### suite obligatoria borrada
+VERIFY_TEST_RESULTS FAIL job=logic-local tests=274 failures=0 errors=0 skipped=0 suites=24
+  - REQUIRED_SUITE_MISSING: la suite obligatoria jvm eu.euskera.prototype.TutorTests no se ejecutó (tutor local: contexto, citas comprobadas, SSE, cancelación, servidor)
+exit=1
+### reporte de otra ejecucion (timestamp viejo)
+VERIFY_TEST_RESULTS FAIL job=logic-local tests=294 failures=0 errors=0 skipped=0 suites=24
+  - STALE_OR_FOREIGN: eu.euskera.prototype.BackupTests es de 2026-12-08T10:00:00.000Z, anterior al inicio de esta ejecución (2026-12-10T23:01:36.210510+00:00)
+exit=1

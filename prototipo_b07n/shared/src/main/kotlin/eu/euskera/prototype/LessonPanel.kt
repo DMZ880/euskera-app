@@ -67,6 +67,12 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     var returnTurn by remember { mutableStateOf(false) }
     LaunchedEffect(returnTurn) { if(returnTurn) { turnOpener.requestFocus(); returnTurn=false } }
     var turnPracticeOpen by remember { mutableStateOf(false) }
+    // Optional local AI tutor: memory only, never stored as attempt, evaluation or confirmed error.
+    val tutor = rememberTutorController()
+    val speech = LocalSpeech.current
+    val tutorAvailability by tutor.availability.collectAsState()
+    val tutorView by tutor.view.collectAsState()
+    var tutorAttempt by remember { mutableStateOf<TutorAttempt?>(null) }
     val scope = rememberCoroutineScope()
     val correctionFocus = remember { FocusRequester() }
     val stepFocus = remember { FocusRequester() }
@@ -125,6 +131,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     fun refresh(selected: Lesson, repeat: LessonStep? = null) {
         sourceOpening = ""
         explanation = null; focusCorrection=false; focusReview=false
+        tutorAttempt = null; tutor.clear()
         val current = journey.state(selected)
         state = current
         focusStep = current.nextStep != null || repeat != null
@@ -208,7 +215,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                 if(showReference) StudyCard {
                     SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
                             l.steps.filter { it.phase==LessonPhase.INPUT }.forEach { input ->
-                                Text(input.textEs); input.textEu?.let { Text(it,style=MaterialTheme.typography.titleMedium) }
+                                Text(input.textEs); input.textEu?.let { Text(it,style=MaterialTheme.typography.titleMedium); SpeakButton(speech, it, "el texto en euskera") }
                             }
                     } }
                 }
@@ -227,6 +234,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                     SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
                             Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading(),style=MaterialTheme.typography.titleLarge) }
                     } }
+                    step.textEu?.let { SpeakButton(speech, it, "el texto en euskera de este paso") }
                     exercise?.let { e ->
                         SelectionContainer { ReadingText(e.promptEs) }
                         e.criteriaEs.forEach { Text(it) }
@@ -252,6 +260,11 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                                 val submission = pending?.takeIf { it.first == raw } ?: (raw to stamp()).also { pending = it }
                                 val result = journey.submit(selected, step.id, raw, ResponseOrigin.USER, submission.second, if (independent) "b17:independent" else "b17:assisted")
                                 explanation = content.correctionExplanation(selected, step.exercise!!)
+                                tutorAttempt = TutorAttempt(when (e.content.shape) {
+                                    is ResponseShape.Ordering -> tokenOrder.joinToString(" ") { e.tokens.getValue(it) }
+                                    is ResponseShape.Gap -> parts.joinToString(" / ")
+                                    ResponseShape.Translation -> parts.single()
+                                }, result.outcome.wire)
                                 focusCorrection = explanation != null
                                 attemptId = submission.second.entityId; pending = null; recovery = null
                                 status = when (result.outcome.wire) {
@@ -279,6 +292,18 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                                     if(sourceOpening.isNotEmpty()) Text(sourceOpening,Modifier.announced().semantics { contentDescription="Apertura de fuente: $sourceOpening" })
                                 }
                             }
+                        }
+                        val tried = tutorAttempt
+                        if (attemptId != null && tried != null) {
+                            FocusOutlinedButton(onClick = {
+                                val context = TutorContextBuilder.build(content, selected, step, tried)
+                                tutor.select(TutorMode.EXPLAIN, TutorPrompts.explain(context), context)
+                            }, enabled = !busy && tutorAvailability == TutorAvailability.Ready && tutorView.phase != TutorPhase.GENERATING,
+                            modifier = Modifier.semantics { contentDescription = "Explícame esto con el tutor local" }) {
+                                Text(if (tried.outcome == "accepted") "Explícame esto (material del curso)" else "Explícame esto · ¿por qué? (material del curso)")
+                            }
+                            if (tutorAvailability != TutorAvailability.Ready) Text("Para usar «Explícame esto», inicia el tutor local en la tarjeta «Tutor local (IA)» de esta lección.", style = MaterialTheme.typography.bodySmall)
+                            TutorOutput(tutor, setOf(TutorMode.EXPLAIN))
                         }
                     }
                     if (entries.isNotEmpty()) {
@@ -330,6 +355,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                         }
                     }
                 }
+                TutorLessonCard(tutor, content, l, step, tutorAttempt)
             }
         }
         if(destination==StudyDestination.REVIEW) {

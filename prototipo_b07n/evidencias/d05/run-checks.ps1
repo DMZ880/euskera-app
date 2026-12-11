@@ -1,53 +1,40 @@
-param(
+﻿param(
     [ValidateSet('Logic','Windows','Android','Package','Emulator')][string]$Block='Logic',
     [string]$AndroidSerial
 )
 $ErrorActionPreference='Stop'
+# Job start (UTC): the verifier rejects any report older than this run.
+$started=[datetime]::UtcNow.AddSeconds(-1).ToString('o')
 $root=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Push-Location $root
 try {
     switch($Block) {
-        'Logic' { $tasks=@(':desktop:test') }
+        # --rerun-tasks: an UP-TO-DATE test task executes nothing and must never count as a green run.
+        'Logic' { $tasks=@(':desktop:test','--rerun-tasks') }
         'Windows' { $tasks=@(':desktop:personalDataWindows',':desktop:studyExperienceWindows',':desktop:busA2Windows',':desktop:uiSmoke') }
         'Android' { $tasks=@(':androidApp:assembleDebug',':androidApp:assembleDebugAndroidTest',':androidApp:lintDebug','--init-script','evidencias/b32/android-local.init.gradle') }
-        'Package' { $tasks=@(':desktop:createDistributable',':androidApp:assembleDebug','--init-script','evidencias/b32/android-local.init.gradle') }
+        'Package' {
+            # 0.4.0 onwards: Windows only, written to entrega/Personal-0.4.0. Never rebuilds or replaces entrega/Personal-0.3.0.
+            & ./evidencias/personal_0.4.0/package-windows.ps1
+            if($LASTEXITCODE) { throw "Empaquetado 0.4.0 falló: $LASTEXITCODE" }
+            return
+        }
         'Emulator' {
             if($AndroidSerial -notmatch '^emulator-[0-9]+$') { throw 'Elige explícitamente un emulador aislado; nunca un móvil físico.' }
             $tasks=@('-PuxTestProfile',':androidApp:assembleDebug',':androidApp:assembleDebugAndroidTest','--init-script','evidencias/b32/android-local.init.gradle')
         }
     }
     & ./evidencias/b13/run-checks.ps1 -Tasks $tasks
-    if($LASTEXITCODE) { throw "Gradle falló: $LASTEXITCODE" }
-    if($Block -eq 'Package') {
-        $metadata=Get-Content androidApp/build/outputs/apk/debug/output-metadata.json -Raw | ConvertFrom-Json
-        if($metadata.applicationId -ne 'eu.euskera.prototype' -or $metadata.elements[0].versionName -ne '0.3.0' -or $metadata.elements[0].versionCode -ne 5) { throw 'El APK de entrega no es el personal 0.3.0 de producción' }
-        $baseCommit=git rev-parse HEAD
-        if($LASTEXITCODE) { throw 'No se pudo identificar la base de código' }
-        $delivery=Join-Path $root 'entrega/Personal-0.3.0'
-        $windowsRoot=[IO.Path]::GetFullPath((Join-Path $delivery 'Windows'))
-        $image=[IO.Path]::GetFullPath((Join-Path $windowsRoot 'Euskera'))
-        if(!$image.StartsWith($windowsRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($image) -ne 'Euskera') { throw 'Destino de programa fuera de la entrega prevista' }
-        New-Item -ItemType Directory -Force $windowsRoot,(Join-Path $delivery 'Android') | Out-Null
-        if(Test-Path -LiteralPath $image) {
-            if((Get-Item -LiteralPath $image).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'El destino no puede ser un enlace' }
-            Remove-Item -LiteralPath $image -Recurse -Force
-        }
-        Copy-Item -LiteralPath desktop/build/compose/binaries/main/app/Euskera -Destination $windowsRoot -Recurse
-        Copy-Item -LiteralPath androidApp/build/outputs/apk/debug/androidApp-debug.apk -Destination (Join-Path $delivery 'Android/Euskera-0.3.0-personal-debug.apk') -Force
-        @('EUSKERA PERSONAL 0.3.0',
-          'Windows: abre Windows/Euskera/Euskera.exe. Incluye runtime; no necesita Gradle, SDK ni cuenta.',
-          'Android: Android/Euskera-0.3.0-personal-debug.apk. La aceptacion en Moto real sigue pendiente.',
-          'Orden recomendado: Quien es quien en el taller; Nombre y residencia; Que autobus me conviene.',
-          'Antes de actualizar, exporta una copia desde Ajustes y datos. Conserva el ZIP en un lugar privado; no esta cifrado.',
-          'Tres unidades personales con fuentes y niveles propuestos; el curso completo, tutor/voz y sincronizacion por red siguen pendientes.',
-          'Resultados, fuentes y hashes: prototipo_b07n/evidencias/d05/ y contenido_personal_d05/ en el proyecto.') |
-            Set-Content -LiteralPath (Join-Path $delivery 'LEEME.txt') -Encoding utf8
-        $files=@(Get-ChildItem -LiteralPath $delivery -File -Recurse | ForEach-Object {
-            @{path=$_.FullName.Substring($root.Length+1).Replace('\','/');bytes=$_.Length;sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()}
-        })
-        @{version='0.3.0-personal';audience='personal-local';base_commit=$baseCommit;source_tree='working-tree-d05';created_at=[datetime]::UtcNow.ToString('o');windows_runtime_included=$true;android_application_id='eu.euskera.prototype';android_version_code=5;sqlite_schema=4;backup_zip_version=2;files=$files} |
-            ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8 evidencias/d05/PAQUETES.json
+    $gradleExit=$LASTEXITCODE
+    if($Block -eq 'Logic') {
+        # Same verifier as CI: fresh JUnit XML, non-empty, every required suite executed, no failures, no unapproved skips.
+        $commit=git rev-parse HEAD
+        python -I -X utf8 ../ci/verify_test_results.py --manifest ../ci/required_checks.json --job logic-local --junit-root desktop/build/test-results/test --not-before $started --tested-commit $commit --run-id "local-$started" --output build/reports/ci/logic-summary.json
+        $verifierExit=$LASTEXITCODE
+        if($gradleExit) { throw "Gradle falló: $gradleExit (verificador: $verifierExit)" }
+        if($verifierExit) { throw "El verificador de resultados rechazó la ejecución: $verifierExit" }
     }
+    if($gradleExit) { throw "Gradle falló: $gradleExit" }
     if($Block -eq 'Emulator') {
         $adb='C:/Users/USUARIO/AppData/Local/Android/Sdk/platform-tools/adb.exe'
         & $adb -s $AndroidSerial install -r androidApp/build/outputs/apk/debug/androidApp-debug.apk

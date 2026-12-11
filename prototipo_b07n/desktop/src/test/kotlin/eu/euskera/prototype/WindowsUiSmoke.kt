@@ -210,8 +210,9 @@ object WindowsUiSmoke {
                     ui.click("Revelar respuesta de repaso")
                     ui.click("Valorar repaso: 3")
                     ui.read("Estado del repaso", "FSRS_RATING_SAVED") { it.startsWith("Valoración guardada. Próximo repaso:") }
+                    // Wait for the resolved card origin: "Comprobando origen" is a transient label and must not be recorded.
                     val next = ui.read("Próxima fecha de tarjeta", "FSRS_NEXT_DATE") {
-                        it.contains(" / UTC ") && runCatching {
+                        !it.startsWith("Comprobando origen") && it.contains(" / UTC ") && runCatching {
                             java.time.Instant.parse(it.substringAfter(" / UTC ")) > java.time.Instant.now()
                         }.getOrDefault(false)
                     }

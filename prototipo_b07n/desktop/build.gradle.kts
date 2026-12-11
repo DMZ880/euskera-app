@@ -38,8 +38,8 @@ compose.desktop { application {
     javaHome = System.getenv("EUSKERA_PACKAGE_JAVA") ?: "C:/Program Files/Java/jdk-25"
     nativeDistributions {
         packageName = if (publicTrial) "EuskeraB28Trial" else "Euskera"
-        packageVersion = if (publicTrial) "0.28.1" else "0.3.0"
-        modules("java.sql", "java.desktop", "java.management", "jdk.unsupported")
+        packageVersion = if (publicTrial) "0.28.1" else "0.4.0"
+        modules("java.sql", "java.desktop", "java.management", "jdk.unsupported", "java.net.http")
     }
 } }
 tasks.test {
@@ -145,4 +145,28 @@ tasks.register<JavaExec>("personalDataWindows") {
     javaLauncher.set(javaToolchains.launcherFor { languageVersion.set(JavaLanguageVersion.of(21)) })
     jvmArgs("--enable-native-access=ALL-UNNAMED", "-Dfile.encoding=UTF-8", "-Djava.awt.headless=false")
     systemProperty("d05.ui.output", layout.buildDirectory.dir("reports/d05-windows").get().asFile.absolutePath)
+}
+
+// Bloque 2: real local tutor. Needs llama-server running on 127.0.0.1:8080 with the Latxa model; not part of CI.
+tasks.register<JavaExec>("tutorRealCheck") {
+    group = "verification"
+    description = "Sends the 10/12 trial questions to the REAL local llama-server; fails if it is absent or not the real model"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.TutorRealCheck")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    systemProperty("tutor.real.output", layout.buildDirectory.dir("reports/tutor-real").get().asFile.absolutePath)
+    providers.systemProperty("euskera.ia.port").orNull?.let { systemProperty("euskera.ia.port", it) }
+}
+
+// Bloque 3: real Basque voice. Needs piper + eu-antton-medium in the IA folder; not part of CI.
+tasks.register<JavaExec>("ttsRealCheck") {
+    group = "verification"
+    description = "Synthesizes the 10/12 trial phrases with the REAL piper and Antton voice; checks non-empty, plausible WAVs"
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("eu.euskera.prototype.TtsRealCheck")
+    jvmArgs("-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    systemProperty("tts.real.output", layout.buildDirectory.dir("reports/tts-real").get().asFile.absolutePath)
+    providers.gradleProperty("tts.evidence").orNull?.let { systemProperty("tts.evidence", rootProject.file(it).absolutePath) }
 }

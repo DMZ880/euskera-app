@@ -1,5 +1,35 @@
 # Registro de decisiones
 
+
+## Personal 0.4.0 y gate de resultados · 11/12/2026
+
+- **0.4.0 solo Windows.** `packageVersion` de escritorio pasa a 0.4.0 (tutor y voz locales). Android conserva 0.3.0/versionCode 5: fuera de alcance, sin nueva entrega. Sin cambio de esquema SQLite (4) ni ZIP (2); la base de 0.3.0 se abre sin migración.
+- **Entrega separada.** `evidencias/personal_0.4.0/package-windows.ps1` escribe `entrega/Personal-0.4.0` y su inventario; `run-checks.ps1 -Block Package` lo usa y ya no puede reemplazar `entrega/Personal-0.3.0`.
+- **Gate de resultados.** `ci/verify_test_results.py` + `ci/required_checks.json`: resultados nuevos, no vacíos, todas las suites obligatorias con su mínimo, sin fallos ni skips sin excepción versionada. Mínimos = recuento actual (294 JVM, 28 B09, 20 gateway); bajar uno es un cambio de cobertura visible.
+- **Android en CI se mantiene** (lint y compilación): el código compartido sigue compilándose para Android y se conserva; retirarlo ocultaría roturas. Revisable si su coste o mantenimiento estorba al MVP Windows.
+
+## Cambio de rumbo personal A1 → A2 · 08/12/2026
+
+Decisión expresa del usuario: aplicación personal, curso coherente A1 y después A2; sin tutor IA, conversación IA, ASR/TTS, sync PC–móvil ni aceptación multidispositivo. Estos elementos salen del cierre actual: no se dan por implementados ni se conservan como obligaciones. B1/B2, publicación y experimentales quedan fuera de esta versión. La escucha con referencias humanas y la práctica oral personal no equivalen a esas funciones eliminadas.
+
+Revisión enfocada sobre `ac3bc01`, con modificaciones documentales previas conservadas: ejecutable personal 0.3.0 presente; tres paquetes normales, 22 actividades (B20: 9, D05: 7, B32: 6), sin audio educativo incorporado en esos paquetes. Los 263 casos y recorridos Windows/Android son evidencia histórica D05, no pruebas repetidas hoy. Reutilizables: Kotlin/Compose, catálogo y evaluación determinista, SQLite4, ZIP2, vocabulario, FSRS, progreso y empaquetado. Reconstruir no resuelve la falta de contenido.
+
+Recomendación técnica: continuar con la base. Retirar del texto del producto las promesas de IA/sync y conservar solo las ayudas locales que enseñen algo; B21, LAN/B26 y baterías de funciones excluidas no generan trabajo nuevo. Preservar datos/eventos y compatibilidad: quitar sincronización del alcance no autoriza a eliminar su esquema. No borrar archivos, ramas ni entregas.
+
+Estimación provisional de esfuerzo activo, no calendario ni horas de estudio:
+
+| Trabajo | Continuar | Reconstruir Windows/Android con alcance equivalente |
+|---|---|---|
+| A1 con contenido, escucha y cierre local | 90–150 h | 140–240 h |
+| A2 posterior, adicionales | 100–170 h | 100–170 h |
+| Total hasta A2 | 190–320 h | 240–410 h |
+
+A1 reutilizando: ajuste del producto 3–5 h; autoría y contraste 65–100 h; escucha/práctica oral con material permitido 15–30 h; comprobación y entrega 7–12 h (90–147 h, redondeado a 90–150). Supuestos: alrededor de 16 unidades por nivel, 8–12 actividades por unidad y consolidaciones; B20/D05 reutilizados y B32 adaptado cuando existan sus prerrequisitos; sin modelo, framework ni banco profesional nuevo. Ese volumen es una hipótesis de coste, no prueba de cobertura. Recalcular con el tiempo real de las dos próximas unidades. El cierre exige mapear objetivos/destrezas A1/A2, resolver los huecos y comprobar tareas nuevas; no basta contar unidades.
+
+Riesgos materiales: contraste de variantes, disponibilidad y permiso de audio humano, fallos reales de copias/actualización y revisión de producción abierta. Los rangos no incluyen esperas de terceros ni contratación de docente/locutor. Sin audio permitido no se da la escucha por cubierta; sin evaluación competente no se declara un nivel logrado. Si hace falta grabar y revisar audio desde cero, reestimar antes de comprometer ese bloque.
+
+Propuesta de entrega reducida, sin sustituir el objetivo A1→A2: primer incremento Lugares y servicios, 6–10 h estimadas, lectura/ubicación/petición sencilla, 8–10 actividades contrastadas, vocabulario y transferencia con datos nuevos; completado y repaso conservados al reabrir. Es práctica inicial escrita A1, no A1 completo. Primer lote de tres unidades nuevas (lugares, números/horas y compra sencilla): 16–24 h estimadas, dependiente del coste real del primer incremento. Cada bloque debe entregar una unidad utilizable, tiempo real y comprobación proporcionada; no abrir una nueva fase documental.
+
 ## Unidad personal D05 · 08/12/2026
 
 Seguir §7.2 del informe: ampliar práctica comunicativa antes de otro rediseño. D05 reutiliza admisión `source_checked_personal`, huellas del anfitrión y vocabulario nativo del cuerpo de unidad, sin nuevos adaptadores, permisos de red ni esquema. Diálogo/tareas originales y fuentes por respuesta; las variantes desconocidas y producción libre siguen pendientes. Se incrementa entrega personal a 0.3.0 y Android a versionCode 5, conservando applicationId/perfil y binarios 0.2.0 aparte. [Procedencia](../contenido_personal_d05/ORIGEN_PERSONAL.md) · [validación](../prototipo_b07n/evidencias/d05/RESULTADOS.md).
@@ -157,3 +187,27 @@ El encargo B28 autoriza paquetes locales aptos para preparar distribución, sin 
 ## B32 — concesión independiente por paquete personal (07/12/2026)
 
 Se extrae a código compartido el verificador de originales fijados del anfitrión Windows/Android y se conserva la concesión B20 exacta. B32 tiene identidad y pins propios de manifiesto/dossier, derechos por recurso y correcciones ligadas a B11; no se acepta autorización declarada por un paquete. Un recurso/concesión alterado deja fuera solo su paquete. Se conserva admisión estricta/reservada y B24; el mensaje de finalización deja de mencionar exclusivamente A1 para servir también a A2 propuesto. B28 excluye también el nuevo verificador compartido y detecta IDs B32 en payloads. Más unidades necesitarán autorización independiente; este cambio no autoriza automáticamente una carpeta nueva. [Expediente](../contenido_personal_b32/README.md).
+
+## Bloque 2 — tutor de texto local mínimo en Windows (10/12/2026)
+
+Puerto `TutorService` en código compartido (sin HTTP ni procesos; Android recibe `UnavailableTutor`). En Windows, `LlamaServerTutor` habla con llama-server en 127.0.0.1:8080 (`/v1/chat/completions`, SSE), con tiempo de espera de cabeceras y de inactividad, cancelación real (cierra el cuerpo HTTP e interrumpe la lectura) e identificador de turno que descarta respuestas tardías. La app arranca el servidor solo si se pulsa «Iniciar tutor» (`-ngl 99 -c 4096 --host 127.0.0.1 --no-webui --log-disable`, ruta `-Deuskera.ia` / `EUSKERA_IA_HOME` / `C:\Users\USUARIO\Documents\Euskera\_ia`) y lo detiene al cerrar solo si lo lanzó ella. Sin runtime o sin modelo, mensaje claro y el estudio sigue igual.
+
+Compensación de lo visto en el ensayo (Latxa corrige bien pero inventa gramática y conversa en español): el contexto solo admite material visible de práctica (`ContentRepository`; el banco reservado B18 no implementa ese puerto), la explicación del dossier entra solo cuando el alumno ya respondió, y las fichas B22 solo en la lectura B20 que declaran como alcance. El modelo debe citar literalmente un fragmento; la app comprueba la cita contra el material entregado, muestra aparte «lo que dice el curso (cita comprobada)» y avisa cuando no hay cita comprobable. La conversación usa instrucciones en euskera, un ejemplo y un reintento si la respuesta parece español. Nada se guarda: ni conversaciones ni salidas en SQLite, ni como evaluación o error confirmado; sin migraciones; el servidor no escribe log. Prueba real: `:desktop:tutorRealCheck` (fuera de la CI). Evidencia: [evidencias/tutor_2026-12-10](../prototipo_b07n/evidencias/tutor_2026-12-10/).
+
+## Bloque 2b — «Solo lo comprobado» en dudas y «Explícame esto» (10/12/2026)
+
+Decisión de Juan (tarjeta del 10/12/2026, opción «Solo lo comprobado»), porque la prueba real mostró que el modelo se inventa explicaciones gramaticales aunque cite. Sustituye la parte de citas comprobadas del bloque 2: en «Pregúntale al tutor» y «Explícame esto» ya no se muestra ningún texto escrito por la IA. El modelo solo elige identificadores de fragmento (`F2, F3` o `NINGUNO`, temperatura 0, 24 tokens como máximo); `TutorSelector` descarta cualquier salida que no sea una lista desnuda de ids conocidos, y la pantalla muestra esos fragmentos tal cual salen del contenido (dossier, explicación de la lección, enunciado, fichas B22), con su fuente. Si no queda ninguno: «El curso no cubre esta duda todavía», sin texto generado. La salida del modelo nunca entra en el estado de la pantalla (`TutorController.select`; `run` rechaza ASK/EXPLAIN).
+
+Dos reglas deterministas compensan que Latxa 8B elige mal (en la prueba real escogió el horario para «¿cómo digo que mi autobús sale a las ocho y media?» y `NINGUNO` cuando sí había explicación del dossier): «Explícame esto» siempre empieza por la explicación del dossier del ejercicio, si existe; y en una duda, un fragmento elegido se muestra solo si comparte una palabra de contenido (raíz de 5 letras) con la pregunta. Ambas solo pueden quitar o anclar material del curso, nunca añadir texto. Coste aceptado: algunas dudas que el curso sí cubre con otras palabras saldrán como «no cubre». «Corrígeme» y «Practicar conversación» siguen como antes, marcados como generados por IA. Evidencia: `evidencias/tutor_2026-12-10/respuestas_solo_comprobado.md`.
+
+## Bloque 3 — voz de lectura con la voz Antton (10/12/2026)
+
+Juan eligió en el ensayo la voz `itzune/antton-tts` (`eu-antton-medium.onnx`, Apache-2.0, original HiTZ/Aholab) con el binario portable `rhasspy/piper 2023.11.14-2` (MIT, archivado; el sucesor piper1-gpl es GPL y solo wheel de Python). Nada se instala: la app usa `<IA>/piper/piper/piper.exe` y `<IA>/voces/`, con la misma raíz que el tutor (`-Deuskera.ia` / `EUSKERA_IA_HOME` / `C:\Users\USUARIO\Documents\Euskera\_ia`); `-Deuskera.voz` cambia el archivo de voz.
+
+Puerto `SpeechSynthesizer` en código compartido (Android: `UnavailableSpeech`, sin botones). En Windows, `PiperSpeech` mantiene un proceso piper vivo con la voz cargada y le envía una línea JSON por frase (`--json-input`, `output_file` propio; piper imprime la ruta al terminar), así que solo la primera frase paga el arranque (~0,9–1,2 s; después 0,25–0,5 s por frase). Si una frase se cancela, su WAV tardío se borra al llegar; si piper muere, error claro y se relanza en la siguiente frase. Los WAV van a una carpeta temporal propia (`%TEMP%/euskera-voz-*`, fuera del perfil y de las copias) y se borran al leerlos; la carpeta se borra al cerrar y las huérfanas de más de 6 h al arrancar.
+
+Reproducción: se reutiliza B13 (`AudioSession` + `DesktopAudio`, con su validación estricta y su parada), con una sesión propia para no tocar la referencia del alumno. Como el perfil WAV local es 16 kHz y piper da 22 050 Hz, se remuestrea con un filtro sinc enventanado (sin aliasing) y se limita el pico a −0,2 dBFS en vez de recortar. Coste: se pierde la banda de 8–11 kHz, que algo aporta a las sibilantes (s/z/x); queda para que Juan lo valore al escuchar. Frases de más de 220 caracteres se trocean por oraciones (cada clip < 30 s) y se encadenan.
+
+Normalización (`BasqueSpeechText`, código compartido, sin IA): horas en reloj de 12 h (en punto, y cuarto, y media, menos cuarto y minutos sueltos en nominativo; locativo solo en punto y y media: «8:30ean» → «zortzi eta erdietan»), cardinales 0–9999 vigesimales, sufijos pegados a números con reglas seguras (-an/-ean, -etan, -ko/-eko, -tik, -ra, -a/-ak; hiru/lau con -r- solo en -ak/-etan) y fechas AAAA-MM-DD y D/M/AAAA. Lo que no está claro (locativo de «y cuarto», «menos cuarto» y otros minutos; horas 0 y 13–23; otros sufijos; más de 4 cifras) se lee dígito a dígito en vez de inventarse, y está anotado en la tabla de `SpeechTests`.
+
+UI: botón «🔊 Escuchar / ■ Parar» junto al texto en euskera del paso de la lección, del modelo de la lección, de la última respuesta del tutor en la conversación y de la frase corregida por «Corrígeme». La primera vez se avisa de que es voz sintética. Si falta piper o la voz, el botón explica qué falta y el estudio sigue. Minimizar la ventana para la lectura. Pruebas: `SpeechTests` (proceso piper falso) y `:desktop:ttsRealCheck` (piper real, fuera de la CI). Evidencia: [evidencias/voz_2026-12-10](../prototipo_b07n/evidencias/voz_2026-12-10/).

@@ -1,6 +1,7 @@
 package eu.euskera.prototype
 
 import androidx.compose.ui.window.*
+import kotlinx.coroutines.cancel
 import androidx.compose.runtime.*
 import androidx.compose.ui.unit.dp
 import java.io.File
@@ -25,6 +26,14 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
     val store=Store(home); val audio=DesktopAudio(); val io=Executors.newSingleThreadExecutor()
     val studyActivity = StudyActivityTracker(SqliteProgressRepository(store))
     val audioSession = AudioSession(audio, File(home, "ephemeral"))
+    // Optional local tutor; the server is stopped on exit only if this app launched it.
+    val tutor = LlamaServerTutor(LlamaConfig.resolve())
+    // Optional Basque voice (Bloque 3): own player and temporary folder outside the profile, deleted on exit.
+    val voiceDir = PiperSpeech.temporaryDirectory()
+    val speechScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Default)
+    val speech = SpeechController(PiperSpeech(PiperConfig.resolve(), voiceDir), AudioSession(DesktopAudio(), voiceDir), speechScope)
+    fun closeSpeech() { runCatching { speech.close() }; speechScope.cancel(); voiceDir.deleteRecursively() }
+    Runtime.getRuntime().addShutdownHook(Thread { runCatching { tutor.close() }; runCatching { closeSpeech() } })
     val files=object: FilePort {
         fun pick(mode: Int,done: (File?) -> Unit) {
             if(selectBackup!=null) { done(selectBackup(mode)); return }
@@ -46,10 +55,10 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
         }
     }
     application {
-        Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); io.shutdown(); store.close(); exitApplication() },title="Euskera · Tu espacio de aprendizaje",state=rememberWindowState(width=1180.dp,height=820.dp)) {
+        Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); tutor.close(); closeSpeech(); io.shutdown(); store.close(); exitApplication() },title="Euskera · Tu espacio de aprendizaje",state=rememberWindowState(width=1180.dp,height=820.dp)) {
             DisposableEffect(Unit) {
                 val listener=object: WindowAdapter() {
-                    override fun windowIconified(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true) }
+                    override fun windowIconified(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true); speech.stop() }
                     override fun windowDeactivated(e: WindowEvent?) { studyActivity.foreground(false); audioSession.cancel(suspended = true) }
                     override fun windowGainedFocus(e: WindowEvent?) { studyActivity.foreground(true) }
                     override fun windowLostFocus(e: WindowEvent?) { studyActivity.foreground(false) }
@@ -58,7 +67,9 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
                 window.addWindowListener(listener)
                 onDispose { window.removeWindowListener(listener); window.removeWindowFocusListener(listener) }
             }
-            PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession, assessments = assessments, studyActivity = studyActivity)
+            CompositionLocalProvider(LocalTutor provides tutor, LocalSpeech provides speech) {
+                PrototypeApp(store,audio,files,"Windows x64", content = content, audioSession = audioSession, assessments = assessments, studyActivity = studyActivity)
+            }
         }
     }
 }

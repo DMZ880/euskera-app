@@ -1,5 +1,7 @@
 # Euskera: informe de pendientes y plan de desarrollo
 
+**Actualización de continuidad, 08/12/2026:** el [informe de cierre efectivo](INFORME_CONTINUIDAD_CIERRE_2026-12-08.md) recoge la entrega 0.3.0 en `ac3bc01` y el orden vigente C01–C12. D04/D05 ya se han ejecutado; no repetir el siguiente bloque de la sección 7.2. Este documento conserva los requisitos, el diagnóstico y T01–T30 como referencia histórica y de aceptación.
+
 **Fecha de corte:** 7 de diciembre de 2026, después de la entrega personal 0.2.0.
 
 **Fecha objetivo solicitada:** 8 de diciembre de 2026 por la tarde, hora de Madrid.

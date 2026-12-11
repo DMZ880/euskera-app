@@ -1,5 +1,22 @@
 # Integración continua
 
+## Verificador de resultados y evidencia por ejecución (11/12/2026)
+
+`Euskera CI` (mismo nombre de check; sigue siendo el requerido en main) añade:
+
+1. **Identidad e inicio.** Primer paso tras el checkout: guarda `build/ci/identity.json` (run, intento, evento, commit probado, head/base del PR) y `CI_STARTED`/`CI_TESTED_COMMIT`. En `pull_request`, `tested_commit` es el commit de merge de prueba y `head_commit` el de la rama.
+2. **Python con resumen contable.** B09, gateway B21 (con `-W error::ResourceWarning`) y los tests del propio verificador se ejecutan con [`ci/run_python_checks.py`](../ci/run_python_checks.py): mismo descubrimiento estándar de unittest y su salida, más un JSON con `testsRun`, failures, errors, skips y cada caso. Sale distinto de 0 si unittest falla **o si no ejecuta ninguna prueba**.
+3. **Verificador** [`ci/verify_test_results.py`](../ci/verify_test_results.py) tras `:desktop:test --rerun-tasks`, contra el inventario [`ci/required_checks.json`](../ci/required_checks.json). Falla (salida 1) si: no hay XML o resumen; un reporte es anterior al inicio del job (timestamp interno **y** fecha del archivo) o de otro commit; hay 0 pruebas; falta una suite obligatoria o ejecuta menos pruebas que su mínimo; falta un caso obligatorio; hay failures/errors (también si el recuento declarado los oculta); hay un skip sin excepción versionada (motivo, alcance y condición de cierre) o se omite un caso obligatorio; o aparece una suite no inventariada. Entrada inutilizable (inventario, trabajo o XML ilegibles) = salida 2, que también falla.
+4. **Artefactos con `if: always()`** (`actions/upload-artifact` fijada por SHA, v7.0.2): JUnit XML, informe HTML de pruebas, resúmenes/identidad y lint de esta ejecución; en el job de UI, las carpetas de informes de `uiSmoke`, `studyExperienceWindows` y `d05-windows`. Solo carpetas de build de esta ejecución; sin datos del alumno.
+
+Quitar o renombrar una suite, bajar `min_tests` o añadir una excepción obliga a modificar `ci/required_checks.json` en el mismo cambio, a la vista en la revisión. Las tareas con modelo/hardware real (`tutorRealCheck`, `ttsRealCheck`) **no** están en CI: necesitan el equipo con `_ia` y GPU; su evidencia se registra aparte.
+
+**Android en CI: se mantiene** (lint, APK e instrumentación compilada, sin ejecutar). Android está fuera de alcance desde el 10/12, pero `shared/src/main/kotlin` se sigue compilando también para Android y el código se conserva; quitar esos pasos permitiría romperlo sin aviso. Coste: unos minutos por ejecución. Si se decide retirarlo, documentarlo aquí y en DECISIONS con el motivo.
+
+Local: `./evidencias/d05/run-checks.ps1 -Block Logic` ejecuta `:desktop:test --rerun-tasks` (antes podía quedar UP-TO-DATE y dar verde sin ejecutar) y pasa por el mismo verificador con el trabajo `logic-local` (solo JVM). `GRADLE_USER_HOME`/`ANDROID_USER_HOME` de los scripts locales se pueden cambiar con `EUSKERA_GRADLE_USER_HOME`/`EUSKERA_ANDROID_USER_HOME`; por defecto siguen en `C:/Users/USUARIO/Documents/Euskera/prototipo_b07n/.tools`, fuera del repositorio.
+
+Pendiente (no cubierto por este cambio): ejecución de instrumentación Android, circuito «Euskera Package Acceptance» automatizado y verificación de escenarios UI con el mismo esquema de resumen.
+
 ## Corrección de espera inicial del recorrido de estudio (07/12/2026)
 
 En el [PR #31, ejecución 47930892460](https://github.com/DMZ880/euskera/actions/runs/47930892460/job/147018692786),
