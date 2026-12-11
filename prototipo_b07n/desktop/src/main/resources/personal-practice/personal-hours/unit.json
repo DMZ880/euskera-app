@@ -1,0 +1,227 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "¿A qué hora abre y cierra? · horas y horarios (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Horas y horarios · Objetivo: preguntar qué hora es y a qué hora abren y cierran los sitios, y entender un horario. Todo el euskera es literal de documentos públicos citados (Gobierno Vasco, Euskaltzaindia y HABE); no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Trabajarás escribiendo (sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Zer ordu da?: ¿qué hora es? Zer ordutan?: ¿a qué hora? Zer ordutatik zer ordutara?: ¿desde qué hora hasta qué hora? irekitzen dute: abren; ixten dute: cierran. «Son las ...» termina en -ak dira (Hamaika eta erdiak dira; Laurak eta laurden dira); «a las ...» lleva -etan (sei eta erdietan); gutxi es «menos» (Hirurak bost gutxi dira). La norma 203 de Euskaltzaindia lo confirma: al hablar se pone la parte del día delante (Goizeko bostak), y lo escrito con cifras se lee con -etatik / -etara (09:00-13:00: bederatzietatik ordu batera). R01 trae también lecturas de 24 horas (por ejemplo las de 16:05 y 22:10), que la norma considera poco habituales: no se piden aquí. Copia la ortografía exacta; el signo final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "Gobierno Vasco · Modelos de conversaciones, pp. 22-25\nZer ordu da, mesedez?\nZer ordu da?\nZer ordutan irekitzen dute arratsaldean?\nZer ordutan ixten dute taberna?\nArratsaldeko bostak dira.\nHamaika eta erdiak dira.\nLaurak eta laurden dira.\nHirurak bost gutxi dira.\nHurrengo filma sei eta erdietan hasiko da.\nGoizeko zortzietatik gaueko bederatzi eta erdietara\nGoizeko hamarretatik eguerdiko ordu bietara eta arratsaldeko lauretatik gaueko hamarretara.\n\nEuskaltzaindia · norma 203, §14\nZer ordu da?\nZer ordutan?\nZer ordutatik?\nZer ordutara?\nZer ordu arte?\nhiru eta erdiak\nbederatzietatik ordu batera\n\nHABE · Eskolen ordutegia\nZer ordutan jaikitzen zara normalean?\nZazpietan, gutxi gora behera.",
+      "exercise": null
+    },
+    {
+      "id": "write-ask",
+      "phase": "PRACTICE",
+      "text_es": "1 · Escribe: ¿qué hora es?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-ask",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-open",
+      "phase": "PRACTICE",
+      "text_es": "2 · Escribe: ¿a qué hora abren?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-open",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-close",
+      "phase": "PRACTICE",
+      "text_es": "3 · Escribe: ¿a qué hora cierra el bar?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-close",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-open-close",
+      "phase": "PRACTICE",
+      "text_es": "4 · Completa: abrir y cerrar",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.gap-open-close",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-pm",
+      "phase": "PRACTICE",
+      "text_es": "5 · Escribe: las cinco de la tarde",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-pm",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-half",
+      "phase": "PRACTICE",
+      "text_es": "6 · Escribe: las once y media",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-half",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-quarter",
+      "phase": "PRACTICE",
+      "text_es": "7 · Entiende: y cuarto",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.gloss-quarter",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-minus",
+      "phase": "PRACTICE",
+      "text_es": "8 · Entiende: menos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.gloss-minus",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-film",
+      "phase": "PRACTICE",
+      "text_es": "9 · Escribe: a las seis y media",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-film",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-interval",
+      "phase": "PRACTICE",
+      "text_es": "10 · Escribe: de ocho a nueve y media",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-interval",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-split",
+      "phase": "PRACTICE",
+      "text_es": "11 · Entiende: horario partido",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.gloss-split",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-digits",
+      "phase": "PRACTICE",
+      "text_es": "12 · Escribe: lo escrito con cifras",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-digits",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-hours",
+      "phase": "PRODUCTION",
+      "text_es": "13 · Tus dos preguntas",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.free-hours",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-routine",
+      "phase": "REVIEW",
+      "text_es": "14 · Una respuesta con hora",
+      "text_eu": null,
+      "exercise": {
+        "id": "d07.personal.hours.write-routine",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "opens",
+      "step_id": "input",
+      "form": "irekitzen dute",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "opens",
+          "meaning_es": "abren; en Zer ordutan irekitzen dute arratsaldean?"
+        }
+      ]
+    },
+    {
+      "id": "closes",
+      "step_id": "input",
+      "form": "ixten dute",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "closes",
+          "meaning_es": "cierran; en Zer ordutan ixten dute taberna?"
+        }
+      ]
+    },
+    {
+      "id": "half",
+      "step_id": "input",
+      "form": "eta erdiak",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "half",
+          "meaning_es": "y media; en Hamaika eta erdiak dira"
+        }
+      ]
+    },
+    {
+      "id": "quarter",
+      "step_id": "input",
+      "form": "eta laurden",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "quarter",
+          "meaning_es": "y cuarto; en Laurak eta laurden dira"
+        }
+      ]
+    },
+    {
+      "id": "less",
+      "step_id": "input",
+      "form": "gutxi",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "less",
+          "meaning_es": "menos (para la hora siguiente); en Hirurak bost gutxi dira"
+        }
+      ]
+    }
+  ]
+}

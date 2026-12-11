@@ -1,0 +1,33 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "De diez de la mañana a dos del mediodia y de cuatro de la tarde a diez de la noche."
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "De diez de la mañana a dos del mediodia y de cuatro de la tarde a diez de la noche"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "De 10:00 a 14:00 y de 16:00 a 22:00"
+      ],
+      "required_context": {}
+    }
+  ]
+}

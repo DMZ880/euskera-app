@@ -20,6 +20,7 @@
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalHoursTests",
         "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
@@ -54,6 +55,7 @@
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalHoursTests",
         "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
@@ -138,6 +140,10 @@
     },
     "eu.euskera.prototype.PersonalDataTests": {
       "covers": "D05 Nombre y residencia",
+      "min_tests": 3
+    },
+    "eu.euskera.prototype.PersonalHoursTests": {
+      "covers": "D07 ¿A qué hora abre y cierra?; D06 y D06b y su progreso intactos",
       "min_tests": 3
     },
     "eu.euskera.prototype.PersonalPlacesTests": {

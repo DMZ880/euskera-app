@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Lee: Goizeko hamarretatik eguerdiko ordu bietara eta arratsaldeko lauretatik gaueko hamarretara.\nEscribe en español el horario, de qué hora a qué hora.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d07.personal.hours.gloss-split-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d07.personal.hours.gloss-split-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d07.personal.hours.gloss-split-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

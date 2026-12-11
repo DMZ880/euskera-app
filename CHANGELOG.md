@@ -2,6 +2,12 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · unidad D07 «¿A qué hora abre y cierra?» · 11/12/2026
+
+- Nueva unidad **D07 · ¿A qué hora abre y cierra?** (`euskera.personal.horarios`, [procedencia](contenido_personal_d07/ORIGEN_PERSONAL.md)): horas y horarios, 14 actividades, todas tecleadas (0 % de acierto al azar). Fuentes: Gobierno Vasco, *Modelos de conversaciones* (pp. impresas 22-25), contrastada con la norma 203 de Euskaltzaindia (§14, CC BY-NC-SA 3.0 ES) y con un diálogo de HABE. Solo frases cortas como modelo; los PDF viven en `materiales_locales/` (no en Git). Aparece después de D06b y antes de B32.
+- Contraste documentado: no se usan las lecturas de 24 horas de la fuente principal (la norma las considera poco habituales), ni `ordubata` (posible errata), y la grafía `gutxi gora behera` / `gutxi gorabehera` queda pendiente de revisión.
+- Pruebas nuevas `PersonalHoursTests` (3, en `ci/required_checks.json`): respuestas, variantes y rechazos; recarga de progreso y tarjetas; y que el progreso y las tarjetas guardados de D06 y D06b siguen intactos. D06 y D06b no cambian.
+
 ## Sin versionar · esquema v2 de unidades y D06b · 11/12/2026
 
 - Nuevo kit de creación de unidades (`prototipo_b07n/evidencias/unit_kit`, [guía](prototipo_b07n/evidencias/unit_kit/LEEME.md)): actividades de escribir en euskera, de traducir al español y de huecos, con variantes automáticas, respuestas rechazadas explícitas, informe de acierto al azar y una guarda que impide euskera que no sea literal de las fuentes citadas. Lo no contrastado se deja en `needs_review`.

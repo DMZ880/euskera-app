@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «¿A qué hora abren por la tarde?»: Zer ordutan ___ dute arratsaldean?\nHueco 2, «¿A qué hora cierran el bar?»: Zer ordutan ___ dute taberna?",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "opens",
+      "closes"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d07.personal.hours.gap-open-close-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d07.personal.hours.gap-open-close-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d07.personal.hours.gap-open-close-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
