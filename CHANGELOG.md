@@ -8,6 +8,12 @@
 - Limitación declarada: no hay una segunda fuente normativa que contraste estas frases (a diferencia de D07); las dos fichas son del mismo editor y solo respaldan sus propias frases. La fila inicial en castellano de la segunda ficha no se usa como traducción.
 - Pruebas nuevas `PersonalDrinksTests` (3, en `ci/required_checks.json`): respuestas, variantes y rechazos; recarga de progreso y tarjetas; y que el progreso y las tarjetas guardados de D06 y D07 siguen intactos. Las listas exactas de lecciones de `PersonalDataTests`, `PersonalPlacesWriteTests` y `PersonalHoursTests` incluyen ahora D08. D05, D06, D06b y D07 no cambian.
 
+## Sin versionar · mantenimiento: kit en la CI y secuencia · 12/12/2026
+
+- Los 10 tests Python del kit de unidades (`prototipo_b07n/evidencias/unit_kit`) entran en la CI: nuevo paso en el workflow y `unit_kit` en `python_suites` de `ci/required_checks.json` (`min_tests: 10`).
+- `contenido_personal_d05/SECUENCIA.md` refleja ya D06, D06b, D07 y D08.
+- Revisión de texto de terceros en los paquetes personales: B20, D05 y B32 son textos y diálogos originales con fuentes enlazadas y paráfrasis; D06, D06b, D07 y D08 usan solo frases cortas literales con cita, y el kit rechaza euskera fuera del corpus citado. No se detectó copia extensa; no se modificó ningún paquete publicado.
+
 ## Sin versionar · unidad D07 «¿A qué hora abre y cierra?» · 11/12/2026
 
 - Nueva unidad **D07 · ¿A qué hora abre y cierra?** (`euskera.personal.horarios`, [procedencia](contenido_personal_d07/ORIGEN_PERSONAL.md)): horas y horarios, 14 actividades, todas tecleadas (0 % de acierto al azar). Fuentes: Gobierno Vasco, *Modelos de conversaciones* (pp. impresas 22-25), contrastada con la norma 203 de Euskaltzaindia (§14, CC BY-NC-SA 3.0 ES) y con un diálogo de HABE. Solo frases cortas como modelo; los PDF viven en `materiales_locales/` (no en Git). Aparece después de D06b y antes de B32.

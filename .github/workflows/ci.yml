@@ -63,6 +63,9 @@ jobs:
       - name: Probar el verificador de resultados (reportes ausentes, viejos, vacios, fallos y skips)
         run: python ci/run_python_checks.py --suite ci_verifier --start ci --output build/ci/python-ci_verifier.json
 
+      - name: Probar el kit de creación de unidades
+        run: python ci/run_python_checks.py --suite unit_kit --start prototipo_b07n/evidencias/unit_kit --output build/ci/python-unit_kit.json
+
       - name: Verificar cuarentena del piloto (estado y salida 2)
         shell: python
         run: |
@@ -113,6 +116,7 @@ jobs:
           --junit-root prototipo_b07n/desktop/build/test-results/test
           --python-summary build/ci/python-contenido_b09.json
           --python-summary build/ci/python-ci_verifier.json
+          --python-summary build/ci/python-unit_kit.json
           --not-before $env:CI_STARTED --tested-commit $env:CI_TESTED_COMMIT
           --run-id "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" --output build/ci/summary.json
 

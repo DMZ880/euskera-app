@@ -35,7 +35,8 @@
       ],
       "python_suites": [
         "contenido_b09",
-        "ci_verifier"
+        "ci_verifier",
+        "unit_kit"
       ]
     },
     "logic-local": {
@@ -209,6 +210,10 @@
     "ci_verifier": {
       "covers": "este verificador: reportes ausentes, viejos, vacíos, con fallos, skips y suites ausentes",
       "min_tests": 34
+    },
+    "unit_kit": {
+      "covers": "kit de creación de unidades: euskera literal de las fuentes, proporción de tareas tecleadas, fases, variantes y rechazos",
+      "min_tests": 10
     }
   },
   "allowed_skips": []
