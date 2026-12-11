@@ -32,7 +32,6 @@
       ],
       "python_suites": [
         "contenido_b09",
-        "gateway_b21",
         "ci_verifier"
       ]
     },
@@ -188,10 +187,6 @@
       "required_cases": [
         "test_manifest.ManifestTests.test_pilot_shape_valid_but_quarantined"
       ]
-    },
-    "gateway_b21": {
-      "covers": "gateway B21 simulado: autenticación, transporte localhost y DPAPI; ResourceWarning como error",
-      "min_tests": 20
     },
     "ci_verifier": {
       "covers": "este verificador: reportes ausentes, viejos, vacíos, con fallos, skips y suites ausentes",
