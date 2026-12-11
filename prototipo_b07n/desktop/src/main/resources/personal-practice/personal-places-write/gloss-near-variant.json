@@ -1,0 +1,82 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Está cerca?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Está cerca"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Está cerca"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Esta cerca?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Esta cerca?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Esta cerca"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Esta cerca"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Queda cerca?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Queda cerca?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Queda cerca"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Queda cerca"
+      ],
+      "required_context": {}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Has preguntado Non dago udaletxea? y te dicen que sigas por la próxima calle a la derecha. Escribe esa indicación en euskera. Escríbelo de memoria; puedes omitir el signo final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06b.personal.places-write.write-right-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06b.personal.places-write.write-right-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06b.personal.places-write.write-right-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

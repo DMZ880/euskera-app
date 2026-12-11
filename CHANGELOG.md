@@ -2,6 +2,12 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · esquema v2 de unidades y D06b · 11/12/2026
+
+- Nuevo kit de creación de unidades (`prototipo_b07n/evidencias/unit_kit`, [guía](prototipo_b07n/evidencias/unit_kit/LEEME.md)): actividades de escribir en euskera, de traducir al español y de huecos, con variantes automáticas, respuestas rechazadas explícitas, informe de acierto al azar y una guarda que impide euskera que no sea literal de las fuentes citadas. Lo no contrastado se deja en `needs_review`.
+- Nueva unidad **D06b · Lugares y servicios: escribir** (`euskera.personal.lugares-escritura`, [procedencia](contenido_personal_d06b/ORIGEN_PERSONAL.md)): 11 actividades, todas tecleadas (0 % de acierto al azar), sobre las mismas dos fuentes públicas de D06. Aparece justo después de D06 en el catálogo.
+- D06 no cambia (mismos bytes y huella): su progreso y sus tarjetas guardadas siguen válidos; la prueba `savedD06ProgressAndCardsSurviveTheArrivalOfD06b` lo comprueba.
+
 ## Sin versionar · limpieza solo Windows · 11/12/2026
 
 - Nuevo [VISION_PRODUCTO.md](VISION_PRODUCTO.md): meta, alcance y decisiones; sustituye al backlog y a las especificaciones anteriores como guía de desarrollo.
