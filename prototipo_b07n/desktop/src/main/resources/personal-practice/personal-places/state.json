@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Lee las dos frases de AISA 2:\nJuliana udaletxera doa.\nJuliana udaletxean dago.\n¿Cuál dice que Juliana ya está en el ayuntamiento? Escribe una letra.\nA: Juliana udaletxera doa.\nB: Juliana udaletxean dago.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06.personal.places.state-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06.personal.places.state-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06.personal.places.state-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
