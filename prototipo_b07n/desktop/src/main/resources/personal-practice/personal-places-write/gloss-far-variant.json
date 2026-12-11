@@ -1,0 +1,82 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Está lejos?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Está lejos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Está lejos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Esta lejos?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Esta lejos?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Esta lejos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Esta lejos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Queda lejos?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Queda lejos?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Queda lejos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Queda lejos"
+      ],
+      "required_context": {}
+    }
+  ]
+}

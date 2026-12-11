@@ -57,8 +57,8 @@ class PersonalDataTests {
         }
         val current=PersonalPracticeCatalog.open(root)
         val lesson=current.lessons().single { it.packageRef.id=="euskera.personal.datos" }
-        assertEquals(4,current.lessons().size)
-        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
+        assertEquals(5,current.lessons().size)
+        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
         val words=current.vocabulary(lesson,"input")
         assertEquals(setOf("izena","Non","bizi naiz"),words.map { it.form }.toSet())
         lateinit var after: JourneyProgress

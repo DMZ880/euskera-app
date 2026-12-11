@@ -1,0 +1,184 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Lugares y servicios · escribir (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Lugares y servicios, parte 2 · Objetivo: escribir tú las preguntas y direcciones que en D06 solo reconocías. Todo el euskera es literal de documentos públicos citados; no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Antes: Lugares y servicios (D06). Trabajarás escribiendo (casi sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Non dago ...?: ¿dónde está/hay ...? Hurbil dago?: ¿está cerca? Urrun dago?: ¿está lejos? Hurrengo kalean eskuinetara/ezkerretara hartu: toma la próxima calle a la derecha/izquierda. Beti zuzen!: ¡siempre recto! Juliana udaletxera doa: Juliana va al ayuntamiento; Juliana udaletxean dago: Juliana está en el ayuntamiento. Copia la ortografía exacta; el signo final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "Hizketan · Kalean galdezka\nNon dago posta bulego bat?\nNon dago liburudenda bat?\nNon dago udaletxea?\nHurbil dago?\nUrrun dago?\nHurrengo kalean eskuinetara hartu.\nHurrengo kalean ezkerretara hartu.\nBeti zuzen!\n\nAISA 2 · Juliana udaletxean\nJuliana udaletxera doa.\nJuliana udaletxean dago.",
+      "exercise": null
+    },
+    {
+      "id": "write-post",
+      "phase": "PRACTICE",
+      "text_es": "1 · Escribe: oficina de correos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-post",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-book",
+      "phase": "PRACTICE",
+      "text_es": "2 · Escribe: librería",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-book",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-far",
+      "phase": "PRACTICE",
+      "text_es": "3 · Entiende: Urrun dago?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-far",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-near",
+      "phase": "PRACTICE",
+      "text_es": "4 · Entiende: Hurbil dago?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-near",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-left",
+      "phase": "PRACTICE",
+      "text_es": "5 · Escribe: a la izquierda",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-left",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-state",
+      "phase": "PRACTICE",
+      "text_es": "6 · Completa: ir y estar",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.gap-state",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-is",
+      "phase": "PRACTICE",
+      "text_es": "7 · Escribe: estar en el ayuntamiento",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-is",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-goes",
+      "phase": "PRACTICE",
+      "text_es": "8 · Entiende: ir al ayuntamiento",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-goes",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-straight",
+      "phase": "PRACTICE",
+      "text_es": "9 · Escribe: todo recto",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-straight",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-pair",
+      "phase": "PRODUCTION",
+      "text_es": "10 · Tus dos preguntas",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.free-pair",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-right",
+      "phase": "REVIEW",
+      "text_es": "11 · Otra indicación",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06b.personal.places-write.write-right",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "far",
+      "step_id": "input",
+      "form": "Urrun dago",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "far",
+          "meaning_es": "¿está lejos?; en Urrun dago?, pregunta por la distancia"
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "step_id": "input",
+      "form": "ezkerretara",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "left",
+          "meaning_es": "hacia la izquierda; en Hurrengo kalean ezkerretara hartu"
+        }
+      ]
+    },
+    {
+      "id": "straight",
+      "step_id": "input",
+      "form": "Beti zuzen",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "straight",
+          "meaning_es": "¡siempre recto!; en Beti zuzen!"
+        }
+      ]
+    },
+    {
+      "id": "goes",
+      "step_id": "input",
+      "form": "udaletxera doa",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "goes",
+          "meaning_es": "va al ayuntamiento; en Juliana udaletxera doa"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.lugares-escritura",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "43341bfd7f9eaae18079d524ed50b5ff43aef06493c5ca7f68e3fedf2bc617c3",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 11/12/2026 de añadir actividades de escribir y más variantes sobre las fuentes de D06 sin alterar D06 ni el progreso guardado. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar una unidad original de uso personal que refuerza D06. Tareas y explicaciones originales; fuentes consultadas/enlazadas, sin incorporar PDF, audio, imágenes o cursos externos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "STREET",
+      "url": "https://www.euskadi.eus/appcont/hiztegiaeusale/aa18a/laguntza/hizketan.pdf#page=3",
+      "title": "Eusko Jaurlaritza · Hizketan",
+      "locator": "PDF3, 3) KALEAN GALDEZKA",
+      "checked_on": "2026-12-11",
+      "finding_es": "Tabla bilingüe euskera-alemán con Non dago posta bulego bat?, Non dago liburudenda bat?, Non dago udaletxea?, Hurbil dago?, Urrun dago?, Hurrengo kalean eskuinetara/ezkerretara hartu y Beti zuzen! Consulta de texto del PDF descargado el 11/12/2026 (la de D06; no se ha vuelto a descargar para D06b); el glosario es alemán y la traducción al español es propia. No valida cualquier sustitución o flexión. No se incorpora la hoja."
+    },
+    {
+      "id": "AISA",
+      "url": "https://www.ikasbil.eus/documents/20928/15578219/2-IKASLE_2.pdf#page=12",
+      "title": "HABE · AISA 2 · Lehen eskola eguna",
+      "locator": "p.42, PDF12: D ATAZA, Juliana udaletxean",
+      "checked_on": "2026-12-11",
+      "finding_es": "Frases Juliana udaletxera doa («va al ayuntamiento») y Juliana udaletxean dago («está en el ayuntamiento») con traducción oficial al español en la misma página. Texto del PDF descargado el 11/12/2026 (el de D06). Respalda solo estas dos frases, no una regla general de casos."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-post",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "7f101b3879584c7ca5d40804cc70d8cd9fe68bbe39c5ec7e1db919bab29344c0",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para preguntar por la oficina de correos. Non dago liburudenda bat? (librería) y Non dago udaletxea? (ayuntamiento) son otras preguntas. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non dago posta bulego bat?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para preguntar por la oficina de correos. Non dago liburudenda bat? (librería) y Non dago udaletxea? (ayuntamiento) son otras preguntas. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Non dago posta bulego bat"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para preguntar por la oficina de correos. Non dago liburudenda bat? (librería) y Non dago udaletxea? (ayuntamiento) son otras preguntas. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Non dago liburudenda bat?"
+        ],
+        [
+          "Non dago liburudenda bat"
+        ],
+        [
+          "Non dago udaletxea?"
+        ],
+        [
+          "Non dago udaletxea"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para preguntar por la oficina de correos. Non dago liburudenda bat? (librería) y Non dago udaletxea? (ayuntamiento) son otras preguntas. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-book",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "fdcd86a1ae455f03b0b18abde7491134018c9d59a7aabc049d9387a11c6c3de2",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Non dago liburudenda bat? para preguntar por la librería. Non dago posta bulego bat? (oficina de correos) es otra pregunta. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non dago liburudenda bat?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago liburudenda bat? para preguntar por la librería. Non dago posta bulego bat? (oficina de correos) es otra pregunta. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Non dago liburudenda bat"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago liburudenda bat? para preguntar por la librería. Non dago posta bulego bat? (oficina de correos) es otra pregunta. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Non dago posta bulego bat?"
+        ],
+        [
+          "Non dago posta bulego bat"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago liburudenda bat? para preguntar por la librería. Non dago posta bulego bat? (oficina de correos) es otra pregunta. Solo cambia el lugar, no la estructura Non dago ...? Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-far",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d805b779f3bb4ea31e9eecb4af16fd1164a99e1ec157f5f700da8224c7fc9649",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán).",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Está lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Está lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Está lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Está lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Esta lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Esta lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Esta lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Esta lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Queda lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Queda lejos?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Queda lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Queda lejos"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Está cerca?"
+        ],
+        [
+          "Está cerca?"
+        ],
+        [
+          "¿Está cerca"
+        ],
+        [
+          "Está cerca"
+        ],
+        [
+          "¿Esta cerca?"
+        ],
+        [
+          "Esta cerca?"
+        ],
+        [
+          "¿Esta cerca"
+        ],
+        [
+          "Esta cerca"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-near",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ca60333b8e6f71f9eccde4ecc77a8636a7b9391ae8047076fc7db6a35f7b44a3",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán).",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Está cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Está cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Está cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Está cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Esta cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Esta cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Esta cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Esta cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Queda cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Queda cerca?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Queda cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Queda cerca"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Está lejos?"
+        ],
+        [
+          "Está lejos?"
+        ],
+        [
+          "¿Está lejos"
+        ],
+        [
+          "Está lejos"
+        ],
+        [
+          "¿Esta lejos?"
+        ],
+        [
+          "Esta lejos?"
+        ],
+        [
+          "¿Esta lejos"
+        ],
+        [
+          "Esta lejos"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables. La traducción al español es propia (la tabla es euskera-alemán).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-left",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "7b6777ed5f91b23e0360d485c4f1d339930f1a66543f43e394f3e6729089cc87",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Aquí se pide la de la izquierda (ezkerretara). Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hurrengo kalean ezkerretara hartu."
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Aquí se pide la de la izquierda (ezkerretara). Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hurrengo kalean ezkerretara hartu"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Aquí se pide la de la izquierda (ezkerretara). Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hurrengo kalean eskuinetara hartu."
+        ],
+        [
+          "Hurrengo kalean eskuinetara hartu"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Aquí se pide la de la izquierda (ezkerretara). Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.gap-state",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "49bb8a004d212bc563a2670c141f03ac963ae6b98a450855115d11b67e1489d9",
+      "explanation_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad. Invertir los dos huecos se rechaza porque cambia el significado de cada frase.",
+      "source_ids": [
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "udaletxera",
+            "udaletxean"
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad. Invertir los dos huecos se rechaza porque cambia el significado de cada frase. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "udaletxean",
+          "udaletxera"
+        ]
+      ],
+      "negative_basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad. Invertir los dos huecos se rechaza porque cambia el significado de cada frase.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-is",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9c98297d28e473eff926defbd9ebe4bb3f9294693abd3bba76c39fc7661200c0",
+      "explanation_es": "AISA 2, p.42, traduce Juliana udaletxean dago como «Juliana está en el ayuntamiento». Juliana udaletxera doa («va al ayuntamiento») es otra frase. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Juliana udaletxean dago."
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxean dago como «Juliana está en el ayuntamiento». Juliana udaletxera doa («va al ayuntamiento») es otra frase. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Juliana udaletxean dago"
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxean dago como «Juliana está en el ayuntamiento». Juliana udaletxera doa («va al ayuntamiento») es otra frase. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Juliana udaletxera doa."
+        ],
+        [
+          "Juliana udaletxera doa"
+        ]
+      ],
+      "negative_basis_es": "AISA 2, p.42, traduce Juliana udaletxean dago como «Juliana está en el ayuntamiento». Juliana udaletxera doa («va al ayuntamiento») es otra frase. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.gloss-goes",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "79371c8d014a3607e71b745d8f3d73fb01d173b4d48c75240807b17ae54bcee2",
+      "explanation_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» (traducción oficial en la misma página). No es lo mismo que udaletxean dago («está en el ayuntamiento»).",
+      "source_ids": [
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Juliana va al ayuntamiento."
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» (traducción oficial en la misma página). No es lo mismo que udaletxean dago («está en el ayuntamiento»). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Juliana va al ayuntamiento"
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» (traducción oficial en la misma página). No es lo mismo que udaletxean dago («está en el ayuntamiento»). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Juliana está en el ayuntamiento."
+        ],
+        [
+          "Juliana está en el ayuntamiento"
+        ],
+        [
+          "Juliana esta en el ayuntamiento."
+        ],
+        [
+          "Juliana esta en el ayuntamiento"
+        ]
+      ],
+      "negative_basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» (traducción oficial en la misma página). No es lo mismo que udaletxean dago («está en el ayuntamiento»).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-straight",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8f62db20230dc1c60f4655f697a19ee8c06cb3404255b1bce891af236564a4a2",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Beti zuzen! para «¡siempre recto!». La traducción al español es propia (la tabla es euskera-alemán). Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Beti zuzen!"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Beti zuzen! para «¡siempre recto!». La traducción al español es propia (la tabla es euskera-alemán). Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Beti zuzen"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Beti zuzen! para «¡siempre recto!». La traducción al español es propia (la tabla es euskera-alemán). Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.free-pair",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "63fbadb1289190b806ac5ba40681a9209a55fcd0719229f8478a02a7e90d5840",
+      "explanation_es": "Modelo de comparación, no solución única: combina dos fórmulas de Hizketan. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non dago posta bulego bat? Urrun dago?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina dos fórmulas de Hizketan. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d06b.personal.places-write.write-right",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8f571d3e2d7ae37d8c402400cdf33841aa6249cefae8aeee55ba50a05b5c7c95",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara hartu para tomar la próxima calle a la derecha. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Es la indicación contraria a la de la tarea 5, con otra dirección. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hurrengo kalean eskuinetara hartu."
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara hartu para tomar la próxima calle a la derecha. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Es la indicación contraria a la de la tarea 5, con otra dirección. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hurrengo kalean eskuinetara hartu"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara hartu para tomar la próxima calle a la derecha. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Es la indicación contraria a la de la tarea 5, con otra dirección. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hurrengo kalean ezkerretara hartu."
+        ],
+        [
+          "Hurrengo kalean ezkerretara hartu"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», da Hurrengo kalean eskuinetara hartu para tomar la próxima calle a la derecha. En la tabla, eskuinetara/ezkerretara van en ese orden: derecha / izquierda. Es la indicación contraria a la de la tarea 5, con otra dirección. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

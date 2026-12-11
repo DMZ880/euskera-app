@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe en euskera una pregunta para saber dónde hay una oficina de correos y otra para saber si está lejos. Usa solo las fórmulas de la tabla. No incluyas direcciones ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿empieza por Non dago? ¿incluye Urrun dago?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06b.personal.places-write.free-pair-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06b.personal.places-write.free-pair-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06b.personal.places-write.free-pair-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -21,6 +21,7 @@
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalPlacesTests",
+        "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
@@ -54,6 +55,7 @@
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalPlacesTests",
+        "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
@@ -141,6 +143,10 @@
     "eu.euskera.prototype.PersonalPlacesTests": {
       "covers": "D06 Lugares y servicios",
       "min_tests": 2
+    },
+    "eu.euskera.prototype.PersonalPlacesWriteTests": {
+      "covers": "D06b Lugares y servicios · escribir; D06 y su progreso intactos",
+      "min_tests": 3
     },
     "eu.euskera.prototype.PersonalPracticeTests": {
       "covers": "B20 lectura personal contrastada",
