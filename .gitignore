@@ -36,3 +36,7 @@ __pycache__/
 .venv/
 venv/
 build-public-trial/
+
+# Materiales de terceros (solo uso personal local; ver materiales_locales/LEEME.md)
+materiales_locales/*
+!materiales_locales/LEEME.md

@@ -1,5 +1,9 @@
 # Instrucciones para agentes (Codex y Claude)
 
+## Alcance vigente · 11/12/2026 (prevalece sobre todo lo que sigue)
+
+La guía de desarrollo es [VISION_PRODUCTO.md](VISION_PRODUCTO.md). Solo Windows; sin sincronización PC–móvil, Android, reconocimiento de voz, exámenes ni B2. Las secciones siguientes son historia, salvo las reglas de procedencia, licencias, privacidad y fuentes. Materiales de terceros: solo en `materiales_locales/` (no versionada).
+
 ## Ajuste de alcance del usuario · 10/12/2026 (prevalece sobre el apartado siguiente)
 
 Aplicación personal **solo para Windows**. Android, la compatibilidad con móvil, la sincronización PC–móvil y su canal seguro quedan fuera del proyecto: el código existente se conserva en el repositorio pero no se desarrolla ni se mantiene. La IA se implementa en versión mínima para ayudar al usuario (tutor local y, según la opción que elija el usuario, voz); conversación hablada, corrector por categorías, B1/B2, CAPT y publicación quedan aplazados hasta que el MVP personal demuestre que funciona. Objetivo: un MVP personal usable lo antes posible (estimación en el documento de análisis del 10/12).

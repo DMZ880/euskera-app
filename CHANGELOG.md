@@ -2,6 +2,13 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · limpieza solo Windows · 11/12/2026
+
+- Nuevo [VISION_PRODUCTO.md](VISION_PRODUCTO.md): meta, alcance y decisiones; sustituye al backlog y a las especificaciones anteriores como guía de desarrollo.
+- Retirados del repositorio `androidApp` y el gateway B21 simulado, con sus pasos de CI y scripts. Copia previa disponible en la etiqueta `backup/pre-limpieza-2026-12-11`. El sync interno de borrados y copias se conserva (lo usan privacidad y B16).
+- Voz de lectura definitiva: Antton.
+- Carpeta local `materiales_locales/` (ignorada por Git) para materiales de terceros; aviso de privacidad actualizado a solo Windows.
+
 ## Personal 0.4.0 · tutor y voz locales · 11/12/2026
 
 - Solo Windows (Android fuera de alcance desde el 10/12). Tutor de texto local (Latxa con llama.cpp; citas solo de fragmentos comprobados del curso) y voz de lectura en euskera (piper, voz Antton), ambos en el PC y sin nube. Requieren la carpeta `_ia`; sin ella, el estudio funciona igual.
