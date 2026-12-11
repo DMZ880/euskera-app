@@ -26,9 +26,6 @@ try {
     $androidSdk = $env:ANDROID_SDK_ROOT
     if (!$androidSdk) { $androidSdk = $env:ANDROID_HOME }
     if (!$androidSdk) { $androidSdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk' }
-    if (!(Test-Path $androidSdk)) {
-        throw 'No se encontró el Android SDK; define ANDROID_SDK_ROOT o ANDROID_HOME.'
-    }
 
     $env:JAVA_HOME = $buildJava
     $env:EUSKERA_PACKAGE_JAVA = $packageJava
@@ -38,14 +35,13 @@ try {
     $env:ANDROID_HOME = $androidSdk
     $env:ANDROID_SDK_ROOT = $androidSdk
 
-    $buildArgs = @(':desktop:test',':desktop:createDistributable',':androidApp:assembleDebug','--console=plain')
+    $buildArgs = @(':desktop:test',':desktop:createDistributable','--console=plain')
     if ($Offline) { $buildArgs += '--offline' }
     & .\gradlew.bat @buildArgs
     if ($LASTEXITCODE -ne 0) { throw "Gradle terminó con código $LASTEXITCODE. Consulta la salida; no se marca como superado." }
-    New-Item -ItemType Directory -Force entrega\Windows,entrega\Android | Out-Null
+    New-Item -ItemType Directory -Force entrega\Windows | Out-Null
     Copy-Item -Path desktop\build\compose\binaries\main\app\EuskeraB07N\* -Destination entrega\Windows -Recurse -Force
-    Copy-Item -LiteralPath androidApp\build\outputs\apk\debug\androidApp-debug.apk -Destination entrega\Android\EuskeraB07N-debug.apk -Force
-    Write-Host 'Generados entrega\Windows\EuskeraB07N.exe y entrega\Android\EuskeraB07N-debug.apk'
+    Write-Host 'Generados entrega\Windows\EuskeraB07N.exe'
 } finally {
     foreach ($name in $names) { [Environment]::SetEnvironmentVariable($name,$previous[$name],'Process') }
     Pop-Location

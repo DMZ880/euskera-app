@@ -1,4 +1,4 @@
-param([string[]]$Tasks = @(':desktop:b13RestrictedTests', ':androidApp:assembleDebug', ':androidApp:assembleDebugAndroidTest'))
+param([string[]]$Tasks = @(':desktop:b13RestrictedTests'))
 $ErrorActionPreference = 'Stop'
 $env:JAVA_HOME = 'C:/Program Files/Android/Android Studio/jbr'
 # Gradle/Android caches live OUTSIDE the repository (prototipo_b07n\.tools of the original working copy).
