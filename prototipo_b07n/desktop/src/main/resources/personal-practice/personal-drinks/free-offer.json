@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe en euskera una pregunta para ofrecer un vaso de agua y otra para ofrecer un zumo. Usa solo las fórmulas de la unidad. No incluyas datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿dice baso bat ur? ¿distingue ur de zuku?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d08.personal.drinks.free-offer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d08.personal.drinks.free-offer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d08.personal.drinks.free-offer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

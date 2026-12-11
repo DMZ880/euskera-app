@@ -106,7 +106,7 @@ class PersonalPlacesWriteTests {
     @Test fun savedD06ProgressAndCardsSurviveTheArrivalOfD06b() = isolated { root ->
         // Real previous host: same pins and bytes, D06b absent.
         val old = PersonalPracticePackages.open(root, root) { path ->
-            if (path.startsWith("personal-places-write") || path.startsWith("personal-hours")) error("not in previous build") else resource(path)
+            if (path.startsWith("personal-places-write") || path.startsWith("personal-hours") || path.startsWith("personal-drinks")) error("not in previous build") else resource(path)
         }
         assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.autobus"), old.lessons().map { it.packageRef.id })
         val d06 = old.lessons().single { it.packageRef.id == "euskera.personal.lugares" }
@@ -134,7 +134,7 @@ class PersonalPlacesWriteTests {
             assertEquals(1, oldCards.size)
         }
         val current = PersonalPracticeCatalog.open(root)
-        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", packageId, "euskera.personal.horarios", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
+        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", packageId, "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
         val same = current.lessons().single { it.packageRef.id == "euskera.personal.lugares" }
         assertEquals(d06.manifestSha256, same.manifestSha256)
         Store(root).use { store ->

@@ -1,0 +1,237 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "¿Qué quieres beber? · pedir y ofrecer bebidas (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Bebidas · Objetivo: ofrecer una bebida, entender qué te ofrecen y pedir un café. Todo el euskera es literal de las transcripciones públicas citadas (HABE, Ingura A1); no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Trabajarás escribiendo (sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Egarri zara?: ¿tienes sed? Baso bat ur nahi duzu?: ¿quieres un vaso de agua? Zuku bat?: ¿un zumo? Agian ardoa?: ¿quizás vino? ur: agua; zuku: zumo; ardoa: el vino; sagardoa: la sidra; garagardo: cerveza; ere: también. Para el café: Kafe hutsa (café solo), Deskafeinatua (descafeinado), Ebakia (cortado), Kafesnea (café con leche). Copia la ortografía exacta; el signo final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "HABE · Edarien izenak (Ingura A1)\nEdariak\nEgarri zara?\nBaso bat ur nahi duzu?\nZuku bat?\nAgian ardoa?\nEdo freskagarri bat?\nSagardoa ere badugu\nTxakolina ere bai\nA! Zuk garagardo bat nahi duzu!\n\nHABE · Zer kafe eskatuko duzu? (Ingura A1)\nKafea bakarrik?\nKafe hutsa\nKafeinarik gabea?\nDeskafeinatua\nEta kafea esne pixka batekin?\nEbakia\nEta kafea esnearekin eta katilu handian?\nKafesnea\nEta kafea gustatzen ez bazaizu?\nTxokolatea edo infusioa",
+      "exercise": null
+    },
+    {
+      "id": "write-thirst",
+      "phase": "PRACTICE",
+      "text_es": "1 · Escribe: ¿tienes sed?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-thirst",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-water",
+      "phase": "PRACTICE",
+      "text_es": "2 · Escribe: ¿quieres un vaso de agua?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-water",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-juice",
+      "phase": "PRACTICE",
+      "text_es": "3 · Escribe: ¿un zumo?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-juice",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-water-juice",
+      "phase": "PRACTICE",
+      "text_es": "4 · Completa: agua y zumo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gap-water-juice",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-wine",
+      "phase": "PRACTICE",
+      "text_es": "5 · Entiende: ¿quizás vino?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-wine",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-soft",
+      "phase": "PRACTICE",
+      "text_es": "6 · Escribe: ¿o un refresco?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-soft",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-cider",
+      "phase": "PRACTICE",
+      "text_es": "7 · Entiende: sidra",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-cider",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-txakoli",
+      "phase": "PRACTICE",
+      "text_es": "8 · Escribe: también chacolí",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-txakoli",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-beer",
+      "phase": "PRACTICE",
+      "text_es": "9 · Entiende: la cerveza",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-beer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-black",
+      "phase": "PRACTICE",
+      "text_es": "10 · Escribe: café solo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-black",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-decaf",
+      "phase": "PRACTICE",
+      "text_es": "11 · Entiende: deskafeinatua",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-decaf",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-latte",
+      "phase": "PRACTICE",
+      "text_es": "12 · Escribe: café con leche",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-latte",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-little-milk",
+      "phase": "PRACTICE",
+      "text_es": "13 · Entiende: con un poco de leche",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-little-milk",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-offer",
+      "phase": "PRODUCTION",
+      "text_es": "14 · Tus dos ofertas",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.free-offer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-no-coffee",
+      "phase": "REVIEW",
+      "text_es": "15 · Y si no te gusta el café",
+      "text_eu": null,
+      "exercise": {
+        "id": "d08.personal.drinks.write-no-coffee",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "water",
+      "step_id": "input",
+      "form": "ur",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "water",
+          "meaning_es": "agua; en Baso bat ur nahi duzu?"
+        }
+      ]
+    },
+    {
+      "id": "juice",
+      "step_id": "input",
+      "form": "Zuku",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "juice",
+          "meaning_es": "zumo; en Zuku bat?"
+        }
+      ]
+    },
+    {
+      "id": "wine",
+      "step_id": "input",
+      "form": "ardoa",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "wine",
+          "meaning_es": "el vino; en Agian ardoa?"
+        }
+      ]
+    },
+    {
+      "id": "beer",
+      "step_id": "input",
+      "form": "garagardo",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "beer",
+          "meaning_es": "cerveza; en A! Zuk garagardo bat nahi duzu!"
+        }
+      ]
+    },
+    {
+      "id": "latte",
+      "step_id": "input",
+      "form": "Kafesnea",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "latte",
+          "meaning_es": "café con leche; en Kafesnea"
+        }
+      ]
+    }
+  ]
+}

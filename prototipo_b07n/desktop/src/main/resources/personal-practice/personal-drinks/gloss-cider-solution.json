@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "También tenemos sidra"
+      ],
+      "required_context": {}
+    }
+  ]
+}

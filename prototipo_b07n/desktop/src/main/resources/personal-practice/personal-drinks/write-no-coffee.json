@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "En el diálogo de la ficha de cafés, tras ofrecer varios cafés, se pregunta: «¿Y si no te gusta el café?». Escríbelo en euskera. Escríbelo de memoria; puedes omitir el signo final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d08.personal.drinks.write-no-coffee-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d08.personal.drinks.write-no-coffee-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d08.personal.drinks.write-no-coffee-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
