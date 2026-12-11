@@ -1,23 +1,23 @@
 {
   "body_version": "1.0.0",
-  "prompt_es": "Ane: Kaixo! Non dago posta bulego bat?\nMikel: Hurrengo kalean eskuinetara hartu.\nAne: Hurbil dago?\nMikel: Beti zuzen!\n\n¿Qué lugar busca Ane? Escribe las dos palabras del lugar, sin el artículo bat.",
+  "prompt_es": "Lee las dos frases de AISA 2:\nJuliana udaletxera doa.\nJuliana udaletxean dago.\n¿Cuál dice que Juliana ya está en el ayuntamiento? Escribe una letra.\nA: Juliana udaletxera doa.\nB: Juliana udaletxean dago.",
   "shape": {
     "type": "translation"
   },
   "solutions": [
     {
-      "id": "d06.personal.places.service-solution",
+      "id": "d06.personal.places.state-solution",
       "version": "1.0.0"
     }
   ],
   "variants": [
     {
-      "id": "d06.personal.places.service-variant",
+      "id": "d06.personal.places.state-variant",
       "version": "1.0.0"
     }
   ],
   "rubric": {
-    "id": "d06.personal.places.service-rubric",
+    "id": "d06.personal.places.state-rubric",
     "version": "1.0.0"
   },
   "context": {

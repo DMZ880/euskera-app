@@ -1,6 +1,6 @@
 {
   "body_version": "1.0.0",
-  "prompt_es": "Jon: Kaixo! Non dago liburudenda bat?\nMaite: Hurrengo kalean ezkerretara hartu.\nJon: Urrun dago?\nMaite: Beti zuzen!\n\nDebes preparar una ficha para JON. Elige la única ficha con el lugar que busca y la dirección que recibe. Escribe una letra.\nA: liburudenda · eskuinetara\nB: liburudenda · ezkerretara\nC: posta bulego · ezkerretara",
+  "prompt_es": "Has preguntado Non dago liburudenda bat? y te responden: Hurrengo kalean ezkerretara hartu.\nElige la ficha que conserva el lugar y la dirección. Escribe una letra.\nA: liburudenda · eskuinetara\nB: liburudenda · ezkerretara\nC: posta bulego · ezkerretara",
   "shape": {
     "type": "translation"
   },

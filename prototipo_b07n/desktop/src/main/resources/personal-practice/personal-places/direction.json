@@ -1,6 +1,6 @@
 {
   "body_version": "1.0.0",
-  "prompt_es": "Ane: Kaixo! Non dago posta bulego bat?\nMikel: Hurrengo kalean eskuinetara hartu.\nAne: Hurbil dago?\nMikel: Beti zuzen!\n\nMikel dice cómo seguir: Hurrengo kalean ... hartu. ¿Hacia qué lado hay que ir? Escribe una letra.\nA: eskuinetara\nB: ezkerretara",
+  "prompt_es": "Lee: Hurrengo kalean eskuinetara hartu.\nSegún Hizketan, es la indicación de tomar la próxima calle hacia un lado. ¿Hacia cuál? Escribe una letra.\nA: derecha\nB: izquierda",
   "shape": {
     "type": "translation"
   },

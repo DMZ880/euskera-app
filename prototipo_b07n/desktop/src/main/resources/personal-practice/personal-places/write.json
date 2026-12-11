@@ -1,6 +1,6 @@
 {
   "body_version": "1.0.0",
-  "prompt_es": "Imagina que buscas un servicio en una ciudad nueva. Escribe un intercambio breve: pregunta dónde está un lugar, responde con una dirección y pregunta si está cerca o lejos. Puedes usar los modelos anteriores. No incluyas direcciones ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿hay pregunta con Non dago? ¿hay una dirección con eskuinetara o ezkerretara? ¿hay Hurbil dago? o Urrun dago?",
+  "prompt_es": "Escribe en euskera una pregunta para saber dónde está un lugar y otra para saber si está cerca o lejos. Usa solo los modelos de la tabla (cambia el lugar por uno de los modelos). No incluyas direcciones ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿empieza por Non dago? ¿hay Hurbil dago? o Urrun dago?",
   "shape": {
     "type": "translation"
   },

@@ -4,11 +4,11 @@
     "id": "euskera.personal.lugares",
     "version": "1.0.0"
   },
-  "manifest_sha256": "51d55cfb337a43e367d642dbfb881a745396bb381520f2e55c4e13e33f54f9a2",
+  "manifest_sha256": "8d640e30e911d55f42dc94fc3468a3961ea23b00c9faf6228f18d2bd27ea912a",
   "status": "source_checked_personal",
   "professional_review": false,
   "provenance_note": "Unidad original generada por Claude Sonnet 5.5, por encargo del 11/12/2026 de ampliar el contenido A1/A2 (Lugares y servicios, D06). A1 propuesto; contraste documental sin revisor profesional.",
-  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar la siguiente unidad original de uso personal. Diálogos ficticios, tareas y explicaciones originales; fuentes consultadas/enlazadas, sin incorporar PDF, audio, imágenes o cursos externos. Sin permiso de distribución pública.",
+  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar la siguiente unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas/enlazadas, sin incorporar PDF, audio, imágenes o cursos externos. Sin permiso de distribución pública.",
   "sources": [
     {
       "id": "STREET",
@@ -17,6 +17,14 @@
       "locator": "PDF3, 3) KALEAN GALDEZKA",
       "checked_on": "2026-12-11",
       "finding_es": "Tabla bilingüe euskera-alemán con Non dago posta bulego bat?, Non dago liburudenda bat?, Non dago udaletxea?, Hurbil dago?, Urrun dago?, Hurrengo kalean eskuinetara/ezkerretara hartu y Beti zuzen! Consulta de texto del PDF descargado el 11/12/2026; el glosario es alemán y la traducción al español es propia. No valida cualquier sustitución o flexión. No se incorpora la hoja."
+    },
+    {
+      "id": "AISA",
+      "url": "https://www.ikasbil.eus/documents/20928/15578219/2-IKASLE_2.pdf#page=12",
+      "title": "HABE · AISA 2 · Lehen eskola eguna",
+      "locator": "p.42, PDF12: D ATAZA, Juliana udaletxean",
+      "checked_on": "2026-12-11",
+      "finding_es": "Frases Juliana udaletxera doa («va al ayuntamiento») y Juliana udaletxean dago («está en el ayuntamiento») con traducción oficial al español en la misma página. Texto del PDF descargado el 11/12/2026. Respalda solo estas dos frases, no una regla general de casos."
     }
   ],
   "corrections": [
@@ -51,49 +59,11 @@
     },
     {
       "exercise": {
-        "id": "d06.personal.places.service",
+        "id": "d06.personal.places.meaning",
         "version": "1.0.0"
       },
-      "definition_sha256": "78cf79519a0582af6ef7068eefb085534a027d0f95390e6cd63da04c31c1b62b",
-      "explanation_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares.",
-      "source_ids": [
-        "STREET"
-      ],
-      "answers": [
-        {
-          "parts": [
-            "posta bulego"
-          ],
-          "source_ids": [
-            "STREET"
-          ],
-          "basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares."
-        },
-        {
-          "parts": [
-            "posta bulegoa"
-          ],
-          "source_ids": [
-            "STREET"
-          ],
-          "basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares."
-        }
-      ],
-      "rejected_responses": [
-        [
-          "liburudenda"
-        ]
-      ],
-      "negative_basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares.",
-      "automatic": true
-    },
-    {
-      "exercise": {
-        "id": "d06.personal.places.direction",
-        "version": "1.0.0"
-      },
-      "definition_sha256": "d905ae7220246d55257628aed0a0da2d54a75125b33db57867c3b32bcc6383c5",
-      "explanation_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda.",
+      "definition_sha256": "e78b433e332c6d5ddbccbfe34fcfba76af1fa1ba0d07cfc42766f9a81786e41f",
+      "explanation_es": "Hizketan da Non dago udaletxea? como pregunta por el ayuntamiento (en la tabla, «Wo ist das Rathaus?»). La pregunta por la distancia es otra: Urrun dago?",
       "source_ids": [
         "STREET"
       ],
@@ -105,7 +75,7 @@
           "source_ids": [
             "STREET"
           ],
-          "basis_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda."
+          "basis_es": "Hizketan da Non dago udaletxea? como pregunta por el ayuntamiento (en la tabla, «Wo ist das Rathaus?»). La pregunta por la distancia es otra: Urrun dago?"
         }
       ],
       "rejected_responses": [
@@ -113,7 +83,36 @@
           "B"
         ]
       ],
-      "negative_basis_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda.",
+      "negative_basis_es": "Hizketan da Non dago udaletxea? como pregunta por el ayuntamiento (en la tabla, «Wo ist das Rathaus?»). La pregunta por la distancia es otra: Urrun dago?",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.direction",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d905ae7220246d55257628aed0a0da2d54a75125b33db57867c3b32bcc6383c5",
+      "explanation_es": "Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda, en ese orden: eskuinetara es derecha y ezkerretara izquierda. En esta unidad se usa solo la frase de la tabla.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda, en ese orden: eskuinetara es derecha y ezkerretara izquierda. En esta unidad se usa solo la frase de la tabla."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ]
+      ],
+      "negative_basis_es": "Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu para tomar la próxima calle a la derecha/izquierda, en ese orden: eskuinetara es derecha y ezkerretara izquierda. En esta unidad se usa solo la frase de la tabla.",
       "automatic": true
     },
     {
@@ -181,27 +180,56 @@
     },
     {
       "exercise": {
+        "id": "d06.personal.places.state",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f1c9f91404ffde4de2b8deea636de856ff1f6779b252ac3b6ee9b5f2a632f562",
+      "explanation_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad.",
+      "source_ids": [
+        "AISA"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "B"
+          ],
+          "source_ids": [
+            "AISA"
+          ],
+          "basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "A"
+        ]
+      ],
+      "negative_basis_es": "AISA 2, p.42, traduce Juliana udaletxera doa como «Juliana va al ayuntamiento» y Juliana udaletxean dago como «Juliana está en el ayuntamiento». El final -ra/-an cambia entre ir y estar; no se generaliza a otras palabras en esta unidad.",
+      "automatic": true
+    },
+    {
+      "exercise": {
         "id": "d06.personal.places.write",
         "version": "1.0.0"
       },
-      "definition_sha256": "1d5b14ae5fbc30b2f00d50cd4ea8d96c1174dddf7256af320284ec7f4c5a3347",
-      "explanation_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "definition_sha256": "017514b329eae83f48de6518b8155c813c92293e565f8b78328fecc8b10bc553",
+      "explanation_es": "Modelo de comparación, no solución única: combina dos fórmulas de Hizketan. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
       "source_ids": [
         "STREET"
       ],
       "answers": [
         {
           "parts": [
-            "Non dago botika bat? Hurrengo kalean eskuinetara hartu. Hurbil dago?"
+            "Non dago liburudenda bat? Hurbil dago?"
           ],
           "source_ids": [
             "STREET"
           ],
-          "basis_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel."
+          "basis_es": "Modelo de comparación, no solución única: combina dos fórmulas de Hizketan. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel."
         }
       ],
       "rejected_responses": [],
-      "negative_basis_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "negative_basis_es": "Modelo de comparación, no solución única: combina dos fórmulas de Hizketan. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
       "automatic": false
     },
     {
@@ -210,7 +238,7 @@
         "version": "1.0.0"
       },
       "definition_sha256": "31c8219576ba5c0c6a1803abaa5e3543ed90cb22ef9a06a19a9fa3c5d342b148",
-      "explanation_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "explanation_es": "B conserva el lugar (liburudenda) y la dirección (ezkerretara). A cambia la dirección y C cambia el lugar. Usa las fórmulas de Hizketan con otro lugar y otra dirección que en la práctica guiada. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
       "source_ids": [
         "STREET"
       ],
@@ -222,7 +250,7 @@
           "source_ids": [
             "STREET"
           ],
-          "basis_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio."
+          "basis_es": "B conserva el lugar (liburudenda) y la dirección (ezkerretara). A cambia la dirección y C cambia el lugar. Usa las fórmulas de Hizketan con otro lugar y otra dirección que en la práctica guiada. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio."
         }
       ],
       "rejected_responses": [
@@ -233,7 +261,7 @@
           "C"
         ]
       ],
-      "negative_basis_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "negative_basis_es": "B conserva el lugar (liburudenda) y la dirección (ezkerretara). A cambia la dirección y C cambia el lugar. Usa las fórmulas de Hizketan con otro lugar y otra dirección que en la práctica guiada. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
       "automatic": true
     }
   ]

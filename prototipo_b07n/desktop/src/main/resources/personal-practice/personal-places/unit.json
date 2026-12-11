@@ -5,21 +5,21 @@
     {
       "id": "situation",
       "phase": "SITUATION",
-      "text_es": "Lugares y servicios · Objetivo: preguntar dónde está un lugar, entender una dirección sencilla y completar una ficha de otra persona. A1 propuesto; práctica personal sin revisión profesional. Antes: nombre y residencia. Después: horarios, compras y rutinas. Lugares y personas ficticios. Trabajaremos lectura, modelos escritos y una producción pendiente; no hay audio ni evaluación oral.",
+      "text_es": "Lugares y servicios · Objetivo: preguntar dónde está un lugar y entender una indicación sencilla. Todo el euskera de esta unidad es literal de documentos públicos citados; no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Antes: nombre y residencia. Después: horarios, compras y rutinas. Trabajaremos lectura, modelos escritos y una producción pendiente; no hay audio ni evaluación oral.",
       "text_eu": null,
       "exercise": null
     },
     {
       "id": "input",
       "phase": "INPUT",
-      "text_es": "Lee el diálogo. Non dago ...?: ¿dónde está/hay ...? Posta bulego: oficina de correos. Hurrengo kalean eskuinetara/ezkerretara hartu: toma la próxima calle a la derecha/izquierda. Hurbil dago?: ¿está cerca? Urrun dago?: ¿está lejos? Beti zuzen!: ¡siempre recto! Aprende estas fórmulas completas; no construyas otras direcciones por tu cuenta todavía. Puedes guardar las expresiones como tarjetas.",
-      "text_eu": "Ane: Kaixo! Non dago posta bulego bat?\nMikel: Hurrengo kalean eskuinetara hartu.\nAne: Hurbil dago?\nMikel: Beti zuzen!",
+      "text_es": "Lee las fórmulas. Non dago ...?: ¿dónde está/hay ...? Posta bulego: oficina de correos. Hurrengo kalean eskuinetara/ezkerretara hartu: toma la próxima calle a la derecha/izquierda. Juliana udaletxera doa: Juliana va al ayuntamiento; Juliana udaletxean dago: Juliana está en el ayuntamiento. Hurbil dago?: ¿está cerca? Urrun dago?: ¿está lejos? Beti zuzen!: ¡siempre recto! Aprende estas fórmulas completas; no construyas otras por tu cuenta todavía. Puedes guardar las expresiones como tarjetas.",
+      "text_eu": "Hizketan · Kalean galdezka\nNon dago posta bulego bat?\nNon dago liburudenda bat?\nNon dago udaletxea?\nHurbil dago?\nUrrun dago?\nHurrengo kalean eskuinetara hartu.\nHurrengo kalean ezkerretara hartu.\nBeti zuzen!\n\nAISA 2 · Juliana udaletxean\nJuliana udaletxera doa.\nJuliana udaletxean dago.",
       "exercise": null
     },
     {
       "id": "ask",
       "phase": "PRACTICE",
-      "text_es": "1 · Reconocer la pregunta del lugar",
+      "text_es": "1 · Preguntar por la oficina de correos",
       "text_eu": null,
       "exercise": {
         "id": "d06.personal.places.ask",
@@ -27,12 +27,12 @@
       }
     },
     {
-      "id": "service",
+      "id": "meaning",
       "phase": "PRACTICE",
-      "text_es": "2 · Qué lugar busca Ane",
+      "text_es": "2 · Entender una pregunta de lugar",
       "text_eu": null,
       "exercise": {
-        "id": "d06.personal.places.service",
+        "id": "d06.personal.places.meaning",
         "version": "1.0.0"
       }
     },
@@ -67,9 +67,19 @@
       }
     },
     {
+      "id": "state",
+      "phase": "PRACTICE",
+      "text_es": "6 · Estar o ir",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.state",
+        "version": "1.0.0"
+      }
+    },
+    {
       "id": "write",
       "phase": "PRODUCTION",
-      "text_es": "6 · Tu intercambio escrito",
+      "text_es": "7 · Tu pregunta escrita",
       "text_eu": null,
       "exercise": {
         "id": "d06.personal.places.write",
@@ -79,7 +89,7 @@
     {
       "id": "transfer",
       "phase": "REVIEW",
-      "text_es": "7 · Otro lugar, otra dirección",
+      "text_es": "8 · Otra indicación",
       "text_eu": null,
       "exercise": {
         "id": "d06.personal.places.transfer",
@@ -124,6 +134,19 @@
         {
           "id": "near",
           "meaning_es": "¿está cerca?; en Hurbil dago?, pregunta por la distancia"
+        }
+      ]
+    },
+    {
+      "id": "is",
+      "step_id": "input",
+      "form": "udaletxean dago",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "is",
+          "meaning_es": "está en el ayuntamiento; en Juliana udaletxean dago"
         }
       ]
     }
