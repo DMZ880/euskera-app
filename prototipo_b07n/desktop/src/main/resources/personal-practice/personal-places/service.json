@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Ane: Kaixo! Non dago posta bulego bat?\nMikel: Hurrengo kalean eskuinetara hartu.\nAne: Hurbil dago?\nMikel: Beti zuzen!\n\n¿Qué lugar busca Ane? Escribe las dos palabras del lugar, sin el artículo bat.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06.personal.places.service-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06.personal.places.service-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06.personal.places.service-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

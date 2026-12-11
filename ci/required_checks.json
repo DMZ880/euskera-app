@@ -20,6 +20,7 @@
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPracticeTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
@@ -53,6 +54,7 @@
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
+        "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPracticeTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
@@ -136,6 +138,10 @@
     "eu.euskera.prototype.PersonalDataTests": {
       "covers": "D05 Nombre y residencia",
       "min_tests": 3
+    },
+    "eu.euskera.prototype.PersonalPlacesTests": {
+      "covers": "D06 Lugares y servicios",
+      "min_tests": 2
     },
     "eu.euskera.prototype.PersonalPracticeTests": {
       "covers": "B20 lectura personal contrastada",

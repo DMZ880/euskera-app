@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Ya sabes dónde está el lugar y quieres saber si está lejos. Escribe una letra.\nA: Hurbil dago?\nB: Urrun dago?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06.personal.places.distance-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06.personal.places.distance-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06.personal.places.distance-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

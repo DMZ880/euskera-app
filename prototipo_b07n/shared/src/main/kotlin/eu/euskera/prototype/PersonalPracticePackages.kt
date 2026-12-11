@@ -12,6 +12,7 @@ internal object PersonalPracticePackages {
     val pins = listOf(
         PersonalPackagePin("identity/", "checks.json", "2ee3c2eb710f842da786b2b5835937b509332cba288ed182ceaa759733eed9a4", "9d8bd19534ab13ba7b739b29574bbf15e754a7d99e1a9a7efb81afe39727a1e8"),
         PersonalPackagePin("personal-data/", "personal-data-checks.json", "da161b13bda4a9dd71481e8c72271ffd8d74c66af2a05158437c4056adcbd3ad", "dbcb5db72f7cac8d21f6e91ae53934de184003727a125852db94e763b562b60c"),
+        PersonalPackagePin("personal-places/", "personal-places-checks.json", "51d55cfb337a43e367d642dbfb881a745396bb381520f2e55c4e13e33f54f9a2", "b8e411280d243243c01d0d51eb382108f9ccc07371e2158da304d9a61df76538"),
         PersonalPackagePin("bus-a2/", "bus-a2-checks.json", "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a", "9426c2319758475dc6b2ca282264f7b1f94ad0693e1f104b9b038abb3a592389")
     )
     internal fun checked(pin: PersonalPackagePin, read: (String) -> ByteArray): EvidenceSnapshot {

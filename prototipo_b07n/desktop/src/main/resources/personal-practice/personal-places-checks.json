@@ -1,0 +1,240 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.lugares",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "51d55cfb337a43e367d642dbfb881a745396bb381520f2e55c4e13e33f54f9a2",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por Claude Sonnet 5.5, por encargo del 11/12/2026 de ampliar el contenido A1/A2 (Lugares y servicios, D06). A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar la siguiente unidad original de uso personal. Diálogos ficticios, tareas y explicaciones originales; fuentes consultadas/enlazadas, sin incorporar PDF, audio, imágenes o cursos externos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "STREET",
+      "url": "https://www.euskadi.eus/appcont/hiztegiaeusale/aa18a/laguntza/hizketan.pdf#page=3",
+      "title": "Eusko Jaurlaritza · Hizketan",
+      "locator": "PDF3, 3) KALEAN GALDEZKA",
+      "checked_on": "2026-12-11",
+      "finding_es": "Tabla bilingüe euskera-alemán con Non dago posta bulego bat?, Non dago liburudenda bat?, Non dago udaletxea?, Hurbil dago?, Urrun dago?, Hurrengo kalean eskuinetara/ezkerretara hartu y Beti zuzen! Consulta de texto del PDF descargado el 11/12/2026; el glosario es alemán y la traducción al español es propia. No valida cualquier sustitución o flexión. No se incorpora la hoja."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d06.personal.places.ask",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "20fc623f8098a83b492d122120da3d80469d12ae7e948bd59883c55de7cf2d5f",
+      "explanation_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para la oficina de correos y Non dago liburudenda bat? para la librería. Cambia el lugar, no la estructura Non dago ...?",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para la oficina de correos y Non dago liburudenda bat? para la librería. Cambia el lugar, no la estructura Non dago ...?"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ]
+      ],
+      "negative_basis_es": "Hizketan, apartado «Kalean galdezka», da Non dago posta bulego bat? para la oficina de correos y Non dago liburudenda bat? para la librería. Cambia el lugar, no la estructura Non dago ...?",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.service",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "78cf79519a0582af6ef7068eefb085534a027d0f95390e6cd63da04c31c1b62b",
+      "explanation_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "posta bulego"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares."
+        },
+        {
+          "parts": [
+            "posta bulegoa"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "liburudenda"
+        ]
+      ],
+      "negative_basis_es": "Ane pregunta Non dago posta bulego bat? al principio del diálogo. posta bulego es la oficina de correos según Hizketan; no se generaliza el artículo -a a otros lugares.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.direction",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d905ae7220246d55257628aed0a0da2d54a75125b33db57867c3b32bcc6383c5",
+      "explanation_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "A"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "B"
+        ]
+      ],
+      "negative_basis_es": "Mikel dice eskuinetara. Hizketan da Hurrengo kalean eskuinetara/ezkerretara hartu como tomar la primera calle a la derecha/izquierda: eskuinetara va con derecha y ezkerretara con izquierda.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.question",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ff8e7f906d7e99d8286485756305f88f9d6d48bd5af44488078391f47c354a57",
+      "explanation_es": "Non dago udaletxea? es el modelo de Hizketan para preguntar por el ayuntamiento. La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non dago udaletxea?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Non dago udaletxea? es el modelo de Hizketan para preguntar por el ayuntamiento. La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas."
+        },
+        {
+          "parts": [
+            "Non dago udaletxea"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Non dago udaletxea? es el modelo de Hizketan para preguntar por el ayuntamiento. La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Non dago udaletxea? es el modelo de Hizketan para preguntar por el ayuntamiento. La variante omite solo el signo final. Otras formulaciones quedan pendientes: no se afirma que sean incorrectas.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.distance",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9abccb9213d7a514ea98b45a5e8558b738e436e5fae2f72b09f268f5b984c0af",
+      "explanation_es": "Hizketan separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "B"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Hizketan separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "A"
+        ]
+      ],
+      "negative_basis_es": "Hizketan separa Hurbil dago? (¿está cerca?) y Urrun dago? (¿está lejos?). Son preguntas opuestas, no intercambiables.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.write",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1d5b14ae5fbc30b2f00d50cd4ea8d96c1174dddf7256af320284ec7f4c5a3347",
+      "explanation_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Non dago botika bat? Hurrengo kalean eskuinetara hartu. Hurbil dago?"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel."
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Modelo de comparación, no solución única: usa los patrones de Hizketan con otro lugar. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d06.personal.places.transfer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "31c8219576ba5c0c6a1803abaa5e3543ed90cb22ef9a06a19a9fa3c5d342b148",
+      "explanation_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "STREET"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "B"
+          ],
+          "source_ids": [
+            "STREET"
+          ],
+          "basis_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio."
+        }
+      ],
+      "rejected_responses": [
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "negative_basis_es": "B corresponde a Jon: pregunta por una liburudenda y recibe ezkerretara. A cambia la dirección y C cambia el lugar. Los datos cambian respecto al diálogo guiado. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

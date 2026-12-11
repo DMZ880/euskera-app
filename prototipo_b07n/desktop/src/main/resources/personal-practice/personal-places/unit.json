@@ -1,0 +1,131 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Lugares y servicios · práctica A1 propuesta",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Lugares y servicios · Objetivo: preguntar dónde está un lugar, entender una dirección sencilla y completar una ficha de otra persona. A1 propuesto; práctica personal sin revisión profesional. Antes: nombre y residencia. Después: horarios, compras y rutinas. Lugares y personas ficticios. Trabajaremos lectura, modelos escritos y una producción pendiente; no hay audio ni evaluación oral.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Lee el diálogo. Non dago ...?: ¿dónde está/hay ...? Posta bulego: oficina de correos. Hurrengo kalean eskuinetara/ezkerretara hartu: toma la próxima calle a la derecha/izquierda. Hurbil dago?: ¿está cerca? Urrun dago?: ¿está lejos? Beti zuzen!: ¡siempre recto! Aprende estas fórmulas completas; no construyas otras direcciones por tu cuenta todavía. Puedes guardar las expresiones como tarjetas.",
+      "text_eu": "Ane: Kaixo! Non dago posta bulego bat?\nMikel: Hurrengo kalean eskuinetara hartu.\nAne: Hurbil dago?\nMikel: Beti zuzen!",
+      "exercise": null
+    },
+    {
+      "id": "ask",
+      "phase": "PRACTICE",
+      "text_es": "1 · Reconocer la pregunta del lugar",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.ask",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "service",
+      "phase": "PRACTICE",
+      "text_es": "2 · Qué lugar busca Ane",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.service",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "direction",
+      "phase": "PRACTICE",
+      "text_es": "3 · Hacia dónde ir",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.direction",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "question",
+      "phase": "PRACTICE",
+      "text_es": "4 · Preguntar por otro lugar",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.question",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "distance",
+      "phase": "PRACTICE",
+      "text_es": "5 · Preguntar si está lejos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.distance",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write",
+      "phase": "PRODUCTION",
+      "text_es": "6 · Tu intercambio escrito",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.write",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "transfer",
+      "phase": "REVIEW",
+      "text_es": "7 · Otro lugar, otra dirección",
+      "text_eu": null,
+      "exercise": {
+        "id": "d06.personal.places.transfer",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "where",
+      "step_id": "input",
+      "form": "Non dago",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "where",
+          "meaning_es": "¿dónde está/hay…?; en Non dago posta bulego bat?, pregunta por un lugar"
+        }
+      ]
+    },
+    {
+      "id": "right",
+      "step_id": "input",
+      "form": "eskuinetara",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "right",
+          "meaning_es": "hacia la derecha; en Hurrengo kalean eskuinetara hartu"
+        }
+      ]
+    },
+    {
+      "id": "near",
+      "step_id": "input",
+      "form": "Hurbil dago",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "near",
+          "meaning_es": "¿está cerca?; en Hurbil dago?, pregunta por la distancia"
+        }
+      ]
+    }
+  ]
+}

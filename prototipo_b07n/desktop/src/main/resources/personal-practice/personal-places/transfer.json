@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Jon: Kaixo! Non dago liburudenda bat?\nMaite: Hurrengo kalean ezkerretara hartu.\nJon: Urrun dago?\nMaite: Beti zuzen!\n\nDebes preparar una ficha para JON. Elige la única ficha con el lugar que busca y la dirección que recibe. Escribe una letra.\nA: liburudenda · eskuinetara\nB: liburudenda · ezkerretara\nC: posta bulego · ezkerretara",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d06.personal.places.transfer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d06.personal.places.transfer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d06.personal.places.transfer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
