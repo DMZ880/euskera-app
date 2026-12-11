@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Zer ordutan irekitzen dute arratsaldean? Zer ordutan ixten dute taberna?"
+      ],
+      "required_context": {}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Un cartel dice que la tienda abre «de ocho de la mañana a nueve y media de la noche». Escribe ese horario en euskera. Escríbelo de memoria; puedes omitir el signo final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d07.personal.hours.write-interval-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d07.personal.hours.write-interval-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d07.personal.hours.write-interval-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

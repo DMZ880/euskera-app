@@ -1,0 +1,654 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.horarios",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "4f321deb5d65beb586b9df0160c20c3ba2fe0c6ece021e35dc61643b199f5f43",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 11/12/2026 de crear la siguiente unidad A1/A2 a partir de materiales_locales/: horas y horarios, con R01 (Gobierno Vasco), contrastada con la norma 203 (Euskaltzaindia) y con un diálogo de HABE. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, imagen o curso externo. La norma 203 está bajo CC BY-NC-SA 3.0 España (atribución, uso no comercial, compartir igual). El PDF del Gobierno Vasco y la ficha de HABE no declaran licencia abierta: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "HOURS",
+      "url": "https://www.euskadi.eus/contenidos/informacion/6503/es_2415/adjuntos/ModelosdeConversaciones_CAST.pdf#page=23",
+      "title": "Gobierno Vasco · Modelos de conversaciones: castellano-euskera (Hizketa-ereduak, 1.ª ed. 2015)",
+      "locator": "apartado «03. El tiempo cronológico / 03. Denbora kronologikoa» y «La hora / Ordua»; páginas impresas 22-25 (visor del PDF: 23-26)",
+      "checked_on": "2026-12-11",
+      "finding_es": "Edición digital en castellano de la ficha oficial del Gobierno Vasco (PDF de 1,24 MB, descargado el 11/12/2026 solo a materiales_locales/; no se incorpora al repositorio). Tabla bilingüe castellano-euskera con las preguntas por la hora y por la apertura y el cierre (irekitzen / ixten dute), las horas en punto, y media, y cuarto, menos y los intervalos «de ... a ...». Se usan frases cortas literales como modelo. La consigna en español es propia salvo cuando se indica que es la del PDF. No se usan las lecturas de 24 horas (p. ej. las de 16:05 o 22:10), ni las líneas con «(ago)» entre paréntesis, ni «ordubata» en una sola palabra (posible errata). Respalda estas frases, no una regla general."
+    },
+    {
+      "id": "NORM",
+      "url": "https://www.euskaltzaindia.eus/dok/arauak/Araua_0203.pdf#page=53",
+      "title": "Euskaltzaindia · EBO (VI). Zenbakizko adierazpenak (norma 203)",
+      "locator": "§14 «Ordua adieraztea»: 14.2 (nota 34), 14.3.1, 14.3.2.3, 14.3.2.4 y 14.3.2.5; páginas 48-60 (la numeración impresa coincide con la del visor)",
+      "checked_on": "2026-12-11",
+      "finding_es": "Norma oficial del batua (licencia de Arauak: CC BY-NC-SA 3.0 España: atribución, uso no comercial y compartir igual; aviso en https://www.euskaltzaindia.eus/lege-oharra). PDF de 1,21 MB descargado el 11/12/2026 solo a materiales_locales/. Contrasta a R01: la hora se lee en el sistema de 12 horas con la parte del día delante (Goizeko bostak), eta laurden / eta erdiak para 15 y 30 minutos, gutxi para lo que falta hasta la hora siguiente, y lo escrito con cifras (09:00-13:00) se lee con -etatik / -etara. La norma considera poco habitual la lectura de 24 horas. Se citan fragmentos breves; no valida otras flexiones."
+    },
+    {
+      "id": "SCHOOL",
+      "url": "https://www.ikasbil.eus/es/hasi-hizketan-fitxa?articleId=16278364",
+      "title": "HABE · Comienza a hablar (Hasi hizketan) · Eskolen ordutegia",
+      "locator": "ficha 16278364 (A1, 25/01/2006), primeros turnos del diálogo: levantarse",
+      "checked_on": "2026-12-11",
+      "finding_es": "Diálogo A1 con traducción paralela oficial al español y al francés. Consultada la página el 11/12/2026; no se descarga ni se usa el audio enlazado (no comprobado). Respalda solo la pregunta Zer ordutan jaikitzen zara normalean? («¿A qué hora te sueles levantar?») y la respuesta Zazpietan, gutxi gora behera. («A las siete, más o menos»). La ficha escribe «gutxi gora behera» en tres palabras y R01 «gutxi gorabehera» en una: se respeta la grafía de la ficha y la otra queda pendiente de revisión."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-ask",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d1c8052ce1b842ec11c79f31fbc653244da8a11a5a3d326045db96475432aa6d",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer ordu da?"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zer ordu da"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final. [sin el signo final]"
+        },
+        {
+          "parts": [
+            "Zer ordu da, mesedez?"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Zer ordu da, mesedez"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zer ordutan?"
+        ],
+        [
+          "Zer ordutan"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24 (cabecera «¿Qué hora es? / Zer ordu da?»), da Zer ordu da? para «¿qué hora es?» y, en p. 22, la versión cortés Zer ordu da, mesedez? («¿Qué hora es, por favor?»); la norma 203 de Euskaltzaindia (§14.3.2) abre sus tablas con la misma pregunta. Zer ordutan? es otra pregunta («¿a qué hora?»). Se acepta también con mesedez y sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-open",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f633ec78cf49ba3e7dc2912f20275e74e497f918ec417a63817ff61c89109b28",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta pregunta para «¿A qué hora abren por la tarde?»: irekitzen dute = abren. Zer ordutan ... ? pregunta «a qué hora», como en la tabla de la norma 203 de Euskaltzaindia. Preguntar por el cierre usa otro verbo (ixten dute, tarea 3). Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer ordutan irekitzen dute arratsaldean?"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta pregunta para «¿A qué hora abren por la tarde?»: irekitzen dute = abren. Zer ordutan ... ? pregunta «a qué hora», como en la tabla de la norma 203 de Euskaltzaindia. Preguntar por el cierre usa otro verbo (ixten dute, tarea 3). Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zer ordutan irekitzen dute arratsaldean"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta pregunta para «¿A qué hora abren por la tarde?»: irekitzen dute = abren. Zer ordutan ... ? pregunta «a qué hora», como en la tabla de la norma 203 de Euskaltzaindia. Preguntar por el cierre usa otro verbo (ixten dute, tarea 3). Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zer ordutan ixten dute taberna?"
+        ],
+        [
+          "Zer ordutan ixten dute taberna"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta pregunta para «¿A qué hora abren por la tarde?»: irekitzen dute = abren. Zer ordutan ... ? pregunta «a qué hora», como en la tabla de la norma 203 de Euskaltzaindia. Preguntar por el cierre usa otro verbo (ixten dute, tarea 3). Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-close",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9a880a1ac0625705bcf49ffe86fc11ada6919675f726150206d9251272383565",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, tiene una tabla «¿A qué hora cierra la taquilla / la peluquería / el restaurante / el bar?» con Zer ordutan ixten dute + leihatila / ile-apaindegia / jatetxea / taberna. Cada fila se lee como una pregunta completa. Aquí se pide el bar (taberna); jatetxea es el restaurante. Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer ordutan ixten dute taberna?"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, tiene una tabla «¿A qué hora cierra la taquilla / la peluquería / el restaurante / el bar?» con Zer ordutan ixten dute + leihatila / ile-apaindegia / jatetxea / taberna. Cada fila se lee como una pregunta completa. Aquí se pide el bar (taberna); jatetxea es el restaurante. Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zer ordutan ixten dute taberna"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, tiene una tabla «¿A qué hora cierra la taquilla / la peluquería / el restaurante / el bar?» con Zer ordutan ixten dute + leihatila / ile-apaindegia / jatetxea / taberna. Cada fila se lee como una pregunta completa. Aquí se pide el bar (taberna); jatetxea es el restaurante. Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zer ordutan ixten dute jatetxea?"
+        ],
+        [
+          "Zer ordutan ixten dute jatetxea"
+        ],
+        [
+          "Zer ordutan irekitzen dute arratsaldean?"
+        ],
+        [
+          "Zer ordutan irekitzen dute arratsaldean"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, tiene una tabla «¿A qué hora cierra la taquilla / la peluquería / el restaurante / el bar?» con Zer ordutan ixten dute + leihatila / ile-apaindegia / jatetxea / taberna. Cada fila se lee como una pregunta completa. Aquí se pide el bar (taberna); jatetxea es el restaurante. Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.gap-open-close",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9b3d119484942a345a11670299326bdb75230c65b80b90ac16e52956d7a03912",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, usa irekitzen dute para «abren» y ixten dute para «cierran». Los dos huecos no se pueden intercambiar: cambiarían el significado de cada pregunta, por eso se rechazan invertidos.",
+      "source_ids": [
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "irekitzen",
+            "ixten"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, usa irekitzen dute para «abren» y ixten dute para «cierran». Los dos huecos no se pueden intercambiar: cambiarían el significado de cada pregunta, por eso se rechazan invertidos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "ixten",
+          "irekitzen"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, usa irekitzen dute para «abren» y ixten dute para «cierran». Los dos huecos no se pueden intercambiar: cambiarían el significado de cada pregunta, por eso se rechazan invertidos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-pm",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "fe753e6df5f18f55475b2f5284f8b5e516209c4c5de1bf8936fcd557421041fb",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da Arratsaldeko bostak dira. para «Son las cinco de la tarde.» y Goizeko hamarrak dira. para «las diez de la mañana». La norma 203 de Euskaltzaindia (§14.2, nota 34) confirma que al hablar se pone la parte del día delante de la hora (Goizeko bostak, Arratsaldeko zazpiak eta hamar). «Son las ...» acaba en -ak dira. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Arratsaldeko bostak dira."
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da Arratsaldeko bostak dira. para «Son las cinco de la tarde.» y Goizeko hamarrak dira. para «las diez de la mañana». La norma 203 de Euskaltzaindia (§14.2, nota 34) confirma que al hablar se pone la parte del día delante de la hora (Goizeko bostak, Arratsaldeko zazpiak eta hamar). «Son las ...» acaba en -ak dira. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Arratsaldeko bostak dira"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da Arratsaldeko bostak dira. para «Son las cinco de la tarde.» y Goizeko hamarrak dira. para «las diez de la mañana». La norma 203 de Euskaltzaindia (§14.2, nota 34) confirma que al hablar se pone la parte del día delante de la hora (Goizeko bostak, Arratsaldeko zazpiak eta hamar). «Son las ...» acaba en -ak dira. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Goizeko hamarrak dira."
+        ],
+        [
+          "Goizeko hamarrak dira"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da Arratsaldeko bostak dira. para «Son las cinco de la tarde.» y Goizeko hamarrak dira. para «las diez de la mañana». La norma 203 de Euskaltzaindia (§14.2, nota 34) confirma que al hablar se pone la parte del día delante de la hora (Goizeko bostak, Arratsaldeko zazpiak eta hamar). «Son las ...» acaba en -ak dira. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-half",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "39d54462211d699157ad2b86e5c87c2a7a7b44e169b5a528e8a21bff38b8af8e",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), pp. 22 y 24, da Hamaika eta erdiak dira. para «Son las once y media.» La norma 203 de Euskaltzaindia (§14.3.2.4) usa el mismo patrón, hiru eta erdiak, y recomienda poner el plural solo en erdi. Hamaikak eta laurden dira. es «las once y cuarto», otra hora. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hamaika eta erdiak dira."
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), pp. 22 y 24, da Hamaika eta erdiak dira. para «Son las once y media.» La norma 203 de Euskaltzaindia (§14.3.2.4) usa el mismo patrón, hiru eta erdiak, y recomienda poner el plural solo en erdi. Hamaikak eta laurden dira. es «las once y cuarto», otra hora. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hamaika eta erdiak dira"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), pp. 22 y 24, da Hamaika eta erdiak dira. para «Son las once y media.» La norma 203 de Euskaltzaindia (§14.3.2.4) usa el mismo patrón, hiru eta erdiak, y recomienda poner el plural solo en erdi. Hamaikak eta laurden dira. es «las once y cuarto», otra hora. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hamaikak eta laurden dira."
+        ],
+        [
+          "Hamaikak eta laurden dira"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), pp. 22 y 24, da Hamaika eta erdiak dira. para «Son las once y media.» La norma 203 de Euskaltzaindia (§14.3.2.4) usa el mismo patrón, hiru eta erdiak, y recomienda poner el plural solo en erdi. Hamaikak eta laurden dira. es «las once y cuarto», otra hora. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.gloss-quarter",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f7e4f102dbf5ebd1dada77d5306043fc4c57afab81c00846d3b61a3d04d183c4",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce Laurak eta laurden dira. como «Son las cuatro y cuarto.» La traducción al español es la del propio PDF. La norma 203 de Euskaltzaindia (§14.3.2.3) da el mismo patrón, hirurak eta laurden (las tres y cuarto): laurden = cuarto. «Y media» es eta erdiak, otra hora.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Son las cuatro y cuarto."
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce Laurak eta laurden dira. como «Son las cuatro y cuarto.» La traducción al español es la del propio PDF. La norma 203 de Euskaltzaindia (§14.3.2.3) da el mismo patrón, hirurak eta laurden (las tres y cuarto): laurden = cuarto. «Y media» es eta erdiak, otra hora. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Son las cuatro y cuarto"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce Laurak eta laurden dira. como «Son las cuatro y cuarto.» La traducción al español es la del propio PDF. La norma 203 de Euskaltzaindia (§14.3.2.3) da el mismo patrón, hirurak eta laurden (las tres y cuarto): laurden = cuarto. «Y media» es eta erdiak, otra hora. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Son las cuatro y media."
+        ],
+        [
+          "Son las cuatro y media"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce Laurak eta laurden dira. como «Son las cuatro y cuarto.» La traducción al español es la del propio PDF. La norma 203 de Euskaltzaindia (§14.3.2.3) da el mismo patrón, hirurak eta laurden (las tres y cuarto): laurden = cuarto. «Y media» es eta erdiak, otra hora.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.gloss-minus",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8def6c27bd346ecab21688e3aa963e611fb0ca7fe2eaeb30b3cd72725254b371",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce esta frase (con «Bai,» delante en el PDF) como «Sí, son las tres menos cinco.» y la norma 203 de Euskaltzaindia (§14.3.2.5) explica que gutxi indica lo que falta para la hora siguiente (bostak laurden gutxi). Es distinto de eta («y»): las tres y cinco sería otra hora.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Son las tres menos cinco."
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce esta frase (con «Bai,» delante en el PDF) como «Sí, son las tres menos cinco.» y la norma 203 de Euskaltzaindia (§14.3.2.5) explica que gutxi indica lo que falta para la hora siguiente (bostak laurden gutxi). Es distinto de eta («y»): las tres y cinco sería otra hora. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Son las tres menos cinco"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce esta frase (con «Bai,» delante en el PDF) como «Sí, son las tres menos cinco.» y la norma 203 de Euskaltzaindia (§14.3.2.5) explica que gutxi indica lo que falta para la hora siguiente (bostak laurden gutxi). Es distinto de eta («y»): las tres y cinco sería otra hora. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Son las tres y cinco."
+        ],
+        [
+          "Son las tres y cinco"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, traduce esta frase (con «Bai,» delante en el PDF) como «Sí, son las tres menos cinco.» y la norma 203 de Euskaltzaindia (§14.3.2.5) explica que gutxi indica lo que falta para la hora siguiente (bostak laurden gutxi). Es distinto de eta («y»): las tres y cinco sería otra hora.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-film",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "dc419c1a34279891aa4a1847b7ac7d0ce337bbe9f8c82c9bf141d4cf12b90f8b",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta frase para «La próxima película empezará a las seis y media.» La traducción al español es la del propio PDF. Para «a las ...» la hora lleva -etan (sei eta erdietan), mientras que «son las ...» termina en -ak dira (tarea 6); es el contraste entre Zer ordutan? y Zer ordu da?. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "HOURS",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hurrengo filma sei eta erdietan hasiko da."
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta frase para «La próxima película empezará a las seis y media.» La traducción al español es la del propio PDF. Para «a las ...» la hora lleva -etan (sei eta erdietan), mientras que «son las ...» termina en -ak dira (tarea 6); es el contraste entre Zer ordutan? y Zer ordu da?. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hurrengo filma sei eta erdietan hasiko da"
+          ],
+          "source_ids": [
+            "HOURS",
+            "NORM"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 22, da esta frase para «La próxima película empezará a las seis y media.» La traducción al español es la del propio PDF. Para «a las ...» la hora lleva -etan (sei eta erdietan), mientras que «son las ...» termina en -ak dira (tarea 6); es el contraste entre Zer ordutan? y Zer ordu da?. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-interval",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "65a521dc6bd2559ce1192be26f82da6e13f43cd972cab7d0174162aee3baa0fc",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, en la sección «¿Desde qué hora a qué hora? / Zer ordutatik zer ordutara?», da «De ocho de la mañana a nueve y media de la noche» como (Goizeko) zortzietatik gaueko bederatzi eta erdietara; el paréntesis marca «Goizeko» como opcional, así que se acepta con y sin él. «Desde» es -etatik y «hasta» es -etara. Es otro intervalo documentado el de Goizeko bederatzietatik eguerdiko ordu bat eta erdietara (09:00 a 13:30), que se rechaza aquí.",
+      "source_ids": [
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Goizeko zortzietatik gaueko bederatzi eta erdietara"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, en la sección «¿Desde qué hora a qué hora? / Zer ordutatik zer ordutara?», da «De ocho de la mañana a nueve y media de la noche» como (Goizeko) zortzietatik gaueko bederatzi eta erdietara; el paréntesis marca «Goizeko» como opcional, así que se acepta con y sin él. «Desde» es -etatik y «hasta» es -etara. Es otro intervalo documentado el de Goizeko bederatzietatik eguerdiko ordu bat eta erdietara (09:00 a 13:30), que se rechaza aquí. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zortzietatik gaueko bederatzi eta erdietara"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, en la sección «¿Desde qué hora a qué hora? / Zer ordutatik zer ordutara?», da «De ocho de la mañana a nueve y media de la noche» como (Goizeko) zortzietatik gaueko bederatzi eta erdietara; el paréntesis marca «Goizeko» como opcional, así que se acepta con y sin él. «Desde» es -etatik y «hasta» es -etara. Es otro intervalo documentado el de Goizeko bederatzietatik eguerdiko ordu bat eta erdietara (09:00 a 13:30), que se rechaza aquí. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Goizeko bederatzietatik eguerdiko ordu bat eta erdietara."
+        ],
+        [
+          "Goizeko bederatzietatik eguerdiko ordu bat eta erdietara"
+        ]
+      ],
+      "negative_basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, en la sección «¿Desde qué hora a qué hora? / Zer ordutatik zer ordutara?», da «De ocho de la mañana a nueve y media de la noche» como (Goizeko) zortzietatik gaueko bederatzi eta erdietara; el paréntesis marca «Goizeko» como opcional, así que se acepta con y sin él. «Desde» es -etatik y «hasta» es -etara. Es otro intervalo documentado el de Goizeko bederatzietatik eguerdiko ordu bat eta erdietara (09:00 a 13:30), que se rechaza aquí.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.gloss-split",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "5fd17edd3c5634cfaa4fab48bd1a02861b4d0cbedf7715fef82565345a5a1f30",
+      "explanation_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna.",
+      "source_ids": [
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche."
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "De diez de la mañana a dos del mediodia y de cuatro de la tarde a diez de la noche."
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "De diez de la mañana a dos del mediodia y de cuatro de la tarde a diez de la noche"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "De 10:00 a 14:00 y de 16:00 a 22:00"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "R01 (Gobierno Vasco, Modelos de conversaciones, pp. 22-25), p. 24, traduce esta frase como «De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche», con la columna numérica 10:00-14:00 y 16:00-22:00 en la misma tabla. La traducción al español es la del propio PDF. Es un horario partido: abre por la mañana, cierra al mediodía y vuelve a abrir por la tarde. Se acepta también la forma con cifras, tomada de esa columna. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-digits",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "0fbdd0b3761cdc2b240cfa98f7e6787668d2f987ef4c454477223a87be3ce393",
+      "explanation_es": "La norma 203 de Euskaltzaindia (§14.3.1) da, para el horario escolar de la mañana 09:00-13:00, la lectura «bederatzietatik ordu batera» [o: ordu bata arte]; es el mismo patrón -etatik / -etara de R01. Contraste: 15:00-17:30 se lee hiruretatik bost eta erdietara, otro horario de la misma tabla, que aquí se rechaza. Se acepta también la forma con arte que la norma da entre corchetes.",
+      "source_ids": [
+        "NORM",
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "bederatzietatik ordu batera"
+          ],
+          "source_ids": [
+            "NORM",
+            "HOURS"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (§14.3.1) da, para el horario escolar de la mañana 09:00-13:00, la lectura «bederatzietatik ordu batera» [o: ordu bata arte]; es el mismo patrón -etatik / -etara de R01. Contraste: 15:00-17:30 se lee hiruretatik bost eta erdietara, otro horario de la misma tabla, que aquí se rechaza. Se acepta también la forma con arte que la norma da entre corchetes. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "bederatzietatik ordu bata arte"
+          ],
+          "source_ids": [
+            "NORM",
+            "HOURS"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (§14.3.1) da, para el horario escolar de la mañana 09:00-13:00, la lectura «bederatzietatik ordu batera» [o: ordu bata arte]; es el mismo patrón -etatik / -etara de R01. Contraste: 15:00-17:30 se lee hiruretatik bost eta erdietara, otro horario de la misma tabla, que aquí se rechaza. Se acepta también la forma con arte que la norma da entre corchetes. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "hiruretatik bost eta erdietara"
+        ]
+      ],
+      "negative_basis_es": "La norma 203 de Euskaltzaindia (§14.3.1) da, para el horario escolar de la mañana 09:00-13:00, la lectura «bederatzietatik ordu batera» [o: ordu bata arte]; es el mismo patrón -etatik / -etara de R01. Contraste: 15:00-17:30 se lee hiruretatik bost eta erdietara, otro horario de la misma tabla, que aquí se rechaza. Se acepta también la forma con arte que la norma da entre corchetes.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.free-hours",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f814d62ec74f4a3262cf6d16c0eb7b922e041548c11c547ebf54e450b8bae11d",
+      "explanation_es": "Modelo de comparación, no solución única: combina dos fórmulas de R01. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer ordutan irekitzen dute arratsaldean? Zer ordutan ixten dute taberna?"
+          ],
+          "source_ids": [
+            "HOURS"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina dos fórmulas de R01. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d07.personal.hours.write-routine",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f323a9eb0d61d282228d2a1b9d26d75d1fe1d351adbe85f9e05bf8247db471f4",
+      "explanation_es": "HABE, Comienza a hablar (Eskolen ordutegia, A1), traduce Zer ordutan jaikitzen zara normalean? como «¿A qué hora te sueles levantar?» y su respuesta Zazpietan, gutxi gora behera. como «A las siete, más o menos». La hora lleva -etan, como en R01 (sei eta erdietan, tarea 9). La ficha escribe «gutxi gora behera» en tres palabras y R01 «gutxi gorabehera» en una: se respeta la grafía de la ficha y la otra queda pendiente de revisión. Se acepta también solo Zazpietan. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "SCHOOL",
+        "HOURS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zazpietan, gutxi gora behera."
+          ],
+          "source_ids": [
+            "SCHOOL",
+            "HOURS"
+          ],
+          "basis_es": "HABE, Comienza a hablar (Eskolen ordutegia, A1), traduce Zer ordutan jaikitzen zara normalean? como «¿A qué hora te sueles levantar?» y su respuesta Zazpietan, gutxi gora behera. como «A las siete, más o menos». La hora lleva -etan, como en R01 (sei eta erdietan, tarea 9). La ficha escribe «gutxi gora behera» en tres palabras y R01 «gutxi gorabehera» en una: se respeta la grafía de la ficha y la otra queda pendiente de revisión. Se acepta también solo Zazpietan. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zazpietan, gutxi gora behera"
+          ],
+          "source_ids": [
+            "SCHOOL",
+            "HOURS"
+          ],
+          "basis_es": "HABE, Comienza a hablar (Eskolen ordutegia, A1), traduce Zer ordutan jaikitzen zara normalean? como «¿A qué hora te sueles levantar?» y su respuesta Zazpietan, gutxi gora behera. como «A las siete, más o menos». La hora lleva -etan, como en R01 (sei eta erdietan, tarea 9). La ficha escribe «gutxi gora behera» en tres palabras y R01 «gutxi gorabehera» en una: se respeta la grafía de la ficha y la otra queda pendiente de revisión. Se acepta también solo Zazpietan. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin el signo final]"
+        },
+        {
+          "parts": [
+            "Zazpietan"
+          ],
+          "source_ids": [
+            "SCHOOL",
+            "HOURS"
+          ],
+          "basis_es": "HABE, Comienza a hablar (Eskolen ordutegia, A1), traduce Zer ordutan jaikitzen zara normalean? como «¿A qué hora te sueles levantar?» y su respuesta Zazpietan, gutxi gora behera. como «A las siete, más o menos». La hora lleva -etan, como en R01 (sei eta erdietan, tarea 9). La ficha escribe «gutxi gora behera» en tres palabras y R01 «gutxi gorabehera» en una: se respeta la grafía de la ficha y la otra queda pendiente de revisión. Se acepta también solo Zazpietan. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    }
+  ]
+}

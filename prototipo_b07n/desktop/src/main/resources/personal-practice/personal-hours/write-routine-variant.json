@@ -1,0 +1,19 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Zazpietan, gutxi gora behera"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Zazpietan"
+      ],
+      "required_context": {}
+    }
+  ]
+}

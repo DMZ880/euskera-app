@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "De diez de la mañana a dos del mediodía y de cuatro de la tarde a diez de la noche."
+      ],
+      "required_context": {}
+    }
+  ]
+}

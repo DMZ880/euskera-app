@@ -1,0 +1,26 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Zer ordu da"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Zer ordu da, mesedez?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Zer ordu da, mesedez"
+      ],
+      "required_context": {}
+    }
+  ]
+}
