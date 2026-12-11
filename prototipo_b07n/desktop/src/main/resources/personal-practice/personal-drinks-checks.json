@@ -1,0 +1,821 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.bebidas",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "6abfbd494944f1d088b84227be9896ed5b13e8a73f703694edd772198e6c3aee",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 11/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: pedir y ofrecer bebidas, con dos fichas de HABE (Ingura A1). A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 11/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. Las fichas de HABE no declaran licencia abierta: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "DRINKS",
+      "url": "https://www.ikasbil.eus/es/dokutekako-fitxa?articleId=39830814",
+      "title": "HABE · Dokuteka · Edarien izenak (Ingura A1)",
+      "locator": "ficha 39830814 (A1, ficha fechada 10/11/2026): transcripción paralela de 8 enunciados con título",
+      "checked_on": "2026-12-11",
+      "finding_es": "Ficha de HABE con vídeo enlazado (no se archiva ni se usa) y transcripción en euskera con traducción paralela al español, inglés y francés. Consultada la página y desplegada la transcripción el 11/12/2026; no se descarga ningún archivo. Se usan frases cortas literales como modelo, con la traducción al español de la propia ficha: preguntar si hay sed, ofrecer agua, zumo, vino, refresco, sidra y chacolí, y la frase final sobre la cerveza. Respalda estas frases, no una regla general de cómo se ofrece una bebida."
+    },
+    {
+      "id": "COFFEE",
+      "url": "https://www.ikasbil.eus/es/dokutekako-fitxa?articleId=39984003",
+      "title": "HABE · Dokuteka · Zer kafe eskatuko duzu? (Ingura A1)",
+      "locator": "ficha 39984003 (A1, ficha fechada 16/10/2026): transcripción paralela de 11 filas",
+      "checked_on": "2026-12-11",
+      "finding_es": "Ficha de HABE con vídeo enlazado (no se archiva ni se usa) y transcripción con traducción paralela al español, inglés y francés. Consultada y desplegada la transcripción el 11/12/2026; no se descarga ningún archivo. Se usan frases cortas literales con la traducción española de la ficha para los tipos de café (kafe hutsa, deskafeinatua, kafesnea) y tres preguntas del diálogo. La fila inicial en castellano de la ficha («que queremos solo café?») continúa una frase de introducción y no se usa como traducción de Kafea bakarrik?. Respalda estas frases, no una regla general."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-thirst",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "2132e9c17a36c14d73e29793edc7aeda698f73b911adcf74b871d3086a1a28db",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Egarri zara? para «¿Tienes sed?». Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Egarri zara?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Egarri zara? para «¿Tienes sed?». Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Egarri zara"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Egarri zara? para «¿Tienes sed?». Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-water",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "07380581812ba08b4b4f2fa765d3f3137a4754af5cddd1e2acb22ead773fa22c",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Baso bat ur nahi duzu? para «¿Quieres un vaso de agua?»: baso bat = un vaso, ur = agua, nahi duzu = quieres. Zuku bat? («¿Un zumo?») es otra oferta. Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Baso bat ur nahi duzu?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Baso bat ur nahi duzu? para «¿Quieres un vaso de agua?»: baso bat = un vaso, ur = agua, nahi duzu = quieres. Zuku bat? («¿Un zumo?») es otra oferta. Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Baso bat ur nahi duzu"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Baso bat ur nahi duzu? para «¿Quieres un vaso de agua?»: baso bat = un vaso, ur = agua, nahi duzu = quieres. Zuku bat? («¿Un zumo?») es otra oferta. Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zuku bat?"
+        ],
+        [
+          "Zuku bat"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Baso bat ur nahi duzu? para «¿Quieres un vaso de agua?»: baso bat = un vaso, ur = agua, nahi duzu = quieres. Zuku bat? («¿Un zumo?») es otra oferta. Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-juice",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "41aa7dace59dbbdfc9cd2ee72d96f3165123f20b4265e16278ece0e037652c45",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Zuku bat? para «¿Un zumo?»: zuku = zumo, bat = un/uno. Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zuku bat?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Zuku bat? para «¿Un zumo?»: zuku = zumo, bat = un/uno. Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zuku bat"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Zuku bat? para «¿Un zumo?»: zuku = zumo, bat = un/uno. Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Baso bat ur nahi duzu?"
+        ],
+        [
+          "Baso bat ur nahi duzu"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Zuku bat? para «¿Un zumo?»: zuku = zumo, bat = un/uno. Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gap-water-juice",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "b9ac7e259f63148a06376a48cd4bbfbed232bee62afe4e035bf9e46f7e15333c",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) usa ur para «agua» (Baso bat ur nahi duzu?) y zuku para «zumo» (Zuku bat?). Los dos huecos no se pueden intercambiar: cambiarían la bebida, por eso se rechazan invertidos.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "ur",
+            "zuku"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) usa ur para «agua» (Baso bat ur nahi duzu?) y zuku para «zumo» (Zuku bat?). Los dos huecos no se pueden intercambiar: cambiarían la bebida, por eso se rechazan invertidos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "zuku",
+          "ur"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) usa ur para «agua» (Baso bat ur nahi duzu?) y zuku para «zumo» (Zuku bat?). Los dos huecos no se pueden intercambiar: cambiarían la bebida, por eso se rechazan invertidos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-wine",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "07d99e9ee8a4b35eb2945d6f437a708ddae1c7aa47ba0f8d4abc4332c3063532",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Quizás vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Quizás vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quizás vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quizás vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quizas vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quizas vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quizas vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quizas vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tal vez vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Tal vez vino?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tal vez vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tal vez vino"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Quizás cerveza?"
+        ],
+        [
+          "Quizás cerveza?"
+        ],
+        [
+          "¿Quizás cerveza"
+        ],
+        [
+          "Quizás cerveza"
+        ],
+        [
+          "¿Quizas cerveza?"
+        ],
+        [
+          "Quizas cerveza?"
+        ],
+        [
+          "¿Quizas cerveza"
+        ],
+        [
+          "Quizas cerveza"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Agian ardoa? como «¿Quizás vino?» La traducción al español es la de la propia ficha. Agian = quizás; ardoa = el vino. Se acepta también «tal vez», que es sinónimo español añadido por el autor, no de la ficha.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-soft",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1739d3aba4213cf298ef1d7cb681ab9f9d9bff5bfbfd61a591530eccd0411d1e",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Edo freskagarri bat? para «¿O un refresco?»: edo = o, freskagarri = refresco. Se acepta la misma frase sin el signo final.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Edo freskagarri bat?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Edo freskagarri bat? para «¿O un refresco?»: edo = o, freskagarri = refresco. Se acepta la misma frase sin el signo final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Edo freskagarri bat"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Edo freskagarri bat? para «¿O un refresco?»: edo = o, freskagarri = refresco. Se acepta la misma frase sin el signo final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zuku bat?"
+        ],
+        [
+          "Zuku bat"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Edo freskagarri bat? para «¿O un refresco?»: edo = o, freskagarri = refresco. Se acepta la misma frase sin el signo final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-cider",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f4bbd95144042e73a0394aadc2785e45ce2514b556fef351f070f3d79a8948ba",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Sagardoa ere badugu como «También tenemos sidra» La traducción al español es la de la propia ficha. Sagardoa = la sidra; ere = también; badugu = tenemos. No dice que no haya otras bebidas.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "También tenemos sidra"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Sagardoa ere badugu como «También tenemos sidra» La traducción al español es la de la propia ficha. Sagardoa = la sidra; ere = también; badugu = tenemos. No dice que no haya otras bebidas. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Tambien tenemos sidra"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Sagardoa ere badugu como «También tenemos sidra» La traducción al español es la de la propia ficha. Sagardoa = la sidra; ere = también; badugu = tenemos. No dice que no haya otras bebidas. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "No tenemos sidra"
+        ],
+        [
+          "También tenemos chacolí"
+        ],
+        [
+          "Tambien tenemos chacoli"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce Sagardoa ere badugu como «También tenemos sidra» La traducción al español es la de la propia ficha. Sagardoa = la sidra; ere = también; badugu = tenemos. No dice que no haya otras bebidas.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-txakoli",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "632624282afd24e0f0e0eb52b8ea5e441b84c23adadd74cf0489034c7997cac2",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Txakolina ere bai para «También chacolí»: ere = también. Es otra frase que Sagardoa ere badugu («también tenemos sidra»), que aquí se rechaza. Se acepta la misma frase sin signos.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Txakolina ere bai"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Txakolina ere bai para «También chacolí»: ere = también. Es otra frase que Sagardoa ere badugu («también tenemos sidra»), que aquí se rechaza. Se acepta la misma frase sin signos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Sagardoa ere badugu"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) da Txakolina ere bai para «También chacolí»: ere = también. Es otra frase que Sagardoa ere badugu («también tenemos sidra»), que aquí se rechaza. Se acepta la misma frase sin signos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-beer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e2062764506ee6de923f105cfd6bd48c2e4b9cf97344d171aca5dbdd36abcd87",
+      "explanation_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¡Ah! ¡Tú quieres una cerveza!"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Ah! Tú quieres una cerveza!"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¡Ah! ¡Tú quieres una cerveza"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Ah! Tú quieres una cerveza"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¡Ah! ¡Tu quieres una cerveza!"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Ah! Tu quieres una cerveza!"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¡Ah! ¡Tu quieres una cerveza"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Ah! Tu quieres una cerveza"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¡Ah! ¡Tú quieres un vino!"
+        ],
+        [
+          "Ah! Tú quieres un vino!"
+        ],
+        [
+          "¡Ah! ¡Tú quieres un vino"
+        ],
+        [
+          "Ah! Tú quieres un vino"
+        ],
+        [
+          "¡Ah! ¡Tu quieres un vino!"
+        ],
+        [
+          "Ah! Tu quieres un vino!"
+        ],
+        [
+          "¡Ah! ¡Tu quieres un vino"
+        ],
+        [
+          "Ah! Tu quieres un vino"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Edarien izenak» (HABE, Ingura A1) traduce A! Zuk garagardo bat nahi duzu! como «¡Ah! ¡Tú quieres una cerveza!» La traducción al español es la de la propia ficha. garagardo = cerveza; zuk = tú (énfasis). Es una afirmación, no una pregunta.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-black",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "18f777409943e0ea74328f4dcf4923d79d6fde18e38f10371801bc261d68ad8d",
+      "explanation_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafe hutsa para «Café solo»: kafe = café, hutsa = solo (sin nada más). Kafesnea es el café con leche, otra bebida. Se acepta la misma frase sin signos.",
+      "source_ids": [
+        "COFFEE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Kafe hutsa"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafe hutsa para «Café solo»: kafe = café, hutsa = solo (sin nada más). Kafesnea es el café con leche, otra bebida. Se acepta la misma frase sin signos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Kafesnea"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafe hutsa para «Café solo»: kafe = café, hutsa = solo (sin nada más). Kafesnea es el café con leche, otra bebida. Se acepta la misma frase sin signos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-decaf",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c000d945612ba4901636ddb2ae93a1e0e98339befc1f2bf715ede585315d4b85",
+      "explanation_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Deskafeinatua como «Descafeinado» La traducción al español es la de la propia ficha. Es la respuesta a Kafeinarik gabea? («¿Sin cafeína?»). Ebakia es otro café, el cortado.",
+      "source_ids": [
+        "COFFEE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Descafeinado"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Deskafeinatua como «Descafeinado» La traducción al español es la de la propia ficha. Es la respuesta a Kafeinarik gabea? («¿Sin cafeína?»). Ebakia es otro café, el cortado. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Cortado"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Deskafeinatua como «Descafeinado» La traducción al español es la de la propia ficha. Es la respuesta a Kafeinarik gabea? («¿Sin cafeína?»). Ebakia es otro café, el cortado.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-latte",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "df84ee9557376107c02f9c57597c2c3df9c5cf97260314643e0157d99838680e",
+      "explanation_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafesnea para «Café con leche» (respuesta a Eta kafea esnearekin eta katilu handian?, «¿Y café con leche y en taza grande?»). Ebakia es el cortado, otro café. Se acepta la misma frase sin signos.",
+      "source_ids": [
+        "COFFEE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Kafesnea"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafesnea para «Café con leche» (respuesta a Eta kafea esnearekin eta katilu handian?, «¿Y café con leche y en taza grande?»). Ebakia es el cortado, otro café. Se acepta la misma frase sin signos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Ebakia"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Kafesnea para «Café con leche» (respuesta a Eta kafea esnearekin eta katilu handian?, «¿Y café con leche y en taza grande?»). Ebakia es el cortado, otro café. Se acepta la misma frase sin signos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.gloss-little-milk",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8bac10371cae7f4c0aebd8a9546e4a0b3570e13c51820fdb28247ebbe35c10d7",
+      "explanation_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza.",
+      "source_ids": [
+        "COFFEE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Y café con un poco de leche?"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Y café con un poco de leche?"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y café con un poco de leche"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y café con un poco de leche"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y cafe con un poco de leche?"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y cafe con un poco de leche?"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y cafe con un poco de leche"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y cafe con un poco de leche"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Y café con leche y en taza grande?"
+        ],
+        [
+          "Y café con leche y en taza grande?"
+        ],
+        [
+          "¿Y café con leche y en taza grande"
+        ],
+        [
+          "Y café con leche y en taza grande"
+        ],
+        [
+          "¿Y cafe con leche y en taza grande?"
+        ],
+        [
+          "Y cafe con leche y en taza grande?"
+        ],
+        [
+          "¿Y cafe con leche y en taza grande"
+        ],
+        [
+          "Y cafe con leche y en taza grande"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) traduce Eta kafea esne pixka batekin? como «¿Y café con un poco de leche?» La traducción al español es la de la propia ficha. La ficha da Ebakia («cortado») como respuesta. Es distinta de Eta kafea esnearekin eta katilu handian? («¿Y café con leche y en taza grande?»), que aquí se rechaza.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.free-offer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "239b9bb2b71450befe03e1dddc26d2389bd695387e4053f9f0a78058f3849c90",
+      "explanation_es": "Modelo de comparación, no solución única: combina dos preguntas de la ficha de bebidas. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "DRINKS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Baso bat ur nahi duzu? Zuku bat?"
+          ],
+          "source_ids": [
+            "DRINKS"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina dos preguntas de la ficha de bebidas. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d08.personal.drinks.write-no-coffee",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "505c5a9bedd8e69076c3c0625403681075033128ba8a0b998f4b38315dd51b29",
+      "explanation_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Eta kafea gustatzen ez bazaizu? para «¿Y si no te gusta el café?»; la ficha continúa con Txokolatea edo infusioa («Chocolate o infusión»). Se acepta la misma frase sin el signo final. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "COFFEE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eta kafea gustatzen ez bazaizu?"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Eta kafea gustatzen ez bazaizu? para «¿Y si no te gusta el café?»; la ficha continúa con Txokolatea edo infusioa («Chocolate o infusión»). Se acepta la misma frase sin el signo final. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eta kafea gustatzen ez bazaizu"
+          ],
+          "source_ids": [
+            "COFFEE"
+          ],
+          "basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Eta kafea gustatzen ez bazaizu? para «¿Y si no te gusta el café?»; la ficha continúa con Txokolatea edo infusioa («Chocolate o infusión»). Se acepta la misma frase sin el signo final. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eta kafea esne pixka batekin?"
+        ],
+        [
+          "Eta kafea esne pixka batekin"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Zer kafe eskatuko duzu?» (HABE, Ingura A1) da Eta kafea gustatzen ez bazaizu? para «¿Y si no te gusta el café?»; la ficha continúa con Txokolatea edo infusioa («Chocolate o infusión»). Se acepta la misma frase sin el signo final. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

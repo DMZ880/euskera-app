@@ -2,6 +2,12 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · unidad D08 «¿Qué quieres beber?» · 11/12/2026
+
+- Nueva unidad **D08 · ¿Qué quieres beber?** (`euskera.personal.bebidas`, [procedencia](contenido_personal_d08/ORIGEN_PERSONAL.md)): ofrecer y entender bebidas y pedir cafés, 15 actividades, todas tecleadas (0 % de acierto al azar), una de ellas `review` (producción libre). Fuentes: dos fichas públicas de HABE (Ingura A1), *Edarien izenak* y *Zer kafe eskatuko duzu?*, leídas en el navegador; no se descargó ningún archivo.
+- Limitación declarada: no hay una segunda fuente normativa que contraste estas frases (a diferencia de D07); las dos fichas son del mismo editor y solo respaldan sus propias frases. La fila inicial en castellano de la segunda ficha no se usa como traducción.
+- Pruebas nuevas `PersonalDrinksTests` (3, en `ci/required_checks.json`): respuestas, variantes y rechazos; recarga de progreso y tarjetas; y que el progreso y las tarjetas guardados de D06 y D07 siguen intactos. Las listas exactas de lecciones de `PersonalDataTests`, `PersonalPlacesWriteTests` y `PersonalHoursTests` incluyen ahora D08. D05, D06, D06b y D07 no cambian.
+
 ## Sin versionar · unidad D07 «¿A qué hora abre y cierra?» · 11/12/2026
 
 - Nueva unidad **D07 · ¿A qué hora abre y cierra?** (`euskera.personal.horarios`, [procedencia](contenido_personal_d07/ORIGEN_PERSONAL.md)): horas y horarios, 14 actividades, todas tecleadas (0 % de acierto al azar). Fuentes: Gobierno Vasco, *Modelos de conversaciones* (pp. impresas 22-25), contrastada con la norma 203 de Euskaltzaindia (§14, CC BY-NC-SA 3.0 ES) y con un diálogo de HABE. Solo frases cortas como modelo; los PDF viven en `materiales_locales/` (no en Git). Aparece después de D06b y antes de B32.
