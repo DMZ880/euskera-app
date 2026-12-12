@@ -51,9 +51,9 @@ El contenido crece a partir de recursos que el autor encuentra (cursos gratuitos
 
 ## 8. Primeros pasos
 
-1. Mergear D06 y revisarla en la app.
+1. ~~Mergear D06 y revisarla en la app.~~ Hecho (D06, D06b, D07 y D08 fusionadas); falta la prueba manual de la interfaz de D06b–D08.
 2. ~~Voz~~ Decidido: Antton.
-3. Limpieza de código en rama aparte (con etiqueta de copia).
-4. Crear la carpeta local de materiales y su regla en `.gitignore`.
-5. Actualizar README, CHANGELOG y AGENTS para que apunten a esta visión.
-6. Siguientes unidades, según los materiales que consigas.
+3. ~~Limpieza de código en rama aparte.~~ Hecho (Android, gateway y sincronización retirados).
+4. ~~Carpeta local de materiales y su regla en `.gitignore`.~~ Hecho.
+5. ~~Actualizar README, CHANGELOG y AGENTS.~~ Hecho.
+6. Siguientes unidades, según los materiales que consigas. Objetivo acordado el 12/12/2026: 12 unidades de situaciones cotidianas, cada una contrastada con una segunda fuente (si solo hay una, se declara en su procedencia).
