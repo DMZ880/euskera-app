@@ -19,11 +19,13 @@ jobs:
     name: Euskera CI
     # CoreTests starts bin/java.exe; the desktop lockfile also targets Windows.
     runs-on: windows-2025
-    timeout-minutes: 40
+    timeout-minutes: 35 # Un solo límite para ambos recorridos y la subida de evidencias.
     defaults:
       run:
         shell: pwsh
     env:
+      # Misma cobertura de UI que antes, incluso en borradores hacia main.
+      RUN_UI: ${{ (github.event_name != 'pull_request' || github.base_ref == 'main') && 'yes' || 'no' }}
       PYTHONUTF8: '1'
       PYTHONDONTWRITEBYTECODE: '1'
 
@@ -42,6 +44,11 @@ jobs:
           $started = [datetime]::UtcNow.ToString('o')
           $tested = git rev-parse HEAD
           if ($LASTEXITCODE) { throw 'No se pudo identificar el commit probado' }
+          # El checkout y las rutas de evidencia deben pertenecer a este intento.
+          if ($tested -ne $env:GITHUB_SHA) { throw 'El checkout no corresponde al evento' }
+          foreach ($dir in 'build/ci','prototipo_b07n/desktop/build') {
+            if (Test-Path -LiteralPath $dir) { throw "Hay resultados previos en $dir" }
+          }
           "CI_STARTED=$started" >> $env:GITHUB_ENV
           "CI_TESTED_COMMIT=$tested" >> $env:GITHUB_ENV
           New-Item -ItemType Directory -Force build/ci | Out-Null
@@ -106,11 +113,43 @@ jobs:
           java -version
           if ($LASTEXITCODE -ne 0) { throw 'No se pudo ejecutar Java.' }
 
-      - name: Ejecutar todas las pruebas JVM desde fuentes actuales
+      # Solo distribución y dependencias, sin clases, informes ni caché de tareas.
+      - name: Restaurar descargas de Gradle
+        id: downloads
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2
+          key: gradle-v1-${{ runner.os }}-${{ runner.arch }}-jdk21-${{ hashFiles('prototipo_b07n/gradle/wrapper/gradle-wrapper.properties', 'prototipo_b07n/gradle/verification-metadata.xml', 'prototipo_b07n/**/*.gradle.kts', 'prototipo_b07n/**/gradle.lockfile', 'prototipo_b07n/gradle.properties') }}
+
+      # Una sola invocación comparte testClasses. --continue conserva el fallo final.
+      - name: Ejecutar JVM y los recorridos Windows aplicables
+        id: regression
         working-directory: prototipo_b07n
-        run: .\gradlew.bat :desktop:test --init-script evidencias/b11/regresion.init.gradle --rerun-tasks --console=plain
+        run: |
+          $tasks = @(':desktop:test')
+          if ($env:RUN_UI -eq 'yes') {
+            $tasks += @(':desktop:uiSmoke', ':desktop:studyExperienceWindows', ':desktop:personalDataWindows')
+          }
+          .\gradlew.bat @tasks --init-script evidencias/b11/regresion.init.gradle --rerun-tasks --no-build-cache --continue --console=plain
+          exit $LASTEXITCODE
+
+      # Evitar que resúmenes de otro intento del mismo commit pasen el control.
+      - name: Vincular los tres resúmenes Python al checkout y al intento
+        if: ${{ !cancelled() && steps.regression.outcome != 'skipped' }}
+        run: |
+          foreach ($suite in 'contenido_b09','ci_verifier','unit_kit') {
+            $r = Get-Content -Raw -LiteralPath "build/ci/python-$suite.json" | ConvertFrom-Json
+            if ($r.suite -cne $suite -or $r.tested_commit -cne $env:CI_TESTED_COMMIT -or
+                $r.run_id -ne $env:GITHUB_RUN_ID -or $r.run_attempt -ne $env:GITHUB_RUN_ATTEMPT) {
+              throw "Identidad incorrecta en $suite"
+            }
+          }
 
       - name: Verificar resultados de esta ejecucion contra el inventario obligatorio
+        # Mantener el diagnóstico JVM aunque falle una ventana.
+        if: ${{ !cancelled() && steps.regression.outcome != 'skipped' }}
         run: >-
           python ci/verify_test_results.py --manifest ci/required_checks.json --job euskera-ci
           --junit-root prototipo_b07n/desktop/build/test-results/test
@@ -120,12 +159,41 @@ jobs:
           --not-before $env:CI_STARTED --tested-commit $env:CI_TESTED_COMMIT
           --run-id "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT" --output build/ci/summary.json
 
+      # Medir las suites lentas desde los XML ya verificados, sin repetir pruebas.
+      - name: Resumir tiempos JVM
+        shell: python
+        run: |
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          root = Path("prototipo_b07n/desktop/build/test-results/test")
+          suites = [ElementTree.parse(f).getroot() for f in root.glob("TEST-*.xml")]
+          times = sorted(((float(s.get("time", 0)), s.get("name")) for s in suites), reverse=True)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              print("### Cinco suites JVM con mayor duración", file=summary)
+              for seconds, name in times[:5]:
+                  print(f"- `{name}` · {seconds:.1f} s", file=summary)
+
+      # Cada JavaExec debe producir su propio PASS en el directorio nuevo.
+      - name: Exigir los tres resultados de UI
+        if: ${{ !cancelled() && env.RUN_UI == 'yes' && steps.regression.outcome != 'skipped' }}
+        run: |
+          foreach ($suite in 'ui-smoke','study-experience-windows','d05-windows') {
+            $file = "prototipo_b07n/desktop/build/reports/$suite/result.txt"
+            if ((Get-Content -Raw -LiteralPath $file) -cnotmatch '^PASS ') { throw "Falta PASS en $file" }
+          }
+
       - name: Comprobar que no se han reescrito fuentes ni evidencias versionadas
         if: ${{ always() }}
-        run: git diff --exit-code HEAD -- .
+        run: |
+          # Evitar que un cambio de HEAD oculte cambios en el checkout probado.
+          $current = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $current -ne $env:GITHUB_SHA) { throw 'HEAD ha cambiado' }
+          git diff --exit-code HEAD -- .
 
       # Evidence of THIS run only (fresh folders); kept on failure too. It never turns a failed step green.
-      - name: Guardar reportes JUnit, resumenes y lint de esta ejecucion
+      - name: Guardar reportes JUnit y resúmenes de esta ejecución
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -134,45 +202,11 @@ jobs:
             build/ci/
             prototipo_b07n/desktop/build/test-results/test/
             prototipo_b07n/desktop/build/reports/tests/test/
-            prototipo_b07n/androidApp/build/reports/lint-results-debug.*
           if-no-files-found: warn
           retention-days: 14
 
-  ui-smoke-windows:
-    name: Euskera UI Smoke (Windows)
-    if: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' }}
-    runs-on: windows-2025
-    timeout-minutes: 25
-    defaults:
-      run:
-        shell: pwsh
-    steps:
-      - name: Obtener el codigo del PR o push
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-
-      - name: Preparar JDK 21.0.8 (igual que Euskera CI)
-        uses: actions/setup-java@dd06d9cba3e5552c54d9f8ea23572deb30010f7c # v6.0.0
-        with:
-          distribution: temurin
-          java-version: '21.0.8'
-
-      - name: Preparar el entorno del prototipo
-        run: |
-          "EUSKERA_PACKAGE_JAVA=$env:JAVA_HOME" >> $env:GITHUB_ENV
-          "ANDROID_SDK_ROOT=$env:ANDROID_HOME" >> $env:GITHUB_ENV
-
-      - name: Recorrido real de interfaz, reapertura y fallo controlado
-        working-directory: prototipo_b07n
-        run: .\gradlew.bat :desktop:uiSmoke :desktop:studyExperienceWindows :desktop:personalDataWindows --rerun-tasks --console=plain
-
-      - name: Comprobar integridad del checkout
-        if: ${{ always() }}
-        run: git diff --exit-code HEAD -- .
-
       - name: Guardar reportes y registros de interfaz de esta ejecucion
-        if: ${{ always() }}
+        if: ${{ always() && env.RUN_UI == 'yes' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: euskera-ui-smoke-${{ github.run_id }}-${{ github.run_attempt }}
@@ -182,3 +216,13 @@ jobs:
             prototipo_b07n/desktop/build/reports/d05-windows/
           if-no-files-found: warn
           retention-days: 14
+
+      # Los PR solo leen. Publicar una clave nueva tras un push verde a main.
+      - name: Guardar descargas de Gradle
+        if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.downloads.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2
+          key: ${{ steps.downloads.outputs.cache-primary-key }}

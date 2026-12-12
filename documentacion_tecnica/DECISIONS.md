@@ -1,5 +1,13 @@
 # Registro de decisiones
 
+## CI Windows compartida y medición · 12/12/2026
+
+Se mantiene `Euskera CI` y se integra el recorrido UI en el mismo job para compartir compilación. Se acepta más espera de reloj a cambio de menos minutos de máquina. El [run 48901446962](https://github.com/DMZ880/euskera/actions/runs/48901446962) pasó lógica y falló en el catálogo automático de la UI. Por eso se mantiene la cobertura en borradores hacia main y cualquier fallo de ventana bloquea el check. No se omiten PR por rutas. El timeout conjunto es de 35 minutos y debe revisarse con ejecuciones hospedadas.
+
+El JUnit de ese run suma 799,4 s de suites. BusA2Tests (170,0 s) y ErrorObservationTests (138,7 s) reúnen el 39 %. Se publican tiempos en el resumen para seguir su evolución sin reducir aserciones. Se exige todo el inventario en el job hospedado y se rechazan resúmenes Python sin el SHA esperado. Los trabajos locales conservan su propio alcance.
+
+Ensayo local con Gradle 9.6.0 offline y dos directorios de salida distintos, midiendo solo `:desktop:testClasses --build-cache`. La primera compilación tardó 67,5 s y la segunda 10,2 s con compileKotlin y compileTestKotlin recuperadas. Es una sola pareja de medidas con otra batería en marcha. Los ocho merges de main del #31 al #38 modificaron Kotlin. El ahorro de una coincidencia exacta no se puede extrapolar a esos cambios. En CI se cachean solo descargas y se conserva la ejecución forzada. Volver a evaluar la caché de compilación si predominan PR sin cambios Kotlin. Véase [CI](CI.md).
+
 
 ## Personal 0.4.0 y gate de resultados · 11/12/2026
 

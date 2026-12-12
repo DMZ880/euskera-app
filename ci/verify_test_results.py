@@ -52,6 +52,13 @@ def load_manifest(path: Path, job: str) -> tuple[dict, dict]:
     jobs = manifest.get("jobs", {})
     if job not in jobs:
         raise InputError(f"trabajo {job!r} no declarado en el inventario ({', '.join(sorted(jobs))})")
+    # The hosted gate covers the complete inventory. Local jobs can use subsets.
+    if job == "euskera-ci":
+        for group in ("jvm_suites", "python_suites"):
+            required = jobs[job].get(group, [])
+            registered = manifest.get(group, {})
+            if not registered or sorted(required) != sorted(registered):
+                raise InputError(f"{job} debe exigir exactamente todas las suites de {group}")
     for exc in manifest.get("allowed_skips", []):
         missing = [k for k in ("case", "reason", "scope", "close_when") if not exc.get(k)]
         if missing:
@@ -128,8 +135,8 @@ def read_python(paths: list[Path], not_before: dt.datetime | None, tested_commit
         started = parse_time(data.get("started_at", ""))
         if not_before is not None and started + CLOCK_SKEW < not_before:
             problems.append(f"STALE_OR_FOREIGN: el resumen Python {name} empezó en {started.isoformat()}, antes de esta ejecución")
-        if tested_commit and data.get("tested_commit") and data["tested_commit"] != tested_commit:
-            problems.append(f"STALE_OR_FOREIGN: el resumen Python {name} se ejecutó sobre {data['tested_commit']}, no sobre {tested_commit}")
+        if tested_commit and data.get("tested_commit") != tested_commit:
+            problems.append(f"STALE_OR_FOREIGN: el resumen Python {name} declara {data.get('tested_commit')!r}, se esperaba {tested_commit}")
         cases = {c["id"]: c["status"] for c in data.get("cases", [])}
         counted = {"tests": data.get("tests_run", 0), "failures": data.get("failures", 0), "errors": data.get("errors", 0),
                    "skipped": data.get("skipped", 0)}

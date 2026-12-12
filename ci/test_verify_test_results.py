@@ -109,6 +109,20 @@ class VerifierTests(unittest.TestCase):
         self.assertEqual("FAIL", summary["status"])
         self.assertTrue(any(p.startswith(code_prefix) for p in summary["problems"]), summary["problems"])
 
+    def test_ci_cannot_drop_a_registered_suite_from_its_job(self):
+        self.f.valid()
+        for group in ("jvm_suites", "python_suites"):
+            with self.subTest(group=group):
+                job = dict(MANIFEST["jobs"]["job"])
+                job[group] = job[group][:-1]
+                self.f.write_manifest({**MANIFEST, "jobs": {"euskera-ci": job}})
+                self.assertFailsWith(self.f.run("euskera-ci"), "INVALID_INPUT", expected_exit=2)
+
+    def test_missing_python_commit_is_rejected_when_sha_is_required(self):
+        self.f.valid()
+        self.f.add_py({"t.T.one": "passed", "t.T.two": "passed"}, commit=None)
+        self.assertFailsWith(self.f.run(), "STALE_OR_FOREIGN")
+
     def test_valid_fresh_results_pass(self):
         self.f.valid()
         code, summary = self.f.run()

@@ -1,21 +1,36 @@
 # Integración continua
 
-## Verificador de resultados y evidencia por ejecución (11/12/2026)
+## Configuración vigente · 12/12/2026
 
-`Euskera CI` (mismo nombre de check; sigue siendo el requerido en main) añade:
+El único job obligatorio sigue siendo **Euskera CI** (`checks`). En Windows 2025, con límite de 35 minutos, prepara Python 3.14.3 y Temurin 21.0.8. Se conservan los eventos de PR, incluso en borradores, el push a main, la ejecución manual y la cancelación de ejecuciones reemplazadas. No se filtran rutas. La protección clásica de main ya exige ese nombre.
 
-1. **Identidad e inicio.** Primer paso tras el checkout: guarda `build/ci/identity.json` (run, intento, evento, commit probado, head/base del PR) y `CI_STARTED`/`CI_TESTED_COMMIT`. En `pull_request`, `tested_commit` es el commit de merge de prueba y `head_commit` el de la rama.
-2. **Python con resumen contable.** B09, gateway B21 (con `-W error::ResourceWarning`) y los tests del propio verificador se ejecutan con [`ci/run_python_checks.py`](../ci/run_python_checks.py): mismo descubrimiento estándar de unittest y su salida, más un JSON con `testsRun`, failures, errors, skips y cada caso. Sale distinto de 0 si unittest falla **o si no ejecuta ninguna prueba**.
-3. **Verificador** [`ci/verify_test_results.py`](../ci/verify_test_results.py) tras `:desktop:test --rerun-tasks`, contra el inventario [`ci/required_checks.json`](../ci/required_checks.json). Falla (salida 1) si: no hay XML o resumen; un reporte es anterior al inicio del job (timestamp interno **y** fecha del archivo) o de otro commit; hay 0 pruebas; falta una suite obligatoria o ejecuta menos pruebas que su mínimo; falta un caso obligatorio; hay failures/errors (también si el recuento declarado los oculta); hay un skip sin excepción versionada (motivo, alcance y condición de cierre) o se omite un caso obligatorio; o aparece una suite no inventariada. Entrada inutilizable (inventario, trabajo o XML ilegibles) = salida 2, que también falla.
-4. **Artefactos con `if: always()`** (`actions/upload-artifact` fijada por SHA, v7.0.2): JUnit XML, informe HTML de pruebas, resúmenes/identidad y lint de esta ejecución; en el job de UI, las carpetas de informes de `uiSmoke`, `studyExperienceWindows` y `d05-windows`. Solo carpetas de build de esta ejecución; sin datos del alumno.
+1. El checkout debe coincidir con `GITHUB_SHA` al inicio y al final. No se aceptan directorios previos de resultados. La identidad incluye el intento y distingue el merge de prueba del head y la base de la PR.
+2. [El ejecutor Python](../ci/run_python_checks.py) registra B09, el verificador y el kit de unidades. Se validan SHA, suite, run e intento. El piloto exige simultáneamente salida 2 y estado `quarantined`.
+3. Una invocación de Gradle comparte la compilación entre `:desktop:test` y los tres recorridos de ventana real en PR hacia main, push a main y ejecución manual. En PR hacia otra base solo se ejecuta la parte lógica. Se conservan el init de B11 y `--rerun-tasks`. Con `--no-build-cache` no se reutilizan resultados de tareas. `--continue` permite intentar tareas independientes tras un fallo y se propaga el código de salida.
+4. [El verificador](../ci/verify_test_results.py) exige que el job hospedado incluya todas las suites JVM y Python del [inventario](../ci/required_checks.json), sus mínimos y casos obligatorios. Rechaza ausencias, informes antiguos, errores, fallos y omisiones sin excepción. JUnit se atribuye al checkout mediante compilación limpia, timestamp interno y fecha de archivo, con 5 segundos de tolerancia. El XML no firma el SHA. Cada recorrido UI aplicable exige además su propio `result.txt` con PASS. El fallo de UI bloquea el check obligatorio.
+5. Se ejecuta `git diff --exit-code HEAD -- .` incluso tras fallos. Los informes JVM, resúmenes e informes de UI se conservan 14 días. El resumen de Actions enumera las cinco suites JVM más lentas cuando hay resultados satisfactorios.
 
-Quitar o renombrar una suite, bajar `min_tests` o añadir una excepción obliga a modificar `ci/required_checks.json` en el mismo cambio, a la vista en la revisión. Las tareas con modelo/hardware real (`tutorRealCheck`, `ttsRealCheck`) **no** están en CI: necesitan el equipo con `_ia` y GPU; su evidencia se registra aparte.
+### Caché y medición
 
-**Android en CI: se mantiene** (lint, APK e instrumentación compilada, sin ejecutar). Android está fuera de alcance desde el 10/12, pero `shared/src/main/kotlin` se sigue compilando también para Android y el código se conserva; quitar esos pasos permitiría romperlo sin aviso. Coste: unos minutos por ejecución. Si se decide retirarlo, documentarlo aquí y en DECISIONS con el motivo.
+Solo se restauran `~/.gradle/wrapper/dists` y `~/.gradle/caches/modules-2` mediante actions/cache v6.1.0 fijada por SHA. Solo publica un push verde a main con clave nueva. Se incluyen SO, arquitectura, JDK, propiedades, Gradle Kotlin DSL, lockfiles, wrapper y metadatos de verificación en la clave. Para invalidar manualmente la caché hay que incrementar el prefijo gradle-v1. Se mantienen los checksums y el bloqueo de versiones. El daemon puede seguir desactivado.
+
+La primera ejecución sin clave será fría. Para medir el ahorro hospedado, comparar tiempos de jobs completos y aciertos de caché en PR equivalentes tras el primer push verde a main. Verificar que test y los tres JavaExec aplicables ejecutan realmente y que los artefactos llevan el intento correcto. La medición local de compilación y el coste estimado no acreditan un PASS hospedado.
+
+El commit `557d4dd` retiró androidApp y gateway B21. El control de presencia del SDK Android 36 y Build Tools 36.1.0 se conserva. La configuración actual solo incluye desktop y no compila Android ni genera lint ni APK. Los modelos y datos personales siguen fuera del workflow.
 
 Local: `./evidencias/d05/run-checks.ps1 -Block Logic` ejecuta `:desktop:test --rerun-tasks` (antes podía quedar UP-TO-DATE y dar verde sin ejecutar) y pasa por el mismo verificador con el trabajo `logic-local` (solo JVM). `GRADLE_USER_HOME`/`ANDROID_USER_HOME` de los scripts locales se pueden cambiar con `EUSKERA_GRADLE_USER_HOME`/`EUSKERA_ANDROID_USER_HOME`; por defecto siguen en `C:/Users/USUARIO/Documents/Euskera/prototipo_b07n/.tools`, fuera del repositorio.
 
 Pendiente (no cubierto por este cambio): ejecución de instrumentación Android, circuito «Euskera Package Acceptance» automatizado y verificación de escenarios UI con el mismo esquema de resumen.
+
+### Validación local del 12/12/2026
+
+En Windows con JBR y Gradle offline, el verificador aceptó 305 pruebas JVM y 74 Python en 31 suites sin fallos ni omisiones. Piloto en cuarentena con salida 2. Se rechazaron JUnit antiguo, intento Python ajeno, SHA ausente, inventario incompleto e informe UI ausente. El YAML pasó actionlint 1.7.12.
+
+La invocación conjunta compiló una vez cada conjunto Kotlin y terminó con código 1 a los 15 min 41 s. El recorrido uiSmoke falló en B17_NO_EVIDENCE al aparecer el mensaje de error del cálculo del plan. StudyExperienceWindows y personalDataWindows completaron sus recorridos. El control de PASS rechazó la ausencia del informe de uiSmoke. Una repetición independiente de `:desktop:uiSmoke --rerun` pasó en 1 min 26 s, incluido el negativo de tarjeta ausente. La causa del fallo inicial sigue sin determinarse. No se combinan los resultados de ambos intentos ni se reintenta automáticamente en CI. Pendiente de medición hospedada.
+
+## Historial de CI
+
+Los apartados siguientes documentan versiones anteriores. Prevalece la configuración vigente descrita arriba.
 
 ## Corrección de espera inicial del recorrido de estudio (07/12/2026)
 
