@@ -1,6 +1,6 @@
 # Estudio de viabilidad de la aplicación de euskera
 
-**el autor · 2 de diciembre de 2026 · Estado: investigación documental terminada; validación experimental pendiente.**
+**Autor · 2 de diciembre de 2026 · Estado: investigación documental terminada; validación experimental pendiente.**
 
 Leer después [HANDOFF_CODEX](documentacion_tecnica/HANDOFF_CODEX.md). Las referencias [S01]–[S55] remiten a [SOURCES.md](SOURCES.md). Este documento no informa de una aplicación construida ni de modelos ejecutados.
 

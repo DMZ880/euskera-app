@@ -90,7 +90,7 @@ flowchart TD
  MF["Manifiestos y versiones"] --> PK
  MF --> BE
 ```
-el autor distribuye artefactos, no capacidad de GPU compartida. Cada usuario elige instalar modelos/licencias y asume recursos. Evita coste variable por llamada para el autor, pero soporte, actualizaciones y publicación requieren trabajo. Privacidad depende del backend elegido: mostrar destino y no cambiarlo silenciosamente. No ofrecer servicio central gratuito ilimitado.
+El autor distribuye artefactos, no capacidad de GPU compartida. Cada usuario elige instalar modelos/licencias y asume recursos. Evita coste variable por llamada para el autor, pero soporte, actualizaciones y publicación requieren trabajo. Privacidad depende del backend elegido: mostrar destino y no cambiarlo silenciosamente. No ofrecer servicio central gratuito ilimitado.
 
 ## Componentes y responsabilidades
 | Módulo lógico | Responsabilidad | No debe hacer |
