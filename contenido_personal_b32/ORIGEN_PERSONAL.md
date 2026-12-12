@@ -1,3 +1,5 @@
+> **Licencia:** este contenido se publica bajo MIT; ver [LICENCIA_CONTENIDO.md](../LICENCIA_CONTENIDO.md). Las referencias a «uso personal» o «permiso privado» describen la puerta técnica de la app, no una restricción de licencia.
+
 # Encargo y procedencia
 
 Encargo expreso del 07/12/2026: primera entrega B32, «¿Qué autobús me conviene?», uso personal offline. Textos, lugares ficticios, horarios, avisos y seis ejercicios redactados desde cero por Codex, familia GPT-6; revisión exacta del servicio no expuesta. No hay revisor humano ni dictamen profesional. El contraste documental respalda reglas concretas y referencias comunicativas; no acredita toda la lengua o el nivel.

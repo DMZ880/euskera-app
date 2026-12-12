@@ -1,3 +1,5 @@
+> **Licencia:** este contenido se publica bajo MIT; ver [LICENCIA_CONTENIDO.md](../LICENCIA_CONTENIDO.md). Las referencias a «uso personal» o «permiso privado» describen la puerta técnica de la app, no una restricción de licencia.
+
 # Unidad personal: quién es quién en el taller
 
 ## Encargo y procedencia

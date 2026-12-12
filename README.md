@@ -2,6 +2,8 @@
 
 **Alcance vigente (11/12/2026):** aplicación personal **solo para Windows** para entender y mantener una conversación básica en euskera (A1 → A2), como complemento de libros y recursos de internet. El rumbo está en **[VISION_PRODUCTO.md](VISION_PRODUCTO.md)**; los documentos anteriores son historia.
 
+**Licencia:** [MIT](LICENSE) para código y contenido original; consulta [LICENCIA_CONTENIDO.md](LICENCIA_CONTENIDO.md) para fuentes de terceros, modelos y voces (no incluidos).
+
 Para usar la app, abre **[Abrir-Euskera.cmd](Abrir-Euskera.cmd)**. La entrega local más reciente es `prototipo_b07n/entrega/Personal-0.4.0/` (runtime incluido; sin cuenta ni nube). Los binarios se generan localmente y no están en Git.
 
 Incluye lecciones con corrección, vocabulario y repaso (FSRS), progreso, copias, tutor de texto local y voz de lectura (Antton). Tutor y voz necesitan la carpeta `_ia`; sin ella el estudio funciona igual. Sin sincronización, móvil, reconocimiento de voz ni exámenes. El curso A1 → A2 sigue incompleto: se amplía unidad a unidad a partir de materiales propios en `materiales_locales/` (ignorada por Git; ver su [LEEME](materiales_locales/LEEME.md)).
