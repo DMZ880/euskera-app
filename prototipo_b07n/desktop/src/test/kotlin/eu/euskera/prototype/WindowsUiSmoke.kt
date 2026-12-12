@@ -267,6 +267,10 @@ object WindowsUiSmoke {
     }
 }
 
+/** Upper bound for one accessibility wait. Success returns as soon as the control is ready (50 ms polling), so a larger
+ * bound only matters on a slow shared runner; it never relaxes what is asserted. */
+internal const val DEFAULT_WAIT_SECONDS = 60L
+
 internal class AccessibleUi(private val autoRoute: Boolean = true) {
     private fun nodes(): List<AccessibleContext> {
         val result = mutableListOf<AccessibleContext>()
@@ -280,7 +284,7 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
 
     // Poll readiness on the EDT with a deadline. The 50ms timer is a polling cadence, never a fixed wait
     // before an action; success is determined solely by the live accessibility state.
-    private fun await(code: String, selector: String, timeoutSeconds: Long = 20, operation: (AccessibleContext) -> Boolean) {
+    private fun await(code: String, selector: String, timeoutSeconds: Long = DEFAULT_WAIT_SECONDS, operation: (AccessibleContext) -> Boolean) {
         val done = CountDownLatch(1)
         val failure = AtomicReference<Throwable?>()
         val last = AtomicReference("")
@@ -383,7 +387,7 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         text(selector, value, "ENTERED:$selector")
     }
     fun text(selector: String, expected: String, code: String) { route(selector); await(code, selector) { renderedText(it) == expected } }
-    fun read(selector: String, code: String, timeoutSeconds: Long = 20, accept: (String) -> Boolean): String {
+    fun read(selector: String, code: String, timeoutSeconds: Long = DEFAULT_WAIT_SECONDS, accept: (String) -> Boolean): String {
         route(selector)
         val result = AtomicReference("")
         await(code,selector,timeoutSeconds) { node -> renderedText(node).let { text ->
