@@ -2,7 +2,7 @@
 
 ## Configuración vigente · 12/12/2026
 
-El único job obligatorio sigue siendo **Euskera CI** (`checks`). En Windows 2025, con límite de 35 minutos, prepara Python 3.14.3 y Temurin 21.0.8. Se conservan los eventos de PR, incluso en borradores, el push a main, la ejecución manual y la cancelación de ejecuciones reemplazadas. No se filtran rutas. La protección clásica de main ya exige ese nombre.
+El único job obligatorio sigue siendo **Euskera CI** (`checks`). En Windows 2025, con límite de 35 minutos, prepara Python 3.14.3 y Temurin 21.0.8. Se conservan los eventos de PR, incluso en borradores, el push a main, la ejecución manual y la cancelación de ejecuciones reemplazadas. No se filtran rutas. En el repositorio público la protección de rama de main aún no está configurada (pendiente: exigir ese nombre).
 
 1. El checkout debe coincidir con `GITHUB_SHA` al inicio y al final. No se aceptan directorios previos de resultados. La identidad incluye el intento y distingue el merge de prueba del head y la base de la PR.
 2. [El ejecutor Python](../ci/run_python_checks.py) registra B09, el verificador y el kit de unidades. Se validan SHA, suite, run e intento. El piloto exige simultáneamente salida 2 y estado `quarantined`.
@@ -30,7 +30,7 @@ La invocación conjunta compiló una vez cada conjunto Kotlin y terminó con có
 
 ## Historial de CI
 
-Los apartados siguientes documentan versiones anteriores. Prevalece la configuración vigente descrita arriba.
+Los apartados siguientes documentan versiones anteriores. Prevalece la configuración vigente descrita arriba. Cualquier referencia a Android (lint, APK, instrumentación, dispositivos) es solo historia: el proyecto es solo Windows. El plugin `com.android.application` sigue declarado con `apply false` en `prototipo_b07n/build.gradle.kts` porque quitarlo cambia la resolución del classpath de Gradle (pasa a requerir `error_prone_annotations-2.27.0`, que no está en `verification-metadata.xml`); retirarlo exige regenerar y contrastar esos hashes.
 
 ## Corrección de espera inicial del recorrido de estudio (07/12/2026)
 
