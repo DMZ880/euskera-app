@@ -21,7 +21,7 @@ data class LlamaConfig(val home: File, val port: Int = 8080, val modelName: Stri
         ?: File(home, "modelos").listFiles { f -> f.isFile && f.name.endsWith(".gguf") && f.name.startsWith("Latxa") }?.minByOrNull { it.name }
     companion object {
         const val DEFAULT_MODEL = "Latxa-Llama-3.1-8B-Instruct.Q4_K_M.gguf"
-        val DEFAULT_HOME = File("C:/Users/USUARIO/Documents/Euskera/_ia")
+        val DEFAULT_HOME = File(System.getProperty("user.home"), "Documents/Euskera/_ia")
         fun resolve(): LlamaConfig = LlamaConfig(
             (System.getProperty("euskera.ia") ?: System.getenv("EUSKERA_IA_HOME"))?.let(::File) ?: DEFAULT_HOME,
             port = System.getProperty("euskera.ia.port")?.toIntOrNull() ?: 8080)
