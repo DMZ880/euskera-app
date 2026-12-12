@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe en euskera una frase que diga qué te gusta (con gustatzen zait) y otra que diga cómo estás (por ejemplo, hambre, sed, frío o calor). Usa solo las fórmulas de la unidad. No incluyas datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿usa gustatzen zait con lo que te gusta? ¿distingue gose naiz de egarri naiz?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d09.personal.likes.free-likes-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d09.personal.likes.free-likes-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d09.personal.likes.free-likes-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Dices qué prefieres hacer. Escribe en euskera «Prefiero ir al cine». Escríbelo de memoria; puedes omitir el punto final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d09.personal.likes.write-prefer-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d09.personal.likes.write-prefer-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d09.personal.likes.write-prefer-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
