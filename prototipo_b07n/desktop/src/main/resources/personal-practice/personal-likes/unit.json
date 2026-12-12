@@ -1,0 +1,237 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Qué me gusta y cómo estoy · gustos, preferencias y estados (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Gustos y estados · Objetivo: decir qué te gusta, qué prefieres y cómo te sientes. Todo el euskera es literal de las fuentes públicas citadas (HABE, Frase a frase, y Gobierno Vasco, Modelos de conversaciones); no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Trabajarás escribiendo (sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Irakurtzea gustatzen zait: me gusta leer. Hiri hau gustatzen zait: me gusta esta ciudad. Nahiago dut zinemara joan: prefiero ir al cine. Paseatzea gustatuko litzaidake: me gustaría pasear. Gose naiz: tengo hambre. Egarri naiz: tengo sed. Hotz naiz: tengo frío. Bero naiz: tengo calor. Oso ondo nago: estoy muy bien. Ez nago oso ondo: no estoy muy bien. Zaila da: es difícil. Erraza da: es fácil. Copia la ortografía exacta; el punto final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "HABE · Frase a frase · Ezaugarriak, egoerak, zaletasunak\nIrakurtzea gustatzen zait\nHiri hau gustatzen zait\nNahiago dut zinemara joan\nPaseatzea gustatuko litzaidake\nGose naiz\nEgarri naiz\nHotz naiz\nBero naiz\nOso ondo nago\nEz nago oso ondo\nZaila da\nErraza da\n\nGobierno Vasco · Modelos de conversaciones\nZer-nolako liburuak irakurtzea gustatzen zaio?\nEdo irratiarekin esnatzea nahiago duzu?\nZuria ala beltza nahiago duzu?",
+      "exercise": null
+    },
+    {
+      "id": "write-read",
+      "phase": "PRACTICE",
+      "text_es": "1 · Escribe: me gusta leer",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-read",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-city",
+      "phase": "PRACTICE",
+      "text_es": "2 · Escribe: me gusta esta ciudad",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-city",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-prefer",
+      "phase": "PRACTICE",
+      "text_es": "3 · Escribe: prefiero ir al cine",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-prefer",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-like",
+      "phase": "PRACTICE",
+      "text_es": "4 · Completa: gustar y preferir",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gap-like",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-walk",
+      "phase": "PRACTICE",
+      "text_es": "5 · Entiende: me gustaría pasear",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gloss-walk",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-hungry",
+      "phase": "PRACTICE",
+      "text_es": "6 · Escribe: tengo hambre",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-hungry",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-thirsty",
+      "phase": "PRACTICE",
+      "text_es": "7 · Escribe: tengo sed",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-thirsty",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-cold",
+      "phase": "PRACTICE",
+      "text_es": "8 · Entiende: hotz naiz",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gloss-cold",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-hot",
+      "phase": "PRACTICE",
+      "text_es": "9 · Entiende: bero naiz",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gloss-hot",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-well",
+      "phase": "PRACTICE",
+      "text_es": "10 · Escribe: estoy muy bien",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-well",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-notwell",
+      "phase": "PRACTICE",
+      "text_es": "11 · Escribe: no estoy muy bien",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-notwell",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-hard",
+      "phase": "PRACTICE",
+      "text_es": "12 · Entiende: zaila da",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gloss-hard",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-easy",
+      "phase": "PRACTICE",
+      "text_es": "13 · Escribe: es fácil",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.write-easy",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-likes",
+      "phase": "PRODUCTION",
+      "text_es": "14 · Tu gusto y tu estado",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.free-likes",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-books",
+      "phase": "REVIEW",
+      "text_es": "15 · Entiende: qué libros le gusta leer",
+      "text_eu": null,
+      "exercise": {
+        "id": "d09.personal.likes.gloss-books",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "likes",
+      "step_id": "input",
+      "form": "gustatzen zait",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "likes",
+          "meaning_es": "me gusta; en Irakurtzea gustatzen zait"
+        }
+      ]
+    },
+    {
+      "id": "prefer",
+      "step_id": "input",
+      "form": "Nahiago dut",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "prefer",
+          "meaning_es": "prefiero; en Nahiago dut zinemara joan"
+        }
+      ]
+    },
+    {
+      "id": "hungry",
+      "step_id": "input",
+      "form": "Gose naiz",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "hungry",
+          "meaning_es": "tengo hambre; en Gose naiz"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "step_id": "input",
+      "form": "Hotz naiz",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "cold",
+          "meaning_es": "tengo frío; en Hotz naiz"
+        }
+      ]
+    },
+    {
+      "id": "hard",
+      "step_id": "input",
+      "form": "Zaila da",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "hard",
+          "meaning_es": "es difícil; en Zaila da"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.gustos",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "d98c25745280ee157be63d84d48f665d8c256135e2ba8bfc58a6b9afff9a5948",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 12/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: gustos, preferencias y estados, con una lista de HABE y los Modelos de conversaciones del Gobierno Vasco. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 12/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. La lista de HABE y el PDF del Gobierno Vasco no declaran licencia abierta: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "LIKES",
+      "url": "https://www.ikasbil.eus/es/esaldiz-esaldi/-/categories/16148721?p_r_p_categoryId=16148721",
+      "title": "HABE · Ikasbil · Frase a frase (Esaldiz esaldi) · Ezaugarriak, egoerak, zaletasunak",
+      "locator": "categoría «Características- Situaciones- Preferencias» (16148721): lista de unas 40 frases con traducción al castellano y al francés",
+      "checked_on": "2026-12-12",
+      "finding_es": "Lista de HABE, consultada en el navegador el 12/12/2026; no se descarga ningún archivo. Cada entrada trae la frase en euskera y su traducción al castellano. Se usan frases cortas literales como modelo, con la traducción al español de la propia lista: gustos (Irakurtzea gustatzen zait, Hiri hau gustatzen zait), preferencia (Nahiago dut zinemara joan), deseo (Paseatzea gustatuko litzaidake), estados (Gose naiz, Egarri naiz, Hotz naiz, Bero naiz, Oso ondo nago, Ez nago oso ondo) y dificultad (Zaila da, Erraza da). Respalda estas frases, no una regla general de cómo se expresa un gusto. No se usan Badaukat gogoa (su traducción castellana «Ya tengo ganas» contradice la francesa «Je n'ai pas envie») ni Lanak ematen dizkit."
+    },
+    {
+      "id": "MODELS",
+      "url": "https://www.euskadi.eus/contenidos/informacion/6503/es_2415/adjuntos/ModelosdeConversaciones_CAST.pdf#page=64",
+      "title": "Gobierno Vasco · Modelos de conversaciones: castellano-euskera (Hizketa-ereduak, 1.ª ed. 2015)",
+      "locator": "tres modelos de conversación: páginas impresas 56, 61 y 63 (visor del PDF: 57, 62 y 64)",
+      "checked_on": "2026-12-12",
+      "finding_es": "Edición digital en castellano de la ficha oficial del Gobierno Vasco (PDF descargado el 11/12/2026 solo a materiales_locales/; no se incorpora al repositorio). Segunda fuente, independiente de HABE, para la estructura de gustar y preferir: Zer-nolako liburuak irakurtzea gustatzen zaio? («¿Qué clase de libros le gusta leer?»), Edo irratiarekin esnatzea nahiago duzu? («¿O prefiere despertarse con la radio?») y Zuria ala beltza nahiago duzu? («¿Prefiere la uva blanca o la negra?»). Son frases de trato formal o de tercera persona: contrastan la estructura (verbo en -tzea + gustatzen, nahiago + auxiliar), no las frases en primera persona de la lista de HABE."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-read",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "45c7b328613f5712b33e76de29a63203dee3f34d29fad5403c1046a5d2091dd4",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Irakurtzea gustatzen zait para «Me gusta leer»: irakurtzea = leer, gustatzen zait = me gusta. Los «Modelos de conversaciones» del Gobierno Vasco contrastan la estructura con Zer-nolako liburuak irakurtzea gustatzen zaio? («¿Qué clase de libros le gusta leer?»): verbo en -tzea + gustatzen + una forma de zait. Se acepta la misma frase con punto final.",
+      "source_ids": [
+        "LIKES",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Irakurtzea gustatzen zait."
+          ],
+          "source_ids": [
+            "LIKES",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Irakurtzea gustatzen zait para «Me gusta leer»: irakurtzea = leer, gustatzen zait = me gusta. Los «Modelos de conversaciones» del Gobierno Vasco contrastan la estructura con Zer-nolako liburuak irakurtzea gustatzen zaio? («¿Qué clase de libros le gusta leer?»): verbo en -tzea + gustatzen + una forma de zait. Se acepta la misma frase con punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Irakurtzea gustatzen zait"
+          ],
+          "source_ids": [
+            "LIKES",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Irakurtzea gustatzen zait para «Me gusta leer»: irakurtzea = leer, gustatzen zait = me gusta. Los «Modelos de conversaciones» del Gobierno Vasco contrastan la estructura con Zer-nolako liburuak irakurtzea gustatzen zaio? («¿Qué clase de libros le gusta leer?»): verbo en -tzea + gustatzen + una forma de zait. Se acepta la misma frase con punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hiri hau gustatzen zait."
+        ],
+        [
+          "Hiri hau gustatzen zait"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Irakurtzea gustatzen zait para «Me gusta leer»: irakurtzea = leer, gustatzen zait = me gusta. Los «Modelos de conversaciones» del Gobierno Vasco contrastan la estructura con Zer-nolako liburuak irakurtzea gustatzen zaio? («¿Qué clase de libros le gusta leer?»): verbo en -tzea + gustatzen + una forma de zait. Se acepta la misma frase con punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-city",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "124a0c7d8f48944869bee30e5132a10080f8db2caa3c98af134f707947433d27",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Hiri hau gustatzen zait para «Me gusta esta ciudad»: hiri hau = esta ciudad. Con un nombre (no un verbo) delante, gustatzen zait sigue igual. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hiri hau gustatzen zait."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Hiri hau gustatzen zait para «Me gusta esta ciudad»: hiri hau = esta ciudad. Con un nombre (no un verbo) delante, gustatzen zait sigue igual. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hiri hau gustatzen zait"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Hiri hau gustatzen zait para «Me gusta esta ciudad»: hiri hau = esta ciudad. Con un nombre (no un verbo) delante, gustatzen zait sigue igual. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Irakurtzea gustatzen zait."
+        ],
+        [
+          "Irakurtzea gustatzen zait"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Hiri hau gustatzen zait para «Me gusta esta ciudad»: hiri hau = esta ciudad. Con un nombre (no un verbo) delante, gustatzen zait sigue igual. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-prefer",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "0ea8c3bd0984cb9d228e7c7dbb48437b3541a16ed6f4ee82c379e0e995b0e581",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Nahiago dut zinemara joan para «Prefiero ir al cine»: nahiago dut = prefiero, zinemara = al cine, joan = ir. Los «Modelos de conversaciones» del Gobierno Vasco contrastan nahiago + auxiliar con Edo irratiarekin esnatzea nahiago duzu? («¿O prefiere despertarse con la radio?»), en trato formal. Se acepta la misma frase con punto final.",
+      "source_ids": [
+        "LIKES",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Nahiago dut zinemara joan."
+          ],
+          "source_ids": [
+            "LIKES",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Nahiago dut zinemara joan para «Prefiero ir al cine»: nahiago dut = prefiero, zinemara = al cine, joan = ir. Los «Modelos de conversaciones» del Gobierno Vasco contrastan nahiago + auxiliar con Edo irratiarekin esnatzea nahiago duzu? («¿O prefiere despertarse con la radio?»), en trato formal. Se acepta la misma frase con punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Nahiago dut zinemara joan"
+          ],
+          "source_ids": [
+            "LIKES",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Nahiago dut zinemara joan para «Prefiero ir al cine»: nahiago dut = prefiero, zinemara = al cine, joan = ir. Los «Modelos de conversaciones» del Gobierno Vasco contrastan nahiago + auxiliar con Edo irratiarekin esnatzea nahiago duzu? («¿O prefiere despertarse con la radio?»), en trato formal. Se acepta la misma frase con punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Irakurtzea gustatzen zait."
+        ],
+        [
+          "Irakurtzea gustatzen zait"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Nahiago dut zinemara joan para «Prefiero ir al cine»: nahiago dut = prefiero, zinemara = al cine, joan = ir. Los «Modelos de conversaciones» del Gobierno Vasco contrastan nahiago + auxiliar con Edo irratiarekin esnatzea nahiago duzu? («¿O prefiere despertarse con la radio?»), en trato formal. Se acepta la misma frase con punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gap-like",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f7a8ccac0ace6ec9729a20bac5e2d5276374cddfad821151dd589512751382ab",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) usa gustatzen en Irakurtzea gustatzen zait y Nahiago en Nahiago dut zinemara joan. Los dos huecos no se pueden intercambiar: cambiarían el sentido de cada frase, por eso se rechazan invertidos.",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "gustatzen",
+            "Nahiago"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) usa gustatzen en Irakurtzea gustatzen zait y Nahiago en Nahiago dut zinemara joan. Los dos huecos no se pueden intercambiar: cambiarían el sentido de cada frase, por eso se rechazan invertidos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Nahiago",
+          "gustatzen"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) usa gustatzen en Irakurtzea gustatzen zait y Nahiago en Nahiago dut zinemara joan. Los dos huecos no se pueden intercambiar: cambiarían el sentido de cada frase, por eso se rechazan invertidos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gloss-walk",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "23b102174b491f02fc2731c39d1a2c1d7d3ca721501f039b3ecaaebad6a22352",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Paseatzea gustatuko litzaidake como «Me gustaría pasear». La traducción al español es la de la propia lista. Paseatzea = pasear; gustatuko litzaidake = me gustaría (deseo, no el gusto de siempre de gustatzen zait). Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Me gustaría pasear"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Paseatzea gustatuko litzaidake como «Me gustaría pasear». La traducción al español es la de la propia lista. Paseatzea = pasear; gustatuko litzaidake = me gustaría (deseo, no el gusto de siempre de gustatzen zait). Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Me gustaria pasear"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Paseatzea gustatuko litzaidake como «Me gustaría pasear». La traducción al español es la de la propia lista. Paseatzea = pasear; gustatuko litzaidake = me gustaría (deseo, no el gusto de siempre de gustatzen zait). Esta frase solo la respalda la lista de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Me gusta pasear"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Paseatzea gustatuko litzaidake como «Me gustaría pasear». La traducción al español es la de la propia lista. Paseatzea = pasear; gustatuko litzaidake = me gustaría (deseo, no el gusto de siempre de gustatzen zait). Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-hungry",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c2296f41a855f7e903e8073d11545a3710567e5e2343656a612914712e6d32ef",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Gose naiz para «Tengo hambre»: gose = hambre. Egarri naiz es «tengo sed», otra frase. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Gose naiz."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Gose naiz para «Tengo hambre»: gose = hambre. Egarri naiz es «tengo sed», otra frase. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Gose naiz"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Gose naiz para «Tengo hambre»: gose = hambre. Egarri naiz es «tengo sed», otra frase. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Egarri naiz."
+        ],
+        [
+          "Egarri naiz"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Gose naiz para «Tengo hambre»: gose = hambre. Egarri naiz es «tengo sed», otra frase. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-thirsty",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "699bb1c1cc5629eb1140bd2525f5ff0b5a651ee00256e2b89e52c5dd79a0be1c",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Egarri naiz para «Tengo sed»: egarri = sed. Es la forma de la primera persona de la pregunta Egarri zara? («¿Tienes sed?») de D08. Gose naiz es «tengo hambre». Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Egarri naiz."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Egarri naiz para «Tengo sed»: egarri = sed. Es la forma de la primera persona de la pregunta Egarri zara? («¿Tienes sed?») de D08. Gose naiz es «tengo hambre». Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Egarri naiz"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Egarri naiz para «Tengo sed»: egarri = sed. Es la forma de la primera persona de la pregunta Egarri zara? («¿Tienes sed?») de D08. Gose naiz es «tengo hambre». Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Gose naiz."
+        ],
+        [
+          "Gose naiz"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Egarri naiz para «Tengo sed»: egarri = sed. Es la forma de la primera persona de la pregunta Egarri zara? («¿Tienes sed?») de D08. Gose naiz es «tengo hambre». Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gloss-cold",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8cea1b3d328f9c57926888a36e2030f1a47f7dc58a3947aebe0ed667b1e5de99",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Hotz naiz como «Tengo frío». La traducción al español es la de la propia lista. Bero naiz es el contrario, «tengo calor». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Tengo frío"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Hotz naiz como «Tengo frío». La traducción al español es la de la propia lista. Bero naiz es el contrario, «tengo calor». Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Tengo frio"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Hotz naiz como «Tengo frío». La traducción al español es la de la propia lista. Bero naiz es el contrario, «tengo calor». Esta frase solo la respalda la lista de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Tengo calor"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Hotz naiz como «Tengo frío». La traducción al español es la de la propia lista. Bero naiz es el contrario, «tengo calor». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gloss-hot",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "483bd8c626eb0abd35d8b5164c07509640a15fd417d2708d968c78e8b1c83b8c",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Bero naiz como «Tengo calor». La traducción al español es la de la propia lista. Hotz naiz es el contrario, «tengo frío». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Tengo calor"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Bero naiz como «Tengo calor». La traducción al español es la de la propia lista. Hotz naiz es el contrario, «tengo frío». Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Tengo frío"
+        ],
+        [
+          "Tengo frio"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Bero naiz como «Tengo calor». La traducción al español es la de la propia lista. Hotz naiz es el contrario, «tengo frío». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-well",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "269b07ae7c72a2cbc423ab7693f1eedc3ab6fd2f7491dc187a3e4242e9a174bd",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Oso ondo nago para «Estoy muy bien»: oso = muy, ondo = bien, nago = estoy. Ez nago oso ondo («No estoy muy bien») es la negación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Oso ondo nago."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Oso ondo nago para «Estoy muy bien»: oso = muy, ondo = bien, nago = estoy. Ez nago oso ondo («No estoy muy bien») es la negación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Oso ondo nago"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Oso ondo nago para «Estoy muy bien»: oso = muy, ondo = bien, nago = estoy. Ez nago oso ondo («No estoy muy bien») es la negación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Ez nago oso ondo."
+        ],
+        [
+          "Ez nago oso ondo"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Oso ondo nago para «Estoy muy bien»: oso = muy, ondo = bien, nago = estoy. Ez nago oso ondo («No estoy muy bien») es la negación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-notwell",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "afab7a314bf3033e18ed3b587256398fbc9896c2d9482e8daa0d4ef7041799e5",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Ez nago oso ondo para «No estoy muy bien»: ez = no, delante del verbo nago. Oso ondo nago es la afirmación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Ez nago oso ondo."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Ez nago oso ondo para «No estoy muy bien»: ez = no, delante del verbo nago. Oso ondo nago es la afirmación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Ez nago oso ondo"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Ez nago oso ondo para «No estoy muy bien»: ez = no, delante del verbo nago. Oso ondo nago es la afirmación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Oso ondo nago."
+        ],
+        [
+          "Oso ondo nago"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Ez nago oso ondo para «No estoy muy bien»: ez = no, delante del verbo nago. Oso ondo nago es la afirmación y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gloss-hard",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "42be17ea43ce52436af2db7f35ee3a1a2d4192b0b8c73ec6697b394d1a9de715",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Zaila da como «Es difícil». La traducción al español es la de la propia lista. Erraza da es lo contrario, «es fácil». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Es difícil"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Zaila da como «Es difícil». La traducción al español es la de la propia lista. Erraza da es lo contrario, «es fácil». Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Es dificil"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Zaila da como «Es difícil». La traducción al español es la de la propia lista. Erraza da es lo contrario, «es fácil». Esta frase solo la respalda la lista de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Es fácil"
+        ],
+        [
+          "Es facil"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) traduce Zaila da como «Es difícil». La traducción al español es la de la propia lista. Erraza da es lo contrario, «es fácil». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.write-easy",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "0cff75c7933a3f44c48b80c12cad43b365b7c00f9d138cc92aad3884f621f4a0",
+      "explanation_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Erraza da para «Es fácil». Zaila da es «es difícil» y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Erraza da."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Erraza da para «Es fácil». Zaila da es «es difícil» y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Erraza da"
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Erraza da para «Es fácil». Zaila da es «es difícil» y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zaila da."
+        ],
+        [
+          "Zaila da"
+        ]
+      ],
+      "negative_basis_es": "La lista «Características, situaciones, preferencias» (HABE, Frase a frase) da Erraza da para «Es fácil». Zaila da es «es difícil» y aquí se rechaza. Se acepta la misma frase con punto final. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.free-likes",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "aba002098da3454655a6a785b40ee821b33e9b69b3c45e67503e1d4c42b15eb1",
+      "explanation_es": "Modelo de comparación, no solución única: combina un gusto y un estado de la lista. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "LIKES"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Irakurtzea gustatzen zait. Gose naiz."
+          ],
+          "source_ids": [
+            "LIKES"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina un gusto y un estado de la lista. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d09.personal.likes.gloss-books",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1b8b51a846aaa29b5f313d64c7310baee4cce88cc24bd7e5f55ff3e935c42bdd",
+      "explanation_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Qué clase de libros le gusta leer?"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Qué clase de libros le gusta leer?"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué clase de libros le gusta leer"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Qué clase de libros le gusta leer"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que clase de libros le gusta leer?"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que clase de libros le gusta leer?"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que clase de libros le gusta leer"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que clase de libros le gusta leer"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Qué clase de libros te gusta leer?"
+        ],
+        [
+          "Qué clase de libros te gusta leer?"
+        ],
+        [
+          "¿Qué clase de libros te gusta leer"
+        ],
+        [
+          "Qué clase de libros te gusta leer"
+        ],
+        [
+          "¿Que clase de libros te gusta leer?"
+        ],
+        [
+          "Que clase de libros te gusta leer?"
+        ],
+        [
+          "¿Que clase de libros te gusta leer"
+        ],
+        [
+          "Que clase de libros te gusta leer"
+        ]
+      ],
+      "negative_basis_es": "Los «Modelos de conversaciones» del Gobierno Vasco traducen Zer-nolako liburuak irakurtzea gustatzen zaio? como «¿Qué clase de libros le gusta leer?» (página impresa 63). Es la misma estructura que Irakurtzea gustatzen zait, con zaio («a él/ella, a usted») en lugar de zait («a mí»). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

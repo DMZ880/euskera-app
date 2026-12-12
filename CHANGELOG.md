@@ -2,6 +2,11 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · unidad D09 «Qué me gusta y cómo estoy» · 12/12/2026
+
+- Nueva unidad **D09 · Qué me gusta y cómo estoy** (`euskera.personal.gustos`, [procedencia](contenido_personal_d09/ORIGEN_PERSONAL.md)): decir qué te gusta y qué prefieres y describir cómo estás (hambre, sed, frío, calor, bien, mal, fácil, difícil), 15 actividades, todas tecleadas (0 % de acierto al azar), una de ellas `review` (producción libre). Fuentes: la lista pública de HABE *Frase a frase: características, situaciones, preferencias* (leída en el navegador; no se descargó nada) y los *Modelos de conversaciones* del Gobierno Vasco, ya guardados en `materiales_locales/`.
+- Segunda fuente, con límite declarado: el PDF del Gobierno Vasco confirma la **estructura** de gustar y preferir con frases de trato formal o de tercera persona, no las frases literales en primera persona de HABE. Los estados (`Gose naiz`, `Hotz naiz`…) y el resto solo los respalda HABE y cada explicación lo dice. Se descartan `Badaukat gogoa` (traducciones contradictorias) y `Lanak ematen dizkit`.
+- Pruebas nuevas `PersonalLikesTests` (3, en `ci/required_checks.json`): respuestas, variantes y rechazos; recarga de progreso y tarjetas; y que el progreso y las tarjetas guardados de D06 y D08 siguen intactos. Las listas exactas de lecciones de `PersonalDataTests`, `PersonalPlacesWriteTests`, `PersonalHoursTests` y `PersonalDrinksTests` incluyen ahora D09. D05, D06, D06b, D07 y D08 no cambian.
 ## Sin versionar · unidad D08 «¿Qué quieres beber?» · 11/12/2026
 
 - Nueva unidad **D08 · ¿Qué quieres beber?** (`euskera.personal.bebidas`, [procedencia](contenido_personal_d08/ORIGEN_PERSONAL.md)): ofrecer y entender bebidas y pedir cafés, 15 actividades, todas tecleadas (0 % de acierto al azar), una de ellas `review` (producción libre). Fuentes: dos fichas públicas de HABE (Ingura A1), *Edarien izenak* y *Zer kafe eskatuko duzu?*, leídas en el navegador; no se descargó ningún archivo.

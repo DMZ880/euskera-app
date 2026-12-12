@@ -1,0 +1,9 @@
+{
+  "body_version": "1.0.0",
+  "mode": "declared_exact",
+  "criteria_es": [
+    "Práctica personal contrastada; sin revisión profesional.",
+    "Respuestas no cubiertas: pendientes (needs_review), sin penalización."
+  ],
+  "uncertain_outcome": "needs_review"
+}
