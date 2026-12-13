@@ -2,7 +2,7 @@
 
 ## Configuración vigente · 12/12/2026
 
-El único job obligatorio sigue siendo **Euskera CI** (`checks`). En Windows 2025, con límite de 35 minutos, prepara Python 3.14.3 y Temurin 21.0.8. Se conservan los eventos de PR, incluso en borradores, el push a main, la ejecución manual y la cancelación de ejecuciones reemplazadas. No se filtran rutas. En el repositorio público la protección de rama de main aún no está configurada (pendiente: exigir ese nombre).
+El único job obligatorio sigue siendo **Euskera CI** (`checks`). En Windows 2025, con límite de 50 minutos (subido desde 35 el 13/12/2026: con 11 unidades de situaciones cotidianas el recorrido completo ya rondaba los 33 minutos y se cancelaba por tiempo, sin fallos de prueba), prepara Python 3.14.3 y Temurin 21.0.8. Se conservan los eventos de PR, incluso en borradores, el push a main, la ejecución manual y la cancelación de ejecuciones reemplazadas. No se filtran rutas. En el repositorio público la protección de rama de main aún no está configurada (pendiente: exigir ese nombre).
 
 1. El checkout debe coincidir con `GITHUB_SHA` al inicio y al final. No se aceptan directorios previos de resultados. La identidad incluye el intento y distingue el merge de prueba del head y la base de la PR.
 2. [El ejecutor Python](../ci/run_python_checks.py) registra B09, el verificador y el kit de unidades. Se validan SHA, suite, run e intento. El piloto exige simultáneamente salida 2 y estado `quarantined`.
