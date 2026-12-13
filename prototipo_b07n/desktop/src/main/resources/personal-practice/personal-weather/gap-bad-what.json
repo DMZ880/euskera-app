@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «Hoy hace mal tiempo»: Eguraldi ___ dago gaur.\nHueco 2, «¿Qué tiempo hace hoy?»: Zer ___ dago gaur?",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "bad",
+      "weather"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d12.personal.weather.gap-bad-what-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d12.personal.weather.gap-bad-what-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d12.personal.weather.gap-bad-what-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

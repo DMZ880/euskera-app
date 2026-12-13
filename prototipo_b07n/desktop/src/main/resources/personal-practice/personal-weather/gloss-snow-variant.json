@@ -1,0 +1,19 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Esta nevando"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Nieva"
+      ],
+      "required_context": {}
+    }
+  ]
+}

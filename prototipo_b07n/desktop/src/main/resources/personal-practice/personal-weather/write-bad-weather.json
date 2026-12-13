@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Cuentas cómo está el día. Escribe en euskera «Hoy hace mal tiempo». Escríbelo de memoria; puedes omitir el signo final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d12.personal.weather.write-bad-weather-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d12.personal.weather.write-bad-weather-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d12.personal.weather.write-bad-weather-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

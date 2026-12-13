@@ -1,0 +1,110 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Qué tiempo hace hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Qué tiempo hace hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Qué tiempo hace hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Que tiempo hace hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Que tiempo hace hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Que tiempo hace hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Que tiempo hace hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Qué tiempo hay hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Qué tiempo hay hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Qué tiempo hay hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Qué tiempo hay hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer11",
+      "parts": [
+        "¿Que tiempo hay hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer12",
+      "parts": [
+        "Que tiempo hay hoy?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer13",
+      "parts": [
+        "¿Que tiempo hay hoy"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer14",
+      "parts": [
+        "Que tiempo hay hoy"
+      ],
+      "required_context": {}
+    }
+  ]
+}

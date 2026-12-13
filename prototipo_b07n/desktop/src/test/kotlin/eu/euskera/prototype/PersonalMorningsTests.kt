@@ -115,7 +115,7 @@ class PersonalMorningsTests {
     @Test fun savedD06D08AndD09ProgressAndCardsSurviveTheArrivalOfD10() = isolated { root ->
         // Real previous host: same pins and bytes, D10 absent.
         val old = PersonalPracticePackages.open(root, root) { path ->
-            if (path.startsWith("personal-mornings") || path.startsWith("personal-family")) error("not in previous build") else resource(path)
+            if (path.startsWith("personal-mornings") || path.startsWith("personal-family") || path.startsWith("personal-weather")) error("not in previous build") else resource(path)
         }
         assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.gustos", "euskera.personal.autobus"),
             old.lessons().map { it.packageRef.id })
@@ -154,7 +154,7 @@ class PersonalMorningsTests {
             assertEquals(2, oldCards.size)
         }
         val current = PersonalPracticeCatalog.open(root)
-        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.gustos", packageId, "euskera.personal.familia", "euskera.personal.autobus"),
+        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.gustos", packageId, "euskera.personal.familia", "euskera.personal.tiempo", "euskera.personal.autobus"),
             current.lessons().map { it.packageRef.id })
         val sameD06 = current.lessons().single { it.packageRef.id == "euskera.personal.lugares" }
         val sameD09 = current.lessons().single { it.packageRef.id == "euskera.personal.gustos" }
