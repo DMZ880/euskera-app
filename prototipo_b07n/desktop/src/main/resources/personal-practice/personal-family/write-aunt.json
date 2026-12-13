@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Te preguntan quién es la hermana de tu padre. Escribe en euskera «Es nuestra tía». Escríbelo de memoria; puedes omitir el signo final.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d11.personal.family.write-aunt-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d11.personal.family.write-aunt-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d11.personal.family.write-aunt-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "Mi familia · nombrar parientes y preguntar por ellos (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "Mi familia · Objetivo: nombrar a tus parientes más cercanos y preguntar quién es quién o cómo está alguien. Todo el euskera es literal de las fuentes públicas citadas (HABE, Familia-izenak, y Gobierno Vasco, Modelos de conversaciones); no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Trabajarás escribiendo (sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Gure aita eta ama gure gurasoak dira: nuestro padre y nuestra madre son nuestros progenitores (gurasoak = padres). Gure aitaren arreba, nor da? Izeba da: la hermana de nuestro padre, ¿quién es? Es nuestra tía (izeba = tía). Eta gure amaren neba? Osaba: ¿y el hermano de nuestra madre? Nuestro tío (osaba = tío). Gure osaba edo izebaren seme-alabak, zer dira? Lehengusuak dira: los hijos e hijas de nuestra tía o tío, ¿qué son? Son primos y primas (lehengusuak). Eta gure gurasoen gurasoak? Aitona-amonak dira: ¿y los padres de nuestros padres? Son los abuelos (aitona-amonak). Para preguntar con cortesía por alguien: Zer moduz (dago) zure aita? (¿cómo está su padre?). El PDF del Gobierno Vasco confirma los nombres, pero da neba como forma bizkaina de «hermano»; el uso de neba en «el hermano de nuestra madre» solo lo respalda HABE. Copia la ortografía exacta; el signo final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "HABE · Familia-izenak\nGure aita eta ama gure gurasoak dira.\nGure aitaren arreba, nor da?\nIzeba da.\nEta gure amaren neba?\nOsaba.\nGure osaba edo izebaren seme-alabak, zer dira?\nLehengusuak dira.\nEta gure gurasoen gurasoak?\nAitona-amonak dira.\n\nGobierno Vasco · Modelos de conversaciones, parientes\nAita\nAma\nGurasoak\nAitona-amonak\nIzeba\nOsaba\nLehengusua\nLehengusu-lehengusinak\nZer moduz (dago) zure aita?",
+      "exercise": null
+    },
+    {
+      "id": "gloss-aunt-q",
+      "phase": "PRACTICE",
+      "text_es": "1 · Entiende: ¿quién es la hermana de mi padre?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-aunt-q",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-aunt",
+      "phase": "PRACTICE",
+      "text_es": "2 · Entiende: es mi tía",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-aunt",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-uncle",
+      "phase": "PRACTICE",
+      "text_es": "3 · Entiende: mi tío",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-uncle",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-cousins",
+      "phase": "PRACTICE",
+      "text_es": "4 · Entiende: mis primos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-cousins",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-grandparents",
+      "phase": "PRACTICE",
+      "text_es": "5 · Entiende: mis abuelos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-grandparents",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-parents",
+      "phase": "PRACTICE",
+      "text_es": "6 · Entiende: mi padre y mi madre",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-parents",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-aunt",
+      "phase": "PRACTICE",
+      "text_es": "7 · Escribe: es mi tía",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.write-aunt",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-uncle",
+      "phase": "PRACTICE",
+      "text_es": "8 · Escribe: mi tío",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.write-uncle",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-cousins",
+      "phase": "PRACTICE",
+      "text_es": "9 · Escribe: son mis primos",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.write-cousins",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-grandparents-q",
+      "phase": "PRACTICE",
+      "text_es": "10 · Escribe: ¿y los padres de mis padres?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.write-grandparents-q",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-ask-father",
+      "phase": "PRACTICE",
+      "text_es": "11 · Escribe: ¿cómo está su padre?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.write-ask-father",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-aunt-parents",
+      "phase": "PRACTICE",
+      "text_es": "12 · Completa: la hermana de mi padre y mis padres",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gap-aunt-parents",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-brother-what",
+      "phase": "PRACTICE",
+      "text_es": "13 · Completa: el hermano de mi madre y qué son",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gap-brother-what",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-family",
+      "phase": "PRODUCTION",
+      "text_es": "14 · Pregunta y responde por tu familia",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.free-family",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-cousins-word",
+      "phase": "REVIEW",
+      "text_es": "15 · Entiende: primos y primas",
+      "text_eu": null,
+      "exercise": {
+        "id": "d11.personal.family.gloss-cousins-word",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "parents",
+      "step_id": "input",
+      "form": "gurasoak",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "parents",
+          "meaning_es": "padres (padre y madre); en Gure aita eta ama gure gurasoak dira"
+        }
+      ]
+    },
+    {
+      "id": "aunt",
+      "step_id": "input",
+      "form": "izeba",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "aunt",
+          "meaning_es": "tía; en Izeba da"
+        }
+      ]
+    },
+    {
+      "id": "uncle",
+      "step_id": "input",
+      "form": "osaba",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "uncle",
+          "meaning_es": "tío; en Osaba"
+        }
+      ]
+    },
+    {
+      "id": "cousins",
+      "step_id": "input",
+      "form": "Lehengusuak",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "cousins",
+          "meaning_es": "primos y primas; en Lehengusuak dira"
+        }
+      ]
+    },
+    {
+      "id": "grandparents",
+      "step_id": "input",
+      "form": "Aitona-amonak",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "grandparents",
+          "meaning_es": "abuelos y abuelas; en Aitona-amonak dira"
+        }
+      ]
+    }
+  ]
+}

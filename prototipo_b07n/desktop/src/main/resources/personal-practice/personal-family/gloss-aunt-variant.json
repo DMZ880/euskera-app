@@ -1,0 +1,54 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Es nuestra tia"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Es tía"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Es tia"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "Es la tía"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Es la tia"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "Es mi tía"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Es mi tia"
+      ],
+      "required_context": {}
+    }
+  ]
+}

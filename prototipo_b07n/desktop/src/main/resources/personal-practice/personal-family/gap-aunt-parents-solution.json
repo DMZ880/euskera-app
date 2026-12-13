@@ -1,0 +1,13 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "arreba",
+        "gurasoak"
+      ],
+      "required_context": {}
+    }
+  ]
+}

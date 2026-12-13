@@ -41,7 +41,7 @@ class PersonalDataTests {
         fun resource(path: String) = requireNotNull(javaClass.getResourceAsStream("/personal-practice/$path")).use { it.readBytes() }
         // Simulate the real previous host: D05 is absent, old pins and bytes are unchanged.
         val old = PersonalPracticePackages.open(root, root) { path ->
-            if(path.startsWith("personal-data") || path.startsWith("personal-places") || path.startsWith("personal-hours") || path.startsWith("personal-drinks") || path.startsWith("personal-likes") || path.startsWith("personal-mornings")) error("not in previous build") else resource(path)
+            if(path.startsWith("personal-data") || path.startsWith("personal-places") || path.startsWith("personal-hours") || path.startsWith("personal-drinks") || path.startsWith("personal-likes") || path.startsWith("personal-mornings") || path.startsWith("personal-family")) error("not in previous build") else resource(path)
         }
         assertEquals(2, old.lessons().size)
         val identity = old.lessons().single { it.packageRef.id=="euskera.personal.identidad" }
@@ -57,8 +57,8 @@ class PersonalDataTests {
         }
         val current=PersonalPracticeCatalog.open(root)
         val lesson=current.lessons().single { it.packageRef.id=="euskera.personal.datos" }
-        assertEquals(9,current.lessons().size)
-        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.gustos", "euskera.personal.mananas", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
+        assertEquals(10,current.lessons().size)
+        assertEquals(listOf("euskera.personal.identidad", "euskera.personal.datos", "euskera.personal.lugares", "euskera.personal.lugares-escritura", "euskera.personal.horarios", "euskera.personal.bebidas", "euskera.personal.gustos", "euskera.personal.mananas", "euskera.personal.familia", "euskera.personal.autobus"), current.lessons().map { it.packageRef.id })
         val words=current.vocabulary(lesson,"input")
         assertEquals(setOf("izena","Non","bizi naiz"),words.map { it.form }.toSet())
         lateinit var after: JourneyProgress

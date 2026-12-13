@@ -1,0 +1,1049 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.familia",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "019e3c19d6283eb602cb9f268db7509c35221f9e4d55bc2efe414d5bdda5d7cc",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 13/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: la familia, con una ficha de HABE y el PDF de modelos de conversación del Gobierno Vasco como segunda fuente. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 13/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. La ficha de HABE y el PDF del Gobierno Vasco no declaran licencia abierta para este uso: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "FAMILY",
+      "url": "https://www.ikasbil.eus/es/dokutekako-fitxa?articleId=40018472",
+      "title": "HABE · Dokuteka · Familia-izenak (Ingura A1)",
+      "locator": "ficha 40018472 (A1, ficha fechada 03/11/2026): transcripción paralela con título y 10 enunciados (se usan 9)",
+      "checked_on": "2026-12-13",
+      "finding_es": "Ficha de HABE con vídeo enlazado (no se archiva ni se usa) y transcripción en euskera con traducción paralela al español, inglés y francés. Consultada la página y desplegada la transcripción el 13/12/2026; no se descarga ningún archivo. Se usan frases cortas literales como modelo, con la traducción española de la propia ficha: los padres, la tía, el tío, los primos y los abuelos, con sus preguntas. No se usa la línea «Gu beren semea-alabak gara.» (posible errata en la transcripción) ni el título. Algunas traducciones de la ficha son libres (nuestras/os primas/os, nuestras/os abuelas/os) y la consigna lo avisa. Respalda estas frases, no una regla general de cómo se nombra a la familia."
+    },
+    {
+      "id": "MODELS",
+      "url": "https://www.euskadi.eus/contenidos/informacion/6503/es_2415/adjuntos/ModelosdeConversaciones_CAST.pdf#page=20",
+      "title": "Gobierno Vasco · Modelos de conversaciones: castellano-euskera (Hizketa-ereduak, 1.ª ed. 2015)",
+      "locator": "«Preguntar por alguien» (página impresa 19) y «Parientes» (páginas impresas 20-21): visor del PDF 20-22",
+      "checked_on": "2026-12-13",
+      "finding_es": "PDF ya guardado el 11/12/2026 solo en materiales_locales/ (D07 y D09); no se descargó nada nuevo y no se incorpora al repositorio. Segunda fuente, independiente de HABE, para los nombres: Aita, Ama, Gurasoak (padres), Aitona-amonak (abuelos), Izeba (tía), Osaba (tío), Lehengusua y Lehengusu-lehengusinak (primos y primas), y la pregunta de cortesía Zer moduz (dago) zure aita? (¿cómo está su padre?). Límite: no trae las frases completas de HABE y, para «hermano» y «hermana», da neba como forma bizkaina y anaia, arreba o ahizpa como formas generales; no confirma, por tanto, el uso de neba en «el hermano de nuestra madre» de HABE. Las traducciones al español de estas palabras son las del PDF; la pregunta por el padre es traducción propia a partir de la del PDF."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-aunt-q",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "4b24a73d55c7aba6c66d6765112becaff3483265fb7c93ff2534b08239854ba2",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "source_ids": [
+        "FAMILY"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿qué es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, qué es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿qué es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, qué es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿que es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, que es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿que es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, que es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quién es la hermana de nuestro padre?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Quién es la hermana de nuestro padre?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quién es la hermana de nuestro padre"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quién es la hermana de nuestro padre"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quien es la hermana de nuestro padre?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quien es la hermana de nuestro padre?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Quien es la hermana de nuestro padre"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Quien es la hermana de nuestro padre"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿quién es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, quién es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿quién es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, quién es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿quien es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, quien es?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, ¿quien es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "La hermana de nuestro padre, quien es"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "El hermano de nuestro padre, ¿qué es?"
+        ],
+        [
+          "El hermano de nuestro padre, qué es?"
+        ],
+        [
+          "El hermano de nuestro padre, ¿qué es"
+        ],
+        [
+          "El hermano de nuestro padre, qué es"
+        ],
+        [
+          "El hermano de nuestro padre, ¿que es?"
+        ],
+        [
+          "El hermano de nuestro padre, que es?"
+        ],
+        [
+          "El hermano de nuestro padre, ¿que es"
+        ],
+        [
+          "El hermano de nuestro padre, que es"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aitaren arreba, nor da? como «La hermana de nuestro padre, ¿qué es?»: gure aitaren arreba = la hermana de nuestro padre, nor da = quién es. La traducción al español es la de la propia ficha. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-aunt",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "50ac4cf114b13216d11129c6472743c5d6663d154b654f16606777ba78a2442a",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha.",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Es nuestra tía"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Es nuestra tia"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Es tía"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Es tia"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Es la tía"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Es la tia"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Es mi tía"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Es mi tia"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Es nuestro tío"
+        ],
+        [
+          "Es nuestro tio"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Izeba da como «Es nuestra tía» (el «nuestra» lo da la pregunta anterior): izeba = tía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma izeba como «Tía» en su lista de parientes. La traducción al español es la de la propia ficha.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-uncle",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9dfcb14f91983a1929390d825eedc2644f9814330668f0025f6a2bbb5911a456",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha.",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Nuestro tío"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Nuestro tio"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tío"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Tio"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "El tío"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "El tio"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Mi tío"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Mi tio"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Nuestra tía"
+        ],
+        [
+          "Nuestra tia"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Osaba. como «Nuestro tío» (el «nuestro» lo da la pregunta anterior): osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma osaba como «Tío». La traducción al español es la de la propia ficha.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-cousins",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "6396e3d8af3f4568b7846fa57c09c9d217b48634c260eff9b1fec4dce304ee3a",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas).",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Son nuestros primos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Son primos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son primas y primos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son nuestras primas y primos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Nuestras/os primas/os"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son nuestras/os primas/os"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas). [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Son nuestros abuelos"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Lehengusuak dira a la pregunta por los hijos e hijas de la tía o del tío: lehengusuak = primos y primas, dira = son. La ficha lo traduce de forma libre («Nuestras/os primas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la raíz: Lehengusua y Lehengusu-lehengusinak (primos y primas).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-grandparents",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "cba446cfe603df773427a93706944e92f49faa7b93b4d68d59691bf3e75eb2dd",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)».",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Son nuestros abuelos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)». [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Son abuelos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)». [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son abuelas y abuelos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)». [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son nuestras abuelas y abuelos"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)». [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Son nuestras/os abuelas/os"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)». [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Son nuestros padres"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) responde Aitona-amonak dira a la pregunta por los padres de nuestros padres: aitona-amonak = abuelos y abuelas, dira = son. La ficha lo traduce de forma libre («Son nuestras/os abuelas/os»); la consigna usa una paráfrasis y se aceptan las dos. El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aitona-amonak como «Abuelos (abuelo y abuela)».",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-parents",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "cf2530ded73f745350db1d922d9e8378ae1f859d319bb6ea71a540a4da633a86",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aita eta ama gure gurasoak dira como «Nuestro padre y nuestra madre son nuestros progenitores»: aita = padre, ama = madre, gurasoak = progenitores (padres). El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aita, Ama y Gurasoak («Padres (padre y madre)»). «Padres» es un sinónimo habitual del autor, no de la ficha. La traducción al español es la de la propia ficha.",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Nuestro padre y nuestra madre son nuestros progenitores"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aita eta ama gure gurasoak dira como «Nuestro padre y nuestra madre son nuestros progenitores»: aita = padre, ama = madre, gurasoak = progenitores (padres). El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aita, Ama y Gurasoak («Padres (padre y madre)»). «Padres» es un sinónimo habitual del autor, no de la ficha. La traducción al español es la de la propia ficha. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Nuestro padre y nuestra madre son nuestros padres"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aita eta ama gure gurasoak dira como «Nuestro padre y nuestra madre son nuestros progenitores»: aita = padre, ama = madre, gurasoak = progenitores (padres). El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aita, Ama y Gurasoak («Padres (padre y madre)»). «Padres» es un sinónimo habitual del autor, no de la ficha. La traducción al español es la de la propia ficha. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Nuestro padre y nuestra madre son nuestros abuelos"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) traduce Gure aita eta ama gure gurasoak dira como «Nuestro padre y nuestra madre son nuestros progenitores»: aita = padre, ama = madre, gurasoak = progenitores (padres). El PDF «Modelos de conversaciones» del Gobierno Vasco lista Aita, Ama y Gurasoak («Padres (padre y madre)»). «Padres» es un sinónimo habitual del autor, no de la ficha. La traducción al español es la de la propia ficha.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.write-aunt",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "69d450d9d9db5e93f4ed4256a00c5c83183b51fc515329393cbf6937fa20a9b1",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Izeba da. para «Es nuestra tía»: izeba = tía, da = es. Se acepta la misma frase sin el punto final. Osaba es «tío», no «tía».",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Izeba da."
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Izeba da. para «Es nuestra tía»: izeba = tía, da = es. Se acepta la misma frase sin el punto final. Osaba es «tío», no «tía». [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Izeba da"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Izeba da. para «Es nuestra tía»: izeba = tía, da = es. Se acepta la misma frase sin el punto final. Osaba es «tío», no «tía». [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Osaba."
+        ],
+        [
+          "Osaba"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Izeba da. para «Es nuestra tía»: izeba = tía, da = es. Se acepta la misma frase sin el punto final. Osaba es «tío», no «tía».",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.write-uncle",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9748366254e1a9bb9511a8547065abd4dcb8d107bdd7c520ba4f9f8727cb6f8d",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Osaba. para «Nuestro tío»: osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco lo lista como «Tío». Se acepta la misma palabra sin el punto final. Izeba da es «Es nuestra tía».",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Osaba."
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Osaba. para «Nuestro tío»: osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco lo lista como «Tío». Se acepta la misma palabra sin el punto final. Izeba da es «Es nuestra tía». [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Osaba"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Osaba. para «Nuestro tío»: osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco lo lista como «Tío». Se acepta la misma palabra sin el punto final. Izeba da es «Es nuestra tía». [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Izeba da."
+        ],
+        [
+          "Izeba da"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Osaba. para «Nuestro tío»: osaba = tío. El PDF «Modelos de conversaciones» del Gobierno Vasco lo lista como «Tío». Se acepta la misma palabra sin el punto final. Izeba da es «Es nuestra tía».",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.write-cousins",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "bc0a0e80dca16846eebcf56253efe191bd9dc0e88e07716e3141e93f05a62fe5",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Lehengusuak dira. para «Nuestras/os primas/os»; la consigna usa una paráfrasis más natural. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma lehengusua y lehengusu-lehengusinak. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Lehengusuak dira."
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Lehengusuak dira. para «Nuestras/os primas/os»; la consigna usa una paráfrasis más natural. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma lehengusua y lehengusu-lehengusinak. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Lehengusuak dira"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Lehengusuak dira. para «Nuestras/os primas/os»; la consigna usa una paráfrasis más natural. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma lehengusua y lehengusu-lehengusinak. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Aitona-amonak dira."
+        ],
+        [
+          "Aitona-amonak dira"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Lehengusuak dira. para «Nuestras/os primas/os»; la consigna usa una paráfrasis más natural. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma lehengusua y lehengusu-lehengusinak. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.write-grandparents-q",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9b9d46463e4167a53f10522784c1d1957ad38165a35e1f5158e7ca560fba8d12",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Eta gure gurasoen gurasoak? para «¿Y el padre y la madre de nuestra madre y nuestro padre?»; la consigna usa una paráfrasis más corta: gure gurasoen gurasoak = los padres de nuestros padres. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "source_ids": [
+        "FAMILY"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eta gure gurasoen gurasoak?"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Eta gure gurasoen gurasoak? para «¿Y el padre y la madre de nuestra madre y nuestro padre?»; la consigna usa una paráfrasis más corta: gure gurasoen gurasoak = los padres de nuestros padres. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda la ficha de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eta gure gurasoen gurasoak"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Eta gure gurasoen gurasoak? para «¿Y el padre y la madre de nuestra madre y nuestro padre?»; la consigna usa una paráfrasis más corta: gure gurasoen gurasoak = los padres de nuestros padres. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda la ficha de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eta gure amaren neba?"
+        ],
+        [
+          "Eta gure amaren neba"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) da Eta gure gurasoen gurasoak? para «¿Y el padre y la madre de nuestra madre y nuestro padre?»; la consigna usa una paráfrasis más corta: gure gurasoen gurasoak = los padres de nuestros padres. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.write-ask-father",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "bfd546e3f1f8c6fbfb5b06254985ddc9db1f67d50cc0c221fa3416147401aa16",
+      "explanation_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da, en «Preguntar por alguien», Zer moduz (dago) zure aita? para «¿Cómo está su padre?»: zer moduz = qué tal, dago = está (el modelo lo pone entre paréntesis), zure aita = su padre. La traducción española del modelo está repartida en dos líneas del PDF y la consigna la reúne. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el PDF (una sola fuente); HABE no la trae.",
+      "source_ids": [
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer moduz (dago) zure aita?"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da, en «Preguntar por alguien», Zer moduz (dago) zure aita? para «¿Cómo está su padre?»: zer moduz = qué tal, dago = está (el modelo lo pone entre paréntesis), zure aita = su padre. La traducción española del modelo está repartida en dos líneas del PDF y la consigna la reúne. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el PDF (una sola fuente); HABE no la trae. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zer moduz (dago) zure aita"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da, en «Preguntar por alguien», Zer moduz (dago) zure aita? para «¿Cómo está su padre?»: zer moduz = qué tal, dago = está (el modelo lo pone entre paréntesis), zure aita = su padre. La traducción española del modelo está repartida en dos líneas del PDF y la consigna la reúne. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el PDF (una sola fuente); HABE no la trae. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Zer moduz (dago) zure ama?"
+        ],
+        [
+          "Zer moduz (dago) zure ama"
+        ]
+      ],
+      "negative_basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da, en «Preguntar por alguien», Zer moduz (dago) zure aita? para «¿Cómo está su padre?»: zer moduz = qué tal, dago = está (el modelo lo pone entre paréntesis), zure aita = su padre. La traducción española del modelo está repartida en dos líneas del PDF y la consigna la reúne. Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el PDF (una sola fuente); HABE no la trae.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gap-aunt-parents",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "5ab87388c74d51a4798bff867983e889b1460b7aae269626fe70478475279edb",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa arreba (hermana) en Gure aitaren arreba, nor da? y gurasoak (padres, progenitores) en Gure aita eta ama gure gurasoak dira. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "source_ids": [
+        "FAMILY"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "arreba",
+            "gurasoak"
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa arreba (hermana) en Gure aitaren arreba, nor da? y gurasoak (padres, progenitores) en Gure aita eta ama gure gurasoak dira. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "gurasoak",
+          "arreba"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa arreba (hermana) en Gure aitaren arreba, nor da? y gurasoak (padres, progenitores) en Gure aita eta ama gure gurasoak dira. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gap-brother-what",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "23ee1d4f119580e4bc4ddfe32f7b1d01aa5244cc35ffed2c71c57cdcc32ba8f7",
+      "explanation_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa neba en Eta gure amaren neba? («¿Y el hermano de nuestra madre?») y zer (qué) en Gure osaba edo izebaren seme-alabak, zer dira?. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da neba como forma bizkaina de «hermano» (anaia, en general), así que la segunda fuente no confirma neba; solo HABE lo respalda. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "source_ids": [
+        "FAMILY",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "neba",
+            "zer"
+          ],
+          "source_ids": [
+            "FAMILY",
+            "MODELS"
+          ],
+          "basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa neba en Eta gure amaren neba? («¿Y el hermano de nuestra madre?») y zer (qué) en Gure osaba edo izebaren seme-alabak, zer dira?. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da neba como forma bizkaina de «hermano» (anaia, en general), así que la segunda fuente no confirma neba; solo HABE lo respalda. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "zer",
+          "neba"
+        ]
+      ],
+      "negative_basis_es": "La ficha «Familia-izenak» (HABE, Ingura A1) usa neba en Eta gure amaren neba? («¿Y el hermano de nuestra madre?») y zer (qué) en Gure osaba edo izebaren seme-alabak, zer dira?. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da neba como forma bizkaina de «hermano» (anaia, en general), así que la segunda fuente no confirma neba; solo HABE lo respalda. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la ficha de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.free-family",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d3e185ac1e8f16a2546af21fe551b726e2c478bbc4a0cfd363fd068e6f1a4e46",
+      "explanation_es": "Modelo de comparación, no solución única: combina la pregunta de la ficha por la tía con su respuesta. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "FAMILY"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Gure aitaren arreba, nor da? Izeba da."
+          ],
+          "source_ids": [
+            "FAMILY"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina la pregunta de la ficha por la tía con su respuesta. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d11.personal.family.gloss-cousins-word",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8c50cfc610b125b088d0ecbdefa1a3226d4d365e549327ef2c6ee99b93c29664",
+      "explanation_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente).",
+      "source_ids": [
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Primos y primas"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Primos"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Los primos y las primas"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Primos (primos y primas)"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente). [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Abuelos"
+        ]
+      ],
+      "negative_basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco lista Lehengusu-lehengusinak bajo «Primos (primos y primas)»: lehengusu = primo, lehengusina = prima (forma bizkaina para «prima» en el PDF). Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. Esta forma solo la respalda el PDF (una sola fuente).",
+      "automatic": true
+    }
+  ]
+}

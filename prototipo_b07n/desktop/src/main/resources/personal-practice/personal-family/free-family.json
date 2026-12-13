@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe en euskera una pregunta por una persona de la familia (por ejemplo, la hermana de tu padre) y su respuesta (por ejemplo, que es tu tía). Usa solo las fórmulas de la unidad. No incluyas nombres ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿la pregunta usa nor da o zer dira? ¿la respuesta nombra al pariente con izeba, osaba o lehengusuak?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d11.personal.family.free-family-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d11.personal.family.free-family-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d11.personal.family.free-family-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
