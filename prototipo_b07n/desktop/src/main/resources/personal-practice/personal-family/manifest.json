@@ -1,0 +1,3394 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "euskera.personal.familia",
+  "package_version": "1.0.0",
+  "created_at": "2026-12-13T00:00:00Z",
+  "title": "Mi familia · nombrar parientes y preguntar por ellos",
+  "language": "eu",
+  "variety": "batua",
+  "level": "A1",
+  "level_status": "proposed",
+  "release_state": "candidate",
+  "audience": "practice",
+  "objectives": [
+    {
+      "id": "d11.personal.family.reading",
+      "description": "Entender y escribir los nombres de los parientes más cercanos (padres, tía, tío, primos, abuelos) y preguntar por ellos, con frases modelo literales de una ficha pública de HABE y contrastando los nombres con el PDF de modelos de conversación del Gobierno Vasco; A1 propuesto. Es práctica guiada de frases modelo; la producción libre queda pendiente de revisión; escucha, oral e interacción real ausentes.",
+      "skills": [
+        "reading"
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "d11.personal.family.unit",
+      "version": "1.0.0"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "d11.personal.family.gloss-aunt-q-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-aunt-q-solution.json",
+      "sha256": "cdab56872bd442c6dcd27e7932cd0bcdd52fd56c5d6a875a1e107e85364e2c84",
+      "bytes": 190,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-q-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-aunt-q-variant.json",
+      "sha256": "bc9daf41af7fcd3aacb3c264e530317d6d92763af8496e81c81f85bdd717e0b9",
+      "bytes": 3281,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-q-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-aunt-q-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-q",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-aunt-q.json",
+      "sha256": "61b699d1c86d4265d3f6afd53fba66d0aaca734b293f68ffcbeb350fbbb99897",
+      "bytes": 780,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-q-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-q-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-q-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-aunt-solution.json",
+      "sha256": "52134cd0ef506e7401017588ea06c2b16a65c9a7bf1073e61b6286414b568289",
+      "bytes": 166,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-aunt-variant.json",
+      "sha256": "b610182362cbc2cec9adfa5f7eafd5b27727a7c36b305c009eca2f1f8d917bb3",
+      "bytes": 828,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-aunt-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-aunt",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-aunt.json",
+      "sha256": "65584af14d16f6955d26208709d78ea8e2d52f8784a05eff915fb631de5e8034",
+      "bytes": 751,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-uncle-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-uncle-solution.json",
+      "sha256": "6ea0eaa60f7c825d16be13811ead506d437023f9055cb1a45f16c1acac200a93",
+      "bytes": 163,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-uncle-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-uncle-variant.json",
+      "sha256": "307ffd21249ea1a429df63ce55998a31773ce11c7006819bea2e2ee35963bf90",
+      "bytes": 807,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-uncle-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-uncle-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-uncle",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-uncle.json",
+      "sha256": "10af5a8157fd9a0f1f77271c91ce12e20729106817df7a954964cee26fda3da4",
+      "bytes": 765,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-uncle-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-uncle-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-uncle-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-cousins-solution.json",
+      "sha256": "78f1fce71f8a3e971aafc6c6729fcf28cab34cf39db52321718897d766aadce9",
+      "bytes": 170,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-cousins-variant.json",
+      "sha256": "460844fb8a797ee145ef90b620d27f1aa5f7bb4a39e51c2f47727104b293d7f8",
+      "bytes": 662,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-cousins-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-cousins.json",
+      "sha256": "c3217d010b8000b00ab6fa3201c896d86f63b087c87ad1e83065311466c1a077",
+      "bytes": 768,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-grandparents-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-grandparents-solution.json",
+      "sha256": "c181af281acc7adad7da31c213e911acd855f7722dd768ad26d4a1859086f925",
+      "bytes": 171,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-grandparents-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-grandparents-variant.json",
+      "sha256": "a2bdaa277b05c771db6315bcdca7fc2caf7e870c5816e6b9d91493e2830cc5b7",
+      "bytes": 545,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-grandparents-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-grandparents-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-grandparents",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-grandparents.json",
+      "sha256": "b617151baacb3110f1ced62a549f5352d179839eb61a9ab1f243ada2300539af",
+      "bytes": 785,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-grandparents-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-grandparents-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-grandparents-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-parents-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-parents-solution.json",
+      "sha256": "cedb10d176a1539bc44ee86ff8569a9f12be1d4e734d0ad1d841bf83a1665969",
+      "bytes": 206,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-parents-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-parents-variant.json",
+      "sha256": "72b4a3c9c7b1a085e9bc50eb818c74b84be6cb14d21f368b44958588be321022",
+      "bytes": 200,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-parents-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-parents-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-parents",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-parents.json",
+      "sha256": "69336c5e8d608ec3c75b62caff7d5eecfa4dc9336bfc5d47ee6158111aedcfae",
+      "bytes": 788,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-parents-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-parents-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-parents-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-aunt-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "write-aunt-solution.json",
+      "sha256": "2f812a589f1e89f82c67a63077a48434c23f97f38ea0426e5189ea1f6aa1fb2c",
+      "bytes": 160,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-aunt-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "write-aunt-variant.json",
+      "sha256": "11d60d896960a37210a72f1a44e7605de10e5ae617ff7336410e08a7d4b0570c",
+      "bytes": 159,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-aunt-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "write-aunt-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-aunt",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "write-aunt.json",
+      "sha256": "fd955dbd40f754fa192cdb79b03abfd21196ce7ac52df41958ecff1268a02571",
+      "bytes": 823,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.write-aunt-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.write-aunt-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.write-aunt-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-uncle-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "write-uncle-solution.json",
+      "sha256": "f27991f32c3660897be0d5b1140d0ef04f92138e5fd9b57f8d1740f08143475d",
+      "bytes": 157,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-uncle-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "write-uncle-variant.json",
+      "sha256": "9744a6122ad1b59b5e017a15e63b52b710673addc77ebfd0da9326ada3a83cac",
+      "bytes": 156,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-uncle-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "write-uncle-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-uncle",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "write-uncle.json",
+      "sha256": "96b3c392742f35fe7d226432cd55334713710d73d1ffc89910e31487a43c7632",
+      "bytes": 823,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.write-uncle-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.write-uncle-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.write-uncle-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-cousins-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "write-cousins-solution.json",
+      "sha256": "6d63af51a8668e07beb0e3e22ab884f6bdf81d3649951026e54c515e39f9b4df",
+      "bytes": 168,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-cousins-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "write-cousins-variant.json",
+      "sha256": "2d470fc6cacc844bc3edbc4c983f7fa0343289fcea23ab14dd2e8d0e144ecd20",
+      "bytes": 167,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-cousins-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "write-cousins-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-cousins",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "write-cousins.json",
+      "sha256": "72172dc6ee6bb455bd08b89073f9c0bed59f9977b0cac021fac1d2189638ee87",
+      "bytes": 865,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.write-cousins-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.write-cousins-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.write-cousins-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-grandparents-q-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "write-grandparents-q-solution.json",
+      "sha256": "792d5539e8098a2b8dd627262f10fd09424c6988b1d628a48599271fa1d58845",
+      "bytes": 178,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-grandparents-q-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "write-grandparents-q-variant.json",
+      "sha256": "f3c855e6a4c98597bc4ea19c1ca35a9de86d4fe46f465de7c06b86818443e59d",
+      "bytes": 177,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-grandparents-q-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "write-grandparents-q-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-grandparents-q",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "write-grandparents-q.json",
+      "sha256": "76080f384e06e4815580feb1c9ce22eda2307345cfa6626f9b6c7925a4261678",
+      "bytes": 852,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.write-grandparents-q-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.write-grandparents-q-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.write-grandparents-q-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-ask-father-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "write-ask-father-solution.json",
+      "sha256": "bf1757ce7b390bda67c9003c00b528d597ef48af549672e6eae0d2328cd08c48",
+      "bytes": 178,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-ask-father-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "write-ask-father-variant.json",
+      "sha256": "5a8b9d5ccdc127007a1562d999bfadd7efae09b5baba73ef9099f990c480f8f2",
+      "bytes": 177,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-ask-father-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "write-ask-father-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.write-ask-father",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "write-ask-father.json",
+      "sha256": "1295650d151b33601d531fc38d29a2076439f5857c467f66a884fe1bb4626945",
+      "bytes": 896,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.write-ask-father-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.write-ask-father-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.write-ask-father-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-aunt-parents-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gap-aunt-parents-solution.json",
+      "sha256": "2f6f7fdad22bb1471fe50e513776ef9a370594bfce72e39f3feafe3f849537f8",
+      "bytes": 177,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-aunt-parents-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gap-aunt-parents-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-aunt-parents-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gap-aunt-parents-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-aunt-parents",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gap-aunt-parents.json",
+      "sha256": "384df12d8c594ab4097b615526e925d5eee1b23fd76d159c2a322ae6f989b83b",
+      "bytes": 986,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gap-aunt-parents-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gap-aunt-parents-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gap-aunt-parents-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-brother-what-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gap-brother-what-solution.json",
+      "sha256": "ac5a4a54d0b720dfd51c0261cbcaae94d68ad0904ad10ab0ea4c9d0351cda122",
+      "bytes": 170,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-brother-what-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gap-brother-what-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-brother-what-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gap-brother-what-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gap-brother-what",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gap-brother-what.json",
+      "sha256": "8e71975657351f2e65d73313bd1238ca93a78eefb32e84eb156365c7c5183f24",
+      "bytes": 982,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gap-brother-what-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gap-brother-what-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gap-brother-what-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.free-family-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "free-family-solution.json",
+      "sha256": "d9e2f2cabfbd5f826c2348485478943ae22ca955e66c8d0cdda3bf05d903c749",
+      "bytes": 189,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.free-family-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "free-family-variant.json",
+      "sha256": "406854bc0c969bceb6e18984f25bbb78e99c1cd34b7b40e155592d5a79bb65df",
+      "bytes": 47,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.free-family-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "free-family-rubric.json",
+      "sha256": "a30a95fdf0f05049cd6e7f247218f8d8dfd9ec2e32da33e0f101e0715ae89b23",
+      "bytes": 262,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.free-family",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "free-family.json",
+      "sha256": "8a71e3eaa46733bc55cec54488f0fad236588b02529b2a6460dc22b95159fb2f",
+      "bytes": 1125,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.free-family-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.free-family-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.free-family-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-word-solution",
+      "version": "1.0.0",
+      "kind": "solution",
+      "path": "gloss-cousins-word-solution.json",
+      "sha256": "070da4e2a03085ea7c27f26d95c1cdeb0cc2829609539eae3e7370027b226af2",
+      "bytes": 166,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-word-variant",
+      "version": "1.0.0",
+      "kind": "variant",
+      "path": "gloss-cousins-word-variant.json",
+      "sha256": "d28aa3a67256aea6aa29ba8b040ea4059d1fc51e9f694a279cb994edfc29fad8",
+      "bytes": 408,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-word-rubric",
+      "version": "1.0.0",
+      "kind": "rubric",
+      "path": "gloss-cousins-word-rubric.json",
+      "sha256": "a7fc1d9ad742233e8043530ae7c0a758119d2ebeb5bab9e3c9563b5be60b1d6c",
+      "bytes": 264,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.gloss-cousins-word",
+      "version": "1.0.0",
+      "kind": "exercise",
+      "path": "gloss-cousins-word.json",
+      "sha256": "cd7fe86d07c79c93732a6e97e775264741e0f37dc3dd0cba3dc406f8783b895b",
+      "bytes": 791,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "solution",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-word-solution",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "variant",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-word-variant",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "rubric",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-word-rubric",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    },
+    {
+      "id": "d11.personal.family.unit",
+      "version": "1.0.0",
+      "kind": "unit",
+      "path": "unit.json",
+      "sha256": "1cd9fea43981176018fe4645f416a859ec359c92c98a549572dff891e75b30d2",
+      "bytes": 7489,
+      "objective_ids": [
+        "d11.personal.family.reading"
+      ],
+      "source": {
+        "kind": "generated_ai",
+        "locator": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+        "authors": [
+          "Asistente Claude (generación IA; sin revisor humano)"
+        ],
+        "rights_holder": "Solicitante del contenido original para su práctica personal",
+        "generation": {
+          "model": "Claude (Anthropic), generación IA; identificador de despliegue no registrado en este manifiesto",
+          "revision": null,
+          "prompt_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#encargo-y-procedencia",
+          "missing_evidence": [
+            "Versión exacta del modelo no registrada; se declara la incertidumbre sin inventar una revisión."
+          ]
+        }
+      },
+      "rights": {
+        "status": "verified",
+        "license_or_permission": "encargo-original-uso-personal-d11-2026-12-13",
+        "scope": "private",
+        "allowed_actions": [
+          "consult"
+        ],
+        "evidence_ref": "contenido_personal_d11/ORIGEN_PERSONAL.md#permiso-y-limites",
+        "missing_evidence": []
+      },
+      "review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "reviewed_at": null,
+        "evidence_ref": null,
+        "missing_evidence": [
+          "Sin revisión profesional; práctica personal contrastada con fuentes."
+        ]
+      },
+      "relations": [
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt-q",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-aunt",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-uncle",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-grandparents",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-parents",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.write-aunt",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.write-uncle",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.write-cousins",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.write-grandparents-q",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.write-ask-father",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gap-aunt-parents",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gap-brother-what",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.free-family",
+            "version": "1.0.0"
+          }
+        },
+        {
+          "role": "exercise",
+          "target": {
+            "id": "d11.personal.family.gloss-cousins-word",
+            "version": "1.0.0"
+          }
+        }
+      ],
+      "media": null
+    }
+  ]
+}

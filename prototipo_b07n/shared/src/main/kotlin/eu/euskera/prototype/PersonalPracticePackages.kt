@@ -18,6 +18,7 @@ internal object PersonalPracticePackages {
         PersonalPackagePin("personal-drinks/", "personal-drinks-checks.json", "6abfbd494944f1d088b84227be9896ed5b13e8a73f703694edd772198e6c3aee", "cfdee32384e0d5e0960a1eb0e7d559fc759b4f80f4cc06c2849f9968b3ff5073"),
         PersonalPackagePin("personal-likes/", "personal-likes-checks.json", "d98c25745280ee157be63d84d48f665d8c256135e2ba8bfc58a6b9afff9a5948", "42a5cb0a755f88f22dd0f0dc95f15391e4d8e89c2a0b14ad04dd9282153483a9"),
         PersonalPackagePin("personal-mornings/", "personal-mornings-checks.json", "e50a753f62e383ad559fa078a93cf05414530b1c30bd65748ce1781f042fa6ca", "3f7647e7dc375e1d16ed946a65f10aa9db2f8795d3d5e88e7021f13ce8e63f39"),
+        PersonalPackagePin("personal-family/", "personal-family-checks.json", "019e3c19d6283eb602cb9f268db7509c35221f9e4d55bc2efe414d5bdda5d7cc", "2b2ac01756470b37e055d5ff60ee13fbb27bcfb52cb5cb735dfeec2681aaee53"),
         PersonalPackagePin("bus-a2/","bus-a2-checks.json", "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a", "9426c2319758475dc6b2ca282264f7b1f94ad0693e1f104b9b038abb3a592389")
     )
     internal fun checked(pin: PersonalPackagePin, read: (String) -> ByteArray): EvidenceSnapshot {

@@ -1,0 +1,26 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Primos"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Los primos y las primas"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Primos (primos y primas)"
+      ],
+      "required_context": {}
+    }
+  ]
+}

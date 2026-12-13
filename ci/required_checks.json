@@ -21,6 +21,7 @@
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalDrinksTests",
+        "eu.euskera.prototype.PersonalFamilyTests",
         "eu.euskera.prototype.PersonalHoursTests",
         "eu.euskera.prototype.PersonalLikesTests",
         "eu.euskera.prototype.PersonalMorningsTests",
@@ -60,6 +61,7 @@
         "eu.euskera.prototype.GuidedTurnPracticeTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalDrinksTests",
+        "eu.euskera.prototype.PersonalFamilyTests",
         "eu.euskera.prototype.PersonalHoursTests",
         "eu.euskera.prototype.PersonalLikesTests",
         "eu.euskera.prototype.PersonalMorningsTests",
@@ -151,6 +153,10 @@
     },
     "eu.euskera.prototype.PersonalDrinksTests": {
       "covers": "D08 ¿Qué quieres beber?; D06, D06b y D07 y su progreso intactos",
+      "min_tests": 3
+    },
+    "eu.euskera.prototype.PersonalFamilyTests": {
+      "covers": "D11 Mi familia; D06, D09 y D10 y su progreso intactos",
       "min_tests": 3
     },
     "eu.euskera.prototype.PersonalHoursTests": {

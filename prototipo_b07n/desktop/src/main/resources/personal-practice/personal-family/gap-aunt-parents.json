@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «La hermana de nuestro padre, ¿quién es?»: Gure aitaren ___, nor da?\nHueco 2, «Nuestro padre y nuestra madre son nuestros progenitores»: Gure aita eta ama gure ___ dira.",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "sister",
+      "parents"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d11.personal.family.gap-aunt-parents-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d11.personal.family.gap-aunt-parents-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d11.personal.family.gap-aunt-parents-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
