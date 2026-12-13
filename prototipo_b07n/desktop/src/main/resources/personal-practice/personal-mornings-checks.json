@@ -1,0 +1,822 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.mananas",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "e50a753f62e383ad559fa078a93cf05414530b1c30bd65748ce1781f042fa6ca",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 13/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: la rutina de la mañana y los horarios, con un diálogo de HABE y la norma 203 de Euskaltzaindia como segunda fuente. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 13/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. La norma 203 está bajo CC BY-NC-SA 3.0 España (atribución, uso no comercial, compartir igual). La ficha de HABE no declara licencia abierta: se enlaza y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "ROUTINE",
+      "url": "https://www.ikasbil.eus/es/hasi-hizketan-fitxa?articleId=16278364",
+      "title": "HABE · Comienza a hablar (Hasi hizketan) · Eskolen ordutegia",
+      "locator": "ficha 16278364 (A1, comprensión oral): diálogo de 9 turnos con traducción paralela al castellano y al francés",
+      "checked_on": "2026-12-13",
+      "finding_es": "Diálogo A1 leído en el navegador el 13/12/2026; no se descarga ningún archivo ni se usa el audio enlazado. D07 ya usó de esta misma ficha solo la pregunta de la hora de levantarse y su respuesta; aquí se usan los turnos que D07 no usa: el desayuno (Eta gosaldu? / Segidan egiten dut, dutxatu eta jantzi ondoren.), la mañana (Eta zer egiten duzu gero, goizean zehar? / Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut.) y el trabajo (Eta zer ordutan hasten zara lanean? / Arratsaldeko txanda daukat.). Las traducciones al español son las de la propia ficha, algo libres en algún turno («Una vez de ducharme y vestirme, en seguida»); cuando una es poco natural, la consigna usa una paráfrasis que lo dice. La ficha respalda estas frases, no una regla general de la rutina. No se usan el turno final (9:00-11:00, eskolak garaiz) ni las traducciones al francés."
+    },
+    {
+      "id": "NORM",
+      "url": "https://www.euskaltzaindia.eus/dok/arauak/Araua_0203.pdf#page=52",
+      "title": "Euskaltzaindia · EBO (VI). Zenbakizko adierazpenak (norma 203)",
+      "locator": "apartado 14.3, lectura de horarios y «ordu biak» (apartado 14.3.2): páginas del visor del PDF 52-53",
+      "checked_on": "2026-12-13",
+      "finding_es": "Norma oficial del batua (licencia de Arauak: CC BY-NC-SA 3.0 España: atribución, uso no comercial y compartir igual; aviso en https://www.euskaltzaindia.eus/lege-oharra). PDF de 1,21 MB guardado el 11/12/2026 solo en materiales_locales/ (D07); no se descargó nada nuevo. Segunda fuente, independiente de HABE, para dos cosas: que arte marca el límite de una hora (la tabla de preguntas trae Zer ordu arte?, y el horario escolar se lee bederatzietatik ordu batera [edo: ordu bata arte]) y que con el número dos se usa la palabra ordu (ordu biak), con ordu bata como excepción en singular. No contrasta literalmente las frases completas del diálogo de HABE ni los verbos de la rutina. Las traducciones al español de estas frases cortas son propias (la norma no las traduce)."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gloss-breakfast",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "b40669c017387ac47308ae83e7a420f31aa52d5759edac2ca2a00bb4b0b61756",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Y cuándo desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Y cuándo desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y cuándo desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y cuándo desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y cuando desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y cuando desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y cuando desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y cuando desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Y desayunas?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y desayunas"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Y cuándo comes?"
+        ],
+        [
+          "Y cuándo comes?"
+        ],
+        [
+          "¿Y cuándo comes"
+        ],
+        [
+          "Y cuándo comes"
+        ],
+        [
+          "¿Y cuando comes?"
+        ],
+        [
+          "Y cuando comes?"
+        ],
+        [
+          "¿Y cuando comes"
+        ],
+        [
+          "Y cuando comes"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta gosaldu? como «¿Y cuándo desayunas?»: gosaldu = desayunar; el cuándo lo da el hilo del diálogo (venía de la hora de levantarse). La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gloss-after",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "a7af65a3a2aa46836c775d80344fcbe258b7451de5e1c8c82a92f9ebb2412523",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Y qué haces después, durante la mañana?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Y qué haces después, durante la mañana?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y qué haces después, durante la mañana"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y qué haces después, durante la mañana"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y que haces despues, durante la mañana?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y que haces despues, durante la mañana?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Y que haces despues, durante la mañana"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Y que haces despues, durante la mañana"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Y a qué hora empiezas a trabajar?"
+        ],
+        [
+          "Y a qué hora empiezas a trabajar?"
+        ],
+        [
+          "¿Y a qué hora empiezas a trabajar"
+        ],
+        [
+          "Y a qué hora empiezas a trabajar"
+        ],
+        [
+          "¿Y a que hora empiezas a trabajar?"
+        ],
+        [
+          "Y a que hora empiezas a trabajar?"
+        ],
+        [
+          "¿Y a que hora empiezas a trabajar"
+        ],
+        [
+          "Y a que hora empiezas a trabajar"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Eta zer egiten duzu gero, goizean zehar? como «¿Y qué haces después, durante la mañana?»: zer egiten duzu = qué haces, gero = después, goizean zehar = durante la mañana. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gloss-shift",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "5c2adee3e39a3fac8a469f45bedb13e8b149fefe359e80965b8ff13e05a710f6",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Arratsaldeko txanda daukat como «Tengo el turno de tarde»: arratsaldeko = de (la) tarde, txanda = turno, daukat = tengo. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Tengo el turno de tarde"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Arratsaldeko txanda daukat como «Tengo el turno de tarde»: arratsaldeko = de (la) tarde, txanda = turno, daukat = tengo. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Tengo el turno de mañana"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) traduce Arratsaldeko txanda daukat como «Tengo el turno de tarde»: arratsaldeko = de (la) tarde, txanda = turno, daukat = tengo. La traducción al español es la de la propia ficha. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gap-until",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "764e2e14910d48deacd50d8c5a6c37ed8d496026ddbe23f4f08ed4ef7902a0de",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) dice Erosketak egitera joaten naiz ordu biak arte («Suelo ir de compras hasta las dos»): joaten naiz = voy (suelo ir), arte = hasta. La norma 203 de Euskaltzaindia confirma arte como límite de una hora (Zer ordu arte?; ordu bata arte). Los dos huecos no se pueden intercambiar: se rechazan invertidos.",
+      "source_ids": [
+        "ROUTINE",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "joaten",
+            "arte"
+          ],
+          "source_ids": [
+            "ROUTINE",
+            "NORM"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) dice Erosketak egitera joaten naiz ordu biak arte («Suelo ir de compras hasta las dos»): joaten naiz = voy (suelo ir), arte = hasta. La norma 203 de Euskaltzaindia confirma arte como límite de una hora (Zer ordu arte?; ordu bata arte). Los dos huecos no se pueden intercambiar: se rechazan invertidos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "arte",
+          "joaten"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) dice Erosketak egitera joaten naiz ordu biak arte («Suelo ir de compras hasta las dos»): joaten naiz = voy (suelo ir), arte = hasta. La norma 203 de Euskaltzaindia confirma arte como límite de una hora (Zer ordu arte?; ordu bata arte). Los dos huecos no se pueden intercambiar: se rechazan invertidos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-work",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9fff2d478e5ebbb1cfe64c8c3c4b08d2ead4158ab0eb1c06a9d03812271be4ae",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer ordutan hasten zara lanean? para «¿Y a qué hora empiezas a trabajar?»: zer ordutan = a qué hora, hasten zara = empiezas, lanean = trabajando / en el trabajo. La norma 203 de Euskaltzaindia da la pregunta Zer ordutan? («¿a qué hora?»), igual que el principio de esta frase. Se acepta la misma frase sin el signo de cierre.",
+      "source_ids": [
+        "ROUTINE",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eta zer ordutan hasten zara lanean?"
+          ],
+          "source_ids": [
+            "ROUTINE",
+            "NORM"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer ordutan hasten zara lanean? para «¿Y a qué hora empiezas a trabajar?»: zer ordutan = a qué hora, hasten zara = empiezas, lanean = trabajando / en el trabajo. La norma 203 de Euskaltzaindia da la pregunta Zer ordutan? («¿a qué hora?»), igual que el principio de esta frase. Se acepta la misma frase sin el signo de cierre. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eta zer ordutan hasten zara lanean"
+          ],
+          "source_ids": [
+            "ROUTINE",
+            "NORM"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer ordutan hasten zara lanean? para «¿Y a qué hora empiezas a trabajar?»: zer ordutan = a qué hora, hasten zara = empiezas, lanean = trabajando / en el trabajo. La norma 203 de Euskaltzaindia da la pregunta Zer ordutan? («¿a qué hora?»), igual que el principio de esta frase. Se acepta la misma frase sin el signo de cierre. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eta zer ordutan jaikitzen zara lanean?"
+        ],
+        [
+          "Eta zer ordutan jaikitzen zara lanean"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer ordutan hasten zara lanean? para «¿Y a qué hora empiezas a trabajar?»: zer ordutan = a qué hora, hasten zara = empiezas, lanean = trabajando / en el trabajo. La norma 203 de Euskaltzaindia da la pregunta Zer ordutan? («¿a qué hora?»), igual que el principio de esta frase. Se acepta la misma frase sin el signo de cierre.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-shift",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "5854e3df8e20cb3c56815f706e618dde3acabbe082fd2f366027d96cfe2a57c6",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Arratsaldeko txanda daukat para «Tengo el turno de tarde». Se acepta la misma frase con y sin punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Arratsaldeko txanda daukat."
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Arratsaldeko txanda daukat para «Tengo el turno de tarde». Se acepta la misma frase con y sin punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Arratsaldeko txanda daukat"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Arratsaldeko txanda daukat para «Tengo el turno de tarde». Se acepta la misma frase con y sin punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Goizeko txanda daukat."
+        ],
+        [
+          "Goizeko txanda daukat"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Arratsaldeko txanda daukat para «Tengo el turno de tarde». Se acepta la misma frase con y sin punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gloss-one",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e23d7bcde1fa5fa999031f5bd0f273ce7904fa8a62f431e6e24580cfef39d511",
+      "explanation_es": "La norma 203 de Euskaltzaindia (§14.3, horario escolar) da bederatzietatik ordu batera [edo: ordu bata arte]: ordu bata = la una, arte = hasta. Con la una la palabra es bata, singular, a diferencia de ordu biak («las dos»). La traducción al español es propia (la norma no la da). Esta frase solo la respalda la norma (una sola fuente).",
+      "source_ids": [
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hasta la una"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (§14.3, horario escolar) da bederatzietatik ordu batera [edo: ordu bata arte]: ordu bata = la una, arte = hasta. Con la una la palabra es bata, singular, a diferencia de ordu biak («las dos»). La traducción al español es propia (la norma no la da). Esta frase solo la respalda la norma (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hasta las dos"
+        ]
+      ],
+      "negative_basis_es": "La norma 203 de Euskaltzaindia (§14.3, horario escolar) da bederatzietatik ordu batera [edo: ordu bata arte]: ordu bata = la una, arte = hasta. Con la una la palabra es bata, singular, a diferencia de ordu biak («las dos»). La traducción al español es propia (la norma no la da). Esta frase solo la respalda la norma (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-two",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "26d2b0bd0bd74ae4dd2a14c37cc2c68764f51ed156f8e4cc1f70ce66f51ab47a",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa ordu biak arte en Erosketak egitera joaten naiz ordu biak arte («hasta las dos»). La norma 203 de Euskaltzaindia (§14.3.2) confirma la forma ordu biak («las dos») y arte como límite. No se aceptan las dos formas juntas en otro orden: ordu bata arte es «hasta la una» y aquí se rechaza.",
+      "source_ids": [
+        "ROUTINE",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "ordu biak arte"
+          ],
+          "source_ids": [
+            "ROUTINE",
+            "NORM"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa ordu biak arte en Erosketak egitera joaten naiz ordu biak arte («hasta las dos»). La norma 203 de Euskaltzaindia (§14.3.2) confirma la forma ordu biak («las dos») y arte como límite. No se aceptan las dos formas juntas en otro orden: ordu bata arte es «hasta la una» y aquí se rechaza. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "ordu bata arte"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa ordu biak arte en Erosketak egitera joaten naiz ordu biak arte («hasta las dos»). La norma 203 de Euskaltzaindia (§14.3.2) confirma la forma ordu biak («las dos») y arte como límite. No se aceptan las dos formas juntas en otro orden: ordu bata arte es «hasta la una» y aquí se rechaza.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gap-routine",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "d04c68be5fb4d03f97b85ed0062bafc59e171590114ddc05afd1a76b7c6a42cd",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa dutxatu (ducharse) en Segidan egiten dut, dutxatu eta jantzi ondoren y duzu en Eta zer egiten duzu gero, goizean zehar? («qué haces»). Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "dutxatu",
+            "duzu"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa dutxatu (ducharse) en Segidan egiten dut, dutxatu eta jantzi ondoren y duzu en Eta zer egiten duzu gero, goizean zehar? («qué haces»). Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "duzu",
+          "dutxatu"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) usa dutxatu (ducharse) en Segidan egiten dut, dutxatu eta jantzi ondoren y duzu en Eta zer egiten duzu gero, goizean zehar? («qué haces»). Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-breakfast",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1e4369a491dd0e7bc16676297bd5e3da97d91f98802404cf66fe551ca9875a4e",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Segidan egiten dut, dutxatu eta jantzi ondoren; su traducción literal es «Una vez de ducharme y vestirme, en seguida», y la consigna usa una paráfrasis más natural. segidan = en seguida, egiten dut = lo hago, dutxatu eta jantzi ondoren = después de ducharme y vestirme. Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Segidan egiten dut, dutxatu eta jantzi ondoren."
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Segidan egiten dut, dutxatu eta jantzi ondoren; su traducción literal es «Una vez de ducharme y vestirme, en seguida», y la consigna usa una paráfrasis más natural. segidan = en seguida, egiten dut = lo hago, dutxatu eta jantzi ondoren = después de ducharme y vestirme. Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Segidan egiten dut, dutxatu eta jantzi ondoren"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Segidan egiten dut, dutxatu eta jantzi ondoren; su traducción literal es «Una vez de ducharme y vestirme, en seguida», y la consigna usa una paráfrasis más natural. segidan = en seguida, egiten dut = lo hago, dutxatu eta jantzi ondoren = después de ducharme y vestirme. Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-after",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ccfff6ea30ed61b48d0c5d873cbcc9a6cd7cf5c35594e156804e77f58863d8dc",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer egiten duzu gero, goizean zehar? para «¿Y qué haces después, durante la mañana?». Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eta zer egiten duzu gero, goizean zehar?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer egiten duzu gero, goizean zehar? para «¿Y qué haces después, durante la mañana?». Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eta zer egiten duzu gero, goizean zehar"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer egiten duzu gero, goizean zehar? para «¿Y qué haces después, durante la mañana?». Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eta zer egiten duzu gero, arratsaldean zehar?"
+        ],
+        [
+          "Eta zer egiten duzu gero, arratsaldean zehar"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta zer egiten duzu gero, goizean zehar? para «¿Y qué haces después, durante la mañana?». Se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-shopping",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "155d4092ed0b3452ffb5b758749b6df783247cfae1c677051e9b7c2bd801e015",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut para «Suelo ir de compras hasta las dos, entonces suelo comer»: erosketak egitera joaten naiz = voy a hacer las compras, orduan = entonces, bazkaltzen dut = como (al mediodía). Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut."
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut para «Suelo ir de compras hasta las dos, entonces suelo comer»: erosketak egitera joaten naiz = voy a hacer las compras, orduan = entonces, bazkaltzen dut = como (al mediodía). Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Erosketak egitera joaten naiz ordu biak arte, orduan bazkaltzen dut para «Suelo ir de compras hasta las dos, entonces suelo comer»: erosketak egitera joaten naiz = voy a hacer las compras, orduan = entonces, bazkaltzen dut = como (al mediodía). Se acepta la misma frase sin el punto final. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.write-breakfast-q",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "b4cff4d05487868864c40ccd3f7146560bf5983632b63b07a85cca0ebf88d033",
+      "explanation_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta gosaldu? para «¿Y cuándo desayunas?»: gosaldu = desayunar. La frase es corta porque se apoya en la pregunta anterior; se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "source_ids": [
+        "ROUTINE"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eta gosaldu?"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta gosaldu? para «¿Y cuándo desayunas?»: gosaldu = desayunar. La frase es corta porque se apoya en la pregunta anterior; se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eta gosaldu"
+          ],
+          "source_ids": [
+            "ROUTINE"
+          ],
+          "basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta gosaldu? para «¿Y cuándo desayunas?»: gosaldu = desayunar. La frase es corta porque se apoya en la pregunta anterior; se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eta bazkaldu?"
+        ],
+        [
+          "Eta bazkaldu"
+        ]
+      ],
+      "negative_basis_es": "El diálogo «Eskolen ordutegia» (HABE, Comienza a hablar) da Eta gosaldu? para «¿Y cuándo desayunas?»: gosaldu = desayunar. La frase es corta porque se apoya en la pregunta anterior; se acepta la misma frase sin el signo de cierre. Esta frase solo la respalda el diálogo de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.free-morning",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "4c3c4a9bbd7ae170a0726fa74e737f8387e817bf7f9f1112203d563c3e3ef916",
+      "explanation_es": "Modelo de comparación, no solución única: combina el turno de trabajo y la hora hasta la que haces algo, con las fórmulas de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "ROUTINE",
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Arratsaldeko txanda daukat. Erosketak egitera joaten naiz ordu biak arte."
+          ],
+          "source_ids": [
+            "ROUTINE",
+            "NORM"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina el turno de trabajo y la hora hasta la que haces algo, con las fórmulas de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d10.personal.mornings.gloss-untilq",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "245777796cc7f5a82b0f26de71e2a4a67ebe1ff69d3db2c5e1c3a872fba6563a",
+      "explanation_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "source_ids": [
+        "NORM"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Hasta qué hora?"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hasta qué hora?"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Hasta qué hora"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Hasta qué hora"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Hasta que hora?"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Hasta que hora?"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Hasta que hora"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Hasta que hora"
+          ],
+          "source_ids": [
+            "NORM"
+          ],
+          "basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿A qué hora?"
+        ],
+        [
+          "A qué hora?"
+        ],
+        [
+          "¿A qué hora"
+        ],
+        [
+          "A qué hora"
+        ],
+        [
+          "¿A que hora?"
+        ],
+        [
+          "A que hora?"
+        ],
+        [
+          "¿A que hora"
+        ],
+        [
+          "A que hora"
+        ]
+      ],
+      "negative_basis_es": "La norma 203 de Euskaltzaindia (tabla de preguntas, §14.3.2.2) da Zer ordu arte? como pregunta por el límite de una hora: zer ordu = qué hora, arte = hasta. La traducción al español es propia (la norma no la da). Es la pregunta que se contesta con ordu biak arte o ordu bata arte. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio.",
+      "automatic": true
+    }
+  ]
+}

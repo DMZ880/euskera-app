@@ -1,0 +1,54 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Hasta qué hora?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Hasta qué hora"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Hasta qué hora"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Hasta que hora?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Hasta que hora?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Hasta que hora"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Hasta que hora"
+      ],
+      "required_context": {}
+    }
+  ]
+}

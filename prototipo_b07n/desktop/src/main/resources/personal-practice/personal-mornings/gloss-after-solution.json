@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "¿Y qué haces después, durante la mañana?"
+      ],
+      "required_context": {}
+    }
+  ]
+}
