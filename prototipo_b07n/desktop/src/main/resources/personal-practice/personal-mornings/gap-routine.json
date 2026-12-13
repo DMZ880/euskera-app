@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «Lo hago en seguida, después de ducharme y vestirme»: Segidan egiten dut, ___ eta jantzi ondoren.\nHueco 2, «¿Y qué haces después, durante la mañana?»: Eta zer egiten ___ gero, goizean zehar?",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "shower",
+      "you"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d10.personal.mornings.gap-routine-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d10.personal.mornings.gap-routine-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d10.personal.mornings.gap-routine-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

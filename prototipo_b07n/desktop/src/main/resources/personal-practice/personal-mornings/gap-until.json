@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «Voy de compras (suelo ir) hasta las dos»: Erosketak egitera ___ naiz ordu biak arte.\nHueco 2, el límite «hasta»: Erosketak egitera joaten naiz ordu biak ___.",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "go",
+      "until"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d10.personal.mornings.gap-until-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d10.personal.mornings.gap-until-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d10.personal.mornings.gap-until-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
