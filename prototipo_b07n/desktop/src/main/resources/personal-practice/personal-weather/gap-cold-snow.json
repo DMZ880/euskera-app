@@ -1,0 +1,39 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe solo la palabra que falta en cada hueco.\nHueco 1, «Hace frío»: Hotz ___ du.\nHueco 2, «Está nevando»: Elurra ___ du.",
+  "shape": {
+    "type": "gap",
+    "slot_ids": [
+      "do",
+      "busy"
+    ]
+  },
+  "solutions": [
+    {
+      "id": "d12.personal.weather.gap-cold-snow-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d12.personal.weather.gap-cold-snow-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d12.personal.weather.gap-cold-snow-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

@@ -1,0 +1,815 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.tiempo",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "48e658dfd82f29b36a727664b68bfb593bd008c4417d6719d05116a9223d0249",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 13/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: el tiempo atmosférico, con una lista de HABE y el PDF de modelos de conversación del Gobierno Vasco como segunda fuente. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 13/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. La lista de HABE y el PDF del Gobierno Vasco no declaran licencia abierta para este uso: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "WEATHER",
+      "url": "https://www.ikasbil.eus/es/esaldiz-esaldi/-/categories/16215039?p_r_p_categoryId=16215039",
+      "title": "HABE · Ikasbil · Frase a frase: Eguraldia (Tiempo atmosférico)",
+      "locator": "categoría 16215039 de «Frase a frase»: título y 17 expresiones con traducción al español y al francés (se usan 11)",
+      "checked_on": "2026-12-13",
+      "finding_es": "Lista de HABE con las expresiones del tiempo en euskera y su traducción al español y al francés. Consultada la página el 13/12/2026; no se descarga ningún archivo. Se usan frases cortas literales como modelo, con la traducción española de la propia lista: llover, nevar, viento, nubes, niebla, frío, calor, buen y mal tiempo y la pregunta por el tiempo de hoy. No se usan el título ni las expresiones Oskarbi dago, Hezetasuna dago, Ekaitza dago, Eguzkitsu dago y Eguraldi idorra dago; Hotz handia egiten du solo aparece como respuesta rechazada de la tarea 8. La pregunta de la lista es Ze eguraldi dago gaur? (con «Ze», coloquial); el Gobierno Vasco da Zer eguraldi dago gaur?, y las dos se aceptan. Respalda estas frases, no una regla general sobre cómo se habla del tiempo."
+    },
+    {
+      "id": "MODELS",
+      "url": "https://www.euskadi.eus/contenidos/informacion/6503/es_2415/adjuntos/ModelosdeConversaciones_CAST.pdf#page=29",
+      "title": "Gobierno Vasco · Modelos de conversaciones: castellano-euskera (Hizketa-ereduak, 1.ª ed. 2015)",
+      "locator": "«04. El tiempo (meteorológico) / 04. Eguraldia» (páginas impresas 27-29): visor del PDF 28-30",
+      "checked_on": "2026-12-13",
+      "finding_es": "PDF ya guardado el 11/12/2026 solo en materiales_locales/ (D07, D09 y D11); no se descargó nada nuevo y no se incorpora al repositorio. Segunda fuente, independiente de HABE: confirma literalmente Haizea dabil («Hace viento»), Behe-lainoa dago («Hay niebla»), Euria hasi du («Ha empezado a llover») y Zer eguraldi dago gaur? («¿Qué tiempo hace hoy?»; el PDF lo reparte en dos líneas con la variante egiten du). Confirma la estructura de Zirimiria ari du («está lloviznando», con ari du como en Euria ari du y Elurra ari du), de Gaur eguraldi ederra dago («hace buen día») y de la tabla Gaur hotz/bero (apur bat/handia/gutxi) egiten du. Límite: para «está nublado» da Lainotuta (dago), no Hodeituta dago de HABE, y no trae Elurra ari du, Eguraldi txarra dago gaur ni Eguraldi ona dago gaur. Las traducciones españolas de estas frases son las del PDF."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-rain",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "befe494b547cc9e5d11f5519e33d93f1314f46adc861eebc89084bed39199b72",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Euria ari du como «Está lloviendo»: euria = lluvia, ari du = está haciendo (está lloviendo). La traducción al español es la de la propia lista. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la misma construcción con Zirimiria ari du («está lloviznando») y da Euria hasi du para «ha empezado a llover».",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Está lloviendo"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Euria ari du como «Está lloviendo»: euria = lluvia, ari du = está haciendo (está lloviendo). La traducción al español es la de la propia lista. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la misma construcción con Zirimiria ari du («está lloviznando») y da Euria hasi du para «ha empezado a llover». [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Esta lloviendo"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Euria ari du como «Está lloviendo»: euria = lluvia, ari du = está haciendo (está lloviendo). La traducción al español es la de la propia lista. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la misma construcción con Zirimiria ari du («está lloviznando») y da Euria hasi du para «ha empezado a llover». [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Llueve"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Euria ari du como «Está lloviendo»: euria = lluvia, ari du = está haciendo (está lloviendo). La traducción al español es la de la propia lista. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la misma construcción con Zirimiria ari du («está lloviznando») y da Euria hasi du para «ha empezado a llover». [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Está nevando"
+        ],
+        [
+          "Esta nevando"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Euria ari du como «Está lloviendo»: euria = lluvia, ari du = está haciendo (está lloviendo). La traducción al español es la de la propia lista. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la misma construcción con Zirimiria ari du («está lloviznando») y da Euria hasi du para «ha empezado a llover».",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-snow",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ab84d64f55c54c0d78fd8d717ef87ad23a1735a9647f29097f7b3fb599eecc83",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Elurra ari du como «Está nevando»: elurra = nieve, ari du = está haciendo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la construcción ari du con Zirimiria ari du, pero no trae esta frase. La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Está nevando"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Elurra ari du como «Está nevando»: elurra = nieve, ari du = está haciendo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la construcción ari du con Zirimiria ari du, pero no trae esta frase. La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Esta nevando"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Elurra ari du como «Está nevando»: elurra = nieve, ari du = está haciendo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la construcción ari du con Zirimiria ari du, pero no trae esta frase. La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Nieva"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Elurra ari du como «Está nevando»: elurra = nieve, ari du = está haciendo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la construcción ari du con Zirimiria ari du, pero no trae esta frase. La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente). [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Está lloviendo"
+        ],
+        [
+          "Esta lloviendo"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Elurra ari du como «Está nevando»: elurra = nieve, ari du = está haciendo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la construcción ari du con Zirimiria ari du, pero no trae esta frase. La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-wind",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "01394c5f0fa3870b58d81054bd5295446669a22a79d877980aa8c753e33bea06",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Haizea dabil como «Hace viento»: haizea = el viento, dabil = anda, sopla. El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase, Haizea dabil, con la misma traducción. La traducción al español es la de la propia lista.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hace viento"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Haizea dabil como «Hace viento»: haizea = el viento, dabil = anda, sopla. El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase, Haizea dabil, con la misma traducción. La traducción al español es la de la propia lista. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hay viento"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Haizea dabil como «Hace viento»: haizea = el viento, dabil = anda, sopla. El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase, Haizea dabil, con la misma traducción. La traducción al español es la de la propia lista. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hace frío"
+        ],
+        [
+          "Hace frio"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Haizea dabil como «Hace viento»: haizea = el viento, dabil = anda, sopla. El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase, Haizea dabil, con la misma traducción. La traducción al español es la de la propia lista.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-cloudy",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "afaed95b176ff6f3913efa1b9d3f0462800e5a44ccda6362087ce16ac67c973e",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Hodeituta dago como «Está nublado»: hodeituta = nublado, dago = está. La traducción al español es la de la propia lista. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da para «está nublado» la palabra Lainotuta, no Hodeituta, así que la segunda fuente confirma el significado con otra palabra. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "WEATHER"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Está nublado"
+          ],
+          "source_ids": [
+            "WEATHER"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Hodeituta dago como «Está nublado»: hodeituta = nublado, dago = está. La traducción al español es la de la propia lista. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da para «está nublado» la palabra Lainotuta, no Hodeituta, así que la segunda fuente confirma el significado con otra palabra. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Esta nublado"
+          ],
+          "source_ids": [
+            "WEATHER"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Hodeituta dago como «Está nublado»: hodeituta = nublado, dago = está. La traducción al español es la de la propia lista. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da para «está nublado» la palabra Lainotuta, no Hodeituta, así que la segunda fuente confirma el significado con otra palabra. Esta frase solo la respalda la lista de HABE (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Está despejado"
+        ],
+        [
+          "Esta despejado"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Hodeituta dago como «Está nublado»: hodeituta = nublado, dago = está. La traducción al español es la de la propia lista. Límite: El PDF «Modelos de conversaciones» del Gobierno Vasco da para «está nublado» la palabra Lainotuta, no Hodeituta, así que la segunda fuente confirma el significado con otra palabra. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-question",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "39369a9dc48f8cf89a0241c7dd9b1e1b904aa9c29706bcafe477bf28857ac1f4",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Qué tiempo hace hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Qué tiempo hace hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué tiempo hace hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Qué tiempo hace hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que tiempo hace hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que tiempo hace hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que tiempo hace hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que tiempo hace hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué tiempo hay hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Qué tiempo hay hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué tiempo hay hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Qué tiempo hay hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que tiempo hay hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que tiempo hay hoy?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que tiempo hay hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que tiempo hay hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista. [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hoy hace buen tiempo"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Ze eguraldi dago gaur? como «¿Qué tiempo hace hoy?»: ze = qué (forma coloquial), eguraldi = tiempo, dago = está, gaur = hoy. El PDF «Modelos de conversaciones» del Gobierno Vasco da la misma pregunta con Zer en lugar de Ze (Zer eguraldi dago gaur?), con la misma traducción. La traducción al español es la de la propia lista.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-good-weather",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "f01804cff5ce5ba7532047f93fc67a705960bbda37881b5ff3b47f9410479108",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Eguraldi ona dago gaur como «Hoy hace buen tiempo»: eguraldi ona = buen tiempo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con Gaur eguraldi ederra dago («hoy hace buen día», con ederra en lugar de ona). La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hoy hace buen tiempo"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Eguraldi ona dago gaur como «Hoy hace buen tiempo»: eguraldi ona = buen tiempo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con Gaur eguraldi ederra dago («hoy hace buen día», con ederra en lugar de ona). La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hace buen tiempo hoy"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Eguraldi ona dago gaur como «Hoy hace buen tiempo»: eguraldi ona = buen tiempo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con Gaur eguraldi ederra dago («hoy hace buen día», con ederra en lugar de ona). La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente). [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hoy hace mal tiempo"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Eguraldi ona dago gaur como «Hoy hace buen tiempo»: eguraldi ona = buen tiempo. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con Gaur eguraldi ederra dago («hoy hace buen día», con ederra en lugar de ona). La traducción al español es la de la propia lista. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.write-cold",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c2ba907de6aff0fc678d5c532b837b419ba835d3f37f3e9f31771f0ad5777a26",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Hotz egiten du. para «Hace frío»: hotz = frío, egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur hotz egiten du («hoy hace frío»). Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hotz egiten du."
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Hotz egiten du. para «Hace frío»: hotz = frío, egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur hotz egiten du («hoy hace frío»). Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hotz egiten du"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Hotz egiten du. para «Hace frío»: hotz = frío, egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur hotz egiten du («hoy hace frío»). Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Bero egiten du."
+        ],
+        [
+          "Bero egiten du"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Hotz egiten du. para «Hace frío»: hotz = frío, egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur hotz egiten du («hoy hace frío»). Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.write-hot",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "cdd53589168281442dc396a3a734663c060096f7a347dc848a4ce7ba3f04fb81",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Bero handia egiten du. para «Hace mucho calor»: bero = calor, handia = grande (mucho), egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur bero handia egiten du («hoy hace mucho calor»). Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Bero handia egiten du."
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Bero handia egiten du. para «Hace mucho calor»: bero = calor, handia = grande (mucho), egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur bero handia egiten du («hoy hace mucho calor»). Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Bero handia egiten du"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Bero handia egiten du. para «Hace mucho calor»: bero = calor, handia = grande (mucho), egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur bero handia egiten du («hoy hace mucho calor»). Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hotz handia egiten du."
+        ],
+        [
+          "Hotz handia egiten du"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Bero handia egiten du. para «Hace mucho calor»: bero = calor, handia = grande (mucho), egiten du = hace. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura en su tabla Gaur bero handia egiten du («hoy hace mucho calor»). Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.write-question",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1a3dee1617dd44f584bb745ead7daccbd588e4e931f403aaf5facda9552d2191",
+      "explanation_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer eguraldi dago gaur?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Zer eguraldi dago gaur"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre. [sin el signo final]"
+        },
+        {
+          "parts": [
+            "Ze eguraldi dago gaur?"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Ze eguraldi dago gaur"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eguraldi ona dago gaur."
+        ],
+        [
+          "Eguraldi ona dago gaur"
+        ]
+      ],
+      "negative_basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Zer eguraldi dago gaur? para «¿Qué tiempo hace hoy?»: zer = qué, eguraldi = tiempo, dago = está, gaur = hoy. La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) trae la misma pregunta con Ze en lugar de Zer; se aceptan las dos. Se acepta la misma frase sin el signo de cierre.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.write-started-rain",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "1455d639246d6415dd286b7849d80187411a5327bb6ee22439e5a5d23f64efd0",
+      "explanation_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Euria hasi du. para «Ha empezado a llover»: euria = lluvia, hasi du = ha empezado. Se acepta la misma frase sin el punto final. No es Euria ari du («está lloviendo»). Esta frase solo la respalda el PDF (una sola fuente); la lista de HABE no la trae.",
+      "source_ids": [
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Euria hasi du."
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Euria hasi du. para «Ha empezado a llover»: euria = lluvia, hasi du = ha empezado. Se acepta la misma frase sin el punto final. No es Euria ari du («está lloviendo»). Esta frase solo la respalda el PDF (una sola fuente); la lista de HABE no la trae. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Euria hasi du"
+          ],
+          "source_ids": [
+            "MODELS"
+          ],
+          "basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Euria hasi du. para «Ha empezado a llover»: euria = lluvia, hasi du = ha empezado. Se acepta la misma frase sin el punto final. No es Euria ari du («está lloviendo»). Esta frase solo la respalda el PDF (una sola fuente); la lista de HABE no la trae. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Euria ari du."
+        ],
+        [
+          "Euria ari du"
+        ]
+      ],
+      "negative_basis_es": "El PDF «Modelos de conversaciones» del Gobierno Vasco da Euria hasi du. para «Ha empezado a llover»: euria = lluvia, hasi du = ha empezado. Se acepta la misma frase sin el punto final. No es Euria ari du («está lloviendo»). Esta frase solo la respalda el PDF (una sola fuente); la lista de HABE no la trae.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.write-bad-weather",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c6b6f4f41b40eb66dc65899cd236175892e2808a46cea8b7551c2a511522533b",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Eguraldi txarra dago gaur. para «Hoy hace mal tiempo»: eguraldi txarra = mal tiempo. Se acepta la misma frase sin el punto final. Eguraldi ona dago gaur es «hoy hace buen tiempo». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "WEATHER"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eguraldi txarra dago gaur."
+          ],
+          "source_ids": [
+            "WEATHER"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Eguraldi txarra dago gaur. para «Hoy hace mal tiempo»: eguraldi txarra = mal tiempo. Se acepta la misma frase sin el punto final. Eguraldi ona dago gaur es «hoy hace buen tiempo». Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eguraldi txarra dago gaur"
+          ],
+          "source_ids": [
+            "WEATHER"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Eguraldi txarra dago gaur. para «Hoy hace mal tiempo»: eguraldi txarra = mal tiempo. Se acepta la misma frase sin el punto final. Eguraldi ona dago gaur es «hoy hace buen tiempo». Esta frase solo la respalda la lista de HABE (una sola fuente). [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Eguraldi ona dago gaur."
+        ],
+        [
+          "Eguraldi ona dago gaur"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) da Eguraldi txarra dago gaur. para «Hoy hace mal tiempo»: eguraldi txarra = mal tiempo. Se acepta la misma frase sin el punto final. Eguraldi ona dago gaur es «hoy hace buen tiempo». Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gap-cold-snow",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "3fe15afa0313169d8df26d634e1ebce1d90e151ea064afc0e13bcc2416075f5c",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa egiten en Hotz egiten du. y ari en Elurra ari du.; el tiempo se dice con egiten du («hace») y con ari du («está haciendo»), y las dos construcciones no son intercambiables. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma ambas construcciones (Gaur hotz egiten du, Zirimiria ari du). Los dos huecos no se pueden intercambiar: se rechazan invertidos.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "egiten",
+            "ari"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa egiten en Hotz egiten du. y ari en Elurra ari du.; el tiempo se dice con egiten du («hace») y con ari du («está haciendo»), y las dos construcciones no son intercambiables. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma ambas construcciones (Gaur hotz egiten du, Zirimiria ari du). Los dos huecos no se pueden intercambiar: se rechazan invertidos. [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "ari",
+          "egiten"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa egiten en Hotz egiten du. y ari en Elurra ari du.; el tiempo se dice con egiten du («hace») y con ari du («está haciendo»), y las dos construcciones no son intercambiables. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma ambas construcciones (Gaur hotz egiten du, Zirimiria ari du). Los dos huecos no se pueden intercambiar: se rechazan invertidos.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gap-bad-what",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "3233e813e6dbcb34324c2aa0999e89205907b029f52385d6ef9a6e934a15ed13",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa txarra en Eguraldi txarra dago gaur. y El PDF «Modelos de conversaciones» del Gobierno Vasco usa eguraldi en Zer eguraldi dago gaur?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "txarra",
+            "eguraldi"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa txarra en Eguraldi txarra dago gaur. y El PDF «Modelos de conversaciones» del Gobierno Vasco usa eguraldi en Zer eguraldi dago gaur?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la lista de HABE (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "eguraldi",
+          "txarra"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) usa txarra en Eguraldi txarra dago gaur. y El PDF «Modelos de conversaciones» del Gobierno Vasco usa eguraldi en Zer eguraldi dago gaur?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la lista de HABE (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.free-weather",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "90e4c5352d6c5de74181f73fe1d69fc49bb7c6089124c728640bdfd98b77afc2",
+      "explanation_es": "Modelo de comparación, no solución única: combina la pregunta por el tiempo de hoy con una respuesta de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Zer eguraldi dago gaur? Eguraldi ona dago gaur."
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina la pregunta por el tiempo de hoy con una respuesta de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d12.personal.weather.gloss-fog",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "0dc74183e9fd464cd63344695fa8b83aaa047f576163f6a06e9ec8831e36f6de",
+      "explanation_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Behe-lainoa dago como «Hay niebla»: behe-lainoa = niebla, dago = está (hay). El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase («Hay niebla. — Behe-lainoa dago») con la misma traducción. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia lista.",
+      "source_ids": [
+        "WEATHER",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hay niebla"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Behe-lainoa dago como «Hay niebla»: behe-lainoa = niebla, dago = está (hay). El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase («Hay niebla. — Behe-lainoa dago») con la misma traducción. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia lista. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Hay bruma"
+          ],
+          "source_ids": [
+            "WEATHER",
+            "MODELS"
+          ],
+          "basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Behe-lainoa dago como «Hay niebla»: behe-lainoa = niebla, dago = está (hay). El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase («Hay niebla. — Behe-lainoa dago») con la misma traducción. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia lista. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Hay humedad"
+        ]
+      ],
+      "negative_basis_es": "La lista «Frase a frase: Eguraldia» (HABE, Ikasbil) traduce Behe-lainoa dago como «Hay niebla»: behe-lainoa = niebla, dago = está (hay). El PDF «Modelos de conversaciones» del Gobierno Vasco trae la misma frase («Hay niebla. — Behe-lainoa dago») con la misma traducción. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia lista.",
+      "automatic": true
+    }
+  ]
+}

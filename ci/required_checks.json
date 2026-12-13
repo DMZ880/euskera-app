@@ -28,6 +28,7 @@
         "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
+        "eu.euskera.prototype.PersonalWeatherTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
         "eu.euskera.prototype.ProgressDashboardTests",
@@ -68,6 +69,7 @@
         "eu.euskera.prototype.PersonalPlacesTests",
         "eu.euskera.prototype.PersonalPlacesWriteTests",
         "eu.euskera.prototype.PersonalPracticeTests",
+        "eu.euskera.prototype.PersonalWeatherTests",
         "eu.euskera.prototype.PitchPreservingTempoTests",
         "eu.euskera.prototype.PrivacyTests",
         "eu.euskera.prototype.ProgressDashboardTests",
@@ -182,6 +184,10 @@
     "eu.euskera.prototype.PersonalPracticeTests": {
       "covers": "B20 lectura personal contrastada",
       "min_tests": 11
+    },
+    "eu.euskera.prototype.PersonalWeatherTests": {
+      "covers": "D12 El tiempo; D06, D10 y D11 y su progreso intactos",
+      "min_tests": 3
     },
     "eu.euskera.prototype.PitchPreservingTempoTests": {
       "covers": "B13 tempo sin cambio de tono",

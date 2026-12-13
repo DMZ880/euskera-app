@@ -1,0 +1,237 @@
+{
+  "body_version": "1.0.0",
+  "title_es": "El tiempo · decir qué tiempo hace y preguntar por él (práctica A1 propuesta)",
+  "steps": [
+    {
+      "id": "situation",
+      "phase": "SITUATION",
+      "text_es": "El tiempo · Objetivo: decir qué tiempo hace hoy y preguntar a otra persona. Todo el euskera es literal de las fuentes públicas citadas (HABE, Frase a frase: Eguraldia, y Gobierno Vasco, Modelos de conversaciones); no hay diálogos inventados. A1 propuesto; práctica personal sin revisión profesional. Trabajarás escribiendo (sin elegir letras); los errores no puntúan y lo no contrastado queda pendiente de revisión.",
+      "text_eu": null,
+      "exercise": null
+    },
+    {
+      "id": "input",
+      "phase": "INPUT",
+      "text_es": "Repasa las fórmulas, porque ahora las escribirás. Ze eguraldi dago gaur? o Zer eguraldi dago gaur?: ¿qué tiempo hace hoy? (Ze es la forma coloquial de la lista de HABE; Zer es la del PDF del Gobierno Vasco). Eguraldi ona dago gaur: hoy hace buen tiempo. Eguraldi txarra dago gaur: hoy hace mal tiempo. Hotz egiten du: hace frío. Bero egiten du, Bero handia egiten du: hace calor, hace mucho calor. Euria ari du: está lloviendo. Euria hasi du: ha empezado a llover. Elurra ari du: está nevando. Haizea dabil: hace viento. Hodeituta dago: está nublado. Behe-lainoa dago: hay niebla. Copia la ortografía exacta; el signo final puede omitirse. Una respuesta no prevista no es un error: queda pendiente de revisión.",
+      "text_eu": "HABE · Frase a frase: Eguraldia\nEuria ari du.\nElurra ari du.\nHaizea dabil.\nHodeituta dago.\nBehe-lainoa dago.\nZe eguraldi dago gaur?\nEguraldi ona dago gaur.\nEguraldi txarra dago gaur.\nHotz egiten du.\nBero egiten du.\nBero handia egiten du.\n\nGobierno Vasco · Modelos de conversaciones, el tiempo\nHaizea dabil.\nBehe-lainoa dago.\nEuria hasi du.\nZer eguraldi dago gaur?\nZirimiria ari du.\nGaur eguraldi ederra dago.",
+      "exercise": null
+    },
+    {
+      "id": "gloss-rain",
+      "phase": "PRACTICE",
+      "text_es": "1 · Entiende: está lloviendo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-rain",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-snow",
+      "phase": "PRACTICE",
+      "text_es": "2 · Entiende: está nevando",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-snow",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-wind",
+      "phase": "PRACTICE",
+      "text_es": "3 · Entiende: hace viento",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-wind",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-cloudy",
+      "phase": "PRACTICE",
+      "text_es": "4 · Entiende: está nublado",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-cloudy",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-question",
+      "phase": "PRACTICE",
+      "text_es": "5 · Entiende: ¿qué tiempo hace hoy?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-question",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-good-weather",
+      "phase": "PRACTICE",
+      "text_es": "6 · Entiende: hoy hace buen tiempo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-good-weather",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-cold",
+      "phase": "PRACTICE",
+      "text_es": "7 · Escribe: hace frío",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.write-cold",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-hot",
+      "phase": "PRACTICE",
+      "text_es": "8 · Escribe: hace mucho calor",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.write-hot",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-question",
+      "phase": "PRACTICE",
+      "text_es": "9 · Escribe: ¿qué tiempo hace hoy?",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.write-question",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-started-rain",
+      "phase": "PRACTICE",
+      "text_es": "10 · Escribe: ha empezado a llover",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.write-started-rain",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "write-bad-weather",
+      "phase": "PRACTICE",
+      "text_es": "11 · Escribe: hoy hace mal tiempo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.write-bad-weather",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-cold-snow",
+      "phase": "PRACTICE",
+      "text_es": "12 · Completa: frío y nieve",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gap-cold-snow",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gap-bad-what",
+      "phase": "PRACTICE",
+      "text_es": "13 · Completa: mal tiempo y qué tiempo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gap-bad-what",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "free-weather",
+      "phase": "PRODUCTION",
+      "text_es": "14 · Pregunta y responde por el tiempo",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.free-weather",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "id": "gloss-fog",
+      "phase": "REVIEW",
+      "text_es": "15 · Entiende: hay niebla",
+      "text_eu": null,
+      "exercise": {
+        "id": "d12.personal.weather.gloss-fog",
+        "version": "1.0.0"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "rain",
+      "step_id": "input",
+      "form": "Euria ari du",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "rain",
+          "meaning_es": "está lloviendo; en Euria ari du"
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "step_id": "input",
+      "form": "Elurra ari du",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "snow",
+          "meaning_es": "está nevando; en Elurra ari du"
+        }
+      ]
+    },
+    {
+      "id": "wind",
+      "step_id": "input",
+      "form": "Haizea dabil",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "wind",
+          "meaning_es": "hace viento; en Haizea dabil"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "step_id": "input",
+      "form": "Hotz egiten du",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "cold",
+          "meaning_es": "hace frío; en Hotz egiten du"
+        }
+      ]
+    },
+    {
+      "id": "hot",
+      "step_id": "input",
+      "form": "Bero egiten du",
+      "lemma": null,
+      "category": null,
+      "senses": [
+        {
+          "id": "hot",
+          "meaning_es": "hace calor; en Bero egiten du"
+        }
+      ]
+    }
+  ]
+}
