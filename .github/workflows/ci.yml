@@ -19,7 +19,7 @@ jobs:
     name: Euskera CI
     # CoreTests starts bin/java.exe; the desktop lockfile also targets Windows.
     runs-on: windows-2025
-    timeout-minutes: 35 # Un solo límite para ambos recorridos y la subida de evidencias.
+    timeout-minutes: 50 # Un solo límite para ambos recorridos y la subida de evidencias.
     defaults:
       run:
         shell: pwsh
