@@ -32,7 +32,7 @@ private val studyResources = listOf(
 @Composable fun StudyResourcesPanel() {
     val uriHandler=LocalUriHandler.current
     var status by remember { mutableStateOf("") }
-    StudyHeading("Para seguir aprendiendo", "Materiales y fuentes", "Accede a las referencias y amplía tu práctica con recursos oficiales.")
+    StudyHeading("Materiales y fuentes", "Referencias oficiales para ampliar la práctica.")
     Text("Estos enlaces se abren en tu navegador y necesitan Internet. Su actividad y progreso se gestionan fuera de esta aplicación. Las lecturas y tus tarjetas siguen disponibles offline.")
     studyResources.forEachIndexed { index, resource -> StudyCard {
         Text(resource.category,style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)

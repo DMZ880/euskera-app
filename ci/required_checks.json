@@ -36,6 +36,7 @@
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
         "eu.euskera.prototype.StudyThemeTests",
+        "eu.euskera.prototype.TodayPanelTests",
         "eu.euskera.prototype.TutorTests",
         "eu.euskera.prototype.VocabularyTests"
       ],
@@ -79,6 +80,7 @@
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
         "eu.euskera.prototype.StudyThemeTests",
+        "eu.euskera.prototype.TodayPanelTests",
         "eu.euskera.prototype.TutorTests",
         "eu.euskera.prototype.VocabularyTests"
       ],
@@ -220,6 +222,10 @@
     "eu.euskera.prototype.StudyThemeTests": {
       "covers": "tema de la interfaz: contraste AA claro/oscuro, cabecera y tonos de las 12 unidades",
       "min_tests": 7
+    },
+    "eu.euskera.prototype.TodayPanelTests": {
+      "covers": "pantalla Hoy: días de estudio de la semana, frase de cada unidad sin alterar el euskera y las 5 secciones del menú",
+      "min_tests": 5
     },
     "eu.euskera.prototype.TutorTests": {
       "covers": "tutor local: contexto, citas comprobadas, SSE, cancelación, servidor",

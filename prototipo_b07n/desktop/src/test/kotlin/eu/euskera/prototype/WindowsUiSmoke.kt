@@ -352,6 +352,9 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         }
         routing=true
         try {
+            // Mi plan lives under Progreso and Ajustes under Más: open the main section first.
+            val parent = mapOf("Ir al plan" to "Abrir progreso", "Ir a ajustes" to "Ir a más", "Ir a audio" to "Ir a más", "Ir a materiales" to "Ir a más")[destination]
+            if(parent!=null && !present(destination!!)) click(parent)
             if(destination!=null) click(destination)
             if(selector=="Actualizar lecciones" || selector.startsWith("Abrir lección")) {
                 if(present("Volver a lecciones")) click("Volver a lecciones")

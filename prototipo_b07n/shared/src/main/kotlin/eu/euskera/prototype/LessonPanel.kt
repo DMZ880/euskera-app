@@ -61,6 +61,10 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     var explanation by remember { mutableStateOf<CorrectionExplanation?>(null) }
     var busy by remember { mutableStateOf(false) }
     var planRevision by remember { mutableStateOf(0) }
+    var units by remember { mutableStateOf<List<UnitSummary>>(emptyList()) }
+    val coverCache = remember(content) { UnitCoverCache() }
+    val review = remember(store, progress) { CardReviewService(SqliteVocabularyRepository(store), progress) }
+    var dueCards by remember { mutableStateOf<ReviewSession?>(null) }
     var independent by remember { mutableStateOf(false) }
     var repeatedStep by remember { mutableStateOf<LessonStep?>(null) }
     val turnOpener = remember { FocusRequester() }
@@ -156,6 +160,17 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         } catch (_: Exception) { status = "No se pudo cargar el catálogo. Vuelve a intentarlo con Actualizar lecciones." }
         finally { catalogLoading=false }
     }
+    LaunchedEffect(lessons, planRevision, destination, lesson) {
+        // Only while the shelf is on screen: with a lesson open this would compete with the study-time heartbeat for the store.
+        if(destination==StudyDestination.TODAY || (destination==StudyDestination.LEARN && lesson==null)) {
+            readStudyData { unitSummaries(lessons, content, journey, coverCache) }?.let { units = it }
+            if(destination==StudyDestination.TODAY) dueCards = readStudyData { review.session(Instant.now(), 3) { hasCurrentCardSource(content, it) } }
+        }
+    }
+    fun open(unit: UnitSummary) = work {
+        refresh(unit.lesson); lesson=unit.lesson; showSources=false; showTools=false; showReference=false
+        onNavigate(StudyDestination.LEARN)
+    }
     LaunchedEffect(destination) {
         if(destination in setOf(StudyDestination.PROGRESS,StudyDestination.SETTINGS,StudyDestination.AUDIO,StudyDestination.MATERIALS)) tracker?.pause()
     }
@@ -165,7 +180,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
             lesson = available; onNavigate(StudyDestination.LEARN)
     } }
     if(destination==StudyDestination.PLAN) {
-        StudyHeading("Tu siguiente paso", "Un plan con sentido", "Elige qué practicar y consulta por qué se recomienda.")
+        StudyHeading("Mi plan", "Qué practicar ahora y por qué se recomienda.")
         StudyCard {
             PlanPanel(store, content, planRevision + assessmentRevision, busy, assessment) { available -> work {
                     refresh(available, if(journey.state(available).submitted) available.steps.firstOrNull { it.exercise!=null } else null)
@@ -174,28 +189,33 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         }
     }
     Column(Modifier.studyActivity(tracker), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if(destination==StudyDestination.TODAY) {
+            val next = nextUnit(units)
+            val shelfLoading = catalogLoading || (lessons.isNotEmpty() && units.isEmpty())
+            if(shelfLoading) LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = "Cargando tus unidades" })
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                val side = maxWidth >= 860.dp
+                @Composable fun hero(m: Modifier) = Box(m) {
+                    if(next!=null) TodayHero(next, !busy) { open(next) }
+                    else if(units.isNotEmpty()) StudyCard { Text("Has recorrido todas las unidades", style=MaterialTheme.typography.headlineSmall)
+                        Text("Puedes repasar tus tarjetas o volver a cualquier unidad.") }
+                    else if(!shelfLoading) Text(status, Modifier.announced())
+                }
+                @Composable fun reviewCard(m: Modifier) = Box(m) {
+                    ReviewSummary(dueCards?.pending ?: 0, dueCards?.cards.orEmpty(), cards.size) { onNavigate(StudyDestination.REVIEW) }
+                }
+                if(side) Row(horizontalArrangement=Arrangement.spacedBy(20.dp)) { hero(Modifier.weight(2f)); reviewCard(Modifier.weight(1f)) }
+                else Column(verticalArrangement=Arrangement.spacedBy(16.dp)) { hero(Modifier.fillMaxWidth()); reviewCard(Modifier.fillMaxWidth()) }
+            }
+            Spacer(Modifier.height(16.dp))
+            if(units.isNotEmpty()) UnitShelf(units, next, !busy, "Tus ${units.size} unidades") { open(it) }
+        }
         if(destination==StudyDestination.LEARN) {
             if(lesson==null) {
-                StudyHeading("Egun on · bienvenido", "Hoy es un buen día para aprender.", "Elige una lectura, practica y retoma donde lo dejaste.")
-                if(catalogLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" })
-                lessons.forEach { available ->
-                    val declaredLevel=remember(available,content) { content.level(available) }
-                    val checkpoint = remember(available, planRevision) { journey.state(available) }
-                    StudyCard {
-                        UnitBadge(lessons.indexOf(available))
-                        Text("LECTURA  /  ${declaredLevel?.let { "$it PROPUESTO" } ?: "PRÁCTICA"}", style=MaterialTheme.typography.labelLarge, color=MaterialTheme.colorScheme.primary)
-                        Text(available.titleEs.substringBefore(" · "), style=MaterialTheme.typography.headlineSmall)
-                        Text(available.steps.first().textEs, maxLines=3, overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                        val count=checkpoint.completedStepIds.size
-                        Text("${available.steps.count { it.exercise!=null }} actividades · ${count} de ${available.steps.size} pasos recorridos", style=MaterialTheme.typography.bodyMedium)
-                        LinearProgressIndicator(progress={ count.toFloat()/available.steps.size }, modifier=Modifier.fillMaxWidth())
-                        FocusButton(onClick={ work { refresh(available); lesson=available; showSources=false; showTools=false; showReference=false } },
-                        modifier=Modifier.semantics { contentDescription="Abrir lección: ${available.titleEs}" }, enabled=!busy) {
-                            Text(if(checkpoint.submitted) "Ver mi recorrido" else if(count>0) "Continuar lectura" else "Empezar lectura")
-                        }
-                    }
-                }
+                if(catalogLoading || (lessons.isNotEmpty() && units.isEmpty())) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if(units.isNotEmpty()) UnitShelf(units, nextUnit(units), !busy, "Unidades") { open(it) }
+                Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" },
+                    style=MaterialTheme.typography.bodySmall, color=MaterialTheme.colorScheme.onSurfaceVariant)
                 FocusTextButton(onClick = { work { lessons=content.lessons().sortedBy { listOf("A1","A2","B1","B2","C1","C2").indexOf(content.level(it)).let { rank -> if(rank<0) 99 else rank } }; status=if(lessons.isEmpty()) "No hay lecciones aprobadas disponibles." else "Lecciones disponibles offline; consulta el estado de cada unidad." } },
                 modifier=Modifier.semantics { contentDescription="Actualizar lecciones" },enabled=!busy) { Text("Actualizar lecciones") }
                 Text("Lecturas originales para práctica personal, contrastadas con fuentes. El catálogo actual es reducido; no cubre un curso completo.", style=MaterialTheme.typography.bodySmall, color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -232,7 +252,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                 audioRefs.forEach { media -> FocusTextButton(onClick = { onAudio(selected, media) }, enabled = !busy) { Text("Usar referencia de audio: ${media.id}") } }
                 StudyCard {
                     val phaseLabel = when(step.phase) { LessonPhase.SITUATION -> "Para empezar"; LessonPhase.INPUT -> "Lee con calma"; LessonPhase.PRACTICE -> "Ahora, practica"; LessonPhase.PRODUCTION -> "Con tus palabras"; LessonPhase.REVIEW -> "Ponlo en práctica" }
-                    Text(phaseLabel.uppercase(), style = MaterialTheme.typography.labelLarge, color=MaterialTheme.colorScheme.primary)
+                    Text(phaseLabel, style = MaterialTheme.typography.titleMedium, color=MaterialTheme.colorScheme.primary)
                     SelectionContainer { Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
                             Text(step.textEs, Modifier.focusRequester(stepFocus).reading().semantics { contentDescription = "Paso actual de la lección: ${step.textEs}" }); step.textEu?.let { Text(it,Modifier.reading(),style=MaterialTheme.typography.titleLarge) }
                     } }
@@ -361,7 +381,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
             }
         }
         if(destination==StudyDestination.REVIEW) {
-            StudyHeading("Recuperar para recordar", "Tu vocabulario, cada vez más cerca.", "Intenta recordar antes de revelar. Elige cómo te ha ido y volveremos a programarlo.")
+            StudyHeading("Repaso", "Intenta recordar antes de revelar. Según cómo te vaya, la tarjeta vuelve antes o después.")
             LaunchedEffect(destination, planRevision) { cards = withContext(Dispatchers.IO) { vocabulary.cards() } }
             Text(status,Modifier.announced().semantics { contentDescription="Estado de la lección: $status" })
             if(cards.isEmpty()) StudyCard {
