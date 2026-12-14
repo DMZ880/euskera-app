@@ -2,6 +2,13 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · interfaz F1: tema · 14/12/2026
+
+- Nuevo tema: fondo marfil (`#FFFAF0`), texto `#121212` y cabecera negra con el lauburu en amarillo, dibujado con arcos de circunferencia (no se copia ninguna ilustración). Sin fuentes nuevas: se usa la del sistema, con numeración monoespaciada.
+- Modo oscuro nuevo y tamaño de texto (100/150/200 %) siempre a mano en la cabecera. El modo oscuro arranca según el sistema; los dos ajustes valen para la sesión. El tamaño de texto sale de *Ajustes y datos* y conserva sus etiquetas de accesibilidad («Tamaño de texto 100/150/200»).
+- Cada unidad tiene su color (12 tonos, en el orden del catálogo), visible en la lista de lecturas y en la lección abierta.
+- Prueba nueva `StudyThemeTests` (7, en `ci/required_checks.json`): contraste AA del texto en claro y oscuro, cabecera, bordes y los 12 tonos de unidad.
+
 ## Sin versionar · unidad D13 «Cita médica» · 14/12/2026
 
 - Nueva unidad **D13 · Cita médica** (`euskera.personal.cita`, [procedencia](contenido_personal_d13/ORIGEN_PERSONAL.md)): entender lo que se oye en la recepción de un centro de salud (nombre, carnet/DNI, peso, altura, cita para resultados, certificado, sala de espera, fecha y lugar de la cita) y escribir saludos, gracias y la entrega de un papel, 15 actividades, todas tecleadas (0 % de acierto al azar), una de ellas `review` (producción libre). Fuente principal: la guía de recepción de Osatek (Osakidetza), ya guardada en `materiales_locales/`; no se descargó nada nuevo y no se incorpora al repositorio. Se añade `www.osakidetza.euskadi.eus` a los dominios de fuente admitidos.

@@ -35,6 +35,7 @@
         "eu.euskera.prototype.ProgressDashboardTests",
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.StudyThemeTests",
         "eu.euskera.prototype.TutorTests",
         "eu.euskera.prototype.VocabularyTests"
       ],
@@ -77,6 +78,7 @@
         "eu.euskera.prototype.ProgressDashboardTests",
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.StudyThemeTests",
         "eu.euskera.prototype.TutorTests",
         "eu.euskera.prototype.VocabularyTests"
       ],
@@ -214,6 +216,10 @@
     "eu.euskera.prototype.SpeechTests": {
       "covers": "voz piper: normalización y adaptador",
       "min_tests": 11
+    },
+    "eu.euskera.prototype.StudyThemeTests": {
+      "covers": "tema de la interfaz: contraste AA claro/oscuro, cabecera y tonos de las 12 unidades",
+      "min_tests": 7
     },
     "eu.euskera.prototype.TutorTests": {
       "covers": "tutor local: contexto, citas comprobadas, SSE, cancelación, servidor",
