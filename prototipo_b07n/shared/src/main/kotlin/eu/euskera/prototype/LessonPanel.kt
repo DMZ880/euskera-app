@@ -183,6 +183,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                     val declaredLevel=remember(available,content) { content.level(available) }
                     val checkpoint = remember(available, planRevision) { journey.state(available) }
                     StudyCard {
+                        UnitBadge(lessons.indexOf(available))
                         Text("LECTURA  /  ${declaredLevel?.let { "$it PROPUESTO" } ?: "PRÁCTICA"}", style=MaterialTheme.typography.labelLarge, color=MaterialTheme.colorScheme.primary)
                         Text(available.titleEs.substringBefore(" · "), style=MaterialTheme.typography.headlineSmall)
                         Text(available.steps.first().textEs, maxLines=3, overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)
@@ -206,6 +207,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
             val selected = lesson
             val step = repeatedStep ?: state?.nextStep
             selected?.let { l ->
+                lessons.indexOf(l).takeIf { it>=0 }?.let { UnitBadge(it) }
                 Text(l.titleEs.substringBefore(" · "),style=MaterialTheme.typography.headlineMedium)
                 Text("Paso ${(l.steps.indexOf(step).takeIf { it>=0 } ?: (l.steps.size-1))+1} de ${l.steps.size}",style=MaterialTheme.typography.labelLarge)
                 LinearProgressIndicator(progress={ state?.completedStepIds.orEmpty().size.toFloat()/l.steps.size },modifier=Modifier.fillMaxWidth())

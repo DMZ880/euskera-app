@@ -4,10 +4,18 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.border
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.composed
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 
 enum class StudyDestination(val title: String, val mark: String, val selector: String) {
     LEARN("Estudiar", "01", "Ir a estudiar"),
@@ -19,20 +27,33 @@ enum class StudyDestination(val title: String, val mark: String, val selector: S
     SETTINGS("Ajustes y datos", "07", "Ir a ajustes")
 }
 
-private val StudyColors = lightColorScheme(
-    primary = Color(0xFF176B52), onPrimary = Color.White,
-    primaryContainer = Color(0xFFDCEEE5), onPrimaryContainer = Color(0xFF123F32),
-    secondary = Color(0xFF566B5D), secondaryContainer = Color(0xFFE7EDE5),
-    background = Color(0xFFF5F6F1), onBackground = Color(0xFF202D27),
-    surface = Color(0xFFFFFFFF), onSurface = Color(0xFF202D27),
-    surfaceVariant = Color(0xFFEDF1E9), onSurfaceVariant = Color(0xFF4F6055),
-    outline = Color(0xFF738276), outlineVariant = Color(0xFFD5DED3)
-)
+/** Large, compact headings (negative tracking) as in an editorial catalogue; body text keeps the defaults. */
+private val StudyType = Typography().let { t ->
+    fun TextStyle.tight(spacing: Double) = copy(fontWeight = FontWeight.Black, letterSpacing = spacing.em)
+    t.copy(
+        displaySmall = t.displaySmall.tight(-0.04), headlineLarge = t.headlineLarge.tight(-0.035),
+        headlineMedium = t.headlineMedium.tight(-0.03), headlineSmall = t.headlineSmall.tight(-0.025),
+        titleLarge = t.titleLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = (-0.015).em),
+        labelLarge = t.labelLarge.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold),
+        labelMedium = t.labelMedium.copy(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold)
+    )
+}
 
-@Composable fun StudyTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = StudyColors, shapes = Shapes(
-        small = RoundedCornerShape(10.dp), medium = RoundedCornerShape(18.dp), large = RoundedCornerShape(24.dp)
+@Composable fun StudyTheme(dark: Boolean = false, content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (dark) StudyPalette.dark else StudyPalette.light, typography = StudyType, shapes = Shapes(
+        small = RoundedCornerShape(4.dp), medium = RoundedCornerShape(6.dp), large = RoundedCornerShape(8.dp)
     ), content = content)
+}
+
+/** Numbered colour tile for a unit of the catalogue (index from 0). */
+@Composable fun UnitBadge(index: Int, size: androidx.compose.ui.unit.Dp = 44.dp) {
+    val tone = StudyPalette.toneFor(index)
+    Surface(Modifier.size(size).clearAndSetSemantics { }, color = tone.background, shape = MaterialTheme.shapes.small) {
+        Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
+            Text((index + 1).toString().padStart(2, '0'), color = tone.accent, fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+        }
+    }
 }
 
 @Composable fun StudyNavigation(current: StudyDestination, vertical: Boolean, enabled: Boolean, onChoose: (StudyDestination) -> Unit) {
@@ -57,9 +78,49 @@ private val StudyColors = lightColorScheme(
 }
 
 @Composable fun StudyCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
         Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
+}
+
+/** Black header: brand with the lauburu, then reading size and dark mode, always at hand. Colours are fixed in both modes. */
+@Composable fun StudyHeader(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit) {
+    Surface(Modifier.fillMaxWidth(), color = StudyPalette.HeaderBlack, contentColor = StudyPalette.Ivory) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.heightIn(min = 48.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Lauburu(StudyPalette.Yellow, Modifier.clearAndSetSemantics { })
+                Text("euskera", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            }
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text("Texto", style = MaterialTheme.typography.labelMedium)
+                listOf(1f, 1.5f, 2f).forEach { scale ->
+                    val active = fontMultiplier == scale
+                    TextButton(onClick = { onFont(scale) }, modifier = Modifier.headerFocus().heightIn(min = 48.dp).semantics {
+                        contentDescription = "Tamaño de texto ${(scale * 100).toInt()}"; selected = active
+                        stateDescription = if (active) "Seleccionado" else "Sin seleccionar"
+                    }, colors = ButtonDefaults.textButtonColors(contentColor = if (active) StudyPalette.Yellow else StudyPalette.Ivory)) {
+                        Text("${(scale * 100).toInt()} %", fontWeight = if (active) FontWeight.Black else FontWeight.Normal,
+                            textDecoration = if (active) androidx.compose.ui.text.style.TextDecoration.Underline else null)
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+                TextButton(onClick = { onDark(!dark) }, modifier = Modifier.headerFocus().heightIn(min = 48.dp).semantics {
+                    contentDescription = "Modo oscuro"; stateDescription = if (dark) "Activado" else "Desactivado"
+                }, colors = ButtonDefaults.textButtonColors(contentColor = StudyPalette.Ivory)) {
+                    Text(if (dark) "Modo claro" else "Modo oscuro")
+                }
+            }
+        }
+    }
+}
+
+/** Focus ring for the black header, where the theme's onSurface ring would not show. */
+private fun Modifier.headerFocus(): Modifier = composed {
+    var focused by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    onFocusChanged { focused = it.hasFocus }.then(if (focused) Modifier.border(3.dp, StudyPalette.Yellow, MaterialTheme.shapes.small) else Modifier)
 }
 
 /** Display authored pipe-separated tables without altering any answer or language rule. */

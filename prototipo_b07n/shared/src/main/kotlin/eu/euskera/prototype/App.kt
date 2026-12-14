@@ -39,6 +39,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
     var deleting by remember { mutableStateOf(false) }
     var fontMultiplier by remember { mutableStateOf(1f) }
+    var darkMode by remember { mutableStateOf<Boolean?>(null) }
     var busy by remember { mutableStateOf(false) }
     val session = remember(store, audio, audioSession) { audioSession ?: AudioSession(audio, File(store.directory, "ephemeral")) }
     var reference by remember { mutableStateOf<Pair<String, () -> ByteArray>?>(null) }
@@ -68,17 +69,16 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     }
     val density = androidx.compose.ui.platform.LocalDensity.current
     CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density,density.fontScale*fontMultiplier)) {
-        StudyTheme {
+        val dark = darkMode ?: androidx.compose.foundation.isSystemInDarkTheme()
+        StudyTheme(dark) {
             Surface(Modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     val wide = maxWidth >= 1000.dp && fontMultiplier < 1.5f
-                    Row(Modifier.fillMaxSize().keyboardTraversal()) {
+                    Column(Modifier.fillMaxSize().keyboardTraversal()) {
+                    StudyHeader(fontMultiplier, { fontMultiplier=it }, dark, { darkMode=it })
+                    Row(Modifier.weight(1f).fillMaxWidth()) {
                         if (wide) Surface(Modifier.width(232.dp).fillMaxHeight(), color=MaterialTheme.colorScheme.surface) {
                             Column(Modifier.padding(24.dp), verticalArrangement=Arrangement.spacedBy(24.dp)) {
-                                Column {
-                                    Text("euskera", style=MaterialTheme.typography.headlineMedium, color=MaterialTheme.colorScheme.primary)
-                                    Text("Un paso cada día", style=MaterialTheme.typography.bodyMedium)
-                                }
                                 StudyNavigation(destination, true, !busy) { next ->
                                     destination=next
                                 }
@@ -90,7 +90,6 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                         Column(Modifier.weight(1f).fillMaxHeight()) {
                             if (!wide) Surface(color=MaterialTheme.colorScheme.surface) {
                                 Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                                    Text("euskera", style=MaterialTheme.typography.titleLarge, color=MaterialTheme.colorScheme.primary)
                                     StudyNavigation(destination, false, !busy) { next ->
                                         destination=next
                                     }
@@ -119,15 +118,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     StudyCard { AudioPanel(session, reference) }
                                 }
                                 if(destination==StudyDestination.SETTINGS) {
-                                    StudyHeading("A tu medida", "Ajustes y datos", "Cambia el tamaño de lectura y gestiona tus copias personales.")
-                                    StudyCard {
-                                        Text("Tamaño de texto", style=MaterialTheme.typography.titleLarge)
-                                        Text("Se aplica a esta sesión.")
-                                        FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                                            listOf(1f,1.5f,2f).forEach { scale -> FocusOutlinedButton(onClick={ fontMultiplier=scale },
-                                                modifier=Modifier.semantics { contentDescription="Tamaño de texto ${(scale*100).toInt()}"; stateDescription=if(fontMultiplier==scale) "Seleccionado" else "Sin seleccionar" }) { Text("${(scale*100).toInt()} %") } }
-                                        }
-                                    }
+                                    StudyHeading("A tu medida", "Ajustes y datos", "Gestiona tus copias personales. El tamaño de texto y el modo oscuro están en la cabecera.")
                                     StudyCard {
                                         FocusTextButton(onClick={ technicalNotes=!technicalNotes }) { Text(if(technicalNotes) "Ocultar notas personales" else "Notas personales y diagnóstico") }
                                         if(technicalNotes) {
@@ -176,6 +167,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                 }
                             }
                         }
+                    }
                     }
                 }
                 pendingTextDelete?.let { id ->
