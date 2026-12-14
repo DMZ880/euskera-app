@@ -2,6 +2,13 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · interfaz F2+F3: menú y pantalla Hoy · 14/12/2026
+
+- La app arranca en **Hoy**: la frase de la unidad en curso en grande, con su significado, el botón para escucharla y uno solo para seguir; al lado, cuántas palabras toca repasar hoy y tres de ellas; debajo, las 12 unidades como portadas de color en cuadrícula, con filtro (todas, empezadas, sin empezar) y la unidad en curso marcada. Las frases salen del vocabulario de cada unidad, sin alterar el euskera.
+- Menú de 5 secciones sin numerar, con el euskera delante: Gaur/Hoy, Ikasi/Unidades, Errepasoa/Repaso (con el número de tarjetas pendientes), Aurrerapena/Progreso y Gehiago/Más. *Mi plan* pasa a ser subsección de Progreso; *Escuchar y grabar*, *Materiales* y *Ajustes y datos*, de Más. En ventana ancha las subsecciones se ven bajo su sección en el menú lateral (así *Mi plan* no pasa por el panel de Progreso, que pausa la medición del tiempo); en ventana estrecha, como pestañas encima del contenido. Las etiquetas en euskera están [pendientes de revisión](documentacion_tecnica/UI_ETIQUETAS_EUSKERA.md). Se conservan todos los nombres accesibles anteriores y se añaden «Ir a inicio» e «Ir a más».
+- La cabecera muestra los días de esta semana con estudio. Se quitan los titulares de relleno («Hoy es un buen día…», «Cada práctica cuenta»…), la ruta «TU ESPACIO / …» y las etiquetas en mayúsculas; los avisos de privacidad quedan en una línea al pie. Títulos y portadas usan Bahnschrift (fuente de Windows; en otro sistema, la del sistema) y los botones dejan la monoespaciada. La ventana se llama «Euskera».
+- Pruebas: nueva `TodayPanelTests` (5, en `ci/required_checks.json`). El enrutado de `WindowsUiSmoke` abre la sección principal si una subsección no está a la vista.
+
 ## Sin versionar · interfaz F1: tema · 14/12/2026
 
 - Nuevo tema: fondo marfil (`#FFFAF0`), texto `#121212` y cabecera negra con el lauburu en amarillo, dibujado con arcos de circunferencia (no se copia ninguna ilustración). Sin fuentes nuevas: se usa la del sistema, con numeración monoespaciada.

@@ -22,6 +22,8 @@ object StudyPalette {
     val Ink = Color(0xFF121212)
     val HeaderBlack = Color(0xFF101010)
     val Yellow = Color(0xFFFFDC26)
+    /** Secondary text on the black header (AA on HeaderBlack). */
+    val HeaderMuted = Color(0xFFB4AEA2)
 
     val light: ColorScheme = lightColorScheme(
         primary = Ink, onPrimary = Ivory,

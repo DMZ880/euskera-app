@@ -32,7 +32,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
         File(store.directory, "reserved-assessments"), File(store.directory, "content-catalog")) }
     val assessment = remember(store, bank) { AssessmentService(bank, SqliteProgressRepository(store)) }
     var assessmentRevision by remember { mutableIntStateOf(0) }
-    var destination by remember { mutableStateOf(StudyDestination.LEARN) }
+    var destination by remember { mutableStateOf(StudyDestination.TODAY) }
+    var week by remember { mutableStateOf<StudyWeek?>(null) }
+    var dueCount by remember { mutableIntStateOf(0) }
     var technicalNotes by remember { mutableStateOf(false) }
     var text by remember { mutableStateOf("") }
     var items by remember { mutableStateOf(store.attempts()) }
@@ -41,6 +43,11 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     var fontMultiplier by remember { mutableStateOf(1f) }
     var darkMode by remember { mutableStateOf<Boolean?>(null) }
     var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(destination) { readStudyData {
+        val progress = SqliteProgressRepository(store)
+        week = studyWeek(progress.events(), java.time.Instant.now(), java.time.ZoneId.systemDefault())
+        dueCount = CardReviewService(SqliteVocabularyRepository(store), progress).session(java.time.Instant.now(), 1).pending
+    } }
     val session = remember(store, audio, audioSession) { audioSession ?: AudioSession(audio, File(store.directory, "ephemeral")) }
     var reference by remember { mutableStateOf<Pair<String, () -> ByteArray>?>(null) }
     var preview by remember { mutableStateOf<BackupPreview?>(null) }
@@ -75,22 +82,19 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     val wide = maxWidth >= 1000.dp && fontMultiplier < 1.5f
                     Column(Modifier.fillMaxSize().keyboardTraversal()) {
-                    StudyHeader(fontMultiplier, { fontMultiplier=it }, dark, { darkMode=it })
+                    StudyHeader(fontMultiplier, { fontMultiplier=it }, dark, { darkMode=it }, week)
                     Row(Modifier.weight(1f).fillMaxWidth()) {
                         if (wide) Surface(Modifier.width(232.dp).fillMaxHeight(), color=MaterialTheme.colorScheme.surface) {
-                            Column(Modifier.padding(24.dp), verticalArrangement=Arrangement.spacedBy(24.dp)) {
-                                StudyNavigation(destination, true, !busy) { next ->
+                            Column(Modifier.padding(horizontal = 12.dp, vertical = 24.dp)) {
+                                StudyNavigation(destination, true, !busy, mapOf(StudyDestination.REVIEW to dueCount)) { next ->
                                     destination=next
                                 }
-                                Spacer(Modifier.weight(1f))
-                                Text("Tu espacio de aprendizaje", style=MaterialTheme.typography.labelLarge)
-                                Text("Local · sin cuenta", color=MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         Column(Modifier.weight(1f).fillMaxHeight()) {
                             if (!wide) Surface(color=MaterialTheme.colorScheme.surface) {
                                 Column(Modifier.fillMaxWidth().padding(12.dp)) {
-                                    StudyNavigation(destination, false, !busy) { next ->
+                                    StudyNavigation(destination, false, !busy, mapOf(StudyDestination.REVIEW to dueCount)) { next ->
                                         destination=next
                                     }
                                 }
@@ -98,8 +102,8 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                             val scroll = remember(destination) { androidx.compose.foundation.ScrollState(0) }
                             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(if(wide) 32.dp else 16.dp),
                             verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                                Text("TU ESPACIO  /  ${destination.title.uppercase()}", style=MaterialTheme.typography.labelMedium,
-                                color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                // The side menu already lists the subsections when it is shown.
+                                if(!wide) StudySubNavigation(destination, !busy) { destination=it }
                                 if(!deleting) {
                                     CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
                                             LessonPanel(store, lessonContent, assessment, assessmentRevision,
@@ -114,11 +118,11 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                 } else Text("Borrado en curso. No cierres hasta recibir el resultado.",Modifier.announced())
                                 if(destination==StudyDestination.MATERIALS) StudyResourcesPanel()
                                 if(destination==StudyDestination.AUDIO) {
-                                    StudyHeading("Práctica oral", "Escucha. Graba. Compara.", "Practica a tu ritmo. Tus grabaciones temporales permanecen en este dispositivo.")
+                                    StudyHeading("Escuchar y grabar", "Tus grabaciones temporales se quedan en este equipo.")
                                     StudyCard { AudioPanel(session, reference) }
                                 }
                                 if(destination==StudyDestination.SETTINGS) {
-                                    StudyHeading("A tu medida", "Ajustes y datos", "Gestiona tus copias personales. El tamaño de texto y el modo oscuro están en la cabecera.")
+                                    StudyHeading("Ajustes y datos", "Copias, privacidad y notas. El tamaño de texto y el modo oscuro están en la cabecera.")
                                     StudyCard {
                                         FocusTextButton(onClick={ technicalNotes=!technicalNotes }) { Text(if(technicalNotes) "Ocultar notas personales" else "Notas personales y diagnóstico") }
                                         if(technicalNotes) {
@@ -164,6 +168,13 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                         Text("$platform · almacenamiento: ${store.directory.absolutePath}",style=MaterialTheme.typography.labelSmall)
                                         LicenseNoticesPanel()
                                     }
+                                }
+                                Spacer(Modifier.height(24.dp))
+                                HorizontalDivider(color=MaterialTheme.colorScheme.outlineVariant)
+                                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceBetween, itemVerticalAlignment=Alignment.CenterVertically) {
+                                    Text("Sin cuenta. Tu progreso se guarda solo en este equipo.", style=MaterialTheme.typography.bodySmall,
+                                        color=MaterialTheme.colorScheme.onSurfaceVariant)
+                                    FocusTextButton(onClick={ destination=StudyDestination.SETTINGS }, enabled=!busy) { Text("Acerca de las fuentes y el alcance") }
                                 }
                             }
                         }

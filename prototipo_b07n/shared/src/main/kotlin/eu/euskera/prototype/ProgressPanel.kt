@@ -46,7 +46,7 @@ val LocalStudyActivity = staticCompositionLocalOf<StudyActivityTracker?> { null 
     }
     }
     if (open) {
-        StudyHeading("Tu evolución", "Cada práctica cuenta.", "Consulta tus muestras de trabajo y decide qué reforzar. Sin nivel ni certificado automático.")
+        StudyHeading("Progreso", "Tus muestras de trabajo para decidir qué reforzar. Sin nivel ni certificado automático.")
         Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Progreso", style = MaterialTheme.typography.titleLarge)
             FocusTextButton(onClick = { load() }, enabled = !busy) { Text("Actualizar progreso") }
