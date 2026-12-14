@@ -1,0 +1,26 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Aqui tiene el certificado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Aquí tienes el certificado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Aqui tienes el certificado"
+      ],
+      "required_context": {}
+    }
+  ]
+}

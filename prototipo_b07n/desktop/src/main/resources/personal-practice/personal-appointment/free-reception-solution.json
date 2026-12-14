@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Egun on. Hemen duzu ziurtagiria Eskerrik asko."
+      ],
+      "required_context": {}
+    }
+  ]
+}

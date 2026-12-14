@@ -20,6 +20,7 @@ internal object PersonalPracticePackages {
         PersonalPackagePin("personal-mornings/", "personal-mornings-checks.json", "e50a753f62e383ad559fa078a93cf05414530b1c30bd65748ce1781f042fa6ca", "3f7647e7dc375e1d16ed946a65f10aa9db2f8795d3d5e88e7021f13ce8e63f39"),
         PersonalPackagePin("personal-family/", "personal-family-checks.json", "019e3c19d6283eb602cb9f268db7509c35221f9e4d55bc2efe414d5bdda5d7cc", "2b2ac01756470b37e055d5ff60ee13fbb27bcfb52cb5cb735dfeec2681aaee53"),
         PersonalPackagePin("personal-weather/", "personal-weather-checks.json", "48e658dfd82f29b36a727664b68bfb593bd008c4417d6719d05116a9223d0249", "b992d977fd1f295b66a47065a0a267b867645f40943cd18efff3ae5c0236e66e"),
+        PersonalPackagePin("personal-appointment/", "personal-appointment-checks.json", "f7da92f75826a6603cc240a3d31e796de093010298a39d5a9cd92a0e77e77bb6", "58a1aa7ce2c75af50638d2d5b2a8a45b81777d764e5f418a89c5ac4a0130d7b2"),
         PersonalPackagePin("bus-a2/","bus-a2-checks.json", "53985431987d702db31afdc94101eda35737909d13ba209506da2ad06749fa9a", "9426c2319758475dc6b2ca282264f7b1f94ad0693e1f104b9b038abb3a592389")
     )
     internal fun checked(pin: PersonalPackagePin, read: (String) -> ByteArray): EvidenceSnapshot {
@@ -41,7 +42,7 @@ internal object PersonalPracticePackages {
         require(sources.size == dossier.list("sources").size && sources.isNotEmpty())
         sources.values.forEach { s ->
             s.fields("id", "url", "title", "locator", "checked_on", "finding_es")
-            require(java.net.URI(s.text("url")).let { it.scheme == "https" && it.host in setOf("www.ikasbil.eus", "www.euskaltzaindia.eus", "www.euskadi.eus") })
+            require(java.net.URI(s.text("url")).let { it.scheme == "https" && it.host in setOf("www.ikasbil.eus", "www.euskaltzaindia.eus", "www.euskadi.eus", "www.osakidetza.euskadi.eus") })
             require(s.text("locator").isNotBlank() && s.text("finding_es").isNotBlank())
         }
         val files = manifest.list("artifacts").map { it.jsonObject }.associate { it.text("path") to read(pin.folder + it.text("path")) }

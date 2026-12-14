@@ -19,6 +19,7 @@
         "eu.euskera.prototype.EventSyncTests",
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
+        "eu.euskera.prototype.PersonalAppointmentTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalDrinksTests",
         "eu.euskera.prototype.PersonalFamilyTests",
@@ -60,6 +61,7 @@
         "eu.euskera.prototype.EventSyncTests",
         "eu.euskera.prototype.GuidedConsultationTests",
         "eu.euskera.prototype.GuidedTurnPracticeTests",
+        "eu.euskera.prototype.PersonalAppointmentTests",
         "eu.euskera.prototype.PersonalDataTests",
         "eu.euskera.prototype.PersonalDrinksTests",
         "eu.euskera.prototype.PersonalFamilyTests",
@@ -148,6 +150,10 @@
     "eu.euskera.prototype.GuidedTurnPracticeTests": {
       "covers": "B23 práctica por turnos",
       "min_tests": 9
+    },
+    "eu.euskera.prototype.PersonalAppointmentTests": {
+      "covers": "D13 Cita médica; D06, D11 y D12 y su progreso intactos",
+      "min_tests": 3
     },
     "eu.euskera.prototype.PersonalDataTests": {
       "covers": "D05 Nombre y residencia",
