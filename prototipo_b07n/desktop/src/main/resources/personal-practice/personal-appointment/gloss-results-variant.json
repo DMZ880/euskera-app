@@ -1,0 +1,110 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Tiene cita para el resultado?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Tiene cita para el resultado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Tiene cita para el resultado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Tienes cita para el resultado?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Tienes cita para el resultado?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Tienes cita para el resultado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Tienes cita para el resultado"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Tienes cita para los resultados?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Tienes cita para los resultados?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Tienes cita para los resultados"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Tienes cita para los resultados"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer11",
+      "parts": [
+        "¿Tiene cita para los resultados?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer12",
+      "parts": [
+        "Tiene cita para los resultados?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer13",
+      "parts": [
+        "¿Tiene cita para los resultados"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer14",
+      "parts": [
+        "Tiene cita para los resultados"
+      ],
+      "required_context": {}
+    }
+  ]
+}

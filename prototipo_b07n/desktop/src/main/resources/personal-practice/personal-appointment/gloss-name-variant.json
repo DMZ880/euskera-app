@@ -1,0 +1,26 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Nombre y apellidos, por favor?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Nombre y apellidos, por favor"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Nombre y apellidos, por favor"
+      ],
+      "required_context": {}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Puedes ir a la sala de espera"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "Puede ir a la sala de espera"
+      ],
+      "required_context": {}
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Lee: Karneta/Nortasun-agiria utziko didazu, mesedez?\nEscribe en español qué te piden, con una frase corta.",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d13.personal.appointment.gloss-id-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d13.personal.appointment.gloss-id-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d13.personal.appointment.gloss-id-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}

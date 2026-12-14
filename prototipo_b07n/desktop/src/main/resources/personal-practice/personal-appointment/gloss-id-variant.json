@@ -1,0 +1,40 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Me deja el carnet/DNI, por favor?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Me deja el carnet/DNI, por favor"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Me deja el carnet/DNI, por favor"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "Me deja el carnet, por favor"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Me deja el DNI, por favor"
+      ],
+      "required_context": {}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Tienes la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga"
+      ],
+      "required_context": {}
+    }
+  ]
+}

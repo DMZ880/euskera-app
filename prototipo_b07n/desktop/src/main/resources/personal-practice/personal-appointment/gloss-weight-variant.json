@@ -1,0 +1,110 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Cuánto pesa?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Cuánto pesa"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Cuánto pesa"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Cuanto pesa?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Cuanto pesa?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Cuanto pesa"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Cuanto pesa"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Cuánto pesas?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Cuánto pesas?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Cuánto pesas"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Cuánto pesas"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer11",
+      "parts": [
+        "¿Cuanto pesas?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer12",
+      "parts": [
+        "Cuanto pesas?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer13",
+      "parts": [
+        "¿Cuanto pesas"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer14",
+      "parts": [
+        "Cuanto pesas"
+      ],
+      "required_context": {}
+    }
+  ]
+}

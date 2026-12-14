@@ -1,0 +1,12 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "¿Me deja el carnet/DNI, por favor?"
+      ],
+      "required_context": {}
+    }
+  ]
+}

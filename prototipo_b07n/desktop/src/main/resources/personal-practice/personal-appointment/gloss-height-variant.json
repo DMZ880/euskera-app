@@ -1,0 +1,278 @@
+{
+  "body_version": "1.0.0",
+  "answers": [
+    {
+      "id": "answer0",
+      "parts": [
+        "Cuánto mide?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer1",
+      "parts": [
+        "¿Cuánto mide"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer2",
+      "parts": [
+        "Cuánto mide"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer3",
+      "parts": [
+        "¿Cuanto mide?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer4",
+      "parts": [
+        "Cuanto mide?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer5",
+      "parts": [
+        "¿Cuanto mide"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer6",
+      "parts": [
+        "Cuanto mide"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer7",
+      "parts": [
+        "¿Qué altura tiene?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer8",
+      "parts": [
+        "Qué altura tiene?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer9",
+      "parts": [
+        "¿Qué altura tiene"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer10",
+      "parts": [
+        "Qué altura tiene"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer11",
+      "parts": [
+        "¿Que altura tiene?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer12",
+      "parts": [
+        "Que altura tiene?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer13",
+      "parts": [
+        "¿Que altura tiene"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer14",
+      "parts": [
+        "Que altura tiene"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer15",
+      "parts": [
+        "¿Cuál es su altura?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer16",
+      "parts": [
+        "Cuál es su altura?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer17",
+      "parts": [
+        "¿Cuál es su altura"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer18",
+      "parts": [
+        "Cuál es su altura"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer19",
+      "parts": [
+        "¿Cual es su altura?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer20",
+      "parts": [
+        "Cual es su altura?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer21",
+      "parts": [
+        "¿Cual es su altura"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer22",
+      "parts": [
+        "Cual es su altura"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer23",
+      "parts": [
+        "¿Qué altura tienes?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer24",
+      "parts": [
+        "Qué altura tienes?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer25",
+      "parts": [
+        "¿Qué altura tienes"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer26",
+      "parts": [
+        "Qué altura tienes"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer27",
+      "parts": [
+        "¿Que altura tienes?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer28",
+      "parts": [
+        "Que altura tienes?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer29",
+      "parts": [
+        "¿Que altura tienes"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer30",
+      "parts": [
+        "Que altura tienes"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer31",
+      "parts": [
+        "¿Cuánto mides?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer32",
+      "parts": [
+        "Cuánto mides?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer33",
+      "parts": [
+        "¿Cuánto mides"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer34",
+      "parts": [
+        "Cuánto mides"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer35",
+      "parts": [
+        "¿Cuanto mides?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer36",
+      "parts": [
+        "Cuanto mides?"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer37",
+      "parts": [
+        "¿Cuanto mides"
+      ],
+      "required_context": {}
+    },
+    {
+      "id": "answer38",
+      "parts": [
+        "Cuanto mides"
+      ],
+      "required_context": {}
+    }
+  ]
+}

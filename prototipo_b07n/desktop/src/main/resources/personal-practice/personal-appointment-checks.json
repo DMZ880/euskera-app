@@ -1,0 +1,1347 @@
+{
+  "profile_version": "source-checked-personal-1",
+  "package": {
+    "id": "euskera.personal.cita",
+    "version": "1.0.0"
+  },
+  "manifest_sha256": "f7da92f75826a6603cc240a3d31e796de093010298a39d5a9cd92a0e77e77bb6",
+  "status": "source_checked_personal",
+  "professional_review": false,
+  "provenance_note": "Unidad original generada por IA (Claude), por encargo del 14/12/2026 de crear la siguiente unidad A1/A2 a partir del índice de materiales: la cita médica, con la guía de recepción de Osatek como fuente principal y el PDF de modelos de conversación del Gobierno Vasco como segunda fuente parcial. A1 propuesto; contraste documental sin revisor profesional.",
+  "rights_basis_es": "Encargo del 14/12/2026 para crear e integrar una unidad original de uso personal. Tareas y explicaciones originales; fuentes consultadas y enlazadas; solo se citan frases cortas como modelo y no se incorpora ningún PDF, audio, vídeo, imagen o curso externo. La guía de Osatek y el PDF del Gobierno Vasco no declaran licencia abierta para este uso: se enlazan y se citan fragmentos mínimos. Sin permiso de distribución pública.",
+  "sources": [
+    {
+      "id": "OSATEK",
+      "url": "https://www.osakidetza.euskadi.eus/contenidos/informacion/osk_ostk_uso_euskera_osatek/es_def/adjuntos/guia-de-recepcion-en-los-centros-de-Osatek-version-actualizada.pdf",
+      "title": "Osakidetza · OSATEK · Guía de recepción en los centros de OSATEK (versión actualizada)",
+      "locator": "apartado «B) Recepción presencial a pacientes en los centros» y «C) Cómo responder a llamadas de pacientes y personas usuarias» (páginas impresas 20-23): frases en euskera con su traducción al castellano",
+      "checked_on": "2026-12-14",
+      "finding_es": "PDF ya guardado el 11/12/2026 solo en materiales_locales/ (SHA-256 a23cc67f…017c); no se descargó nada nuevo y no se incorpora al repositorio. Guía para el personal de recepción: casi todas las frases son del personal hacia el paciente; se usan como frases que el paciente debe entender y, las más simples, como modelo para escribir. Se citan frases cortas literales con la traducción española de la propia guía: nombre y apellidos, carnet/DNI, peso y altura, cita para resultados, certificado, sala de espera, fecha y lugar de la cita y los saludos. Adaptaciones: donde la guía da dos opciones se usa la primera (hitzordua/zita → hitzordu; ostirala/barikua → ostirala; hitzordurik/zitarik → hitzordurik); la guía mezcla batua con variantes occidentales (zita, barikua) y se prefiere hitzordu. No se usan las frases clínicas (marcapasos, contraste, colonoscopia), las de quejas ni las de llamadas por cambio de cita. Respalda estas frases, no una regla general sobre cómo se habla en una consulta."
+    },
+    {
+      "id": "MODELS",
+      "url": "https://www.euskadi.eus/contenidos/informacion/6503/es_2415/adjuntos/ModelosdeConversaciones_CAST.pdf#page=69",
+      "title": "Gobierno Vasco · Modelos de conversaciones: castellano-euskera (Hizketa-ereduak, 1.ª ed. 2015)",
+      "locator": "«08. Dar las gracias / Eskerrak eman» (p. impresa 35), «Recibir al cliente / proveedor» (NANa utziko didazu, mesedez?; Pasa itxarongelara bitartean, arren) y saludos sueltos",
+      "checked_on": "2026-12-14",
+      "finding_es": "PDF ya guardado el 11/12/2026 solo en materiales_locales/ (D07, D09, D11 y D12); no se descargó nada nuevo y no se incorpora al repositorio. Segunda fuente parcial, independiente de OSATEK: confirma literalmente Eskerrik asko («Muchas gracias»), Egun on y Arratsalde on, y confirma la estructura de la petición del documento con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»; OSATEK dice Karneta/Nortasun-agiria utziko didazu, mesedez?) y solo la palabra itxarongela (en Pasa itxarongelara bitartean, arren). No trae ninguna de las frases de peso, altura, cita para resultados, certificado ni fecha de la cita. Las traducciones españolas de estas frases son las del PDF."
+    }
+  ],
+  "corrections": [
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-id",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ca9202efcfb76ae529b687f1d8987686e6bded477c671bc38afd89d3fbef730d",
+      "explanation_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Me deja el carnet/DNI, por favor?"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Me deja el carnet/DNI, por favor?"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Me deja el carnet/DNI, por favor"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Me deja el carnet/DNI, por favor"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Me deja el carnet, por favor"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Me deja el DNI, por favor"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Me deja la tarjeta, por favor?"
+        ],
+        [
+          "Me deja la tarjeta, por favor?"
+        ],
+        [
+          "¿Me deja la tarjeta, por favor"
+        ],
+        [
+          "Me deja la tarjeta, por favor"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Karneta/Nortasun-agiria utziko didazu, mesedez? como «¿Me deja el carnet/DNI, por favor?»: karneta = carnet, nortasun-agiria = DNI, utziko didazu = me dejará (me deja), mesedez = por favor. La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco confirma la estructura con NANa utziko didazu, mesedez? («¿me permite su DNI por favor?»), pero no trae esta frase.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-weight",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "616d96f168185f9f5fb5ebd23dedfb77f5fa8b8a34f97912306a66a865258c99",
+      "explanation_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Cuánto pesa?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Cuánto pesa?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto pesa"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuánto pesa"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto pesa?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto pesa?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto pesa"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto pesa"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto pesas?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Cuánto pesas?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto pesas"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuánto pesas"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto pesas?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto pesas?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto pesas"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto pesas"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Cuánto mide?"
+        ],
+        [
+          "Cuánto mide?"
+        ],
+        [
+          "¿Cuánto mide"
+        ],
+        [
+          "Cuánto mide"
+        ],
+        [
+          "¿Cuanto mide?"
+        ],
+        [
+          "Cuanto mide?"
+        ],
+        [
+          "¿Cuanto mide"
+        ],
+        [
+          "Cuanto mide"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Zenbat pisatzen duzu? como «¿Cuánto pesa?»: zenbat = cuánto, pisatzen duzu = pesas (pesa). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-height",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "8f91d126d6d9a2cd1d2c913a2b11ed2368ee5becb1c9b8c8b6543c355fe2a2b0",
+      "explanation_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Cuánto mide?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Cuánto mide?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto mide"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuánto mide"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto mide?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto mide?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto mide"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto mide"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué altura tiene?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Qué altura tiene?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué altura tiene"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Qué altura tiene"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que altura tiene?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que altura tiene?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que altura tiene"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que altura tiene"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuál es su altura?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Cuál es su altura?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuál es su altura"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuál es su altura"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cual es su altura?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cual es su altura?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cual es su altura"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cual es su altura"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué altura tienes?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Qué altura tienes?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Qué altura tienes"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Qué altura tienes"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que altura tienes?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que altura tienes?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Que altura tienes"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Que altura tienes"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto mides?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Cuánto mides?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuánto mides"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuánto mides"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto mides?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto mides?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Cuanto mides"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Cuanto mides"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Cuánto pesa?"
+        ],
+        [
+          "Cuánto pesa?"
+        ],
+        [
+          "¿Cuánto pesa"
+        ],
+        [
+          "Cuánto pesa"
+        ],
+        [
+          "¿Cuanto pesa?"
+        ],
+        [
+          "Cuanto pesa?"
+        ],
+        [
+          "¿Cuanto pesa"
+        ],
+        [
+          "Cuanto pesa"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Zein altuera duzu? como «¿Cuánto mide?/¿Qué altura tiene?/¿Cuál es su altura?»: zein = qué, altuera = altura, duzu = tienes (tiene). La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-wait",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "c86d5228e9052e06914464ad6c689954b768721a7f754028fb25b2fd1c31edd5",
+      "explanation_es": "La guía de recepción de OSATEK traduce Itxarongelara joan zaitezke como «Puede pasar a la sala de espera»: itxarongela = sala de espera, -ra = a, joan zaitezke = puedes ir (puede pasar). La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco trae itxarongelara en Pasa itxarongelara bitartean, arren («pasen a la sala de espera»), así que confirma la palabra, no la frase.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Puede pasar a la sala de espera"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Itxarongelara joan zaitezke como «Puede pasar a la sala de espera»: itxarongela = sala de espera, -ra = a, joan zaitezke = puedes ir (puede pasar). La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco trae itxarongelara en Pasa itxarongelara bitartean, arren («pasen a la sala de espera»), así que confirma la palabra, no la frase. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Puedes ir a la sala de espera"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Itxarongelara joan zaitezke como «Puede pasar a la sala de espera»: itxarongela = sala de espera, -ra = a, joan zaitezke = puedes ir (puede pasar). La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco trae itxarongelara en Pasa itxarongelara bitartean, arren («pasen a la sala de espera»), así que confirma la palabra, no la frase. [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Puede ir a la sala de espera"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Itxarongelara joan zaitezke como «Puede pasar a la sala de espera»: itxarongela = sala de espera, -ra = a, joan zaitezke = puedes ir (puede pasar). La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco trae itxarongelara en Pasa itxarongelara bitartean, arren («pasen a la sala de espera»), así que confirma la palabra, no la frase. [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Puede pasar a la consulta"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Itxarongelara joan zaitezke como «Puede pasar a la sala de espera»: itxarongela = sala de espera, -ra = a, joan zaitezke = puedes ir (puede pasar). La traducción al español es la de la propia guía. El PDF «Modelos de conversaciones» del Gobierno Vasco trae itxarongelara en Pasa itxarongelara bitartean, arren («pasen a la sala de espera»), así que confirma la palabra, no la frase.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-results",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "e735cdd39acb5137080d1a757b46715f80ce897dd17a86fee119235c24e1cbfd",
+      "explanation_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Tiene cita para el resultado?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Tiene cita para el resultado?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tiene cita para el resultado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tiene cita para el resultado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tienes cita para el resultado?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Tienes cita para el resultado?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tienes cita para el resultado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tienes cita para el resultado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tienes cita para los resultados?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Tienes cita para los resultados?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tienes cita para los resultados"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tienes cita para los resultados"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tiene cita para los resultados?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Tiene cita para los resultados?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Tiene cita para los resultados"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Tiene cita para los resultados"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Tiene el carnet?"
+        ],
+        [
+          "Tiene el carnet?"
+        ],
+        [
+          "¿Tiene el carnet"
+        ],
+        [
+          "Tiene el carnet"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Baduzu hitzordurik/zitarik emaitzak jasotzeko? como «¿Tiene cita para el resultado?»: hitzordu = cita (la guía da también zita, forma occidental; aquí se usa hitzordu), emaitzak = los resultados, jasotzeko = para recoger. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-name",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "9ec07dc2fc3fe45d0336e3ba8a900dad05b4a0b821788ba2c89a04bbde772ac6",
+      "explanation_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "¿Nombre y apellidos, por favor?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Nombre y apellidos, por favor?"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "¿Nombre y apellidos, por favor"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Nombre y apellidos, por favor"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "¿Me deja el carnet/DNI, por favor?"
+        ],
+        [
+          "Me deja el carnet/DNI, por favor?"
+        ],
+        [
+          "¿Me deja el carnet/DNI, por favor"
+        ],
+        [
+          "Me deja el carnet/DNI, por favor"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Izen-abizenak, mesedez? como «¿Nombre y apellidos, por favor?»: izen-abizenak = nombre y apellidos, mesedez = por favor. La traducción al español es la de la propia guía. También lo da su glosario (nombre y apellidos = izen-abizenak). Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-certificate",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "6ae1102bfe2c090b7f02d2dff8dee04577e914e62b3f35a48782ad2abdaad5f5",
+      "explanation_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Aquí tiene el certificado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Aqui tiene el certificado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        },
+        {
+          "parts": [
+            "Aquí tienes el certificado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        },
+        {
+          "parts": [
+            "Aqui tienes el certificado"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [sin signos de apertura/cierre o sin tildes]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Aquí tiene el carnet"
+        ],
+        [
+          "Aqui tiene el carnet"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Hemen duzu ziurtagiria como «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.write-morning",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "50eae4b0d64524d9cc73656292fe87f56e680a72a4c467f6d6a583ff43462367",
+      "explanation_es": "La guía de recepción de OSATEK y El PDF «Modelos de conversaciones» del Gobierno Vasco dan Egun on para «Buenos días»: egun = día, on = bueno. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Egun on."
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK y El PDF «Modelos de conversaciones» del Gobierno Vasco dan Egun on para «Buenos días»: egun = día, on = bueno. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Egun on"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK y El PDF «Modelos de conversaciones» del Gobierno Vasco dan Egun on para «Buenos días»: egun = día, on = bueno. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Arratsalde on."
+        ],
+        [
+          "Arratsalde on"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK y El PDF «Modelos de conversaciones» del Gobierno Vasco dan Egun on para «Buenos días»: egun = día, on = bueno. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.write-afternoon",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "88a3e7ba5812ffd8e041d2e3cba4d33733b82ca7d6eedaaa37ed31c83d6dd7f0",
+      "explanation_es": "La guía de recepción de OSATEK da Arratsalde on para «Buenas tardes» y El PDF «Modelos de conversaciones» del Gobierno Vasco la trae en Arratsalde on! («Buenas tardes»): arratsalde = tarde, on = bueno. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Arratsalde on."
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK da Arratsalde on para «Buenas tardes» y El PDF «Modelos de conversaciones» del Gobierno Vasco la trae en Arratsalde on! («Buenas tardes»): arratsalde = tarde, on = bueno. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Arratsalde on"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK da Arratsalde on para «Buenas tardes» y El PDF «Modelos de conversaciones» del Gobierno Vasco la trae en Arratsalde on! («Buenas tardes»): arratsalde = tarde, on = bueno. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Egun on."
+        ],
+        [
+          "Egun on"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK da Arratsalde on para «Buenas tardes» y El PDF «Modelos de conversaciones» del Gobierno Vasco la trae en Arratsalde on! («Buenas tardes»): arratsalde = tarde, on = bueno. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.write-thanks",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "21109ef381cea95ed46baa510a1f4102bbd7b5f83bde1a55f0c79c76491ed470",
+      "explanation_es": "La guía de recepción de OSATEK da Eskerrik asko para «Gracias» y El PDF «Modelos de conversaciones» del Gobierno Vasco trae Eskerrik asko para «Muchas gracias»: esker = gratitud, asko = mucho. Se acepta la misma frase sin el punto final.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Eskerrik asko."
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK da Eskerrik asko para «Gracias» y El PDF «Modelos de conversaciones» del Gobierno Vasco trae Eskerrik asko para «Muchas gracias»: esker = gratitud, asko = mucho. Se acepta la misma frase sin el punto final. [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Eskerrik asko"
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "La guía de recepción de OSATEK da Eskerrik asko para «Gracias» y El PDF «Modelos de conversaciones» del Gobierno Vasco trae Eskerrik asko para «Muchas gracias»: esker = gratitud, asko = mucho. Se acepta la misma frase sin el punto final. [sin el signo final]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Egun on."
+        ],
+        [
+          "Egun on"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK da Eskerrik asko para «Gracias» y El PDF «Modelos de conversaciones» del Gobierno Vasco trae Eskerrik asko para «Muchas gracias»: esker = gratitud, asko = mucho. Se acepta la misma frase sin el punto final.",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.write-certificate",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "a63740f7867e46586dba3dd2ea800a2d9a66a01585a209d57990aad0beb335bb",
+      "explanation_es": "La guía de recepción de OSATEK da Hemen duzu ziurtagiria para «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La guía no la termina con punto; se acepta la misma frase. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Hemen duzu ziurtagiria"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK da Hemen duzu ziurtagiria para «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La guía no la termina con punto; se acepta la misma frase. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Itxarongelara joan zaitezke."
+        ],
+        [
+          "Itxarongelara joan zaitezke"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK da Hemen duzu ziurtagiria para «Aquí tiene el certificado»: hemen = aquí, duzu = tienes (tiene), ziurtagiria = el certificado. La guía no la termina con punto; se acepta la misma frase. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gap-weight-height",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "7125e01ebd0978649f0166823c6d8c5496463de02c24fc6efdf1345608356aba",
+      "explanation_es": "La guía de recepción de OSATEK usa pisatzen en Zenbat pisatzen duzu? y altuera en Zein altuera duzu?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "pisatzen",
+            "altuera"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK usa pisatzen en Zenbat pisatzen duzu? y altuera en Zein altuera duzu?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "altuera",
+          "pisatzen"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK usa pisatzen en Zenbat pisatzen duzu? y altuera en Zein altuera duzu?. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gap-wait-certificate",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "5f6e36b9647f53e6cc423bfa8bffff1af9cfcba70de29c23d1a76a2668b5f318",
+      "explanation_es": "La guía de recepción de OSATEK usa zaitezke en Itxarongelara joan zaitezke. y ziurtagiria en Hemen duzu ziurtagiria. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "zaitezke",
+            "ziurtagiria"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK usa zaitezke en Itxarongelara joan zaitezke. y ziurtagiria en Hemen duzu ziurtagiria. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "ziurtagiria",
+          "zaitezke"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK usa zaitezke en Itxarongelara joan zaitezke. y ziurtagiria en Hemen duzu ziurtagiria. Los dos huecos no se pueden intercambiar: se rechazan invertidos. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.free-reception",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "611687db92816119a08c1f6f17b06d183859318c785a185b7459bf5994ff6b50",
+      "explanation_es": "Modelo de comparación, no solución única: combina un saludo y una frase de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel.",
+      "source_ids": [
+        "OSATEK",
+        "MODELS"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Egun on. Hemen duzu ziurtagiria Eskerrik asko."
+          ],
+          "source_ids": [
+            "OSATEK",
+            "MODELS"
+          ],
+          "basis_es": "Modelo de comparación, no solución única: combina un saludo y una frase de la unidad. Incluso si coincide, queda needs_review. Se comprueba que el escrito se guarda, no su corrección lingüística ni un nivel. [modelo de comparación; no es solución única]"
+        }
+      ],
+      "rejected_responses": [],
+      "negative_basis_es": "Sin alternativas rechazadas: toda respuesta no declarada queda pendiente (needs_review).",
+      "automatic": false
+    },
+    {
+      "exercise": {
+        "id": "d13.personal.appointment.gloss-appointment",
+        "version": "1.0.0"
+      },
+      "definition_sha256": "ecde82a8fe00b0badc7059a35406047587f12ee17a8e08f13b57a6376f5a1f21",
+      "explanation_es": "La guía de recepción de OSATEK traduce Hitzordua duzu azaroaren 7an, ostirala/barikua, 12:00etan, Zumarragako Ospitalean como «Tiene la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga»: hitzordua = la cita, azaroaren 7an = el 7 de noviembre, ostirala = viernes (la guía da también barikua, forma occidental), 12:00etan = a las 12:00, Zumarragako Ospitalean = en el Hospital de Zumarraga. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "source_ids": [
+        "OSATEK"
+      ],
+      "answers": [
+        {
+          "parts": [
+            "Tiene la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hitzordua duzu azaroaren 7an, ostirala/barikua, 12:00etan, Zumarragako Ospitalean como «Tiene la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga»: hitzordua = la cita, azaroaren 7an = el 7 de noviembre, ostirala = viernes (la guía da también barikua, forma occidental), 12:00etan = a las 12:00, Zumarragako Ospitalean = en el Hospital de Zumarraga. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [respuesta modelo]"
+        },
+        {
+          "parts": [
+            "Tienes la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga"
+          ],
+          "source_ids": [
+            "OSATEK"
+          ],
+          "basis_es": "La guía de recepción de OSATEK traduce Hitzordua duzu azaroaren 7an, ostirala/barikua, 12:00etan, Zumarragako Ospitalean como «Tiene la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga»: hitzordua = la cita, azaroaren 7an = el 7 de noviembre, ostirala = viernes (la guía da también barikua, forma occidental), 12:00etan = a las 12:00, Zumarragako Ospitalean = en el Hospital de Zumarraga. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente). [variante aceptada]"
+        }
+      ],
+      "rejected_responses": [
+        [
+          "Tiene la cita el 8 de junio, martes, a las 9:00, en el Hospital de Txagorritxu"
+        ]
+      ],
+      "negative_basis_es": "La guía de recepción de OSATEK traduce Hitzordua duzu azaroaren 7an, ostirala/barikua, 12:00etan, Zumarragako Ospitalean como «Tiene la cita el 7 de noviembre, viernes, a las 12:00, en el Hospital de Zumarraga»: hitzordua = la cita, azaroaren 7an = el 7 de noviembre, ostirala = viernes (la guía da también barikua, forma occidental), 12:00etan = a las 12:00, Zumarragako Ospitalean = en el Hospital de Zumarraga. Es práctica visible de transferencia, no banco reservado ni evidencia competente de dominio. La traducción al español es la de la propia guía. Esta frase solo la respalda la guía de OSATEK (una sola fuente).",
+      "automatic": true
+    }
+  ]
+}

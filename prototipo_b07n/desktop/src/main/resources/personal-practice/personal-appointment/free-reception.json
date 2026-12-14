@@ -1,0 +1,35 @@
+{
+  "body_version": "1.0.0",
+  "prompt_es": "Escribe en euskera un saludo y una frase de la unidad que podrías decir o responder en la recepción de un centro de salud (por ejemplo, entregar el certificado o dar las gracias). Usa solo las fórmulas de la unidad. No incluyas nombres ni datos personales reales.\nLa producción libre siempre queda pendiente de revisión; podrás continuar. Al compararla, comprueba: ¿hay un saludo (egun on, arratsalde on)? ¿hay una frase de la unidad (hemen duzu, eskerrik asko)?",
+  "shape": {
+    "type": "translation"
+  },
+  "solutions": [
+    {
+      "id": "d13.personal.appointment.free-reception-solution",
+      "version": "1.0.0"
+    }
+  ],
+  "variants": [
+    {
+      "id": "d13.personal.appointment.free-reception-variant",
+      "version": "1.0.0"
+    }
+  ],
+  "rubric": {
+    "id": "d13.personal.appointment.free-reception-rubric",
+    "version": "1.0.0"
+  },
+  "context": {
+    "purpose": "personal_reading"
+  },
+  "closed_answer_set": false,
+  "rule": {
+    "id": "declared-exact",
+    "version": "1.0.0",
+    "unicode": "NFC",
+    "case": "ASCII_INSENSITIVE",
+    "spaces": "TRIM_ASCII_SPACE",
+    "ignored_punctuation": []
+  }
+}
