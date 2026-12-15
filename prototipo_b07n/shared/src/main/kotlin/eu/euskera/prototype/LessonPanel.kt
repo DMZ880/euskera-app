@@ -28,6 +28,7 @@ assessmentRevision: Int = 0, destination: StudyDestination = StudyDestination.LE
 onNavigate: (StudyDestination) -> Unit = {}, onTurnPracticeOpen: () -> Unit = {},
 onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val tracker = LocalStudyActivity.current
+    val sound = LocalStudySounds.current
     val uriHandler = LocalUriHandler.current
     var sourceOpening by remember { mutableStateOf("") }
     val progress = remember(store) { SqliteProgressRepository(store) }
@@ -62,6 +63,9 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     var busy by remember { mutableStateOf(false) }
     var planRevision by remember { mutableStateOf(0) }
     var units by remember { mutableStateOf<List<UnitSummary>>(emptyList()) }
+    // A shelf read that failed three times: say so and offer a retry instead of an endless progress bar.
+    var unitsFailed by remember { mutableStateOf(false) }
+    var unitsAttempt by remember { mutableIntStateOf(0) }
     val coverCache = remember(content) { UnitCoverCache() }
     val review = remember(store, progress) { CardReviewService(SqliteVocabularyRepository(store), progress) }
     var dueCards by remember { mutableStateOf<ReviewSession?>(null) }
@@ -160,10 +164,12 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         } catch (_: Exception) { status = "No se pudo cargar el catálogo. Vuelve a intentarlo con Actualizar lecciones." }
         finally { catalogLoading=false }
     }
-    LaunchedEffect(lessons, planRevision, destination, lesson) {
+    LaunchedEffect(lessons, planRevision, destination, lesson, unitsAttempt) {
         // Only while the shelf is on screen: with a lesson open this would compete with the study-time heartbeat for the store.
         if(destination==StudyDestination.TODAY || (destination==StudyDestination.LEARN && lesson==null)) {
-            readStudyData { unitSummaries(lessons, content, journey, coverCache) }?.let { units = it }
+            val read = readStudyData { unitSummaries(lessons, content, journey, coverCache) }
+            if (read != null) units = read
+            unitsFailed = read == null
             if(destination==StudyDestination.TODAY) dueCards = readStudyData { review.session(Instant.now(), 3) { hasCurrentCardSource(content, it) } }
         }
     }
@@ -191,8 +197,9 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     Column(Modifier.studyActivity(tracker), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if(destination==StudyDestination.TODAY) {
             val next = nextUnit(units)
-            val shelfLoading = catalogLoading || (lessons.isNotEmpty() && units.isEmpty())
+            val shelfLoading = catalogLoading || (lessons.isNotEmpty() && units.isEmpty() && !unitsFailed)
             if(shelfLoading) LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = "Cargando tus unidades" })
+            if(unitsFailed && units.isEmpty()) UnitsReadFailed { unitsAttempt++ }
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val side = maxWidth >= 860.dp
                 @Composable fun hero(m: Modifier) = Box(m) {
@@ -212,7 +219,8 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         }
         if(destination==StudyDestination.LEARN) {
             if(lesson==null) {
-                if(catalogLoading || (lessons.isNotEmpty() && units.isEmpty())) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if(catalogLoading || (lessons.isNotEmpty() && units.isEmpty() && !unitsFailed)) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if(unitsFailed && units.isEmpty()) UnitsReadFailed { unitsAttempt++ }
                 if(units.isNotEmpty()) UnitShelf(units, nextUnit(units), !busy, "Unidades") { open(it) }
                 Text(status, Modifier.announced().semantics { contentDescription = "Estado de la lección: $status" },
                     style=MaterialTheme.typography.bodySmall, color=MaterialTheme.colorScheme.onSurfaceVariant)
@@ -294,6 +302,8 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                                     "rejected" -> if (explanation != null) "Esta alternativa concreta no corresponde al texto o a la regla indicada. Consulta la explicación y vuelve a intentarlo." else "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo."
                                     else -> "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo."
                                 }
+                                // Pending review is not an error: it gets no sound.
+                                when (result.outcome.wire) { "accepted" -> sound(SoundCue.CORRECT); "rejected" -> sound(SoundCue.NOT_YET) }
                         } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy && (if(e.content.shape is ResponseShape.Ordering) tokenOrder.size==e.tokens.size else parts.all { it.isNotBlank() })) { Text("Comprobar respuesta") }
                         if(attemptId!=null) Surface(color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.small) {
                             Text(status,Modifier.focusRequester(correctionFocus).reading().padding(16.dp).announced().semantics { contentDescription="Estado de la lección: $status" })
@@ -350,13 +360,18 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                         }
                     }
                     FocusTextButton(onClick={ onNavigate(StudyDestination.REVIEW) },modifier=Modifier.focusRequester(reviewStartFocus).semantics { contentDescription="Ver tarjetas guardadas" }) { Text("Ver mi vocabulario →") }
-                    FocusButton(onClick = { work { if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected) } },
+                    FocusButton(onClick = { work { val wasSubmitted = state?.submitted == true
+                        if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected)
+                        if (!wasSubmitted && state?.submitted == true) sound(SoundCue.UNIT_DONE) } },
                     modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text(if(step.exercise==null) "Continuar →" else "Siguiente paso →") }
                 }
             }
             if (state?.submitted == true && selected != null && !busy) {
                 val completion = "Recorrido enviado. Las tareas abiertas siguen pendientes de revisión. No acredita dominio ni nivel."
-                Text(completion, Modifier.semantics { contentDescription = "Recorrido de la lección: $completion" })
+                Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    DoneStamp(lessons.indexOf(selected) + 1, MaterialTheme.colorScheme.onBackground)
+                    Text(completion, Modifier.weight(1f).semantics { contentDescription = "Recorrido de la lección: $completion" })
+                }
             }
             selected?.let { l ->
                 FocusTextButton(onClick={ showSources=!showSources },modifier=Modifier.semantics { contentDescription="Mostrar fuentes de la lectura" }) { Text(if(showSources) "Ocultar fuentes y alcance" else "Fuentes y alcance de esta lectura") }

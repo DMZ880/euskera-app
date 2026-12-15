@@ -35,6 +35,7 @@
         "eu.euskera.prototype.ProgressDashboardTests",
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.StudyCraftTests",
         "eu.euskera.prototype.StudyThemeTests",
         "eu.euskera.prototype.TodayPanelTests",
         "eu.euskera.prototype.TutorTests",
@@ -79,6 +80,7 @@
         "eu.euskera.prototype.ProgressDashboardTests",
         "eu.euskera.prototype.ProgressTests",
         "eu.euskera.prototype.SpeechTests",
+        "eu.euskera.prototype.StudyCraftTests",
         "eu.euskera.prototype.StudyThemeTests",
         "eu.euskera.prototype.TodayPanelTests",
         "eu.euskera.prototype.TutorTests",
@@ -192,8 +194,8 @@
       "min_tests": 3
     },
     "eu.euskera.prototype.PersonalPracticeTests": {
-      "covers": "B20 lectura personal contrastada",
-      "min_tests": 11
+      "covers": "B20 lectura personal contrastada; reabrir el catálogo sin reimportar ni reverificar en cada lectura",
+      "min_tests": 14
     },
     "eu.euskera.prototype.PersonalWeatherTests": {
       "covers": "D12 El tiempo; D06, D10 y D11 y su progreso intactos",
@@ -218,6 +220,10 @@
     "eu.euskera.prototype.SpeechTests": {
       "covers": "voz piper: normalización y adaptador",
       "min_tests": 11
+    },
+    "eu.euskera.prototype.StudyCraftTests": {
+      "covers": "sonidos propios sintetizados (duración, volumen, sin chasquidos, deterministas) y trazo a mano estable por semilla",
+      "min_tests": 5
     },
     "eu.euskera.prototype.StudyThemeTests": {
       "covers": "tema de la interfaz: contraste AA claro/oscuro, cabecera y tonos de las 12 unidades",

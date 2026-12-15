@@ -41,6 +41,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     var status by remember { mutableStateOf("Listo. Datos locales · sin cuenta ni conexión.") }
     var deleting by remember { mutableStateOf(false) }
     var fontMultiplier by remember { mutableStateOf(1f) }
+    var sounds by remember { mutableStateOf(true) }
+    val soundsOn = rememberUpdatedState(sounds)
+    val playSound = remember { { cue: SoundCue -> if (soundsOn.value) StudySounds.play(cue) } }
     var darkMode by remember { mutableStateOf<Boolean?>(null) }
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(destination) { readStudyData {
@@ -65,6 +68,18 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     var incompatibility by remember { mutableStateOf<String?>(null) }
     var restored by remember { mutableIntStateOf(0) }
     val scope=rememberCoroutineScope()
+    // The profile erase, shared by Ajustes y datos and the gear in the header.
+    val prepareErase: () -> Unit = { tracker.pause(); session.cancel(); reference=null; preview=null; text=""; deleting=true; busy=true }
+    val finishErase: (String) -> Unit = { message ->
+        tracker.resetAfterDeletion(SqliteProgressRepository(store))
+        status=message; restored++; items=store.attempts(); deleting=false; busy=false
+    }
+    val gearFocus = remember { FocusRequester() }
+    var headerErase by remember { mutableStateOf(false) }
+    var eraseNotice by remember { mutableStateOf<String?>(null) }
+    var returnGear by remember { mutableStateOf(false) }
+    LaunchedEffect(returnGear,busy) { if(returnGear && !busy) { gearFocus.requestFocus(); returnGear=false } }
+    LaunchedEffect(destination) { if(!deleting) eraseNotice=null }
     fun update(message: String) { scope.launch { status=message; busy=false; items=withContext(Dispatchers.IO) { store.attempts() } } }
     fun work(action: () -> String) {
         busy=true
@@ -77,12 +92,13 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
     val density = androidx.compose.ui.platform.LocalDensity.current
     CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density,density.fontScale*fontMultiplier)) {
         val dark = darkMode ?: androidx.compose.foundation.isSystemInDarkTheme()
-        StudyTheme(dark) {
+        StudyTheme(dark) { CompositionLocalProvider(LocalStudySounds provides playSound) {
             Surface(Modifier.fillMaxSize(), color=MaterialTheme.colorScheme.background) {
                 BoxWithConstraints(Modifier.fillMaxSize()) {
                     val wide = maxWidth >= 1000.dp && fontMultiplier < 1.5f
                     Column(Modifier.fillMaxSize().keyboardTraversal()) {
-                    StudyHeader(fontMultiplier, { fontMultiplier=it }, dark, { darkMode=it }, week)
+                    StudyHeader(fontMultiplier, { fontMultiplier=it }, dark, { darkMode=it }, week, gearFocus, eraseEnabled=!busy,
+                        sounds=sounds, onSounds={ sounds=it }) { headerErase=true }
                     Row(Modifier.weight(1f).fillMaxWidth()) {
                         if (wide) Surface(Modifier.width(232.dp).fillMaxHeight(), color=MaterialTheme.colorScheme.surface) {
                             Column(Modifier.padding(horizontal = 12.dp, vertical = 24.dp)) {
@@ -104,6 +120,15 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                             verticalArrangement=Arrangement.spacedBy(12.dp)) {
                                 // The side menu already lists the subsections when it is shown.
                                 if(!wide) StudySubNavigation(destination, !busy) { destination=it }
+                                eraseNotice?.let { notice ->
+                                    Surface(color=MaterialTheme.colorScheme.surfaceVariant, shape=MaterialTheme.shapes.medium) {
+                                        FlowRow(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement=Arrangement.SpaceBetween,
+                                            itemVerticalAlignment=Alignment.CenterVertically) {
+                                            Text(notice, Modifier.announced().semantics { contentDescription="Resultado del borrado: $notice" })
+                                            FocusTextButton(onClick={ eraseNotice=null }) { Text("Entendido") }
+                                        }
+                                    }
+                                }
                                 if(!deleting) {
                                     CompositionLocalProvider(LocalStudyActivity provides tracker) { key(restored) {
                                             LessonPanel(store, lessonContent, assessment, assessmentRevision,
@@ -122,7 +147,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     StudyCard { AudioPanel(session, reference) }
                                 }
                                 if(destination==StudyDestination.SETTINGS) {
-                                    StudyHeading("Ajustes y datos", "Copias, privacidad y notas. El tamaño de texto y el modo oscuro están en la cabecera.")
+                                    StudyHeading("Ajustes y datos", "Copias, privacidad y notas. El tamaño de texto y el modo oscuro están en el engranaje de la cabecera.")
                                     StudyCard {
                                         FocusTextButton(onClick={ technicalNotes=!technicalNotes }) { Text(if(technicalNotes) "Ocultar notas personales" else "Notas personales y diagnóstico") }
                                         if(technicalNotes) {
@@ -153,13 +178,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                         Text(status,Modifier.announced().semantics { contentDescription="Estado de la copia: $status" })
                                     }
                                     StudyCard {
-                                        PrivacyPanel(store,enabled=!busy,clearCaches={ files.clearPrivateCaches() },onPrepare={
-                                            tracker.pause(); session.cancel(); reference=null; preview=null; text=""; deleting=true; busy=true
-                                        },onFinished={ message ->
-                                            tracker.resetAfterDeletion(SqliteProgressRepository(store))
-                                            status=message; restored++; items=store.attempts(); deleting=false; busy=false
-                                        })
+                                        PrivacyPanel(store,enabled=!busy,clearCaches={ files.clearPrivateCaches() },onPrepare=prepareErase,onFinished=finishErase)
                                     }
+                                    StudyCard { WhyThisApp() }
                                     StudyCard {
                                         Text("Acerca de este espacio",style=MaterialTheme.typography.titleLarge)
                                         Text("Lecciones, vocabulario y repaso funcionan sin gateway y sin IA. El tutor local (IA) es opcional: se inicia desde una lección, funciona en este PC y no guarda conversaciones.",
@@ -181,6 +202,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                     }
                     }
                 }
+                if(headerErase) PrivacyEraseDialog(startAtConfirmation=true,onClose={ headerErase=false; returnGear=true }) {
+                    scope.eraseProfile(store,{ files.clearPrivateCaches() },prepareErase) { message -> finishErase(message); eraseNotice=message }
+                }
                 pendingTextDelete?.let { id ->
                     fun dismiss() { pendingTextDelete=null; returnText=true }
                     AlertDialog(onDismissRequest=::dismiss,title={ Text("Borrar este texto") },
@@ -190,6 +214,6 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                 }
                 preview?.let { p -> AlertDialog(onDismissRequest={ preview=null; returnImport=true },title={ Text("Revisar antes de importar") },text={ Text((incompatibility ?: "Compatible con este destino. No habilita contenido en cuarentena.")+"\n"+p.description+"\nSe rechazan conflictos de UUID y se conservan los borrados locales. Confirma solo una copia propia de confianza. En un equipo nuevo esta copia no permite conocer borrados posteriores.") },confirmButton={ FocusTextButton(onClick={ preview=null; returnImport=true; work { Backup.restore(store,p); restored++; "Importación completada sin duplicar UUID. Puedes repetirla para comprobarlo." } },Modifier.semantics { contentDescription="Confirmar importación local" },enabled=incompatibility==null) { Text("Confirmar importación") } },dismissButton={ FocusTextButton(onClick={ preview=null; returnImport=true; update("Importación cancelada; datos anteriores conservados.") },Modifier.focusRequester(importCancel)) { Text("Cancelar") } }) }
             }
-        }
+        } }
     }
 }

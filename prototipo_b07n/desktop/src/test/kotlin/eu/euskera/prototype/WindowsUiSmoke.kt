@@ -336,6 +336,12 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
             return result.get()
         }
         if(present(selector) && !selector.startsWith("Abrir lección") && selector!="Actualizar lecciones") return
+        // Text size, light/dark mode and the header erase live behind the gear in the header.
+        if(selector.startsWith("Tamaño de texto ") || selector in listOf("Modo oscuro","Borrar datos de estudio")) {
+            routing=true
+            try { click("Ajustes de pantalla") } finally { routing=false }
+            return
+        }
         val destination = when {
             selector=="Disponibilidad del estudio" || selector=="Estado de la copia" || selector in listOf("Importar copia local","Exportar copia local","Privacidad y datos") -> "Ir a ajustes"
             selector=="Abrir evaluaciones" -> "Abrir progreso"
@@ -352,9 +358,12 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         }
         routing=true
         try {
-            // Mi plan lives under Progreso and Ajustes under Más: open the main section first.
+            // Mi plan lives under Progreso and Ajustes under Más. In the side menu, unfold the group with its arrow
+            // (which never navigates, so Mi plan does not pass through the Progreso panel); in a narrow window,
+            // where there is no arrow, open the main section first.
             val parent = mapOf("Ir al plan" to "Abrir progreso", "Ir a ajustes" to "Ir a más", "Ir a audio" to "Ir a más", "Ir a materiales" to "Ir a más")[destination]
-            if(parent!=null && !present(destination!!)) click(parent)
+            val fold = mapOf("Abrir progreso" to "Subsecciones de Progreso", "Ir a más" to "Subsecciones de Más")[parent]
+            if(parent!=null && !present(destination!!)) { if(fold!=null && present(fold)) click(fold) else click(parent) }
             if(destination!=null) click(destination)
             if(selector=="Actualizar lecciones" || selector.startsWith("Abrir lección")) {
                 if(present("Volver a lecciones")) click("Volver a lecciones")

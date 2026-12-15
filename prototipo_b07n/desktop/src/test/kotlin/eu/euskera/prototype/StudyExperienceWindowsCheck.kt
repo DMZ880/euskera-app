@@ -73,6 +73,7 @@ object StudyExperienceWindowsCheck {
                     ui.absent("Respuesta 1 de la lección","EXERCISE_NOT_MIXED_WITH_REVIEW")
                     ui.click("Ir a estudiar")
                     ui.text("Respuesta 1 de la lección","Nahia","DRAFT_SURVIVES_REVIEW")
+                    ui.click("Subsecciones de Progreso")
                     ui.click("Ir al plan")
                     ui.read("Actividad del plan","PLAN_NAVIGATION") { it.isNotBlank() }
                     ui.click("Ir a estudiar")
@@ -98,15 +99,22 @@ object StudyExperienceWindowsCheck {
                     ui.click("Ir a repaso")
                     ui.text("Forma de la tarjeta","Recuerda: Ni","CARD_NEW_PROCESS")
                     ui.read("Carga de repaso","RATING_NEW_PROCESS") { it.startsWith("Pendientes: 0") }
+                    ui.click("Subsecciones de Más")
                     ui.click("Ir a ajustes")
                     ui.read("Disponibilidad del estudio","OFFLINE_CAPABILITIES") { it.contains("sin gateway") }
                     javax.swing.SwingUtilities.invokeAndWait {
                         java.awt.Window.getWindows().single { it.isShowing && it is java.awt.Frame }.setSize(720,850)
                     }
+                    ui.click("Ajustes de pantalla")
                     ui.click("Tamaño de texto 200")
                     ui.read("Importar copia local","SCALED_SETTINGS") { it.contains("Importar") }
                     ui.click("Ir a estudiar")
                     ui.text("Paso actual de la lección","2 · Completar mi presentación","NARROW_SCALED_LEARNING")
+                    // The gear's erase reuses the profile erase and still needs the confirmation checkbox; cancel it.
+                    ui.click("Borrar datos de estudio")
+                    ui.enabled("Confirmar borrado del perfil",false,"HEADER_ERASE_NEEDS_CONFIRMATION")
+                    ui.click("Cancelar y volver")
+                    ui.text("Paso actual de la lección","2 · Completar mi presentación","HEADER_ERASE_CANCELLED_KEEPS_DATA")
                 }
                 println("PASS study experience $mode through shipping main and explicit navigation")
                 ui.close()

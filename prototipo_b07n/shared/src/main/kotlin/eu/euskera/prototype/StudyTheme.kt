@@ -9,6 +9,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.semantics.*
@@ -54,6 +66,19 @@ val StudyDisplay: FontFamily = runCatching {
     )
 }.getOrDefault(FontFamily.Default)
 
+/**
+ * Poster face for unit numbers and cover phrases: the condensed cuts of Bahnschrift, also shipped with Windows 10/11,
+ * so big numbers and words fit narrow covers. Elsewhere it falls back to the display face.
+ */
+@OptIn(androidx.compose.ui.text.ExperimentalTextApi::class)
+val StudyPoster: FontFamily = runCatching {
+    FontFamily(
+        androidx.compose.ui.text.platform.SystemFont("Bahnschrift Condensed", FontWeight.Normal),
+        androidx.compose.ui.text.platform.SystemFont("Bahnschrift SemiBold Condensed", FontWeight.SemiBold),
+        androidx.compose.ui.text.platform.SystemFont("Bahnschrift Condensed", FontWeight.Bold)
+    )
+}.getOrDefault(StudyDisplay)
+
 /** Headings in the display face; body text keeps the system face for reading. */
 private val StudyType = Typography().let { t ->
     fun TextStyle.tight(spacing: Double) = copy(fontFamily = StudyDisplay, fontWeight = FontWeight.Bold, letterSpacing = spacing.em)
@@ -69,7 +94,8 @@ private val StudyType = Typography().let { t ->
 
 @Composable fun StudyTheme(dark: Boolean = false, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (dark) StudyPalette.dark else StudyPalette.light, typography = StudyType, shapes = Shapes(
-        small = RoundedCornerShape(4.dp), medium = RoundedCornerShape(6.dp), large = RoundedCornerShape(8.dp)
+        // Controls keep a small radius; content blocks (covers, Hoy, cards) are square like printed matter.
+        small = RoundedCornerShape(4.dp), medium = RoundedCornerShape(4.dp), large = RoundedCornerShape(0.dp)
     ), content = content)
 }
 
@@ -78,8 +104,8 @@ private val StudyType = Typography().let { t ->
     val tone = StudyPalette.toneFor(index)
     Surface(Modifier.size(size).clearAndSetSemantics { }, color = tone.background, shape = MaterialTheme.shapes.small) {
         Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
-            Text((index + 1).toString().padStart(2, '0'), color = tone.accent, fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+            Text((index + 1).toString().padStart(2, '0'), color = tone.accent, fontFamily = StudyPoster,
+                fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
         }
     }
 }
@@ -87,7 +113,7 @@ private val StudyType = Typography().let { t ->
 /** The five main sections, Basque name first and Spanish below. No numbering. */
 @Composable fun StudyNavigation(current: StudyDestination, vertical: Boolean, enabled: Boolean, badges: Map<StudyDestination, Int> = emptyMap(),
     onChoose: (StudyDestination) -> Unit) {
-    @Composable fun item(destination: StudyDestination) {
+    @Composable fun item(destination: StudyDestination, modifier: Modifier = Modifier) {
         val active = current.group == destination
         val count = badges[destination] ?: 0
         val shape = MaterialTheme.shapes.medium
@@ -95,14 +121,17 @@ private val StudyType = Typography().let { t ->
         Surface(onClick = { onChoose(destination.landing) }, enabled = enabled, shape = shape,
             color = if (active) colors.onBackground else androidx.compose.ui.graphics.Color.Transparent,
             contentColor = if (active) colors.background else colors.onBackground,
-            modifier = (if (vertical) Modifier.fillMaxWidth() else Modifier).focusOutline().padding(3.dp).heightIn(min = 48.dp)
+            modifier = modifier.focusOutline().padding(3.dp).heightIn(min = 48.dp)
                 .semantics { contentDescription = destination.selector; selected = active; role = Role.Tab
                     stateDescription = if (active) "Sección actual" else "" }) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(if (vertical) Modifier.weight(1f) else Modifier) {
                     Text(destination.basque ?: destination.title, fontFamily = StudyDisplay, fontWeight = FontWeight.Bold,
-                        style = MaterialTheme.typography.titleLarge)
+                        style = MaterialTheme.typography.titleLarge,
+                        // Yellow on the black block (light mode); ink on the ivory block (dark mode), where yellow would not show.
+                        modifier = if (active) Modifier.handUnderline(if (colors.onBackground.luminance() < 0.5f) StudyPalette.Yellow else colors.background,
+                            seed = destination.ordinal + 7) else Modifier)
                     Text(destination.title, style = MaterialTheme.typography.bodySmall,
                         color = if (active) colors.background.copy(alpha = 0.8f) else colors.onSurfaceVariant)
                 }
@@ -113,10 +142,10 @@ private val StudyType = Typography().let { t ->
             }
         }
     }
-    /** Subsections stay one click away in the side menu, so Mi plan never goes through the Progreso panel (which pauses measurement). */
+    /** Subsections open straight from the side menu, so Mi plan never goes through the Progreso panel (which pauses measurement). */
     @Composable fun subItem(destination: StudyDestination) {
         val active = current == destination
-        FocusTextButton({ onChoose(destination) }, Modifier.fillMaxWidth().heightIn(min = 40.dp).semantics {
+        FocusTextButton({ onChoose(destination) }, Modifier.fillMaxWidth().heightIn(min = 44.dp).semantics {
             contentDescription = destination.selector; selected = active; stateDescription = if (active) "Sección actual" else "" }, enabled) {
             Text(destination.title, Modifier.fillMaxWidth().padding(start = 8.dp), style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
@@ -124,11 +153,33 @@ private val StudyType = Typography().let { t ->
                 color = MaterialTheme.colorScheme.onBackground)
         }
     }
+    // Groups the user unfolded; the group of the subsection on screen unfolds by itself and can still be folded.
+    val unfolded = remember { mutableStateMapOf<StudyDestination, Boolean>() }
+    LaunchedEffect(current) { current.parent?.let { unfolded[it] = true } }
+    /** Arrow beside a main section: it only folds or unfolds its subsections, it never navigates. */
+    @Composable fun foldToggle(group: StudyDestination) {
+        val open = unfolded[group] == true
+        val turn by animateFloatAsState(if (open) 1f else 0f)
+        val name = if (group == StudyDestination.MORE) "Más" else group.title
+        Surface(onClick = { unfolded[group] = !open }, enabled = enabled, shape = MaterialTheme.shapes.medium, color = Color.Transparent,
+            modifier = Modifier.focusOutline().padding(vertical = 3.dp).size(width = 40.dp, height = 48.dp).semantics {
+                contentDescription = "Subsecciones de $name"; role = Role.Button
+                stateDescription = if (open) "Desplegadas" else "Plegadas"
+            }) {
+            Box(contentAlignment = Alignment.Center) { Chevron(turn, MaterialTheme.colorScheme.onBackground, Modifier.clearAndSetSemantics { }) }
+        }
+    }
     if (vertical) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         StudyDestination.main.forEach { main ->
-            item(main)
             val children = StudyDestination.children(main)
-            if (children.isNotEmpty()) Column(Modifier.padding(start = 12.dp)) { children.forEach { subItem(it) } }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                item(main, Modifier.weight(1f))
+                if (children.isNotEmpty()) foldToggle(main) else Spacer(Modifier.width(40.dp))
+            }
+            if (children.isNotEmpty() && unfolded[main] == true) Row(Modifier.height(IntrinsicSize.Min).padding(start = 18.dp, end = 40.dp)) {
+                Box(Modifier.width(2.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outlineVariant))
+                Column(Modifier.padding(start = 4.dp)) { children.forEach { subItem(it) } }
+            }
         }
     }
     else FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -163,42 +214,123 @@ private val StudyType = Typography().let { t ->
     Spacer(Modifier.height(4.dp))
 }
 
+/**
+ * A block of content: no box, just a thick ink rule above it, like a section in a printed workbook. The rule is what
+ * separates blocks, so they do not all look like the same card.
+ */
 @Composable fun StudyCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
+    Column(modifier.fillMaxWidth().padding(top = 8.dp)) {
+        Box(Modifier.fillMaxWidth().height(3.dp).background(MaterialTheme.colorScheme.onBackground))
+        Column(Modifier.padding(top = 18.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 
-/** Black header: brand with the lauburu, then reading size and dark mode, always at hand. Colours are fixed in both modes. */
+/**
+ * Black header: brand with the lauburu, the week, and a gear that unfolds the display settings (text size, light or
+ * dark mode and, when [onErase] is given, erasing study data through the same confirmed flow as Ajustes y datos).
+ * The gear is a disclosure button: focus stays on it, the panel follows it in Tab order and Escape folds it back.
+ * Colours are fixed in both modes.
+ */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable fun StudyHeader(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit,
-    week: StudyWeek? = null) {
-    Surface(Modifier.fillMaxWidth(), color = StudyPalette.HeaderBlack, contentColor = StudyPalette.Ivory) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.heightIn(min = 48.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Lauburu(StudyPalette.Yellow, Modifier.clearAndSetSemantics { })
-                Text("euskera", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            }
-            week?.let { WeekStrip(it) }
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Texto", style = MaterialTheme.typography.labelMedium)
-                listOf(1f, 1.5f, 2f).forEach { scale ->
-                    val active = fontMultiplier == scale
-                    TextButton(onClick = { onFont(scale) }, modifier = Modifier.headerFocus().heightIn(min = 48.dp).semantics {
-                        contentDescription = "Tamaño de texto ${(scale * 100).toInt()}"; selected = active
-                        stateDescription = if (active) "Seleccionado" else "Sin seleccionar"
-                    }, colors = ButtonDefaults.textButtonColors(contentColor = if (active) StudyPalette.Yellow else StudyPalette.Ivory)) {
-                        Text("${(scale * 100).toInt()} %", fontWeight = if (active) FontWeight.Black else FontWeight.Normal,
-                            textDecoration = if (active) androidx.compose.ui.text.style.TextDecoration.Underline else null)
+    week: StudyWeek? = null, gearFocus: FocusRequester = remember { FocusRequester() }, eraseEnabled: Boolean = true,
+    sounds: Boolean = true, onSounds: (Boolean) -> Unit = {}, onErase: (() -> Unit)? = null) {
+    var open by remember { mutableStateOf(false) }
+    fun fold() { open = false; gearFocus.requestFocus() }
+    val escape = Modifier.onPreviewKeyEvent { event ->
+        if (open && event.type == KeyEventType.KeyDown && event.key == Key.Escape) { fold(); true } else false
+    }
+    Column(Modifier.fillMaxWidth().then(escape)) {
+        Surface(Modifier.fillMaxWidth(), color = StudyPalette.HeaderBlack, contentColor = StudyPalette.Ivory) {
+            FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(6.dp),
+                itemVerticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Lauburu(StudyPalette.Yellow, Modifier.clearAndSetSemantics { })
+                    Text("euskera", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                    week?.let { WeekStrip(it) }
+                    androidx.compose.foundation.TooltipArea(tooltip = {
+                        Surface(color = StudyPalette.Ivory, contentColor = StudyPalette.Ink, shape = MaterialTheme.shapes.small) {
+                            Text("Ajustes de pantalla", Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
+                        }
+                    }) {
+                        Surface(onClick = { open = !open }, shape = MaterialTheme.shapes.small,
+                            color = if (open) StudyPalette.Yellow else Color.Transparent,
+                            contentColor = if (open) StudyPalette.Ink else StudyPalette.Ivory,
+                            modifier = Modifier.focusRequester(gearFocus).headerFocus().size(48.dp).semantics {
+                                contentDescription = "Ajustes de pantalla"; role = Role.Button
+                                stateDescription = if (open) "Desplegado" else "Plegado"
+                            }) {
+                            Box(contentAlignment = Alignment.Center) {
+                                GearIcon(if (open) StudyPalette.Ink else StudyPalette.Ivory, Modifier.clearAndSetSemantics { }, 26.dp)
+                            }
+                        }
                     }
                 }
-                Spacer(Modifier.width(12.dp))
-                TextButton(onClick = { onDark(!dark) }, modifier = Modifier.headerFocus().heightIn(min = 48.dp).semantics {
-                    contentDescription = "Modo oscuro"; stateDescription = if (dark) "Activado" else "Desactivado"
-                }, colors = ButtonDefaults.textButtonColors(contentColor = StudyPalette.Ivory)) {
-                    Text(if (dark) "Modo claro" else "Modo oscuro")
+            }
+        }
+        if (open) DisplaySettingsPanel(fontMultiplier, onFont, dark, onDark, sounds, onSounds, eraseEnabled,
+            onErase?.let { erase -> { open = false; erase() } })
+    }
+}
+
+/** What the gear unfolds: three groups on one dark strip, each with a small caption above its controls. */
+@Composable private fun DisplaySettingsPanel(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit,
+    sounds: Boolean, onSounds: (Boolean) -> Unit, eraseEnabled: Boolean, onErase: (() -> Unit)?) {
+    @Composable fun caption(text: String) = Text(text, style = MaterialTheme.typography.labelMedium, color = StudyPalette.HeaderMuted)
+    Surface(Modifier.fillMaxWidth(),
+        color = StudyPalette.HeaderPanel, contentColor = StudyPalette.Ivory) {
+        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.spacedBy(40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                caption("Tamaño del texto")
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(1f, 1.5f, 2f).forEach { scale ->
+                        val active = fontMultiplier == scale
+                        Surface(onClick = { onFont(scale) }, shape = MaterialTheme.shapes.small,
+                            color = if (active) StudyPalette.Yellow else Color.Transparent,
+                            contentColor = if (active) StudyPalette.Ink else StudyPalette.Ivory,
+                            border = if (active) null else androidx.compose.foundation.BorderStroke(1.dp, StudyPalette.HeaderMuted),
+                            modifier = Modifier.headerFocus().heightIn(min = 44.dp).semantics {
+                                contentDescription = "Tamaño de texto ${(scale * 100).toInt()}"; selected = active; role = Role.RadioButton
+                                stateDescription = if (active) "Seleccionado" else "Sin seleccionar"
+                            }) {
+                            Box(Modifier.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                                Text("${(scale * 100).toInt()} %", fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
+                            }
+                        }
+                    }
+                }
+            }
+            @Composable fun switchRow(checked: Boolean, onChange: (Boolean) -> Unit, name: String, off: String, on: String) =
+                Row(Modifier.headerFocus().heightIn(min = 44.dp)
+                    .toggleable(checked, role = Role.Switch, onValueChange = onChange)
+                    .semantics { contentDescription = name; stateDescription = if (checked) "Activado" else "Desactivado" }
+                    .padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(off, fontWeight = if (checked) FontWeight.Normal else FontWeight.Bold)
+                    Switch(checked, null, colors = SwitchDefaults.colors(
+                        checkedThumbColor = StudyPalette.Ink, checkedTrackColor = StudyPalette.Yellow, checkedBorderColor = StudyPalette.Yellow,
+                        uncheckedThumbColor = StudyPalette.Ivory, uncheckedTrackColor = StudyPalette.HeaderBlack, uncheckedBorderColor = StudyPalette.HeaderMuted))
+                    Text(on, fontWeight = if (checked) FontWeight.Bold else FontWeight.Normal)
+                }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                caption("Modo")
+                switchRow(dark, onDark, "Modo oscuro", "Claro", "Oscuro")
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                caption("Sonidos al corregir")
+                switchRow(sounds, onSounds, "Sonidos", "No", "Sí")
+            }
+            if (onErase != null) Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                caption("Datos de estudio")
+                OutlinedButton(onClick = onErase, enabled = eraseEnabled, shape = MaterialTheme.shapes.small,
+                    border = androidx.compose.foundation.BorderStroke(1.dp, StudyPalette.HeaderMuted),
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = StudyPalette.Ivory, disabledContentColor = StudyPalette.HeaderMuted),
+                    modifier = Modifier.headerFocus().heightIn(min = 44.dp).semantics { contentDescription = "Borrar datos de estudio" }) {
+                    Text("Borrar respuestas, progreso y tarjetas…")
                 }
             }
         }

@@ -33,6 +33,14 @@ suspend fun <T> readStudyData(block: () -> T): T? = kotlinx.coroutines.withConte
     null
 }
 
+/** The shelf could not be read: say it plainly and let the learner try again. Nothing is lost by retrying. */
+@Composable fun UnitsReadFailed(onRetry: () -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("No se han podido leer tus unidades. Tu progreso sigue guardado.", Modifier.weight(1f, fill = false).announced())
+        Button(onRetry, Modifier.focusOutline().semantics { contentDescription = "Volver a leer las unidades" }) { Text("Volver a intentarlo") }
+    }
+}
+
 /** Monday-first days of the current week with at least one learning event. */
 fun studyWeek(events: List<LearningEvent>, now: Instant, zone: ZoneId): StudyWeek {
     val today = now.atZone(zone).toLocalDate()
@@ -101,11 +109,13 @@ fun nextUnit(units: List<UnitSummary>): UnitSummary? =
         Column(Modifier.padding(horizontal = 32.dp, vertical = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text(if (unit.started) "Sigues con: ${unit.title}" else "Para empezar: ${unit.title}", color = tone.accent, fontWeight = FontWeight.Bold)
-                Text("paso ${unit.stepNumber} de ${unit.total}", color = tone.accent, style = MaterialTheme.typography.labelLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
+                Text("paso ${unit.stepNumber} de ${unit.total}", color = tone.accent, style = MaterialTheme.typography.titleMedium.copy(fontFamily = StudyPoster))
             }
             val phrase = unit.currentPhrase
             if (phrase != null) {
-                Text(phrase.example ?: phrase.form, Modifier.semantics { contentDescription = "Frase de hoy en euskera: ${phrase.example ?: phrase.form}" },
+                Text(phrase.example ?: phrase.form, Modifier.padding(bottom = 6.dp)
+                    .handUnderline(tone.accent, seed = (phrase.example ?: phrase.form).hashCode(), thickness = 4.dp)
+                    .semantics { contentDescription = "Frase de hoy en euskera: ${phrase.example ?: phrase.form}" },
                     style = MaterialTheme.typography.displayMedium.copy(lineHeight = 52.sp), fontWeight = FontWeight.Bold)
                 Text(if (phrase.example != null) "${phrase.form}: ${phrase.meaningEs}" else phrase.meaningEs,
                     color = tone.accent, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal))
@@ -137,13 +147,13 @@ fun nextUnit(units: List<UnitSummary>): UnitSummary? =
 
 /** How many cards are due, three of them, and one button. */
 @Composable fun ReviewSummary(due: Int, sample: List<VocabularyCard>, total: Int, onReview: () -> Unit) {
-    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface,
-        modifier = Modifier.fillMaxWidth().border(1.5.dp, MaterialTheme.colorScheme.onSurface, MaterialTheme.shapes.large)) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(Modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().height(6.dp).background(MaterialTheme.colorScheme.onBackground))
+        Column(Modifier.padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (total == 0) Text("Aún no has guardado palabras", style = MaterialTheme.typography.headlineSmall)
             else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier.semantics(mergeDescendants = true) { }) {
-                Text(due.toString(), style = MaterialTheme.typography.displayMedium)
+                Text(due.toString(), style = MaterialTheme.typography.displayLarge.copy(fontFamily = StudyPoster))
                 Text(if (due == 1) "palabra para repasar hoy" else "palabras para repasar hoy", style = MaterialTheme.typography.bodyLarge)
             }
             sample.forEach { card ->
@@ -179,7 +189,11 @@ private enum class ShelfFilter(val label: String) { ALL("Todas"), STARTED("Empez
         }
     }
     val shown = units.filter { when (filter) { ShelfFilter.ALL -> true; ShelfFilter.STARTED -> it.started; ShelfFilter.NEW -> !it.started } }
-    if (shown.isEmpty()) Text("No hay unidades en este filtro.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (shown.isEmpty()) Text(when (filter) {
+        ShelfFilter.STARTED -> "Aún no has empezado ninguna. La primera que abras aparecerá aquí."
+        ShelfFilter.NEW -> "Ya has empezado todas las unidades."
+        ShelfFilter.ALL -> "Esta copia no trae unidades todavía."
+    }, color = MaterialTheme.colorScheme.onSurfaceVariant)
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         shown.forEach { unit -> UnitCover(unit, unit.lesson == current?.lesson, enabled) { onOpen(unit) } }
     }
@@ -194,19 +208,22 @@ private enum class ShelfFilter(val label: String) { ALL("Todas"), STARTED("Empez
         modifier = Modifier.focusOutline().padding(3.dp)
             .then(if (here) Modifier.border(3.dp, MaterialTheme.colorScheme.onBackground, MaterialTheme.shapes.large).padding(5.dp) else Modifier)
             .width(176.dp).heightIn(min = 236.dp)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
             .clearAndSetSemantics {
                 contentDescription = "Abrir lección: ${unit.lesson.titleEs}"; text = androidx.compose.ui.text.AnnotatedString(action)
                 stateDescription = "${unit.done} de ${unit.total} pasos"; role = Role.Button
                 onClick(action) { if (enabled) onOpen(); enabled }; if (!enabled) disabled()
             }) {
         Column(Modifier.padding(16.dp).heightIn(min = 204.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text((unit.index + 1).toString().padStart(2, '0'), color = tone.accent, style = MaterialTheme.typography.labelLarge.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace))
-                Text(tag, color = tone.accent, style = MaterialTheme.typography.labelMedium)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+                // Big poster number; a finished unit gets the hand stamp instead of a tag.
+                Text((unit.index + 1).toString().padStart(2, '0'), color = tone.accent,
+                    style = MaterialTheme.typography.displaySmall.copy(fontFamily = StudyPoster, fontWeight = FontWeight.Bold, lineHeight = 36.sp))
+                if (unit.progress.submitted) DoneStamp(unit.index + 1, tone.accent, size = 58.dp, turn = -8f - (unit.index % 3) * 4f)
+                else Text(tag, color = tone.accent, style = MaterialTheme.typography.labelMedium)
             }
-            Spacer(Modifier.height(20.dp))
-            Text(unit.phrase?.form ?: "Lectura", style = MaterialTheme.typography.headlineSmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Spacer(Modifier.height(4.dp))
+            Text(unit.phrase?.form ?: "Lectura", style = MaterialTheme.typography.headlineMedium.copy(fontFamily = StudyPoster, fontWeight = FontWeight.SemiBold),
+                maxLines = 3, overflow = TextOverflow.Ellipsis)
             Text(unit.title, style = MaterialTheme.typography.bodyMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
             Box(Modifier.fillMaxWidth().height(5.dp).background(tone.ink.copy(alpha = 0.25f), RoundedCornerShape(3.dp))) {
                 Box(Modifier.fillMaxWidth(if (unit.total == 0) 0f else unit.done.toFloat() / unit.total).fillMaxHeight()

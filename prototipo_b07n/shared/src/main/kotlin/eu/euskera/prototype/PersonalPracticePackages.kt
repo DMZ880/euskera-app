@@ -86,13 +86,29 @@ internal object PersonalPracticePackages {
             null
         }
     }
-    fun authority(read: (String) -> ByteArray) = ContentAuthority {
-        val snapshots = available(read).map { it.second }
-        EvidenceSnapshot(rights = snapshots.flatMap { it.rights }, personalPractice = snapshots.flatMap { it.personalPractice })
+    /**
+     * The pinned packages are verified once per authority, not on every content read: [read] serves bytes shipped
+     * inside the app, which cannot change while it runs, and re-verifying all of them on each read made startup and the
+     * Hoy shelf take minutes (every import, lesson list and vocabulary lookup repeated the full check of every pin).
+     * Each catalog read still re-verifies its own installed package against this snapshot.
+     */
+    fun authority(read: (String) -> ByteArray): ContentAuthority {
+        val snapshot by lazy {
+            val snapshots = available(read).map { it.second }
+            EvidenceSnapshot(rights = snapshots.flatMap { it.rights }, personalPractice = snapshots.flatMap { it.personalPractice })
+        }
+        return ContentAuthority { snapshot }
     }
     fun open(home: File, tempRoot: File, read: (String) -> ByteArray): ContentRepository {
         val repository = DirectoryContentRepository.personalPractice(File(home, "content-catalog"), authority(read))
         for ((pin, _) in available(read)) {
+            // Reopening: the identical pinned package is already installed. Its manifest hash fixes every artifact, and
+            // importing it again could not change what is served, only re-read the whole catalog once per package.
+            val installed = runCatching {
+                val manifest = contentJson(read(pin.folder + "manifest.json"))
+                repository.admitted(PackageRef(manifest.text("package_id"), manifest.text("package_version"))).manifestHash
+            }.getOrNull()
+            if (installed == pin.manifestSha) continue
             val stage = File.createTempFile("euskera-personal-", "", tempRoot).canonicalFile
             check(stage.delete() && stage.mkdir())
             try {
