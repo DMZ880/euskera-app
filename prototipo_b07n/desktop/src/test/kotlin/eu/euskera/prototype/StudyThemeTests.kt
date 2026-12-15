@@ -47,6 +47,10 @@ class StudyThemeTests {
     @Test fun headerTextAndSymbolAreReadable() {
         assertTrue(StudyPalette.contrast(StudyPalette.Ivory, StudyPalette.HeaderBlack) >= 7.0)
         assertTrue(StudyPalette.contrast(StudyPalette.Yellow, StudyPalette.HeaderBlack) >= 7.0)
+        // Display settings panel under the header: captions, labels and the selected size.
+        assertTrue(StudyPalette.contrast(StudyPalette.Ivory, StudyPalette.HeaderPanel) >= 7.0)
+        assertTrue(StudyPalette.contrast(StudyPalette.HeaderMuted, StudyPalette.HeaderPanel) >= 4.5)
+        assertTrue(StudyPalette.contrast(StudyPalette.Ink, StudyPalette.Yellow) >= 7.0)
     }
 
     @Test fun twelveDistinctUnitTonesAllReadable() {

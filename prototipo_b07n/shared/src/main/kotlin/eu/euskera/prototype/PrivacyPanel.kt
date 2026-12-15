@@ -17,37 +17,47 @@ const val PRIVACY_NOTICE = "Datos locales, sin telemetría ni cuenta. Al enviar 
 
 @Composable fun PrivacyPanel(store: Store, enabled: Boolean, clearCaches: () -> Unit, onPrepare: () -> Unit, onFinished: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    var confirm by remember { mutableStateOf(false) }
-    var understood by remember { mutableStateOf(false) }
     var returning by remember { mutableStateOf(false) }
     val opener = remember { FocusRequester() }
-    val cancel = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
-    fun close() { open=false; confirm=false; understood=false; returning=true }
+    fun close() { open=false; returning=true }
     LaunchedEffect(returning,enabled) { if(returning && enabled) { opener.requestFocus(); returning=false } }
     FocusOutlinedButton(onClick={ open=true },Modifier.focusRequester(opener).semantics { contentDescription="Privacidad y datos" },enabled=enabled) { Text("Privacidad y datos") }
-    if(open) {
-        LaunchedEffect(confirm) { cancel.requestFocus() }
-        AlertDialog(onDismissRequest=::close,title={ Text(if(confirm) "Confirmar borrado del perfil" else "Privacidad y datos") },text={
-            Column(Modifier.heightIn(max=440.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-                Text(if(confirm) "Se eliminarán los datos del perfil activo y las copias automáticas internas. Los ZIP anteriores siguen existiendo en su destino. Esta acción no se puede deshacer desde la app." else PRIVACY_NOTICE,Modifier.reading())
-                if(confirm) Row(Modifier.fillMaxWidth().toggleable(understood,role=Role.Checkbox,onValueChange={ understood=it }).focusOutline().semantics { contentDescription="Entiendo el alcance y las copias externas" }) {
-                    Checkbox(understood,null)
-                    Text("Entiendo el alcance y las copias externas",Modifier.weight(1f).padding(8.dp))
-                }
+    if(open) PrivacyEraseDialog(startAtConfirmation=false,onClose=::close) { scope.eraseProfile(store,clearCaches,onPrepare,onFinished) }
+}
+
+/**
+ * The profile erase dialog: the privacy notice, then the confirmation with its checkbox. Ajustes y datos opens it at the
+ * notice; the header's display settings open it straight at the confirmation, which still needs the checkbox ticked.
+ * [onErase] runs after [onClose], only from the confirmation.
+ */
+@Composable fun PrivacyEraseDialog(startAtConfirmation: Boolean, onClose: () -> Unit, onErase: () -> Unit) {
+    var confirm by remember { mutableStateOf(startAtConfirmation) }
+    var understood by remember { mutableStateOf(false) }
+    val cancel = remember { FocusRequester() }
+    LaunchedEffect(confirm) { cancel.requestFocus() }
+    AlertDialog(onDismissRequest=onClose,title={ Text(if(confirm) "Confirmar borrado del perfil" else "Privacidad y datos") },text={
+        Column(Modifier.heightIn(max=440.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(12.dp)) {
+            Text(if(confirm) "Se eliminarán los datos del perfil activo y las copias automáticas internas. Los ZIP anteriores siguen existiendo en su destino. Esta acción no se puede deshacer desde la app." else PRIVACY_NOTICE,Modifier.reading())
+            if(confirm) Row(Modifier.fillMaxWidth().toggleable(understood,role=Role.Checkbox,onValueChange={ understood=it }).focusOutline().semantics { contentDescription="Entiendo el alcance y las copias externas" }) {
+                Checkbox(understood,null)
+                Text("Entiendo el alcance y las copias externas",Modifier.weight(1f).padding(8.dp))
             }
-        },confirmButton={
-            FocusTextButton(onClick={
-                if(!confirm) { confirm=true; understood=false }
-                else {
-                    close(); onPrepare()
-                    scope.launch {
-                        val result = try { withContext(Dispatchers.IO) { clearCaches(); PrivacyData.erase(store) }; "Borrado verificado del perfil y copias automáticas internas. Las copias externas siguen en su destino." }
-                        catch(_: Exception) { "No se ha verificado el borrado completo. Cierra y reabre para terminar una limpieza pendiente; los ZIP externos requieren borrado en su destino." }
-                        onFinished(result)
-                    }
-                }
-            },enabled=!confirm || understood,modifier=Modifier.semantics { contentDescription=if(confirm) "Confirmar borrado del perfil" else "Borrar datos del perfil" }) { Text(if(confirm) "Borrar datos ahora" else "Borrar datos del perfil…") }
-        },dismissButton={ FocusTextButton(onClick=::close,Modifier.focusRequester(cancel)) { Text("Cancelar y volver") } })
+        }
+    },confirmButton={
+        FocusTextButton(onClick={
+            if(!confirm) { confirm=true; understood=false }
+            else { onClose(); onErase() }
+        },enabled=!confirm || understood,modifier=Modifier.semantics { contentDescription=if(confirm) "Confirmar borrado del perfil" else "Borrar datos del perfil" }) { Text(if(confirm) "Borrar datos ahora" else "Borrar datos del perfil…") }
+    },dismissButton={ FocusTextButton(onClick=onClose,Modifier.focusRequester(cancel).semantics { contentDescription="Cancelar y volver" }) { Text("Cancelar y volver") } })
+}
+
+/** Erase the active profile once confirmed. Launch it from a scope that outlives the dialog. */
+fun CoroutineScope.eraseProfile(store: Store, clearCaches: () -> Unit, onPrepare: () -> Unit, onFinished: (String) -> Unit) {
+    onPrepare()
+    launch {
+        val result = try { withContext(Dispatchers.IO) { clearCaches(); PrivacyData.erase(store) }; "Borrado verificado del perfil y copias automáticas internas. Las copias externas siguen en su destino." }
+        catch(_: Exception) { "No se ha verificado el borrado completo. Cierra y reabre para terminar una limpieza pendiente; los ZIP externos requieren borrado en su destino." }
+        onFinished(result)
     }
 }

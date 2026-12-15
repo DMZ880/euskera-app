@@ -2,6 +2,35 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · arranque: Hoy ya no se queda en «Cargando tus unidades» · 15/12/2026
+
+Al reabrir un perfil con las 12 unidades, la app tardaba unos dos minutos en arrancar y en mostrar las unidades de Hoy; a veces la prueba de Windows (límite de 90 s) se quedaba esperando. No era un bloqueo, era lentitud: casi todo el tiempo se iba en comprobar rutas de archivo en Windows.
+
+- **Reabrir sin reimportar.** Si el paquete fijado ya está instalado con el mismo hash de manifiesto (que fija todos sus archivos), no se vuelve a importar; antes, cada uno de los 12 se comparaba otra vez con los 12 instalados. Un paquete instalado que se haya modificado en disco sigue rechazándose igual.
+- **Paquetes fijados verificados una vez.** La autoridad de contenido verifica los paquetes incluidos en la app una vez por catálogo, no en cada lectura de lecciones, unidad o vocabulario. Cada lectura del catálogo sigue validando su paquete instalado.
+- **Cada archivo del catálogo se comprueba una vez** (ruta canónica y sin enlaces), no cuatro veces con la misma condición.
+- Medido con el catálogo real en un perfil temporal: reabrir 80 s → 2 s; lista de lecciones 11 s → 1,5 s; unidades de Hoy 40 s → 3,5 s.
+- Si la lectura de unidades falla tres veces, Hoy y Aprender dejan de mostrar la barra de carga sin fin: dicen «No se han podido leer tus unidades. Tu progreso sigue guardado.» y ofrecen «Volver a intentarlo».
+- Pruebas nuevas en `PersonalPracticeTests` (mínimo 11 → 14): reabrir sirve las mismas lecciones sin reimportar, los paquetes fijados se verifican una vez y una copia instalada alterada se sigue rechazando.
+
+## Sin versionar · interfaz: menos aire de plantilla · 15/12/2026
+
+Cambios elegidos por el autor (A–E) tras revisar guías sobre cómo evitar el aspecto genérico de las interfaces generadas con IA. No se ha descargado nada: sonidos, trazos y sello se generan en código y las fuentes son las de Windows.
+
+- **A · Sonidos propios.** Al corregir suenan dos notas ascendentes si la respuesta se acepta y una nota grave y suave si aún no (sin zumbido de error); al terminar una unidad, un arpegio corto. Las respuestas pendientes de revisión no suenan. Se sintetizan en `StudySounds.kt` (notas punteadas con dos armónicos, ataque de 4 ms, caída exponencial, fundido final, pico al 22 % de la escala) y nunca son el único aviso. Interruptor «Sonidos al corregir» en el engranaje (encendido; vale para la sesión, como el modo y el tamaño).
+- **B · Tipografía de cartel.** Números de unidad, frases de las portadas, «paso N de M» y el contador de repaso usan Bahnschrift Condensed (incluida en Windows 10/11; en otro sistema, la fuente de títulos).
+- **C · Menos tarjetas.** `StudyCard` deja de ser una caja con borde: es un filete negro grueso sobre el bloque, como un cuaderno impreso. El resumen de repaso de Hoy, igual. Portadas y frase de Hoy pasan a esquinas rectas y sin borde; los controles conservan un radio pequeño.
+- **D · Detalles a mano.** Subrayado de trazo irregular (determinista por semilla, con una segunda pasada de tinta) bajo la sección activa del menú y bajo la frase de Hoy. Sello girado con el número de la unidad y una marca, sin texto, en las portadas de unidades terminadas y al terminar una lección.
+- **E · Voz propia.** Nuevo bloque «Por qué existe esta app» en *Ajustes y datos*, en primera persona. **Es un borrador para que el autor lo reescriba con sus palabras**: solo recoge hechos de `VISION_PRODUCTO.md` y no lleva nombre. El filtro de portadas sin resultados dice algo concreto según el filtro.
+- Pruebas nuevas `StudyCraftTests` (5, en `ci/required_checks.json`): duración, volumen máximo, inicio y final sin chasquido y determinismo de cada sonido; trazo a mano estable por semilla y dentro de su franja.
+
+## Sin versionar · interfaz: engranaje de pantalla y menú plegable · 15/12/2026
+
+- La cabecera deja de mostrar los botones de tamaño de texto y modo claro/oscuro. En su lugar, un **engranaje** («Ajustes de pantalla», con estado desplegado/plegado) despliega bajo la cabecera un panel con el tamaño del texto (100/150/200 %), un interruptor claro/oscuro y el botón «Borrar respuestas, progreso y tarjetas…». Ese botón abre el **mismo** borrado del perfil que *Ajustes y datos*, directamente en el paso de confirmación (sigue haciendo falta marcar «Entiendo el alcance…»); el resultado se muestra en un aviso encima del contenido. Escape pliega el panel y devuelve el foco al engranaje; los controles conservan sus nombres accesibles («Tamaño de texto 100/150/200», «Modo oscuro»). Engranaje y flechas se dibujan en código: no se añade ningún conjunto de iconos.
+- Menú lateral: **Aurrerapena/Progreso** y **Gehiago/Más** llevan una flecha («Subsecciones de Progreso», «Subsecciones de Más») que solo despliega o pliega sus subsecciones (*Mi plan*; *Escuchar y grabar*, *Materiales*, *Ajustes y datos*), sin navegar. Así *Mi plan* sigue abriéndose sin pasar por el panel de Progreso, que pausa la medición. El grupo de la subsección abierta aparece desplegado. En ventana estrecha no cambia nada.
+- El diálogo de borrado del perfil se extrae a `PrivacyEraseDialog` y `eraseProfile` (mismo texto y comportamiento) para usarlo desde los dos sitios. Color nuevo `HeaderPanel` con su contraste en `StudyThemeTests`.
+- Pruebas: `WindowsUiSmoke` despliega el grupo con su flecha (o, sin menú lateral, abre la sección) y abre el engranaje para los ajustes de pantalla; `StudyExperienceWindowsCheck` despliega los grupos antes de *Mi plan* y *Ajustes y datos*, abre el engranaje para el 200 % y comprueba que el borrado desde el engranaje exige la confirmación y que cancelar conserva los datos.
+
 ## Sin versionar · interfaz F2+F3: menú y pantalla Hoy · 14/12/2026
 
 - La app arranca en **Hoy**: la frase de la unidad en curso en grande, con su significado, el botón para escucharla y uno solo para seguir; al lado, cuántas palabras toca repasar hoy y tres de ellas; debajo, las 12 unidades como portadas de color en cuadrícula, con filtro (todas, empezadas, sin empezar) y la unidad en curso marcada. Las frases salen del vocabulario de cada unidad, sin alterar el euskera.

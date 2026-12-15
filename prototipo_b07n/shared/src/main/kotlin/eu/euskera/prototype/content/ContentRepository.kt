@@ -75,16 +75,16 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
     private fun safePath(path: String): Boolean = path != "manifest.json" && path.split('/').all { part ->
         Regex("[a-z0-9][a-z0-9_.-]*").matches(part) && !part.endsWith('.') && !device.matches(part.substringBefore('.'))
     }
+    /** [file] was already checked by [ContentFiles.verify] (canonical path, no link) while walking the inventory. */
     private fun bytes(file: File, limit: Int): ByteArray {
-        ContentFiles.verify(file)
-        require(file.absoluteFile == file.canonicalFile && file.isFile) { "FILE_LINK_OR_TYPE" }
+        require(file.isFile) { "FILE_LINK_OR_TYPE" }
         require(file.length() in 1..limit.toLong()) { "FILE_SIZE" }
         return file.inputStream().use { it.readBytesLimited(limit) }
     }
     private fun read(directory: File): Map<String, ByteArray> {
         val root = directory.absoluteFile
-        ContentFiles.verify(root)
-        require(root == root.canonicalFile && root.isDirectory) { "ROOT_LINK_OR_TYPE" }
+        ContentFiles.verify(root) // canonical path and no link: resolving it again on Windows costs as much as the read
+        require(root.isDirectory) { "ROOT_LINK_OR_TYPE" }
         val files = linkedMapOf<String, ByteArray>()
         var entries = 0
         var total = 0L
@@ -93,8 +93,7 @@ class DirectoryContentRepository private constructor(private val catalog: File, 
             require(children.size <= 256) { "INVENTORY_LIMIT" }
             children.sortedBy { it.name }.forEach { file ->
                 require(++entries <= 256) { "INVENTORY_LIMIT" }
-                ContentFiles.verify(file)
-                require(file.absoluteFile == file.canonicalFile) { "INVENTORY_LINK" }
+                ContentFiles.verify(file) // the INVENTORY_LINK check: canonical path and no link
                 val path = prefix + file.name
                 require(path == "manifest.json" || safePath(path)) { "PATH" }
                 if (file.isDirectory) walk(file, "$path/") else {

@@ -183,4 +183,41 @@ class PersonalPracticeTests {
             assertEquals(9, SqliteProgressRepository(store).events().count { it.kind == "attempt_recorded" })
         }
     }
+
+    private fun shipped(path: String) = requireNotNull(javaClass.getResourceAsStream("/personal-practice/$path")).use { it.readBytes() }
+
+    /** Reopening used to re-import every pinned package against the whole catalog (startup took minutes on Windows). */
+    @Test fun reopeningAnInstalledCatalogDoesNotImportAgainButServesTheSameLessons() {
+        val reads = mutableListOf<String>()
+        fun counted(path: String) = shipped(path).also { reads += path }
+        val first = PersonalPracticePackages.open(File(root, "reopen"), root) { counted(it) }.lessons().map { it.packageRef to it.manifestSha256 }
+        val firstReads = reads.size; reads.clear()
+        val reopened = PersonalPracticePackages.open(File(root, "reopen"), root) { counted(it) }
+        assertEquals(first, reopened.lessons().map { it.packageRef to it.manifestSha256 })
+        // An import stages every artifact again; a skipped one only reads the manifest to name the package.
+        assertTrue(reads.size < firstReads, "reopen read ${reads.size} files, first open $firstReads")
+        assertEquals(PersonalPracticePackages.pins.size, first.size)
+    }
+
+    /** The pins are verified once per catalog, not again on every lesson list, unit or vocabulary read. */
+    @Test fun pinnedPackagesAreVerifiedOncePerCatalogNotOnEveryRead() {
+        val dossierReads = mutableMapOf<String, Int>()
+        val catalog = PersonalPracticePackages.open(File(root, "once"), root) { path ->
+            if (PersonalPracticePackages.pins.any { it.dossier == path }) dossierReads.merge(path, 1, Int::plus)
+            shipped(path)
+        }
+        val before = dossierReads.toMap()
+        repeat(3) { catalog.lessons().forEach { runCatching { catalog.vocabulary(it, it.steps.first().id) } } }
+        assertEquals(before, dossierReads.toMap())
+    }
+
+    /** Skipping the import must not trust an installed copy that was changed on disk. */
+    @Test fun reopeningStillRefusesAnInstalledPackageChangedOnDisk() {
+        val installed = catalogSource()
+        val unit = installed.listFiles()!!.first { it.name != "manifest.json" && it.isFile }
+        unit.appendBytes(byteArrayOf(32))
+        val reopened = PersonalPracticeCatalog.open(home).lessons().map { it.packageRef.id }
+        assertFalse("euskera.personal.identidad" in reopened)
+        assertEquals(PersonalPracticePackages.pins.size - 1, reopened.size)
+    }
 }
