@@ -55,6 +55,6 @@ class TodayPanelTests {
         assertEquals(StudyDestination.entries.size, StudyDestination.entries.map { it.selector }.distinct().size)
         assertEquals(StudyDestination.AUDIO, StudyDestination.MORE.landing)
         assertEquals(StudyDestination.PROGRESS, StudyDestination.PLAN.group)
-        assertEquals(listOf(StudyDestination.AUDIO, StudyDestination.MATERIALS, StudyDestination.SETTINGS), StudyDestination.children(StudyDestination.MORE))
+        assertEquals(listOf(StudyDestination.AUDIO, StudyDestination.MATERIALS, StudyDestination.SETTINGS, StudyDestination.REPORTS), StudyDestination.children(StudyDestination.MORE))
     }
 }

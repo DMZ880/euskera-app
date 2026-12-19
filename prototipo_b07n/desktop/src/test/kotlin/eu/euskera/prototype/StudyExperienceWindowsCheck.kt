@@ -50,13 +50,23 @@ object StudyExperienceWindowsCheck {
     private fun session(mode: String) {
         thread(name="study-experience-accessibility",isDaemon=true) {
             try {
-                val ui=AccessibleUi(autoRoute=false)
+                val ui=AccessibleUi(autoRoute=false, skipFirstRun=false)
+                // A new profile opens on the first-run screen, before any menu; a reopened one never shows it again.
+                if(mode=="first") {
+                    ui.read("Antes de la primera unidad","FIRST_RUN_SCREEN", timeoutSeconds = 90) { it.isNotBlank() }
+                    ui.absent("Ir a estudiar","FIRST_RUN_WITHOUT_MENUS")
+                    ui.click(FIRST_RUN_START)
+                }
                 // No refresh button, test repository or authority is used to get started.
                 // Allow the same cold-start budget as WindowsUiSmoke before the first window is shown.
                 ui.read("Abrir lección: Quién es quién en el taller · lectura inicial","AUTOMATIC_CATALOG", timeoutSeconds = 90) { it.contains("lectura") }
                 ui.absent("Privacidad y datos","NO_TECHNICAL_CONTROLS_ON_HOME")
                 ui.absent("Exportar copia local","BACKUPS_IN_SETTINGS")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
+                if(mode!="first") ui.absent("Antes de la primera unidad","FIRST_RUN_ONLY_ONCE")
+                // Concentration: with the lesson open, the menus give way to «Salir» and the step in the header.
+                ui.read("En foco","FOCUS_HEADER") { it.isNotBlank() }
+                ui.absent("Ir a repaso","FOCUS_HIDES_MENUS")
                 if(mode=="first") {
                     ui.click("Continuar lección")
                     ui.read("Paso actual de la lección","B20_INPUT_READY") { it.startsWith("Lee este primer encuentro") }
@@ -68,11 +78,13 @@ object StudyExperienceWindowsCheck {
                     ui.enter("Respuesta 1 de la lección","   ")
                     ui.enabled("Enviar respuesta",false,"WHITESPACE_DISABLED")
                     ui.enter("Respuesta 1 de la lección","Nahia")
+                    ui.click("Salir de la lección")
                     ui.click("Ir a repaso")
                     ui.read("Carga de repaso","REVIEW_DESTINATION_READY") { it.startsWith("Pendientes:") }
                     ui.absent("Respuesta 1 de la lección","EXERCISE_NOT_MIXED_WITH_REVIEW")
                     ui.click("Ir a estudiar")
                     ui.text("Respuesta 1 de la lección","Nahia","DRAFT_SURVIVES_REVIEW")
+                    ui.click("Salir de la lección")
                     ui.click("Subsecciones de Progreso")
                     ui.click("Ir al plan")
                     ui.read("Actividad del plan","PLAN_NAVIGATION") { it.isNotBlank() }
@@ -96,6 +108,7 @@ object StudyExperienceWindowsCheck {
                     ui.text("Paso actual de la lección","2 · Completar mi presentación","CHECKPOINT")
                 } else {
                     ui.text("Paso actual de la lección","2 · Completar mi presentación","CHECKPOINT_NEW_PROCESS")
+                    ui.click("Salir de la lección")
                     ui.click("Ir a repaso")
                     ui.text("Forma de la tarjeta","Recuerda: Ni","CARD_NEW_PROCESS")
                     ui.read("Carga de repaso","RATING_NEW_PROCESS") { it.startsWith("Pendientes: 0") }

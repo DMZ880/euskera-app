@@ -26,6 +26,7 @@ import java.util.UUID
 @Composable fun LessonPanel(store: Store, content: ContentRepository, assessment: AssessmentService? = null,
 assessmentRevision: Int = 0, destination: StudyDestination = StudyDestination.LEARN,
 onNavigate: (StudyDestination) -> Unit = {}, onTurnPracticeOpen: () -> Unit = {},
+onLesson: (Lesson?) -> Unit = {}, onFocus: (FocusBar?) -> Unit = {}, onReviewFocus: (FocusBar?) -> Unit = {},
 onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -> }) {
     val tracker = LocalStudyActivity.current
     val sound = LocalStudySounds.current
@@ -81,6 +82,8 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     val tutorAvailability by tutor.availability.collectAsState()
     val tutorView by tutor.view.collectAsState()
     var tutorAttempt by remember { mutableStateOf<TutorAttempt?>(null) }
+    var comparing by remember { mutableStateOf(false) }
+    var reportNotice by remember { mutableStateOf("") }
     val scope = rememberCoroutineScope()
     val correctionFocus = remember { FocusRequester() }
     val stepFocus = remember { FocusRequester() }
@@ -139,7 +142,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
     fun refresh(selected: Lesson, repeat: LessonStep? = null) {
         sourceOpening = ""
         explanation = null; focusCorrection=false; focusReview=false
-        tutorAttempt = null; tutor.clear()
+        tutorAttempt = null; tutor.clear(); comparing = false; reportNotice = ""
         val current = journey.state(selected)
         state = current
         focusStep = current.nextStep != null || repeat != null
@@ -156,6 +159,16 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
         chosen = null; chosenSense = null; sentence = ""
         parts = List((exercise?.content?.shape as? ResponseShape.Gap)?.slotIds?.size ?: 1) { "" }
         tokenOrder = emptyList(); attemptId = null; pending = null
+    }
+    // The open lesson drives «Escuchar y repetir» and the concentration header.
+    LaunchedEffect(lesson) { onLesson(lesson) }
+    run {
+        val l = lesson; val st = state
+        val current = repeatedStep ?: st?.nextStep
+        val bar = if (l == null) null else FocusBar(l.titleEs.substringBefore(" · "),
+            (l.steps.indexOf(current).takeIf { it >= 0 } ?: (l.steps.size - 1)) + 1, l.steps.size,
+            st?.completedStepIds.orEmpty().size, StudyPalette.toneFor(lessons.indexOf(l).coerceAtLeast(0)).accent)
+        LaunchedEffect(bar) { onFocus(bar) }
     }
     LaunchedEffect(content) {
         try {
@@ -237,8 +250,6 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
             selected?.let { l ->
                 lessons.indexOf(l).takeIf { it>=0 }?.let { UnitBadge(it) }
                 Text(l.titleEs.substringBefore(" · "),style=MaterialTheme.typography.headlineMedium)
-                Text("Paso ${(l.steps.indexOf(step).takeIf { it>=0 } ?: (l.steps.size-1))+1} de ${l.steps.size}",style=MaterialTheme.typography.labelLarge)
-                LinearProgressIndicator(progress={ state?.completedStepIds.orEmpty().size.toFloat()/l.steps.size },modifier=Modifier.fillMaxWidth())
                 FocusTextButton(onClick={ showReference=!showReference },modifier=Modifier.semantics { contentDescription="Consultar explicación inicial" }) {
                     Text(if(showReference) "Ocultar explicación inicial" else "Consultar la explicación y el modelo")
                 }
@@ -295,6 +306,7 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                                     is ResponseShape.Gap -> parts.joinToString(" / ")
                                     ResponseShape.Translation -> parts.single()
                                 }, result.outcome.wire)
+                                comparing = false; reportNotice = ""
                                 focusCorrection = explanation != null
                                 attemptId = submission.second.entityId; pending = null; recovery = null
                                 status = when (result.outcome.wire) {
@@ -307,6 +319,27 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                         } }, modifier = Modifier.semantics { contentDescription = "Enviar respuesta" }, enabled = !busy && (if(e.content.shape is ResponseShape.Ordering) tokenOrder.size==e.tokens.size else parts.all { it.isNotBlank() })) { Text("Comprobar respuesta") }
                         if(attemptId!=null) Surface(color=MaterialTheme.colorScheme.primaryContainer,shape=MaterialTheme.shapes.small) {
                             Text(status,Modifier.focusRequester(correctionFocus).reading().padding(16.dp).announced().semantics { contentDescription="Estado de la lección: $status" })
+                        }
+                        // What changes against the nearest declared answer. Display only; the evaluation above decides.
+                        val attempted = tutorAttempt
+                        if(attemptId!=null && attempted!=null && attempted.outcome!="accepted") {
+                            val ignoreCase = e.content.rule.text.case == eu.euskera.prototype.evaluation.CaseMode.ASCII_INSENSITIVE
+                            val comparison = remember(attempted, e) { AnswerDiff.closest(attempted.answer, declaredTexts(e), ignoreCase)
+                                ?.let { AnswerDiff.compare(attempted.answer, it, ignoreCase) } }
+                            if(comparison!=null) {
+                                val rejected = attempted.outcome=="rejected"
+                                if(!rejected) FocusOutlinedButton(onClick={ comparing=!comparing; tracker?.signal() },
+                                    modifier=Modifier.semantics { contentDescription="Comparar con la respuesta contrastada"; stateDescription=if(comparing) "Abierta" else "Cerrada" }) {
+                                    Text(if(comparing) "Ocultar la comparación" else "Comparar con la respuesta contrastada")
+                                }
+                                if(rejected || comparing) AnswerComparisonView(comparison, rejected, speech)
+                                if(!rejected && comparing) FlowRow(Modifier.fillMaxWidth(), horizontalArrangement=Arrangement.SpaceBetween,
+                                    verticalArrangement=Arrangement.spacedBy(8.dp), itemVerticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+                                    Text("¿Crees que tu respuesta también vale?")
+                                    ReportFaultLink(store, reportPlace(selected, step, attempted.answer), onResult={ reportNotice=it },
+                                        kind=ReportKind.MY_ANSWER_VALID, label="Mi respuesta también vale", outlined=true, enabled=!busy)
+                                }
+                            }
                         }
                         explanation?.let { correction ->
                             androidx.compose.foundation.text.selection.SelectionContainer {
@@ -364,6 +397,9 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                         if (repeatedStep == null) journey.completeStep(selected, step.id, attemptId, stamp()); refresh(selected)
                         if (!wasSubmitted && state?.submitted == true) sound(SoundCue.UNIT_DONE) } },
                     modifier = Modifier.semantics { contentDescription = "Continuar lección" }, enabled = !busy && (step.exercise == null || attemptId != null)) { Text(if(step.exercise==null) "Continuar →" else "Siguiente paso →") }
+                    ReportFaultLink(store, reportPlace(selected, step, tutorAttempt?.answer), onResult={ reportNotice=it }, enabled=!busy)
+                    if(reportNotice.isNotEmpty()) Text(reportNotice, Modifier.announced().semantics { contentDescription="Estado del fallo: $reportNotice" },
+                        style=MaterialTheme.typography.bodyMedium)
                 }
             }
             if (state?.submitted == true && selected != null && !busy) {
@@ -404,7 +440,9 @@ onAudio: (Lesson, eu.euskera.prototype.evaluation.ContentRef) -> Unit = { _, _ -
                 Text("En una lectura, elige una palabra y su significado y guárdala. Después aparecerá aquí para repasarla.")
                 FocusButton(onClick={ onNavigate(StudyDestination.LEARN) }) { Text("Elegir una lectura") }
             }
-            ReviewPanel(store, content, cards, reviewStartFocus)
+            ReviewPanel(store, content, cards, reviewStartFocus, onSession = { left ->
+                onReviewFocus(if(left>0) FocusBar("Repaso", 0, 0, 0, StudyPalette.Yellow, "${if(left==1) "Queda 1 tarjeta" else "Quedan $left tarjetas"}") else null)
+            })
             Text("Tarjetas personales (${cards.size})", Modifier.focusRequester(cardsHeadingFocus).reading(), style = MaterialTheme.typography.titleLarge)
             val cardDeleteFocus = remember { mutableMapOf<String,FocusRequester>() }
             var returnToCard by remember { mutableStateOf<String?>(null) }

@@ -107,6 +107,7 @@ object PersonalDataWindowsCheck {
                     }
                     "completed" -> {
                         ui.read("Recorrido de la lección","D05_REOPEN_COMPLETED") { it.startsWith("Recorrido enviado.") }
+                        ui.click("Salir de la lección")
                         ui.click("Ir a repaso")
                         ui.text("Forma de la tarjeta","Recuerda: bizi naiz","D05_REOPEN_CARD")
                         ui.read("Carga de repaso","D05_REOPEN_RATING") { it.startsWith("Pendientes: 0") }

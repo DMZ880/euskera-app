@@ -11,6 +11,7 @@
         "eu.euskera.prototype.BackupTests",
         "eu.euskera.prototype.BusA2Tests",
         "eu.euskera.prototype.CardReviewTests",
+        "eu.euskera.prototype.ContentReportTests",
         "eu.euskera.prototype.ContentTests",
         "eu.euskera.prototype.CoreTests",
         "eu.euskera.prototype.DesktopAudioTests",
@@ -56,6 +57,7 @@
         "eu.euskera.prototype.BackupTests",
         "eu.euskera.prototype.BusA2Tests",
         "eu.euskera.prototype.CardReviewTests",
+        "eu.euskera.prototype.ContentReportTests",
         "eu.euskera.prototype.ContentTests",
         "eu.euskera.prototype.CoreTests",
         "eu.euskera.prototype.DesktopAudioTests",
@@ -124,6 +126,10 @@
     "eu.euskera.prototype.CardReviewTests": {
       "covers": "tarjetas y repaso con origen vigente",
       "min_tests": 6
+    },
+    "eu.euskera.prototype.ContentReportTests": {
+      "covers": "F4: fallos señalados sin datos personales ni respuesta salvo marcada, fuera de la copia y borrados con el perfil; diferencia al fallar; marca de primera vez; frases de Escuchar y repetir; versión igual al paquete",
+      "min_tests": 10
     },
     "eu.euskera.prototype.ContentTests": {
       "covers": "contenido, manifiestos y hashes",
