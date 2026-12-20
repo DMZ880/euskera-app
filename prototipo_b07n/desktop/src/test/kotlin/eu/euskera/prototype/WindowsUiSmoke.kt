@@ -103,12 +103,13 @@ object WindowsUiSmoke {
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE", timeoutSeconds = 90) { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE", timeoutSeconds = 90) { it.contains("Lecciones, vocabulario y repaso funcionan sin internet") }
                 if (mode == "progress-empty") {
                     ui.click("Abrir progreso")
-                    ui.text("Tiempo activo de progreso", "Sin medición de tiempo activo", "B19_NO_MEASUREMENT")
-                    ui.read("Retención observada", "B19_INSUFFICIENT_RECALL") { it.contains("Datos insuficientes (0/0") }
-                    ui.read("Progreso reading", "B19_NO_SAMPLES") { it.startsWith("Lectura: 0 intentos") && it.contains("0 rechazos confirmados") }
+                    ui.text("Tiempo activo de progreso", "Sin medir", "B19_NO_MEASUREMENT")
+                    ui.read("Retención observada", "B19_INSUFFICIENT_RECALL") { it == "Faltan repasos: 0 de 5" }
+                    ui.read("Progreso reading", "B19_NO_SAMPLES") { it.startsWith("0 intentos") && it.contains("0 fallos") }
+                    ui.click("Detalle del progreso")
                     ui.read("Progreso reservado reading", "B19_NO_RESERVED_BANK") { it.contains("0 muestras nuevas admisibles") }
                     ui.click("Practicar desde progreso")
                     ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "B19_NO_DATA_PRACTICE")
@@ -138,6 +139,7 @@ object WindowsUiSmoke {
                     val labels = mapOf("listening" to "Comprensión oral", "speaking" to "Expresión oral", "interaction" to "Interacción oral")
                     for ((skill,label) in labels) ui.text("Evidencia de evaluación $skill", "$label: Sin evidencia", "B18_ABSENT_$skill")
                     ui.click("Abrir progreso")
+                    ui.click("Detalle del progreso")
                     ui.read("Progreso reservado reading", "B19_RESERVED_SUMMARY_ONLY") { it.startsWith("Lectura reservada: 2 muestras nuevas admisibles; 2 enviadas históricas") }
                     ui.close(); return@thread
                 }
@@ -150,12 +152,12 @@ object WindowsUiSmoke {
                     ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "kaixo")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "B17_VALID_EVIDENCE")
+                    ui.text("Estado de la lección", LessonFeedback.ACCEPTED_DECLARED, "B17_VALID_EVIDENCE")
                     ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE")
                     ui.click("Continuar lección")
                     ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_HUMAN_PENDING")
+                    ui.text("Estado de la lección", LessonFeedback.PENDING, "B17_HUMAN_PENDING")
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", "Revisión exclusiva de prueba UI.", "B17_NEXT_AFTER_PENDING")
                     ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_ALTERNATIVE_STILL_AVAILABLE")
@@ -172,6 +174,9 @@ object WindowsUiSmoke {
                 if(mode=="restore") importCopy()
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: ${UiSmokeFixture.title}")
+                // Concentration: the open lesson replaces the menus with «Salir» and the unit in the header.
+                ui.read("En foco", "FOCUS_HEADER") { it.isNotBlank() }
+                ui.absent("Ir a repaso", "FOCUS_HIDES_MENUS")
                 if (mode == "create") {
                     ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "OPEN_LESSON")
                     ui.click("Continuar lección")
@@ -183,11 +188,28 @@ object WindowsUiSmoke {
                     ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "incorrecta")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo.", "REJECTED_FEEDBACK")
+                    ui.text("Estado de la lección", LessonFeedback.REJECTED_DECLARED, "REJECTED_FEEDBACK")
+                    // A rejected answer shows at once what changes against the nearest declared answer.
+                    ui.description("Diferencia con la respuesta contrastada", "DIFF_ON_REJECTED") { it.contains("Tu respuesta: incorrecta.") && it.contains("«incorrecta» → «kaixo»") }
+                    ui.absent("Comparar con la respuesta contrastada", "DIFF_NO_TOGGLE_WHEN_REJECTED")
+                    // «Señalar un fallo»: the own answer only goes in when ticked; the preview is exactly what is copied.
+                    ui.click("Señalar un fallo")
+                    ui.enabled("Guardar y copiar el fallo", false, "REPORT_NEEDS_KIND")
+                    ui.click("Tipo de fallo: Mi respuesta también vale")
+                    ui.description("Texto del fallo", "REPORT_WITHOUT_ANSWER") { it.contains("Tipo: mi respuesta también vale") && !it.contains("Mi respuesta: ") }
+                    ui.click("Incluir mi respuesta en el fallo")
+                    ui.enter("Comentario del fallo", "comentario de prueba")
+                    val report = ui.description("Texto del fallo", "REPORT_PREVIEW") { it.contains("Mi respuesta: incorrecta") && it.contains("Comentario: comentario de prueba") }
+                    check(root.name !in report && System.getProperty("user.name") !in report) { "UI_ASSERT[REPORT_NO_PERSONAL_DATA]" }
+                    ui.click("Guardar y copiar el fallo")
+                    ui.read("Estado del fallo", "REPORT_SAVED") { it.startsWith("Fallo guardado y copiado") }
+                    val copied = java.awt.Toolkit.getDefaultToolkit().systemClipboard.getData(java.awt.datatransfer.DataFlavor.stringFlavor) as String
+                    check(copied == report) { "UI_ASSERT[REPORT_CLIPBOARD]: $copied" }
+                    println("PASS UI_ASSERT[REPORT_CLIPBOARD]")
                     ui.read("Motivo del plan", "B17_REJECTED_RECOMMENDATION") { it.startsWith("Reforzar:") }
                     ui.enter("Respuesta 1 de la lección", "kaixo")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "ACCEPTED_FEEDBACK")
+                    ui.text("Estado de la lección", LessonFeedback.ACCEPTED_DECLARED, "ACCEPTED_FEEDBACK")
                     ui.read("Motivo del plan", "B17_ACCEPTED_RECOMMENDATION_CHANGED") { it.startsWith("Continuar:") }
                     ui.click("Seleccionar palabra: kaixo")
                     ui.click("Elegir acepción: ${UiSmokeFixture.meaning}")
@@ -221,10 +243,10 @@ object WindowsUiSmoke {
                     println("PASS FSRS UI next date: $next")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_NO_LONGER_DUE")
                     ui.click("Abrir progreso")
-                    ui.read("Progreso reading", "B19_OBSERVED_PRACTICE") { it.startsWith("Lectura: 2 intentos") && it.contains("2 independientes confirmados") && it.contains("1 rechazos confirmados") }
-                    val measured = ui.read("Tiempo activo de progreso", "B19_MEASURED_ACTIVE") { it.startsWith("Tiempo activo medido:") && it.substringAfter(": ").substringBefore(" s").toLongOrNull()?.let { seconds -> seconds > 0 } == true }
+                    ui.read("Progreso reading", "B19_OBSERVED_PRACTICE") { it.startsWith("2 intentos") && it.contains("2 sin ayudas") && it.contains("1 fallo") }
+                    val measured = ui.read("Tiempo activo de progreso", "B19_MEASURED_ACTIVE") { Regex("""\d+ h \d+ min|\d+ min \d+ s|[1-9]\d* s""").matches(it) }
                     File(root, "progress-active.txt").writeText(measured, Charsets.UTF_8)
-                    ui.read("Retención observada", "B19_FIRST_REVIEW_NOT_RETENTION") { it.contains("Datos insuficientes (0/0") }
+                    ui.read("Retención observada", "B19_FIRST_REVIEW_NOT_RETENTION") { it == "Faltan repasos: 0 de 5" }
                     ui.click("Abrir progreso")
                     ui.click("Exportar copia local")
                     ui.read("Estado de la copia","B16_EXPORT_COMPLETE") { it.startsWith("Copia v2 exportada sin cifrar") }
@@ -235,7 +257,7 @@ object WindowsUiSmoke {
                 if (mode != "create") {
                     ui.click("Abrir progreso")
                     ui.text("Tiempo activo de progreso", File(root, "progress-active.txt").readText(Charsets.UTF_8), "B19_REOPEN_RESTORED_ACTIVE")
-                    ui.read("Progreso reading", "B19_REOPEN_RESTORED_SAMPLES") { it.startsWith("Lectura: 2 intentos") }
+                    ui.read("Progreso reading", "B19_REOPEN_RESTORED_SAMPLES") { it.startsWith("2 intentos") }
                     ui.click("Abrir progreso")
                 }
                 if(mode=="restore") importCopy() // Same selected archive; no duplicated IDs or changed date on next reopen.
@@ -243,10 +265,34 @@ object WindowsUiSmoke {
                     ui.read("Motivo del plan", "B17_RESTORED_RECOMMENDATION") { it.startsWith("Continuar:") }
                     ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_PENDING")
+                    ui.text("Estado de la lección", LessonFeedback.PENDING, "B17_PENDING")
+                    // A pending answer is not an error: the comparison waits behind a button and offers «Mi respuesta también vale».
+                    ui.absent("Diferencia con la respuesta contrastada", "PENDING_DIFF_FOLDED")
+                    ui.click("Comparar con la respuesta contrastada")
+                    ui.description("Diferencia con la respuesta contrastada", "PENDING_DIFF") { it.contains("«respuesta dudosa» → «kaixo»") }
+                    ui.enabled("Mi respuesta también vale", true, "PENDING_REPORT_OFFERED")
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", "Revisión exclusiva de prueba UI.", "B17_PENDING_DID_NOT_BLOCK_NEXT")
                     ui.read("Motivo del plan", "B17_PENDING_DID_NOT_PENALIZE") { it.startsWith("Continuar:") }
+                }
+                // Reported faults stay on this device and outside the portable copy.
+                when (mode) {
+                    "create" -> {
+                        ui.read("Recuento de fallos", "REPORTS_LISTED") { it.startsWith("Tienes 1 guardado en este equipo.") }
+                        ui.description("Fallo señalado 1", "REPORT_ENTRY") { it.startsWith("Mi respuesta también vale") }
+                        ui.click("Copiar fallo 1")
+                        ui.read("Estado de los fallos", "REPORT_COPIED") { it == "Fallo 1 copiado." }
+                        // Escuchar y repetir offers the open unit's Basque lines.
+                        ui.description("Frase para repetir", "AUDIO_PHRASE") { it == "kaixo" }
+                        ui.enabled("Escucharme", false, "AUDIO_NOTHING_RECORDED")
+                        ui.click("Grabarme"); ui.click("Cancelar la grabación")
+                    }
+                    "reopen" -> {
+                        ui.read("Recuento de fallos", "REPORTS_SURVIVE_REOPEN") { it.startsWith("Tienes 1 guardado en este equipo.") }
+                        ui.click("Borrar fallo 1"); ui.click("Confirmar borrado del fallo")
+                        ui.read("Recuento de fallos", "REPORT_DELETED") { it.startsWith("Todavía no has señalado ningún fallo.") }
+                    }
+                    "restore" -> ui.read("Recuento de fallos", "REPORTS_NOT_IN_BACKUP") { it.startsWith("Todavía no has señalado ningún fallo.") }
                 }
                 println("PASS session $mode: all assertions through real window accessibility")
                 ui.close()
@@ -270,8 +316,11 @@ object WindowsUiSmoke {
 /** Upper bound for one accessibility wait. Success returns as soon as the control is ready (50 ms polling), so a larger
  * bound only matters on a slow shared runner; it never relaxes what is asserted. */
 internal const val DEFAULT_WAIT_SECONDS = 60L
+internal const val FIRST_RUN_START = "Empezar a estudiar"
 
-internal class AccessibleUi(private val autoRoute: Boolean = true) {
+/** [skipFirstRun]: press «Empezar» on the first-run screen whenever it shows, so older journeys start at Inicio. */
+internal class AccessibleUi(private val autoRoute: Boolean = true, private val skipFirstRun: Boolean = true) {
+    private var firstRunPassed = false
     private fun nodes(): List<AccessibleContext> {
         val result = mutableListOf<AccessibleContext>()
         fun visit(context: AccessibleContext) {
@@ -292,6 +341,11 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         SwingUtilities.invokeAndWait {
             timer = Timer(50) {
                 try {
+                    // Press it once: right after the click the old node can linger, detached, for a frame or two.
+                    if (skipFirstRun && !firstRunPassed && selector != FIRST_RUN_START) nodes().singleOrNull { it.accessibleDescription == FIRST_RUN_START }
+                        ?.accessibleAction?.let { action -> (0 until action.accessibleActionCount)
+                            .firstOrNull { action.getAccessibleActionDescription(it) == AccessibleAction.CLICK }
+                            ?.let { if (action.doAccessibleAction(it)) firstRunPassed = true } }
                     val matching = nodes().filter {
                         it.accessibleDescription == selector || it.accessibleDescription?.startsWith("$selector: ") == true
                     }
@@ -345,6 +399,8 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         val destination = when {
             selector=="Disponibilidad del estudio" || selector=="Estado de la copia" || selector in listOf("Importar copia local","Exportar copia local","Privacidad y datos") -> "Ir a ajustes"
             selector=="Abrir evaluaciones" -> "Abrir progreso"
+            selector in listOf("Recuento de fallos","Estado de los fallos") || selector.startsWith("Copiar fallo") || selector.startsWith("Borrar fallo") || selector.startsWith("Fallo señalado") -> "Ir a fallos señalados"
+            selector in listOf("Frase para repetir","Grabarme","Escucharme","Escuchar la frase") -> "Ir a audio"
             selector in listOf("Actividad del plan","Motivo del plan","Practicar recomendación","Actualizar plan") -> "Ir al plan"
             selector.startsWith("Progreso ") || selector in listOf("Retención observada","Tiempo activo de progreso","Practicar desde progreso") -> "Abrir progreso"
             selector in listOf("Estado de errores","Recuento de errores","Observación","Examinar propuesta","Confirmar error","Retirar error") ||
@@ -361,10 +417,31 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
             // Mi plan lives under Progreso and Ajustes under Más. In the side menu, unfold the group with its arrow
             // (which never navigates, so Mi plan does not pass through the Progreso panel); in a narrow window,
             // where there is no arrow, open the main section first.
-            val parent = mapOf("Ir al plan" to "Abrir progreso", "Ir a ajustes" to "Ir a más", "Ir a audio" to "Ir a más", "Ir a materiales" to "Ir a más")[destination]
+            val parent = mapOf("Ir al plan" to "Abrir progreso", "Ir a ajustes" to "Ir a más", "Ir a audio" to "Ir a más", "Ir a materiales" to "Ir a más",
+                "Ir a fallos señalados" to "Ir a más")[destination]
             val fold = mapOf("Abrir progreso" to "Subsecciones de Progreso", "Ir a más" to "Subsecciones de Más")[parent]
-            if(parent!=null && !present(destination!!)) { if(fold!=null && present(fold)) click(fold) else click(parent) }
-            if(destination!=null) click(destination)
+            // Concentration mode hides the menus while a lesson or a review session is open. Poll until the control
+            // itself, the menus or «Salir» are on screen (a redraw can briefly show none of them), then decide.
+            val reopening = selector=="Actualizar lecciones" || selector.startsWith("Abrir lección")
+            val ownExit = mapOf("Ir a estudiar" to "Salir de la lección", "Ir a repaso" to "Salir del repaso")[destination]
+            if(destination!=null) {
+                val deadline = System.nanoTime() + DEFAULT_WAIT_SECONDS * 1_000_000_000L
+                var settled = false
+                while(System.nanoTime() < deadline) {
+                    if(skipFirstRun && !firstRunPassed && present(FIRST_RUN_START)) { click(FIRST_RUN_START); firstRunPassed = true; continue }
+                    if(!reopening && present(selector)) break
+                    val exit = listOf("Salir de la lección","Salir del repaso").firstOrNull(::present)
+                    if(exit != null && exit == ownExit) break // already in that section, with the lesson or session open
+                    if(exit != null) { click(exit); await("FOCUS_LEFT:$exit", "Ir a inicio") { true }; continue }
+                    // The menus must still be there a moment later: a review that has just started hides them on its next frame.
+                    if(present("Ir a inicio") && !settled) { settled = true; Thread.sleep(200); continue }
+                    if(present("Ir a inicio")) {
+                        if(parent!=null && !present(destination)) { if(fold!=null && present(fold)) click(fold) else click(parent) }
+                        click(destination); break
+                    }
+                    Thread.sleep(50)
+                }
+            }
             if(selector=="Actualizar lecciones" || selector.startsWith("Abrir lección")) {
                 if(present("Volver a lecciones")) click("Volver a lecciones")
             }
@@ -403,6 +480,15 @@ internal class AccessibleUi(private val autoRoute: Boolean = true) {
         route(selector)
         val result = AtomicReference("")
         await(code,selector,timeoutSeconds) { node -> renderedText(node).let { text ->
+            if (accept(text)) { result.set(text); true } else false
+        } }
+        return result.get()
+    }
+    /** The control's accessible description after «[selector]: », for composite views with no single text node. */
+    fun description(selector: String, code: String, accept: (String) -> Boolean): String {
+        route(selector)
+        val result = AtomicReference("")
+        await(code, selector) { node -> node.accessibleDescription.orEmpty().removePrefix(selector).removePrefix(": ").let { text ->
             if (accept(text)) { result.set(text); true } else false
         } }
         return result.get()

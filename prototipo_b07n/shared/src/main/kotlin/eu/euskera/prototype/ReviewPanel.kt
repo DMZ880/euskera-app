@@ -28,7 +28,8 @@ import java.util.UUID
 }
 
 /** Small addition to the existing lesson screen, same controls/theme; no test-only product path. */
-@Composable fun ReviewPanel(store: Store, content: ContentRepository, cards: List<VocabularyCard>, startFocus: FocusRequester? = null) {
+@Composable fun ReviewPanel(store: Store, content: ContentRepository, cards: List<VocabularyCard>, startFocus: FocusRequester? = null,
+    onSession: (Int) -> Unit = {}) {
     val localStart = remember { FocusRequester() }
     val startRequester = startFocus ?: localStart
     val revealRequester = remember { FocusRequester() }
@@ -45,6 +46,9 @@ import java.util.UUID
     var busy by remember { mutableStateOf(false) }
     var sourceRevision by remember { mutableStateOf(0) }
     val activeCard = queue.firstOrNull()
+    // Cards left in the running session: the concentration header shows it and hides the menus meanwhile.
+    LaunchedEffect(queue.size) { onSession(queue.size) }
+    DisposableEffect(Unit) { onDispose { onSession(0) } }
     val activeAdmitted = activeCard?.let { rememberCardSourceAvailability(content,it,sourceRevision to revealed) }
     LaunchedEffect(requestedFocus,busy,activeCard?.id,revealed,activeAdmitted) {
         if(!busy && (activeCard==null || activeAdmitted!=null)) requestedFocus?.let { requested ->

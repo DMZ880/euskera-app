@@ -48,7 +48,7 @@ object PersonalPracticeWindowsCheck {
         thread(name = "personal-practice-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE") { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE") { it.contains("Lecciones, vocabulario y repaso funcionan sin internet") }
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 ui.read("Estado de validación de la unidad", "PERSONAL_NOTICE") { it.contains("sin revisión profesional") }
@@ -57,11 +57,11 @@ object PersonalPracticeWindowsCheck {
                     ui.enter("Respuesta 1 de la lección", raw); ui.click("Enviar respuesta")
                     ui.read("Estado de la lección", "ANSWER:$raw") { it.startsWith(status) }
                     ui.read("Explicación de la corrección", "EXPLANATION:$raw") { it.isNotBlank() }
-                    ui.read("Fuente de la corrección 1", "PUBLIC_SOURCE:$raw") { it.startsWith("https://www.") }
+                    ui.description("Fuente de la corrección 1", "PUBLIC_SOURCE:$raw") { it.startsWith("https://www.") }
                 }
-                val accepted = "Respuesta respaldada por las fuentes"
-                val rejected = "Esta alternativa concreta no corresponde"
-                val pending = "Pendiente de revisión; no se considera un error confirmado."
+                val accepted = LessonFeedback.ACCEPTED
+                val rejected = LessonFeedback.REJECTED
+                val pending = LessonFeedback.PENDING
                 if (mode == "first") {
                     ui.read("Paso actual de la lección", "SITUATION") { it.startsWith("Quién es quién en el taller.") }
                     ui.click("Continuar lección")
@@ -70,7 +70,7 @@ object PersonalPracticeWindowsCheck {
                     ui.read("Paso actual de la lección", "OBSERVE") { it.startsWith("Para estas identificaciones") }
                     ui.click("Continuar lección"); step("1 · Leer quién habla")
                     answer("Iker", rejected); answer("Nahia", accepted)
-                    ui.read("Fuente de la corrección 1", "HABE_EXACT_PAGE") { it.endsWith("#page=2") }
+                    ui.description("Fuente de la corrección 1", "HABE_EXACT_PAGE") { it.endsWith("#page=2") }
                     ui.click("Continuar lección"); step("2 · Completar mi presentación")
                     answer("zara", rejected); answer("naiz", accepted)
                     ui.click("Continuar lección"); step("3 · Leer a quién te diriges")
@@ -93,12 +93,12 @@ object PersonalPracticeWindowsCheck {
                     ui.click("Continuar lección"); step("9 · Leer otro encuentro")
                     answer("Peru", accepted)
                     ui.click("Continuar lección")
-                    ui.read("Recorrido de la lección", "COMPLETED") { it.contains("No acredita dominio ni nivel") }
+                    ui.read("Recorrido de la lección", "COMPLETED") { it == LessonFeedback.DONE }
                 } else {
                     check(mode == "completed")
-                    ui.read("Recorrido de la lección", "COMPLETION_SURVIVES_NEW_JVM") { it.startsWith("Recorrido enviado.") }
+                    ui.read("Recorrido de la lección", "COMPLETION_SURVIVES_NEW_JVM") { it == LessonFeedback.DONE }
                     ui.click("Abrir progreso")
-                    ui.read("Progreso reading", "NOT_COMPETENT_EVIDENCE") { it.contains("0 rechazos confirmados") }
+                    ui.read("Progreso reading", "NOT_COMPETENT_EVIDENCE") { it.contains("0 fallos") }
                     ui.click("Abrir evaluaciones")
                     ui.read("Estado de evaluación", "NO_RESERVED_PROMOTION") { it.startsWith("No hay evaluaciones disponibles") }
                 }

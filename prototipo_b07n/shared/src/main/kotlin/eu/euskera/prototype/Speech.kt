@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -111,6 +113,10 @@ class SpeechController(private val service: SpeechSynthesizer, private val sessi
         if (job === coroutineContext[Job]) _view.value = change(_view.value)
     }
 
+    /** Playback speed for the next phrase (0.75, 1 or 1.25, as the audio port allows); stops what is playing. */
+    val speeds: Set<Float> get() = session.speeds
+    fun selectSpeed(speed: Float) = synchronized(lock) { stop(); session.selectSpeed(speed) }
+
     fun stop() = synchronized(lock) {
         job?.cancel(); job = null
         session.stopPlayback()
@@ -129,10 +135,14 @@ val LocalSpeech = staticCompositionLocalOf<SpeechController?> { null }
     val view by speech.view.collectAsState()
     val mine = view.key == text
     val busy = mine && view.phase in setOf(SpeechPhase.PREPARING, SpeechPhase.PLAYING)
+    val color = MaterialTheme.colorScheme.primary
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        FocusTextButton(onClick = { speech.toggle(text) },
-            modifier = Modifier.semantics { contentDescription = if (busy) "Parar la lectura de $what" else "Escuchar $what con voz sintética" }) {
-            Text(if (busy) "■ Parar" else "🔊 Escuchar")
+        // The same small round loudspeaker beside every Basque phrase; a square while it plays, to stop it.
+        androidx.compose.material3.OutlinedIconButton(onClick = { speech.toggle(text) },
+            modifier = Modifier.focusOutline().size(44.dp).semantics { contentDescription = if (busy) "Parar la lectura de $what" else "Escuchar $what con voz sintética" },
+            border = androidx.compose.foundation.BorderStroke(1.5.dp, color),
+            colors = IconButtonDefaults.outlinedIconButtonColors(contentColor = color)) {
+            if (busy) Box(Modifier.size(12.dp).background(color)) else SpeakerIcon(color, Modifier.clearAndSetSemantics { })
         }
         if (mine && view.message.isNotEmpty()) Text(view.message, Modifier.announced().semantics { contentDescription = "Voz: ${view.message}" },
             style = MaterialTheme.typography.bodySmall, color = if (view.phase == SpeechPhase.ERROR) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)

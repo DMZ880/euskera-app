@@ -118,6 +118,44 @@ object StudyPalette {
     }
 }
 
+/** Small pennant for «Señalar un fallo»: a pole and a notched flag, in strokes. */
+@Composable fun FlagIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 18.dp) {
+    Canvas(modifier.size(size)) {
+        val w = this.size.width; val h = this.size.height
+        val stroke = Stroke(width = w * 0.1f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        drawLine(color, Offset(w * 0.22f, h * 0.9f), Offset(w * 0.22f, h * 0.14f), stroke.width, StrokeCap.Round)
+        val flag = Path().apply { moveTo(w * 0.22f, h * 0.16f); lineTo(w * 0.78f, h * 0.16f); lineTo(w * 0.64f, h * 0.36f)
+            lineTo(w * 0.78f, h * 0.56f); lineTo(w * 0.22f, h * 0.56f) }
+        drawPath(flag, color, style = stroke)
+    }
+}
+
+/** Loudspeaker with one or two sound waves: the same mark beside every Basque phrase that can be heard. */
+@Composable fun SpeakerIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 20.dp, waves: Int = 1) {
+    Canvas(modifier.size(size)) {
+        val w = this.size.width; val h = this.size.height
+        val stroke = Stroke(width = w * 0.09f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        val body = Path().apply { moveTo(w * 0.14f, h * 0.38f); lineTo(w * 0.32f, h * 0.38f); lineTo(w * 0.54f, h * 0.2f)
+            lineTo(w * 0.54f, h * 0.8f); lineTo(w * 0.32f, h * 0.62f); lineTo(w * 0.14f, h * 0.62f); close() }
+        drawPath(body, color, style = stroke)
+        for (i in 0 until waves) {
+            val r = w * (0.16f + 0.14f * i)
+            drawArc(color, -50f, 100f, false, Offset(w * 0.56f - r, h * 0.5f - r), Size(2 * r, 2 * r), style = stroke)
+        }
+    }
+}
+
+/** Microphone for «Grabarme». */
+@Composable fun MicIcon(color: Color, modifier: Modifier = Modifier, size: Dp = 20.dp) {
+    Canvas(modifier.size(size)) {
+        val w = this.size.width; val h = this.size.height
+        val stroke = Stroke(width = w * 0.09f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+        drawRoundRect(color, Offset(w * 0.37f, h * 0.1f), Size(w * 0.26f, h * 0.46f), CornerRadius(w * 0.13f), style = stroke)
+        drawArc(color, 0f, 180f, false, Offset(w * 0.22f, h * 0.2f), Size(w * 0.56f, h * 0.5f), style = stroke)
+        drawLine(color, Offset(w * 0.5f, h * 0.72f), Offset(w * 0.5f, h * 0.9f), stroke.width, StrokeCap.Round)
+    }
+}
+
 /** Disclosure arrow: [turn] 0 points right (folded), 1 points down (unfolded). */
 @Composable fun Chevron(turn: Float, color: Color, modifier: Modifier = Modifier, size: Dp = 20.dp) {
     Canvas(modifier.size(size)) {

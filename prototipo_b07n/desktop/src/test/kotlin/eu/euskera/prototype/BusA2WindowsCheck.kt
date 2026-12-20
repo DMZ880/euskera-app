@@ -49,20 +49,20 @@ object BusA2WindowsCheck {
         thread(name = "bus-a2-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "OFFLINE") { it.contains("sin gateway") }
+                ui.read("Disponibilidad del estudio", "OFFLINE") { it.contains("sin internet") }
                 ui.click("Actualizar lecciones")
                 fun b20() = ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 fun bus() = ui.click("Abrir lección: ¿Qué autobús me conviene? · lectura A2 propuesta")
                 fun step(label: String) = ui.text("Paso actual de la lección", label, "STEP:$label")
                 fun next() = ui.click("Continuar lección")
-                val accepted = "Respuesta respaldada por las fuentes"
-                val rejected = "Esta alternativa concreta no corresponde"
-                val pending = "Pendiente de revisión; no se considera un error confirmado."
+                val accepted = LessonFeedback.ACCEPTED
+                val rejected = LessonFeedback.REJECTED
+                val pending = LessonFeedback.PENDING
                 fun answer(raw: String, status: String, basis: String) {
                     ui.enter("Respuesta 1 de la lección", raw); ui.click("Enviar respuesta")
                     ui.read("Estado de la lección", "ANSWER:$raw") { it.startsWith(status) }
                     ui.read("Explicación de la corrección", "BASIS:$basis") { it.contains(basis) }
-                    ui.read("Fuente de la corrección 1", "SOURCE") { it.startsWith("https://www.") }
+                    ui.description("Fuente de la corrección 1", "SOURCE") { it.startsWith("https://www.") }
                 }
                 if(mode == "first") {
                     b20()
@@ -98,10 +98,10 @@ object BusA2WindowsCheck {
                     answer("E zerbitzua hartuko nuke", pending, "biblioteca")
                     answer("A", rejected, "cancelado")
                     answer("B", accepted, "10:55"); next()
-                    ui.read("Recorrido de la lección", "COMPLETED") { it.startsWith("Recorrido enviado.") }
+                    ui.read("Recorrido de la lección", "COMPLETED") { it == LessonFeedback.DONE }
                 } else {
                     check(mode == "completed")
-                    bus(); ui.read("Recorrido de la lección", "REOPEN_COMPLETED") { it.startsWith("Recorrido enviado.") }
+                    bus(); ui.read("Recorrido de la lección", "REOPEN_COMPLETED") { it == LessonFeedback.DONE }
                     b20(); step("2 · Completar mi presentación")
                     answer("zara", rejected, "naiz"); answer("naiz", accepted, "naiz")
                     ui.click("Abrir evaluaciones")

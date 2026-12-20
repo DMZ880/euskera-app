@@ -33,7 +33,7 @@ private val studyResources = listOf(
     val uriHandler=LocalUriHandler.current
     var status by remember { mutableStateOf("") }
     StudyHeading("Materiales y fuentes", "Referencias oficiales para ampliar la práctica.")
-    Text("Estos enlaces se abren en tu navegador y necesitan Internet. Su actividad y progreso se gestionan fuera de esta aplicación. Las lecturas y tus tarjetas siguen disponibles offline.")
+    Text("Se abren en tu navegador y necesitan internet.")
     studyResources.forEachIndexed { index, resource -> StudyCard {
         Text(resource.category,style=MaterialTheme.typography.labelLarge,color=MaterialTheme.colorScheme.primary)
         Text(resource.title,style=MaterialTheme.typography.headlineSmall)
@@ -45,5 +45,5 @@ private val studyResources = listOf(
         SelectionContainer { Text(resource.url,style=MaterialTheme.typography.bodySmall) }
     } }
     if(status.isNotBlank()) Text(status,Modifier.announced())
-    Text("Enlaces comprobados el 7 de diciembre de 2026. Las fuentes y el alcance de cada corrección se muestran también dentro de la lectura.",style=MaterialTheme.typography.bodySmall)
+    Text("Enlaces comprobados el 7 de diciembre de 2026.",style=MaterialTheme.typography.bodySmall)
 }

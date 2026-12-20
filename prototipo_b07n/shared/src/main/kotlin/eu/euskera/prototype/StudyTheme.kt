@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.border
@@ -42,9 +43,10 @@ enum class StudyDestination(val title: String, val selector: String, val basque:
     PROGRESS("Progreso", "Abrir progreso", "Aurrerapena"),
     MORE("Audio, materiales y ajustes", "Ir a más", "Gehiago"),
     PLAN("Mi plan", "Ir al plan", parent = PROGRESS),
-    AUDIO("Escuchar y grabar", "Ir a audio", parent = MORE),
+    AUDIO("Escuchar y repetir", "Ir a audio", parent = MORE),
     MATERIALS("Materiales", "Ir a materiales", parent = MORE),
-    SETTINGS("Ajustes y datos", "Ir a ajustes", parent = MORE);
+    SETTINGS("Ajustes y datos", "Ir a ajustes", parent = MORE),
+    REPORTS("Fallos señalados", "Ir a fallos señalados", parent = MORE);
 
     /** The main section this one belongs to. */
     val group: StudyDestination get() = parent ?: this
@@ -234,7 +236,8 @@ private val StudyType = Typography().let { t ->
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable fun StudyHeader(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit,
     week: StudyWeek? = null, gearFocus: FocusRequester = remember { FocusRequester() }, eraseEnabled: Boolean = true,
-    sounds: Boolean = true, onSounds: (Boolean) -> Unit = {}, onErase: (() -> Unit)? = null) {
+    sounds: Boolean = true, onSounds: (Boolean) -> Unit = {}, onErase: (() -> Unit)? = null,
+    focus: FocusBar? = null, onExitFocus: () -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     fun fold() { open = false; gearFocus.requestFocus() }
     val escape = Modifier.onPreviewKeyEvent { event ->
@@ -245,18 +248,18 @@ private val StudyType = Typography().let { t ->
             FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp),
                 horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(6.dp),
                 itemVerticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically,
+                if (focus == null) Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Lauburu(StudyPalette.Yellow, Modifier.clearAndSetSemantics { })
                     Text("euskera", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                }
+                } else FocusTitle(focus, onExitFocus)
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                    week?.let { WeekStrip(it) }
+                    if (focus == null) week?.let { WeekStrip(it) } else FocusProgress(focus)
                     androidx.compose.foundation.TooltipArea(tooltip = {
                         Surface(color = StudyPalette.Ivory, contentColor = StudyPalette.Ink, shape = MaterialTheme.shapes.small) {
                             Text("Ajustes de pantalla", Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
                         }
-                    }) {
+                    }) { Box {
                         Surface(onClick = { open = !open }, shape = MaterialTheme.shapes.small,
                             color = if (open) StudyPalette.Yellow else Color.Transparent,
                             contentColor = if (open) StudyPalette.Ink else StudyPalette.Ivory,
@@ -268,23 +271,62 @@ private val StudyType = Typography().let { t ->
                                 GearIcon(if (open) StudyPalette.Ink else StudyPalette.Ivory, Modifier.clearAndSetSemantics { }, 26.dp)
                             }
                         }
-                    }
+                        // Opens downwards under the gear, against the right edge of the window.
+                        DropdownMenu(open, onDismissRequest = { fold() }, offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp),
+                            shape = RoundedCornerShape(12.dp), containerColor = StudyPalette.HeaderPanel, shadowElevation = 12.dp,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, StudyPalette.HeaderMuted.copy(alpha = 0.35f)),
+                            modifier = Modifier.then(escape)) {
+                            DisplaySettingsPanel(fontMultiplier, onFont, dark, onDark, sounds, onSounds, eraseEnabled,
+                                onErase?.let { erase -> { open = false; erase() } })
+                        }
+                    } }
                 }
             }
         }
-        if (open) DisplaySettingsPanel(fontMultiplier, onFont, dark, onDark, sounds, onSounds, eraseEnabled,
-            onErase?.let { erase -> { open = false; erase() } })
     }
 }
 
-/** What the gear unfolds: three groups on one dark strip, each with a small caption above its controls. */
+/** Concentration mode: «Salir», the lauburu and the unit or «Repaso» take the place of the brand. */
+@Composable private fun FocusTitle(focus: FocusBar, onExit: () -> Unit) {
+    Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Surface(onClick = onExit, shape = MaterialTheme.shapes.small, color = Color.Transparent, contentColor = StudyPalette.Ivory,
+            border = androidx.compose.foundation.BorderStroke(1.dp, StudyPalette.HeaderMuted),
+            modifier = Modifier.headerFocus().heightIn(min = 44.dp).semantics {
+                contentDescription = if (focus.total > 0) "Salir de la lección" else "Salir del repaso"; role = Role.Button }) {
+            Row(Modifier.padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Chevron(2f, StudyPalette.Ivory, Modifier.clearAndSetSemantics { }, 16.dp)
+                Text("Salir", fontWeight = FontWeight.SemiBold)
+            }
+        }
+        Lauburu(StudyPalette.Yellow, Modifier.clearAndSetSemantics { }, 26.dp)
+        Text(focus.title, style = MaterialTheme.typography.titleLarge, fontFamily = StudyDisplay, maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.widthIn(max = 520.dp).semantics { heading(); contentDescription = "En foco: ${focus.title}" })
+    }
+}
+
+/** Step position and one short segment per step, done ones in the unit's colour. */
+@Composable private fun FocusProgress(focus: FocusBar) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+        modifier = Modifier.semantics(mergeDescendants = true) {
+            contentDescription = if (focus.total > 0) "Paso ${focus.position} de ${focus.total}, ${focus.done} recorridos" else focus.label }) {
+        Text(focus.label, style = MaterialTheme.typography.labelLarge, color = StudyPalette.HeaderMuted)
+        if (focus.total > 0) Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            repeat(focus.total) { i ->
+                val color = when { i < focus.done -> focus.accent; i == focus.position - 1 -> StudyPalette.Ivory
+                    else -> StudyPalette.HeaderMuted.copy(alpha = 0.35f) }
+                Box(Modifier.size(width = if (focus.total > 20) 8.dp else 14.dp, height = 6.dp).background(color))
+            }
+        }
+    }
+}
+
+/** What the gear unfolds: the groups one under another in the dropdown, each with a small caption above its controls. */
 @Composable private fun DisplaySettingsPanel(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit,
     sounds: Boolean, onSounds: (Boolean) -> Unit, eraseEnabled: Boolean, onErase: (() -> Unit)?) {
     @Composable fun caption(text: String) = Text(text, style = MaterialTheme.typography.labelMedium, color = StudyPalette.HeaderMuted)
-    Surface(Modifier.fillMaxWidth(),
-        color = StudyPalette.HeaderPanel, contentColor = StudyPalette.Ivory) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    CompositionLocalProvider(LocalContentColor provides StudyPalette.Ivory) {
+        Column(Modifier.widthIn(min = 280.dp).padding(horizontal = 20.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 caption("Tamaño del texto")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

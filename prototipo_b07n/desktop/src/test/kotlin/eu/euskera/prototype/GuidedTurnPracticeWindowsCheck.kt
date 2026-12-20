@@ -56,7 +56,7 @@ object GuidedTurnPracticeWindowsCheck {
         thread(name = "guided-turns-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin gateway") }
+                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin internet") }
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 fun open(help: String = "SESSION") {

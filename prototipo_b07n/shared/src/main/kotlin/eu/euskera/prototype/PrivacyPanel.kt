@@ -56,7 +56,9 @@ const val PRIVACY_NOTICE = "Datos locales, sin telemetría ni cuenta. Al enviar 
 fun CoroutineScope.eraseProfile(store: Store, clearCaches: () -> Unit, onPrepare: () -> Unit, onFinished: (String) -> Unit) {
     onPrepare()
     launch {
-        val result = try { withContext(Dispatchers.IO) { clearCaches(); PrivacyData.erase(store) }; "Borrado verificado del perfil y copias automáticas internas. Las copias externas siguen en su destino." }
+        val result = try { withContext(Dispatchers.IO) { clearCaches(); PrivacyData.erase(store)
+            // Reported faults and the first-run mark live beside the database; the first-run screen returns at the next start.
+            ContentReports.erase(store); FirstRun.reset(store) }; "Borrado verificado del perfil y copias automáticas internas. Las copias externas siguen en su destino." }
         catch(_: Exception) { "No se ha verificado el borrado completo. Cierra y reabre para terminar una limpieza pendiente; los ZIP externos requieren borrado en su destino." }
         onFinished(result)
     }

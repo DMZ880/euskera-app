@@ -53,6 +53,18 @@ internal fun runDesktop(home: File, content: eu.euskera.prototype.content.Conten
                 catch(t: Throwable) { done(null,"Copia rechazada antes del commit: operación no disponible") }
             }.let { Unit }
         }
+        override fun copyText(text: String): Boolean = runCatching {
+            java.awt.Toolkit.getDefaultToolkit().systemClipboard.setContents(java.awt.datatransfer.StringSelection(text), null)
+        }.isSuccess
+        override fun saveText(suggestedName: String, text: String, done: (String) -> Unit) {
+            val d=FileDialog(null as Frame?,"Guardar fallos señalados",FileDialog.SAVE)
+            d.file=suggestedName; d.isVisible=true
+            val file=d.file?.let { File(d.directory,if(it.endsWith(".txt",ignoreCase=true)) it else "$it.txt") }; d.dispose()
+            if(file==null) done("Guardado cancelado.") else io.submit {
+                try { file.writeText(text,Charsets.UTF_8); done("Guardado en ${file.name}.") }
+                catch(t: Throwable) { done("No se pudo guardar el archivo.") }
+            }
+        }
     }
     application {
         Window(onCloseRequest={ studyActivity.pause(); audioSession.close(); tutor.close(); closeSpeech(); io.shutdown(); store.close(); exitApplication() },title="Euskera",state=rememberWindowState(width=1180.dp,height=820.dp)) {

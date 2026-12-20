@@ -57,12 +57,12 @@ object PersonalDataWindowsCheck {
                     ui.enter("Respuesta 1 de la lección",raw); ui.click("Enviar respuesta")
                     ui.read("Estado de la lección","ANSWER:$raw") { it.startsWith(status) }
                     ui.read("Explicación de la corrección","BASIS:$basis") { it.contains(basis) }
-                    ui.read("Fuente de la corrección 1","SOURCE") { it.startsWith("https://www.") }
+                    ui.description("Fuente de la corrección 1", "SOURCE") { it.startsWith("https://www.") }
                     ui.enabled("Abrir fuente de la corrección 1",true,"D05_OPEN_SOURCE_AVAILABLE")
                 }
-                val accepted="Respuesta respaldada"
-                val rejected="Esta alternativa concreta no corresponde"
-                val pending="Pendiente de revisión"
+                val accepted=LessonFeedback.ACCEPTED
+                val rejected=LessonFeedback.REJECTED
+                val pending=LessonFeedback.PENDING
                 fun screenshot(name: String) {
                     ui.enabled("Continuar lección",true,"D05_SCREENSHOT_READY")
                     val bounds=java.util.concurrent.atomic.AtomicReference<java.awt.Rectangle>()
@@ -103,10 +103,11 @@ object PersonalDataWindowsCheck {
                         ui.click("Revelar respuesta de repaso"); ui.click("Valorar repaso: 3")
                         ui.read("Estado del repaso","D05_RATING") { it.startsWith("Valoración guardada") }
                         ui.click("Ir a estudiar"); next()
-                        ui.read("Recorrido de la lección","D05_COMPLETED") { it.startsWith("Recorrido enviado.") }
+                        ui.read("Recorrido de la lección","D05_COMPLETED") { it == LessonFeedback.DONE }
                     }
                     "completed" -> {
-                        ui.read("Recorrido de la lección","D05_REOPEN_COMPLETED") { it.startsWith("Recorrido enviado.") }
+                        ui.read("Recorrido de la lección","D05_REOPEN_COMPLETED") { it == LessonFeedback.DONE }
+                        ui.click("Salir de la lección")
                         ui.click("Ir a repaso")
                         ui.text("Forma de la tarjeta","Recuerda: bizi naiz","D05_REOPEN_CARD")
                         ui.read("Carga de repaso","D05_REOPEN_RATING") { it.startsWith("Pendientes: 0") }

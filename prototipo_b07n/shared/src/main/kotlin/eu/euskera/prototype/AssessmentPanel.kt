@@ -46,7 +46,7 @@ import java.time.Instant
     } }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Abrir evaluaciones" }) { Text("Evaluaciones") }
     if (!opened) return
     Text("Evaluación interna A1", style = MaterialTheme.typography.titleMedium)
-    Text("No es un certificado A1 ni una nota global. Las tareas vistas dejan de ser nuevas, aunque abandones. No se muestran claves ni correcciones por ítem.")
+    Text("No es un certificado ni una nota. Una tarea vista deja de ser nueva aunque la abandones.")
     Text(message, Modifier.semantics { contentDescription = "Estado de evaluación: $message" })
     Text("Escucha, expresión e interacción oral: sin formato de evaluación admitido ni revisión oral disponible.")
     if (question == null) {
@@ -95,6 +95,6 @@ import java.time.Instant
             val value = if (s.samples == 0 && s.pending == 0) "Sin evidencia" else "${s.samples} muestras; ${s.accepted} aceptadas, ${s.rejected} rechazadas, ${s.pending} pendientes; ${s.freshIndependent} nuevas admisibles. Fecha UTC: ${s.lastAt ?: "sin resultado"}"
             Text("${ASSESSMENT_SKILL_LABELS.getValue(s.skill)}: $value", Modifier.semantics { contentDescription = "Evidencia de evaluación ${s.skill}: $value" })
         }
-        Text("Pendiente no significa incorrecto. Repeticiones, ayudas, evidencia antigua o sin autoridad vigente no acreditan muestras nuevas. Sin banco instalado, el historial restaurado conserva sus resultados pero no acredita admisión.")
+        Text("Pendiente no significa incorrecto.")
     }
 }
