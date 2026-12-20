@@ -167,7 +167,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     AudioPanel(session, reference, audioContext, store) { destination=StudyDestination.LEARN }
                                 if(destination==StudyDestination.REPORTS && !deleting) ReportsPanel(store, restored)
                                 if(destination==StudyDestination.SETTINGS) {
-                                    StudyHeading("Ajustes y datos", "Copias, privacidad y notas. El tamaño de texto y el modo oscuro están en el engranaje de la cabecera.")
+                                    StudyHeading("Ajustes y datos", "Copias, privacidad y notas.")
                                     StudyCard {
                                         FocusTextButton(onClick={ technicalNotes=!technicalNotes }) { Text(if(technicalNotes) "Ocultar notas personales" else "Notas personales y diagnóstico") }
                                         if(technicalNotes) {
@@ -186,7 +186,7 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     }
                                     StudyCard {
                                         Text("Copias de seguridad",style=MaterialTheme.typography.titleLarge)
-                                        Text("Copia personal v2 sin cifrar ni firma: progreso, vocabulario, historial de repaso y todos los medios locales guardados del prototipo. No incluye catálogo curricular, aprobaciones, credenciales, modelos ni grabaciones efímeras. Guarda el ZIP en un lugar privado; sus hashes solo verifican integridad.")
+                                        Text("Guarda en un ZIP tu progreso, tus tarjetas y tus repasos. No va cifrado: guárdalo en un sitio privado.")
                                         FlowRow(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                                             FocusButton(onClick={ busy=true; files.export(true,::update) },Modifier.semantics { contentDescription="Exportar copia local" },enabled=!busy) { Text("Exportar ZIP…") }
                                             FocusOutlinedButton(onClick={ busy=true; files.importPreview { p,message -> scope.launch {
@@ -194,7 +194,6 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                                         preview=p; status=incompatibility ?: message; busy=false
                                             } } },Modifier.focusRequester(importFocus).semantics { contentDescription="Importar copia local" },enabled=!busy) { Text("Importar ZIP…") }
                                         }
-                                        Text("Límites de la copia: 16 MiB por ZIP y total descomprimido, 4 MiB por archivo, 100 entradas; hasta 1.000 eventos técnicos, 1.000 educativos y 1.000 tarjetas. No es sincronización entre dispositivos.")
                                         Text(status,Modifier.announced().semantics { contentDescription="Estado de la copia: $status" })
                                     }
                                     StudyCard {
@@ -202,10 +201,9 @@ assessments: eu.euskera.prototype.content.ReservedAssessmentRepository? = null, 
                                     }
                                     StudyCard { WhyThisApp() }
                                     StudyCard {
-                                        Text("Acerca de este espacio",style=MaterialTheme.typography.titleLarge)
-                                        Text("Lecciones, vocabulario y repaso funcionan sin gateway y sin IA. El tutor local (IA) es opcional: se inicia desde una lección, funciona en este PC y no guarda conversaciones.",
+                                        Text("Acerca de la app",style=MaterialTheme.typography.titleLarge)
+                                        Text("Lecciones, vocabulario y repaso funcionan sin internet y sin IA.",
                                         Modifier.semantics { contentDescription="Disponibilidad del estudio" })
-                                        Text("El catálogo disponible se muestra en Estudiar. Consulta su alcance en cada lectura. Consulta: fichas locales B22. Tutor IA: local y opcional, con material de la lección. Conversación: práctica guiada por turnos o con el tutor. Sincronización automática entre dispositivos: pendiente.")
                                         Text("$platform · almacenamiento: ${store.directory.absolutePath}",style=MaterialTheme.typography.labelSmall)
                                         LicenseNoticesPanel()
                                     }

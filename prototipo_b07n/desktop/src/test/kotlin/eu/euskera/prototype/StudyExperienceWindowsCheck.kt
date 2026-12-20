@@ -91,7 +91,7 @@ object StudyExperienceWindowsCheck {
                     ui.click("Ir a estudiar")
                     ui.text("Respuesta 1 de la lección","Nahia","DRAFT_SURVIVES_PLAN")
                     ui.click("Enviar respuesta")
-                    ui.read("Estado de la lección","CORRECTION") { it.startsWith("Respuesta respaldada") }
+                    ui.read("Estado de la lección","CORRECTION") { it.startsWith(LessonFeedback.ACCEPTED) }
                     ui.click("Seleccionar palabra: Ni")
                     ui.click("Elegir acepción: yo")
                     ui.click("Añadir acepción al vocabulario")
@@ -114,7 +114,7 @@ object StudyExperienceWindowsCheck {
                     ui.read("Carga de repaso","RATING_NEW_PROCESS") { it.startsWith("Pendientes: 0") }
                     ui.click("Subsecciones de Más")
                     ui.click("Ir a ajustes")
-                    ui.read("Disponibilidad del estudio","OFFLINE_CAPABILITIES") { it.contains("sin gateway") }
+                    ui.read("Disponibilidad del estudio","OFFLINE_CAPABILITIES") { it.contains("sin internet") }
                     javax.swing.SwingUtilities.invokeAndWait {
                         java.awt.Window.getWindows().single { it.isShowing && it is java.awt.Frame }.setSize(720,850)
                     }

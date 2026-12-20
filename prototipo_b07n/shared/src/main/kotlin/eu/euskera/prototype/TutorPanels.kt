@@ -125,7 +125,7 @@ internal fun correctedSentence(reply: String): String? = reply.lineSequence()
     var conversation by remember(lesson) { mutableStateOf(false) }
     StudyCard {
         Text("Tutor local (IA)", style = MaterialTheme.typography.titleLarge)
-        Text("Tus dudas se responden solo con fragmentos comprobados del material de esta lección (la IA solo los busca). La conversación y «Corrígeme» sí son texto generado por IA. No se guarda nada: lo que escribas aquí se descarta al salir.",
+        Text("Responde con fragmentos comprobados de esta lección; la conversación y «Corrígeme» son texto de IA. No se guarda nada.",
             style = MaterialTheme.typography.bodySmall)
         TutorRuntimeStatus(controller)
         OutlinedTextField(question, { if (it.length <= 600) question = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Pregunta para el tutor" },

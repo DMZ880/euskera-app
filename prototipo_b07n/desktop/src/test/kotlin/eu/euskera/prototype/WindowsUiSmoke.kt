@@ -103,12 +103,13 @@ object WindowsUiSmoke {
         thread(name = "UI-accessibility-driver", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE", timeoutSeconds = 90) { it.contains("Lecciones, vocabulario y repaso funcionan sin gateway") }
+                ui.read("Disponibilidad del estudio", "B21_OFFLINE_CORE", timeoutSeconds = 90) { it.contains("Lecciones, vocabulario y repaso funcionan sin internet") }
                 if (mode == "progress-empty") {
                     ui.click("Abrir progreso")
-                    ui.text("Tiempo activo de progreso", "Sin medición de tiempo activo", "B19_NO_MEASUREMENT")
-                    ui.read("Retención observada", "B19_INSUFFICIENT_RECALL") { it.contains("Datos insuficientes (0/0") }
-                    ui.read("Progreso reading", "B19_NO_SAMPLES") { it.startsWith("Lectura: 0 intentos") && it.contains("0 rechazos confirmados") }
+                    ui.text("Tiempo activo de progreso", "Sin medir", "B19_NO_MEASUREMENT")
+                    ui.read("Retención observada", "B19_INSUFFICIENT_RECALL") { it == "Faltan repasos: 0 de 5" }
+                    ui.read("Progreso reading", "B19_NO_SAMPLES") { it.startsWith("0 intentos") && it.contains("0 fallos") }
+                    ui.click("Detalle del progreso")
                     ui.read("Progreso reservado reading", "B19_NO_RESERVED_BANK") { it.contains("0 muestras nuevas admisibles") }
                     ui.click("Practicar desde progreso")
                     ui.text("Paso actual de la lección", "Situación exclusiva de prueba UI.", "B19_NO_DATA_PRACTICE")
@@ -138,6 +139,7 @@ object WindowsUiSmoke {
                     val labels = mapOf("listening" to "Comprensión oral", "speaking" to "Expresión oral", "interaction" to "Interacción oral")
                     for ((skill,label) in labels) ui.text("Evidencia de evaluación $skill", "$label: Sin evidencia", "B18_ABSENT_$skill")
                     ui.click("Abrir progreso")
+                    ui.click("Detalle del progreso")
                     ui.read("Progreso reservado reading", "B19_RESERVED_SUMMARY_ONLY") { it.startsWith("Lectura reservada: 2 muestras nuevas admisibles; 2 enviadas históricas") }
                     ui.close(); return@thread
                 }
@@ -150,12 +152,12 @@ object WindowsUiSmoke {
                     ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "kaixo")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "B17_VALID_EVIDENCE")
+                    ui.text("Estado de la lección", LessonFeedback.ACCEPTED_DECLARED, "B17_VALID_EVIDENCE")
                     ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_DIFFERENT_ACTIVITY_FROM_EVIDENCE")
                     ui.click("Continuar lección")
                     ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_HUMAN_PENDING")
+                    ui.text("Estado de la lección", LessonFeedback.PENDING, "B17_HUMAN_PENDING")
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", "Revisión exclusiva de prueba UI.", "B17_NEXT_AFTER_PENDING")
                     ui.text("Actividad del plan", UiSmokeFixture.alternative, "B17_ALTERNATIVE_STILL_AVAILABLE")
@@ -186,7 +188,7 @@ object WindowsUiSmoke {
                     ui.click("Cambiar uso de ayudas")
                     ui.enter("Respuesta 1 de la lección", "incorrecta")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "No coincide con el conjunto cerrado revisado de esta tarea. Puedes volver a intentarlo.", "REJECTED_FEEDBACK")
+                    ui.text("Estado de la lección", LessonFeedback.REJECTED_DECLARED, "REJECTED_FEEDBACK")
                     // A rejected answer shows at once what changes against the nearest declared answer.
                     ui.description("Diferencia con la respuesta contrastada", "DIFF_ON_REJECTED") { it.contains("Tu respuesta: incorrecta.") && it.contains("«incorrecta» → «kaixo»") }
                     ui.absent("Comparar con la respuesta contrastada", "DIFF_NO_TOGGLE_WHEN_REJECTED")
@@ -207,7 +209,7 @@ object WindowsUiSmoke {
                     ui.read("Motivo del plan", "B17_REJECTED_RECOMMENDATION") { it.startsWith("Reforzar:") }
                     ui.enter("Respuesta 1 de la lección", "kaixo")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Coincide con una respuesta declarada para esta tarea.", "ACCEPTED_FEEDBACK")
+                    ui.text("Estado de la lección", LessonFeedback.ACCEPTED_DECLARED, "ACCEPTED_FEEDBACK")
                     ui.read("Motivo del plan", "B17_ACCEPTED_RECOMMENDATION_CHANGED") { it.startsWith("Continuar:") }
                     ui.click("Seleccionar palabra: kaixo")
                     ui.click("Elegir acepción: ${UiSmokeFixture.meaning}")
@@ -241,10 +243,10 @@ object WindowsUiSmoke {
                     println("PASS FSRS UI next date: $next")
                     ui.text("Carga de repaso", "Pendientes: 0. Zona del calendario: Europe/Madrid", "FSRS_NO_LONGER_DUE")
                     ui.click("Abrir progreso")
-                    ui.read("Progreso reading", "B19_OBSERVED_PRACTICE") { it.startsWith("Lectura: 2 intentos") && it.contains("2 independientes confirmados") && it.contains("1 rechazos confirmados") }
-                    val measured = ui.read("Tiempo activo de progreso", "B19_MEASURED_ACTIVE") { it.startsWith("Tiempo activo medido:") && it.substringAfter(": ").substringBefore(" s").toLongOrNull()?.let { seconds -> seconds > 0 } == true }
+                    ui.read("Progreso reading", "B19_OBSERVED_PRACTICE") { it.startsWith("2 intentos") && it.contains("2 sin ayudas") && it.contains("1 fallo") }
+                    val measured = ui.read("Tiempo activo de progreso", "B19_MEASURED_ACTIVE") { Regex("""\d+ h \d+ min|\d+ min \d+ s|[1-9]\d* s""").matches(it) }
                     File(root, "progress-active.txt").writeText(measured, Charsets.UTF_8)
-                    ui.read("Retención observada", "B19_FIRST_REVIEW_NOT_RETENTION") { it.contains("Datos insuficientes (0/0") }
+                    ui.read("Retención observada", "B19_FIRST_REVIEW_NOT_RETENTION") { it == "Faltan repasos: 0 de 5" }
                     ui.click("Abrir progreso")
                     ui.click("Exportar copia local")
                     ui.read("Estado de la copia","B16_EXPORT_COMPLETE") { it.startsWith("Copia v2 exportada sin cifrar") }
@@ -255,7 +257,7 @@ object WindowsUiSmoke {
                 if (mode != "create") {
                     ui.click("Abrir progreso")
                     ui.text("Tiempo activo de progreso", File(root, "progress-active.txt").readText(Charsets.UTF_8), "B19_REOPEN_RESTORED_ACTIVE")
-                    ui.read("Progreso reading", "B19_REOPEN_RESTORED_SAMPLES") { it.startsWith("Lectura: 2 intentos") }
+                    ui.read("Progreso reading", "B19_REOPEN_RESTORED_SAMPLES") { it.startsWith("2 intentos") }
                     ui.click("Abrir progreso")
                 }
                 if(mode=="restore") importCopy() // Same selected archive; no duplicated IDs or changed date on next reopen.
@@ -263,7 +265,7 @@ object WindowsUiSmoke {
                     ui.read("Motivo del plan", "B17_RESTORED_RECOMMENDATION") { it.startsWith("Continuar:") }
                     ui.enter("Respuesta 1 de la lección", "respuesta dudosa")
                     ui.click("Enviar respuesta")
-                    ui.text("Estado de la lección", "Pendiente de revisión; no se considera un error confirmado. Puedes volver a intentarlo.", "B17_PENDING")
+                    ui.text("Estado de la lección", LessonFeedback.PENDING, "B17_PENDING")
                     // A pending answer is not an error: the comparison waits behind a button and offers «Mi respuesta también vale».
                     ui.absent("Diferencia con la respuesta contrastada", "PENDING_DIFF_FOLDED")
                     ui.click("Comparar con la respuesta contrastada")

@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.border
@@ -258,7 +259,7 @@ private val StudyType = Typography().let { t ->
                         Surface(color = StudyPalette.Ivory, contentColor = StudyPalette.Ink, shape = MaterialTheme.shapes.small) {
                             Text("Ajustes de pantalla", Modifier.padding(horizontal = 10.dp, vertical = 6.dp), style = MaterialTheme.typography.labelMedium)
                         }
-                    }) {
+                    }) { Box {
                         Surface(onClick = { open = !open }, shape = MaterialTheme.shapes.small,
                             color = if (open) StudyPalette.Yellow else Color.Transparent,
                             contentColor = if (open) StudyPalette.Ink else StudyPalette.Ivory,
@@ -270,12 +271,18 @@ private val StudyType = Typography().let { t ->
                                 GearIcon(if (open) StudyPalette.Ink else StudyPalette.Ivory, Modifier.clearAndSetSemantics { }, 26.dp)
                             }
                         }
-                    }
+                        // Opens downwards under the gear, against the right edge of the window.
+                        DropdownMenu(open, onDismissRequest = { fold() }, offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp),
+                            shape = RoundedCornerShape(12.dp), containerColor = StudyPalette.HeaderPanel, shadowElevation = 12.dp,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, StudyPalette.HeaderMuted.copy(alpha = 0.35f)),
+                            modifier = Modifier.then(escape)) {
+                            DisplaySettingsPanel(fontMultiplier, onFont, dark, onDark, sounds, onSounds, eraseEnabled,
+                                onErase?.let { erase -> { open = false; erase() } })
+                        }
+                    } }
                 }
             }
         }
-        if (open) DisplaySettingsPanel(fontMultiplier, onFont, dark, onDark, sounds, onSounds, eraseEnabled,
-            onErase?.let { erase -> { open = false; erase() } })
     }
 }
 
@@ -314,14 +321,12 @@ private val StudyType = Typography().let { t ->
     }
 }
 
-/** What the gear unfolds: three groups on one dark strip, each with a small caption above its controls. */
+/** What the gear unfolds: the groups one under another in the dropdown, each with a small caption above its controls. */
 @Composable private fun DisplaySettingsPanel(fontMultiplier: Float, onFont: (Float) -> Unit, dark: Boolean, onDark: (Boolean) -> Unit,
     sounds: Boolean, onSounds: (Boolean) -> Unit, eraseEnabled: Boolean, onErase: (() -> Unit)?) {
     @Composable fun caption(text: String) = Text(text, style = MaterialTheme.typography.labelMedium, color = StudyPalette.HeaderMuted)
-    Surface(Modifier.fillMaxWidth(),
-        color = StudyPalette.HeaderPanel, contentColor = StudyPalette.Ivory) {
-        FlowRow(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.spacedBy(40.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    CompositionLocalProvider(LocalContentColor provides StudyPalette.Ivory) {
+        Column(Modifier.widthIn(min = 280.dp).padding(horizontal = 20.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 caption("Tamaño del texto")
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {

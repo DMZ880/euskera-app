@@ -15,10 +15,13 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 
-/** Additional high contrast keyboard outline, independent of hover and color-only feedback. */
+/**
+ * Additional high contrast keyboard outline, independent of hover and color-only feedback. It takes the surrounding
+ * text colour, so inside a coloured band (a result banner) it contrasts with the band instead of drawing a white box.
+ */
 fun Modifier.focusOutline(): Modifier = composed {
     var focused by remember { mutableStateOf(false) }
-    val color = MaterialTheme.colorScheme.onSurface
+    val color = LocalContentColor.current
     onFocusChanged { focused = it.hasFocus }.then(if (focused) Modifier.border(3.dp,color,MaterialTheme.shapes.small) else Modifier)
 }
 fun Modifier.announced() = semantics { liveRegion = LiveRegionMode.Polite }

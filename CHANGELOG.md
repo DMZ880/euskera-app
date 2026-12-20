@@ -2,6 +2,17 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## Sin versionar · interfaz: mejoras del uso diario (lección, progreso, ajustes, menos texto) · 20/12/2026
+
+Respuesta a cuatro quejas del autor tras usar la app: la tarjeta de lección apelotonada, los ajustes en una franja anticuada, un progreso gris y con mucho texto y demasiado texto de relleno en general. No se añade ningún texto en euskera.
+
+- **Lección.** Arriba, una banda con el color de la unidad y chips (← Unidades, Explicación y modelo, Repetir un ejercicio, Medir el tiempo); la medición de estudio pasa de Progreso a ese chip. Cada paso lleva su etiqueta de fase y el euskera va en grande junto al altavoz. Se ocultan los criterios genéricos de rúbrica. El resultado sale en una banda verde (aceptada), roja (aún no) o azul (pendiente de revisión) con mensajes cortos (`LessonFeedback`). Las fuentes de la corrección son chips con el dominio; la URL completa queda en la descripción accesible. El tutor no aparece si no está disponible, el vocabulario va en chips y «Siguiente paso →» toma el color de la unidad. Piezas nuevas en `LessonLayout.kt`.
+- **Ajustes de pantalla.** El engranaje abre un menú desplegable a la derecha, bajo el propio engranaje, en lugar de la franja de arriba.
+- **Progreso.** Dos indicadores de color (tiempo de estudio y palabras que recuerdas), la recomendación, una línea por destreza y el resto plegado tras «Ver detalle», también los recuentos del banco reservado. La barra y «N de M tareas» de cada destreza solo salen si las unidades asignan tareas a esa destreza (antes se veía «0 de 0 tareas» con la barra vacía), y la línea ya no repite el nombre de la destreza.
+- **Anillo de foco.** Toma el color del texto que rodea: dentro de una banda de resultado ya no dibuja un recuadro blanco.
+- **Menos texto.** Se recortan explicaciones de relleno en Ajustes y datos, Mi plan, Evaluación, Materiales y Tutor.
+- Pruebas: las comprobaciones de Windows se adaptan a los textos nuevos (constantes de `LessonFeedback`, fuentes por descripción accesible, textos de Progreso; `WindowsUiSmoke` abre «Ver detalle» antes de leer el banco reservado) sin dejar de comprobar lo mismo.
+
 ## Sin versionar · interfaz F4: señalar fallos, diferencia al fallar, Escuchar y repetir, primera vez y modo concentración · 16/12/2026
 
 Lo aprobado en la maqueta F4, para cerrar la interfaz antes del paquete 0.5.0. No se añade ningún texto en euskera: todo lo nuevo está en castellano y las frases que se escuchan salen tal cual de las unidades.

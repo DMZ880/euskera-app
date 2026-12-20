@@ -65,7 +65,6 @@ private const val PLAN_RETRY_PAUSE_MS = 400L
             FocusButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy,
             modifier = Modifier.semantics { contentDescription = "Practicar recomendación" }) { Text("Practicar recomendación") }
         }
-        Text("También puedes elegir otra lectura o priorizar una destreza. Tu progreso se conserva.")
         plan.choices.drop(1).forEach { choice ->
             FocusTextButton(onClick = { onChoose(result.lessons.getValue(choice.activityId)) }, enabled = !busy) { Text("Otra actividad: ${choice.title}") }
         }
@@ -86,7 +85,7 @@ private const val PLAN_RETRY_PAUSE_MS = 400L
             plan.diagnostics.forEach { Text(it) }
         }
         Text(plan.levelMessage)
-        Text("Complemento opcional: ${plan.dueCards} tarjetas pendientes al calcular; su fuente debe estar disponible para repasarlas. Abre Repaso y combina con práctica; FSRS no mide dominio lingüístico.")
+        Text("Además: ${plan.dueCards} tarjetas para repasar.")
     }
     FocusTextButton(onClick = { refresh++ }, enabled = !busy, modifier = Modifier.semantics { contentDescription = "Actualizar plan" }) { Text("Actualizar plan") }
 }

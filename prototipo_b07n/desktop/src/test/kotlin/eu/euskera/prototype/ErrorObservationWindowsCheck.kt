@@ -56,7 +56,7 @@ object ErrorObservationWindowsCheck {
         thread(name = "errors-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin gateway") }
+                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin internet") }
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 if (mode == "first") {
@@ -64,11 +64,11 @@ object ErrorObservationWindowsCheck {
                     ui.click("Continuar lección"); ui.click("Continuar lección"); ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", "1 · Leer quién habla", "B20_READING")
                     ui.enter("Respuesta 1 de la lección", "Nahia"); ui.click("Enviar respuesta")
-                    ui.read("Estado de la lección", "READING_OK") { it.startsWith("Respuesta respaldada") }
+                    ui.read("Estado de la lección", "READING_OK") { it.startsWith(LessonFeedback.ACCEPTED) }
                     ui.click("Continuar lección")
                     ui.text("Paso actual de la lección", "2 · Completar mi presentación", "B20_CLOSED_GAP")
                     ui.enter("Respuesta 1 de la lección", "zara"); ui.click("Enviar respuesta")
-                    ui.read("Estado de la lección", "DOCUMENTED_NEGATIVE") { it.startsWith("Esta alternativa concreta") }
+                    ui.read("Estado de la lección", "DOCUMENTED_NEGATIVE") { it.startsWith(LessonFeedback.REJECTED) }
                     ui.click("Examinar propuesta")
                     ui.read("Observación", "UNCONFIRMED") { it == "Propuesta sin confirmar" }
                     ui.read("Recuento de errores", "NO_ACTIVE_ERROR_BEFORE_CHOICE") { it.contains("Confirmados activos: 0") }

@@ -56,7 +56,7 @@ object GuidedConsultationWindowsCheck {
         thread(name = "guided-consultation-accessibility", isDaemon = true) {
             try {
                 val ui = AccessibleUi()
-                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin gateway") }
+                ui.read("Disponibilidad del estudio", "OFFLINE_CORE") { it.contains("sin internet") }
                 ui.click("Actualizar lecciones")
                 ui.click("Abrir lección: Quién es quién en el taller · lectura inicial")
                 ui.click("Consultar una duda")
@@ -98,7 +98,7 @@ object GuidedConsultationWindowsCheck {
                     ui.read("Cambiar uso de ayudas", "CONSULTATION_COUNTS_AS_HELP") { it.startsWith("Con ayudas") }
                     ui.click("Consultar una duda")
                     ui.enter("Respuesta 1 de la lección", "Nahia"); ui.click("Enviar respuesta")
-                    ui.read("Estado de la lección", "B20_STILL_USABLE") { it.startsWith("Respuesta respaldada por las fuentes") }
+                    ui.read("Estado de la lección", "B20_STILL_USABLE") { it.startsWith(LessonFeedback.ACCEPTED) }
                 }
                 println("PASS B22 real Windows main: $mode")
                 ui.close()
