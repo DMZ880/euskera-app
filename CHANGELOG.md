@@ -2,6 +2,15 @@
 
 07/12/2026. Resumen de cambios que afectan a uso, mantenimiento y datos; no es una lista de releases públicas. Las fechas son las de la documentación/evidencia de cada hito. Los códigos Bxx son hitos, **no números de versión de la app**. [Cómo actualizar](documentacion_tecnica/GUIA_MANTENIMIENTO.md) · [Backlog](documentacion_tecnica/BACKLOG.md).
 
+## 0.5.0 · primera versión pública para descargar · 20/12/2026
+
+Primera versión pensada para que otras personas la descarguen y la usen. Contenido: las 12 unidades actuales y la interfaz F1–F4 con las mejoras de uso diario.
+
+- Versión `0.5.0` en el paquete de Windows y en el texto que copia «Señalar un fallo».
+- Nuevo `evidencias/personal_0.5.0/package-windows.ps1`: genera `entrega/Personal-0.5.0` y el zip de release `entrega/Euskera-0.5.0-windows-x64.zip` (con su `.sha256`), con un LEEME para el público: abrir sin instalar, aviso de SmartScreen, datos solo en el equipo, tutor y voz no incluidos y cómo señalar fallos. `run-checks.ps1 -Block Package` lo usa en lugar del de 0.4.0.
+- README reescrito para quien llega de fuera: descarga, qué trae, qué no trae, aviso de que no hay revisión profesional y cómo avisar de un fallo. La parte de desarrollo pasa al final.
+- `Abrir-Euskera.cmd` apunta a la entrega 0.5.0.
+
 ## Sin versionar · interfaz: mejoras del uso diario (lección, progreso, ajustes, menos texto) · 20/12/2026
 
 Respuesta a cuatro quejas del autor tras usar la app: la tarjeta de lección apelotonada, los ajustes en una franja anticuada, un progreso gris y con mucho texto y demasiado texto de relleno en general. No se añade ningún texto en euskera.

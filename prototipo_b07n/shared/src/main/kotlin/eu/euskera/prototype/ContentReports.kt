@@ -6,7 +6,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
 /** Version shown in a reported fault. Keep it equal to packageVersion in desktop/build.gradle.kts (a test checks it). */
-const val APP_VERSION = "0.4.0"
+const val APP_VERSION = "0.5.0"
 
 /** What the learner says is wrong. [label] is the option in the dialog; [wire] goes into the copied text. */
 enum class ReportKind(val wire: String, val label: String) {
