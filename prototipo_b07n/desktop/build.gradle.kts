@@ -38,7 +38,7 @@ compose.desktop { application {
     javaHome = System.getenv("EUSKERA_PACKAGE_JAVA") ?: "C:/Program Files/Java/jdk-25"
     nativeDistributions {
         packageName = if (publicTrial) "EuskeraB28Trial" else "Euskera"
-        packageVersion = if (publicTrial) "0.28.1" else "0.4.0"
+        packageVersion = if (publicTrial) "0.28.1" else "0.5.0"
         modules("java.sql", "java.desktop", "java.management", "jdk.unsupported", "java.net.http")
     }
 } }

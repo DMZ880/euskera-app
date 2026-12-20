@@ -12,9 +12,9 @@ try {
         'Logic' { $tasks=@(':desktop:test','--rerun-tasks') }
         'Windows' { $tasks=@(':desktop:personalDataWindows',':desktop:studyExperienceWindows',':desktop:busA2Windows',':desktop:uiSmoke') }
         'Package' {
-            # 0.4.0 onwards: Windows only, written to entrega/Personal-0.4.0. Never rebuilds or replaces entrega/Personal-0.3.0.
-            & ./evidencias/personal_0.4.0/package-windows.ps1
-            if($LASTEXITCODE) { throw "Empaquetado 0.4.0 falló: $LASTEXITCODE" }
+            # 0.5.0: Windows only, written to entrega/Personal-0.5.0 plus a release zip. Never touches older deliveries.
+            & ./evidencias/personal_0.5.0/package-windows.ps1
+            if($LASTEXITCODE) { throw "Empaquetado 0.5.0 falló: $LASTEXITCODE" }
             return
         }
     }
